@@ -7,8 +7,8 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 | Classificação | Peças | O que significa |
 | --- | --- | --- |
 | `PAID_FIRST` | 32 | nasceu para anúncio |
-| `ORGANIC_ONLY` | 7 | tem elemento de interface orgânica; **não subir como anúncio** |
-| `ORGANIC_AND_PAID` | 252 | funciona nos dois sem alteração |
+| `ORGANIC_ONLY` | 15 | tem elemento de interface orgânica; **não subir como anúncio** |
+| `ORGANIC_AND_PAID` | 276 | funciona nos dois sem alteração |
 
 
 ---
@@ -37,7 +37,7 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 | anúncio em vídeo | `jp_ig_ad_ad06_hookc_v01.mp4` | Prova social — 24 anos + avaliações (hook C) |
 | ads-estaticos | `jp_ig_ad07_implante_planejamento_v01.png` | Implantes com planejamento individual. |
 | ads-estaticos | `jp_ig_ad08_local_clinica_real_v01.png` | A clínica fica na R. Rio Verde, 1029. |
-| ads-estaticos | `jp_ig_ad09_prova_google_v01.png` | 4,6 no Google, com 192 avaliações. |
+| ads-estaticos | `jp_ig_ad09_prova_google_v01.png` | 4,6 no Google, com 213 avaliações. |
 | ads-estaticos | `jp_ig_ad10_estrutura_equipe_v01.png` | Estrutura própria. Equipe com nome e registro. |
 | ads-ad11 | `jp_ig_ad_ad11_01_v01.png` | 3 dúvidas antes de um implante. |
 | ads-ad11 | `jp_ig_ad_ad11_02_v01.png` | A cirurgia é feita com anestesia local. |
@@ -47,15 +47,23 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 | ads-ad12 | `jp_ig_ad_ad12_01_v01.png` | 24 anos. Hoje, aqui. |
 | ads-ad12 | `jp_ig_ad_ad12_02_v01.png` | Aqui começa o cuidado. |
 | ads-ad12 | `jp_ig_ad_ad12_03_v01.png` | Estrutura própria. |
-| ads-ad12 | `jp_ig_ad_ad12_04_v01.png` | 4,6, com 192 avaliações. |
+| ads-ad12 | `jp_ig_ad_ad12_04_v01.png` | 4,6, com 213 avaliações. |
 | ads-ad12 | `jp_ig_ad_ad12_05_v01.png` | Venha conhecer. |
 
 ---
 
-## ORGANIC_ONLY — 7 peças
+## ORGANIC_ONLY — 15 peças
 
 | Grupo | Arquivo | Conteúdo |
 | --- | --- | --- |
+| reel | `01_IMPLANTE_DOI.mp4` | Implante dói? |
+| reel | `02_PERDEU_UM_DENTE.mp4` | Perdeu um dente. E agora? |
+| reel | `03_DENTADURA_UNICA_OPCAO.mp4` | Dentadura é a única opção? |
+| reel | `04_APARELHO_OU_ALINHADOR.mp4` | Aparelho ou alinhador? |
+| reel | `05_CLAREAMENTO_ENFRAQUECE.mp4` | Clareamento enfraquece o dente? |
+| reel | `06_FALTAM_VARIOS_DENTES.mp4` | Faltam vários dentes |
+| reel | `09_TRATAMENTO_CANAL_DOI.mp4` | Tratamento de canal dói? |
+| reel | `17_CLAREAMENTO_TODO_ESCURECIMENTO.mp4` | Clareamento resolve todo escurecimento? |
 | story-templates | `jp_ig_st03_pergunta_v01.png` | Qual dúvida te segura? |
 | story-templates | `jp_ig_st04_enquete_v01.png` | Implante dói? |
 | story-templates | `jp_ig_st05_caixa_perguntas_v01.png` | Pergunte sobre implantes. |
@@ -66,10 +74,19 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 
 ---
 
-## ORGANIC_AND_PAID — 252 peças
+## ORGANIC_AND_PAID — 276 peças
 
 | Grupo | Arquivo | Conteúdo |
 | --- | --- | --- |
+| reel | `07_POR_DENTRO_DA_JP.mp4` | Por dentro da JP |
+| reel | `08_BRUXISMO_SO_DORMINDO.mp4` | Bruxismo acontece só dormindo? |
+| reel | `10_SENSIBILIDADE_E_CARIE.mp4` | Dente sensível é cárie? |
+| reel | `11_RETRACAO_GENGIVAL.mp4` | Por que a gengiva retrai? |
+| reel | `12_TODO_SISO_PRECISA_EXTRAIR.mp4` | Todo siso precisa ser arrancado? |
+| reel | `13_GENGIVA_SANGRANDO.mp4` | Gengiva sangrando é normal? |
+| reel | `14_BOCA_SECA_E_CARIE.mp4` | Boca seca e risco de cárie |
+| reel | `15_ESCOVAR_REMOVE_TARTARO.mp4` | Escovar remove tártaro? |
+| reel | `16_AFTA_QUE_NAO_MELHORA.mp4` | Afta que não melhora |
 | reel | `jp_ig_reel_r01_implante_doi_v01.mp4` | Implante dói? |
 | reel | `jp_ig_reel_r02_dentadura_opcoes_v01.mp4` | Dentadura é a única opção? |
 | reel | `jp_ig_reel_r03_enxerto_v01.mp4` | Todo implante precisa de enxerto? |
@@ -86,6 +103,7 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 | reel | `jp_ig_reel_r14_aparelho_alinhador_v01.mp4` | Aparelho ou alinhador? |
 | reel | `jp_ig_reel_r15_clareamento_v01.mp4` | Clareamento enfraquece os dentes? |
 | reel | `jp_ig_reel_r16_historia_v01.mp4` | 24 anos de história em 30 segundos |
+| reel | `zz_provas_ilustracoes.mp4` | Provas — ilustrações novas |
 | piloto | `jp_ig_piloto_marca_v01.png` | Sorrir muda tudo. |
 | piloto | `jp_ig_piloto_prova_v01.png` | Quem já sentou na nossa cadeira avaliou assim. |
 | piloto | `jp_ig_piloto_foto_v01.png` | Aqui começa o cuidado. |
@@ -165,8 +183,10 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 | dst-equipe | `jp_ig_dst_equipe_01_capa.png` | Gente real, com nome e registro. |
 | dst-equipe | `jp_ig_dst_equipe_02_juliana.png` | Dra. Juliana Pelisser Barbosa |
 | dst-equipe | `jp_ig_dst_equipe_03_ana_beatriz.png` | Dra. Ana Beatriz |
-| dst-equipe | `jp_ig_dst_equipe_04_matheus_fraga.png` | Dr. Matheus Fraga |
-| dst-equipe | `jp_ig_dst_equipe_06_hugo_leonardo.png` | Dr. Hugo Leonardo |
+| dst-equipe | `jp_ig_dst_equipe_04_leonardo_aversa.png` | Dr. Leonardo Aversa |
+| dst-equipe | `jp_ig_dst_equipe_05_daniela_morello_braga.png` | Daniela Morello Braga |
+| dst-equipe | `jp_ig_dst_equipe_06_natalia_lopes.png` | Dra. Natália Lopes |
+| dst-equipe | `jp_ig_dst_equipe_07_hugo_leonardo.png` | Dr. Hugo Leonardo |
 | dst-equipe | `jp_ig_dst_equipe_09_jeferson.png` | Jeferson Barbosa |
 | dst-equipe | `jp_ig_dst_equipe_10_cta.png` | Marque com quem você já conhece. |
 | dst-avaliacoes | `jp_ig_dst_avaliacoes_01_capa.png` | A nota é pública. E é deles. |
@@ -206,7 +226,7 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 | car-pin02 | `jp_ig_car_pin02_07_v01.png` | Agende a sua avaliação de implantes. |
 | car-pin03 | `jp_ig_car_pin03_01_v01.png` | 24 anos. E a conta que importa é outra. |
 | car-pin03 | `jp_ig_car_pin03_02_v01.png` | Desde 2002. Hoje, na Freguesia do Ó. |
-| car-pin03 | `jp_ig_car_pin03_03_v01.png` | 4,6 de nota, com 192 avaliações. |
+| car-pin03 | `jp_ig_car_pin03_03_v01.png` | 4,6 de nota, com 213 avaliações. |
 | car-pin03 | `jp_ig_car_pin03_04_v01.png` | “Um ambiente limpo, organizado e aconchegante.” |
 | car-pin03 | `jp_ig_car_pin03_05_v01.png` | “Já faço meus tratamentos com eles há mais de 3 anos.” |
 | car-pin03 | `jp_ig_car_pin03_06_v01.png` | E a clínica existe mesmo. |
@@ -228,8 +248,24 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 | reel-capas | `jp_ig_reel_r14_cover_v01.png` | Aparelho ou alinhador? |
 | reel-capas | `jp_ig_reel_r15_cover_v01.png` | Clareamento enfraquece? |
 | reel-capas | `jp_ig_reel_r16_cover_v01.png` | 24 anos em 30 segundos. |
-| reel-capas | `jp_ig_reel_r13_cover_rosto_alt_v01.png` | Como é a primeira visita? |
 | reel-capas | `jp_ig_reel_r08_cover_rosto_alt_v01.png` | O que olhamos antes de indicar. |
+| capas-set-out | `01_CAPA.png` | Implante dói? |
+| capas-set-out | `02_CAPA.png` | Perdeu um dente? |
+| capas-set-out | `03_CAPA.png` | Dentadura é a única opção? |
+| capas-set-out | `04_CAPA.png` | Aparelho ou alinhador? |
+| capas-set-out | `05_CAPA.png` | Clareamento enfraquece? |
+| capas-set-out | `06_CAPA.png` | Faltam vários dentes? |
+| capas-set-out | `07_CAPA.png` | Por dentro da JP |
+| capas-set-out | `08_CAPA.png` | Bruxismo é só à noite? |
+| capas-set-out | `09_CAPA.png` | Canal dói? |
+| capas-set-out | `10_CAPA.png` | Sensibilidade é cárie? |
+| capas-set-out | `11_CAPA.png` | Por que a gengiva retrai? |
+| capas-set-out | `12_CAPA.png` | Todo siso precisa sair? |
+| capas-set-out | `13_CAPA.png` | Gengiva sangrando? |
+| capas-set-out | `14_CAPA.png` | Boca seca e cárie |
+| capas-set-out | `15_CAPA.png` | Escova remove tártaro? |
+| capas-set-out | `16_CAPA.png` | Afta que não melhora |
+| capas-set-out | `17_CAPA.png` | Todo escuro clareia? |
 | car-c01 | `jp_ig_car_c01_01_v01.png` | 5 dúvidas sobre implantes. |
 | car-c01 | `jp_ig_car_c01_02_v01.png` | “Implante dói?” |
 | car-c01 | `jp_ig_car_c01_03_v01.png` | “Precisa de enxerto?” |
@@ -304,7 +340,9 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 | estaticos | `jp_ig_feed_s12_whatsapp_v01.png` | A dúvida é sua. A resposta é nossa. |
 | equipe | `jp_ig_feed_equipe_juliana_pelisser_v01.png` | Dra. Juliana Pelisser Barbosa |
 | equipe | `jp_ig_feed_equipe_ana_beatriz_v01.png` | Dra. Ana Beatriz |
-| equipe | `jp_ig_feed_equipe_matheus_fraga_v01.png` | Dr. Matheus Fraga |
+| equipe | `jp_ig_feed_equipe_leonardo_aversa_v01.png` | Dr. Leonardo Aversa |
+| equipe | `jp_ig_feed_equipe_daniela_morello_braga_v01.png` | Daniela Morello Braga |
+| equipe | `jp_ig_feed_equipe_natalia_lopes_v01.png` | Dra. Natália Lopes |
 | equipe | `jp_ig_feed_equipe_hugo_leonardo_v01.png` | Dr. Hugo Leonardo |
 | equipe | `jp_ig_feed_equipe_jeferson_barbosa_v01.png` | Jeferson Barbosa |
 | story-templates | `jp_ig_st01_bom_dia_v01.png` | A JP está aberta. |
@@ -313,6 +351,6 @@ A classificação é **derivada do texto de cada peça**, não digitada. Uma pe�
 | story-templates | `jp_ig_st07_avaliacao_google_v01.png` | — |
 | story-templates | `jp_ig_st08_educativo_v01.png` | O implante substitui a raiz. |
 | story-templates | `jp_ig_st09_estrutura_v01.png` | A sala que ninguém mostra. |
-| story-templates | `jp_ig_st10_equipe_v01.png` | Dr. Matheus Fraga |
+| story-templates | `jp_ig_st10_equipe_v01.png` | Dr. Hugo Leonardo |
 | story-templates | `jp_ig_st12_whatsapp_v01.png` | Agenda aberta para avaliação. |
 | story-templates | `jp_ig_st15_dica_v01.png` | Escovar até os 8 anos é tarefa de adulto. |

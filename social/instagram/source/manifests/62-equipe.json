@@ -27,13 +27,31 @@
       "registro": "CROSP 177.801"
     },
     {
-      "arquivo": "jp_ig_feed_equipe_matheus_fraga_v01",
+      "arquivo": "jp_ig_feed_equipe_leonardo_aversa_v01",
       "tipo": "feed-team",
       "chip": "EQUIPE",
-      "foto": "/src/assets/matheus-fraga.webp",
-      "nome": "Dr. Matheus Fraga",
-      "papel": "Odontopediatria e endodontia",
-      "registro": "CROSP 168.512"
+      "foto": "/src/assets/leonardo-aversa.webp",
+      "nome": "{{equipe.2.nome}}",
+      "papel": "{{equipe.2.papel}}",
+      "registro": "{{equipe.2.registro}}"
+    },
+    {
+      "arquivo": "jp_ig_feed_equipe_daniela_morello_braga_v01",
+      "tipo": "feed-team",
+      "chip": "EQUIPE",
+      "foto": "/src/assets/daniela-morello-braga.webp",
+      "nome": "{{equipe.3.nome}}",
+      "papel": "{{equipe.3.papel}}",
+      "registro": "{{equipe.3.registro}}"
+    },
+    {
+      "arquivo": "jp_ig_feed_equipe_natalia_lopes_v01",
+      "tipo": "feed-team",
+      "chip": "EQUIPE",
+      "foto": "/src/assets/natalia-lopes.webp",
+      "nome": "{{equipe.4.nome}}",
+      "papel": "{{equipe.4.papel}}",
+      "registro": "{{equipe.4.registro}}"
     },
     {
       "arquivo": "jp_ig_feed_equipe_hugo_leonardo_v01",

@@ -51,6 +51,8 @@ export function rastrearEnvioDeFormulario(form: HTMLFormElement): void {
   rastrear("generate_lead", {
     ...dados,
     channel: "formulario",
+    // Enviado pelo navegador; o recebimento real é confirmado pelo CRC.
+    lead_stage: "formulario_enviado",
     ...(tratamento !== null ? { treatment: tratamento } : {}),
   });
 }

@@ -1,19 +1,45 @@
 1
-00:00:00,150 --> 00:00:03,500
-Procurando implante na Zona Norte de São Paulo? A JP fica na Vila Bruna.
+00:00:00,235 --> 00:00:02,810
+Procurando implante na
+Zona Norte de São Paulo?
 
 2
-00:00:03,750 --> 00:00:09,700
-Começa pela avaliação, não pelo orçamento: histórico e exame, imagem quando indicada, e as possibilidades explicadas antes de decidir.
+00:00:03,354 --> 00:00:05,170
+A JP fica na Vila Bruna.
 
 3
-00:00:09,950 --> 00:00:14,900
-24 anos de história. 4,6 no Google, com 192 avaliações.
+00:00:06,267 --> 00:00:08,771
+Começa pela avaliação, não pelo orçamento:
 
 4
-00:00:15,150 --> 00:00:19,700
-Hoje, na Freguesia do Ó: Rua Rio Verde, 1029, Vila Bruna — perto de Pirituba, Limão e Brasilândia.
+00:00:08,811 --> 00:00:11,349
+histórico e exame, imagem quando indicada,
 
 5
-00:00:19,950 --> 00:00:23,900
-Fale com a equipe da JP. Avaliação com hora marcada, na região da Freguesia do Ó.
+00:00:11,389 --> 00:00:13,975
+e as possibilidades
+explicadas antes de decidir.
+
+6
+00:00:15,059 --> 00:00:21,099
+24 anos de história. 4,6 no
+Google, com 192 avaliações.
+
+7
+00:00:22,195 --> 00:00:27,065
+Hoje, na Freguesia do
+Ó: Rua Rio Verde, 1029,
+
+8
+00:00:27,105 --> 00:00:29,234
+Vila Bruna — perto de
+Pirituba, Limão e Brasilândia.
+
+9
+00:00:30,339 --> 00:00:34,266
+Fale com a equipe da JP.
+Avaliação com hora marcada,
+
+10
+00:00:34,306 --> 00:00:36,022
+na região da Freguesia do Ó.

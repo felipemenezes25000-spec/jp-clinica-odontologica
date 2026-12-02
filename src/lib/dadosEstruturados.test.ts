@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import { DADOS_ESTRUTURADOS, dadosDoTratamento } from "./dadosEstruturados";
-import { CLINICA, FAQ_SITE, SITE_URL, TRATAMENTOS } from "./jp";
+import { idPessoa, slugPessoa } from "./dadosEstruturados";
+import {
+  CLINICA,
+  EQUIPE,
+  FAQ_SITE,
+  GESTOR,
+  RESPONSAVEL_TECNICA,
+  SITE_URL,
+  TRATAMENTOS,
+} from "./jp";
 
 type No = Record<string, unknown>;
 const home = JSON.parse(DADOS_ESTRUTURADOS) as No[];
@@ -45,6 +54,39 @@ describe("JSON-LD da home", () => {
     for (const m of DADOS_ESTRUTURADOS.matchAll(/"(?:url|item|@id)":"([^"]+)"/gu)) {
       expect(m[1]?.startsWith(SITE_URL)).toBe(true);
     }
+  });
+});
+
+describe("pessoas no grafo", () => {
+  const visiveis = [RESPONSAVEL_TECNICA, GESTOR, ...EQUIPE];
+
+  it("uma Person por pessoa exibida no site, e nenhuma a mais", () => {
+    const pessoas = home.filter((n) => n["@type"] === "Person");
+    expect(pessoas.map((p) => p["name"]).sort()).toEqual(visiveis.map((p) => p.nome).sort());
+  });
+
+  it("cada Person trabalha na clínica e a clínica a lista como employee", () => {
+    const clinica = porId(`${SITE_URL}/#clinica`);
+    const empregados = (clinica?.["employee"] as { "@id": string }[]).map((e) => e["@id"]);
+    for (const p of visiveis) {
+      const no = porId(idPessoa(p.nome));
+      expect(no?.["worksFor"]).toEqual({ "@id": `${SITE_URL}/#clinica` });
+      expect(empregados).toContain(idPessoa(p.nome));
+    }
+  });
+
+  it("registro só quando existe, e com o número exato de jp.ts", () => {
+    for (const p of visiveis) {
+      const no = porId(idPessoa(p.nome));
+      const id = no?.["identifier"] as { propertyID: string; value: string } | undefined;
+      if (!("registro" in p) || !p.registro) expect(id).toBeUndefined();
+      else expect(`${id?.propertyID ?? ""} ${id?.value ?? ""}`).toBe(p.registro);
+    }
+  });
+
+  it("slug estável e sem título", () => {
+    expect(slugPessoa("Dra. Natália Lopes")).toBe("natalia-lopes");
+    expect(new Set(visiveis.map((p) => slugPessoa(p.nome))).size).toBe(visiveis.length);
   });
 });
 

@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | `jp_ig_feed_s01_sorrir_muda_tudo_v01` | A JP | Sorrir muda tudo. | **CTA:** Fale com a equipe no WhatsApp |
 | `jp_ig_feed_s02_24_anos_v01` | NOSSA HISTÓRIA | 24 anos cuidando de sorrisos. | Desde 2002. Hoje, na região da Freguesia do Ó.<br>**CTA:** Conheça a nossa história |
-| `jp_ig_feed_s03_google_v01` | AVALIAÇÕES | A nota é pública. E é deles. | Avaliações reais de pacientes no Google, conferidas em 10/09/2026.<br>4,6<br>**CTA:** Ver as avaliações no Google |
+| `jp_ig_feed_s03_google_v01` | AVALIAÇÕES | A nota é pública. E é deles. | Avaliações reais de pacientes no Google, conferidas em 16/11/2026.<br>4,6<br>**CTA:** Ver as avaliações no Google |
 | `jp_ig_feed_s04_recepcao_v01` | A CLÍNICA | Aqui começa o cuidado. | A recepção da JP, na Vila Bruna. Foto real, sem montagem. |
 | `jp_ig_feed_s05_estrutura_v01` | ESTRUTURA | A sala que ninguém mostra. | Esterilização própria. O instrumental passa por rotina de processamento a cada atendimento. |
 | `jp_ig_feed_s06_atendimento_humano_v01` | EQUIPE | Dra. Ana Beatriz | Coordenadora e cirurgiã-dentista<br>CROSP 177.801 |
@@ -29,7 +29,7 @@
 
 ## equipe
 
-`source/manifests/62-equipe.json` → `exports/feed/` · 8 peças
+`source/manifests/62-equipe.json` → `exports/feed/` · 7 peças
 
 > Um card por pessoa REAL da clínica. Nome, função e CRO saem de src/lib/jp.ts pelo extrator — nenhum número de registro foi digitado aqui. Quem não é do conselho (recepção, gestão) não ganha campo de registro, e não por esquecimento: CRO é dado regulado pela Resolução CFO 196/2019 e atribuí-lo a quem não é do conselho seria afirmação falsa sobre uma pessoa que existe. Dra. Juliana e Jeferson entram em moldura reta porque os retratos deles não têm fundo vazado; silhueta forçada inventaria contorno.
 
@@ -37,6 +37,8 @@
 | --- | --- | --- | --- |
 | `jp_ig_feed_equipe_juliana_pelisser_v01` | RESPONSÁVEL TÉCNICA | Dra. Juliana Pelisser Barbosa | Gestora, fundadora e responsável técnica<br>CROSP 75.159 |
 | `jp_ig_feed_equipe_ana_beatriz_v01` | EQUIPE | Dra. Ana Beatriz | Coordenadora e cirurgiã-dentista<br>CROSP 177.801 |
-| `jp_ig_feed_equipe_matheus_fraga_v01` | EQUIPE | Dr. Matheus Fraga | Odontopediatria e endodontia<br>CROSP 168.512 |
+| `jp_ig_feed_equipe_leonardo_aversa_v01` | EQUIPE | Dr. Leonardo Aversa | Cirurgião-dentista<br>CROSP 168.921 |
+| `jp_ig_feed_equipe_daniela_morello_braga_v01` | EQUIPE | Daniela Morello Braga | Cirurgia e implante<br>CROSP 97.740 |
+| `jp_ig_feed_equipe_natalia_lopes_v01` | EQUIPE | Dra. Natália Lopes | Fisioterapeuta<br>CREFITO-3 259428-F |
 | `jp_ig_feed_equipe_hugo_leonardo_v01` | EQUIPE | Dr. Hugo Leonardo | Ortodontia<br>CROSP 75.157 |
 | `jp_ig_feed_equipe_jeferson_barbosa_v01` | GESTÃO | Jeferson Barbosa | Gestor e fundador · Comunicação Social — Relações Públicas |

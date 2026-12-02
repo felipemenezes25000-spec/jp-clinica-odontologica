@@ -1,23 +1,46 @@
 1
-00:00:00,150 --> 00:00:03,400
-4,6 no Google, com 192 avaliações. E você pode conferir agora.
+00:00:00,235 --> 00:00:06,264
+4,6 no Google, com 192 avaliações.
+E você pode conferir agora.
 
 2
-00:00:03,650 --> 00:00:08,600
-4,6 de nota no Google, com 192 avaliações públicas.
+00:00:07,371 --> 00:00:11,954
+4,6 de nota no Google, com
+192 avaliações públicas.
 
 3
-00:00:08,850 --> 00:00:13,200
-Um ambiente limpo, organizado e aconchegante. Mari Nozzolillo, no Google.
+00:00:13,043 --> 00:00:15,874
+Um ambiente limpo,
+organizado e aconchegante.
 
 4
-00:00:13,450 --> 00:00:17,600
-Já faço meus tratamentos com eles há mais de três anos. Valéria C., no Google.
+00:00:16,419 --> 00:00:18,291
+Mari Nozzolillo, no Google.
 
 5
-00:00:17,850 --> 00:00:22,400
-Hoje, na Freguesia do Ó: Rua Rio Verde, 1029, Vila Bruna — perto de Pirituba, Limão e Brasilândia.
+00:00:19,387 --> 00:00:22,352
+Já faço meus tratamentos com
+eles há mais de três anos.
 
 6
-00:00:22,650 --> 00:00:26,600
-Fale com a equipe da JP. Avaliação com hora marcada, na região da Freguesia do Ó.
+00:00:22,897 --> 00:00:24,713
+Valéria C., no Google.
+
+7
+00:00:25,803 --> 00:00:30,673
+Hoje, na Freguesia do
+Ó: Rua Rio Verde, 1029,
+
+8
+00:00:30,713 --> 00:00:32,842
+Vila Bruna — perto de
+Pirituba, Limão e Brasilândia.
+
+9
+00:00:33,947 --> 00:00:37,874
+Fale com a equipe da JP.
+Avaliação com hora marcada,
+
+10
+00:00:37,914 --> 00:00:39,630
+na região da Freguesia do Ó.

@@ -2,11 +2,384 @@
 
 > ⚙️ **Documento gerado.** Não edite este arquivo: ele é reescrito por `node social/instagram/source/scripts/gerar-docs.mjs`. A fonte é `source/roteiros/*.json`.
 
-São **16 Reels**, todos já renderizados em `exports/reels/`. Cada um tem o MP4, a legenda `.srt` e a capa 9:16 em `exports/reel-covers/`.
+São **34 Reels**, todos já renderizados em `exports/reels/`. Cada um tem o MP4, a legenda `.srt` e a capa 9:16 em `exports/reel-covers/`.
 
 A coluna **narração** é o texto para ler na câmera quando a versão com a equipe for gravada — ela é a mesma frase que está na tela, e é também o conteúdo do arquivo `.srt`.
 
 ---
+
+## N01 — Implante dói?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/01_IMPLANTE_DOI.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n01_cover_v01.png` |
+| **Legenda** | `exports/reels/01_IMPLANTE_DOI.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | implantes |
+| **Objetivo** | responder a objeção nº 1 antes da avaliação |
+| **Caption** | ver `CAPTIONS.md` → N01 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **IMPLANTES**<br>Implante dói? | Implante dói? Essa é uma das perguntas que mais recebemos. |
+| NaN–NaN s | A cirurgia é feita com anestesia local.<br>_Durante o procedimento, a região tratada fica anestesiada._ | Durante o procedimento, a região tratada é anestesiada. |
+| NaN–NaN s | **E DEPOIS?**<br>O pós-operatório varia de caso para caso.<br>• Desconforto e inchaço podem acontecer<br>• A sensibilidade cede com os dias<br>• Cada organismo responde de um jeito | Depois da cirurgia podem existir desconforto, inchaço e sensibilidade, e isso varia de pessoa para pessoa. |
+| NaN–NaN s | Por isso o acompanhamento faz parte do tratamento.<br>_Planejamento, orientação e retornos entram no mesmo pacote._ | Por isso, planejamento, orientação e acompanhamento fazem parte do tratamento. |
+| NaN–NaN s | O que não dá para dizer pela internet:<br>_se o implante é indicado para você. Isso depende de exame de imagem, histórico de saúde e avaliação._ | Antes de pensar no implante, precisamos saber se ele é indicado para o seu caso. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Comente IMPLANTE aqui embaixo.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Quer entender melhor? Comente IMPLANTE. |
+
+
+## N02 — Perdeu um dente. E agora?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/02_PERDEU_UM_DENTE.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n02_cover_v01.png` |
+| **Legenda** | `exports/reels/02_PERDEU_UM_DENTE.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | implantes |
+| **Objetivo** | mostrar que existe mais de um caminho, e que o caminho depende do caso |
+| **Caption** | ver `CAPTIONS.md` → N02 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **AUSÊNCIA DENTÁRIA**<br>Perdeu um dente. E agora? | Perdeu um dente. E agora? |
+| NaN–NaN s | Não existe uma única solução para todos os casos.<br>_O que serve para uma boca pode não servir para outra._ | Quando um dente é perdido, não existe uma única solução para todos os casos. |
+| NaN–NaN s | **CAMINHOS POSSÍVEIS**<br>Depende da avaliação.<br>• Implante<br>• Prótese fixa<br>• Prótese removível | Dependendo da avaliação, podem existir possibilidades como implante, prótese fixa ou prótese removível. |
+| NaN–NaN s | E o espaço vazio não fica parado.<br>_Os dentes vizinhos podem mudar de posição com o tempo._ | Com o tempo, o espaço vazio pode mudar a mordida e a posição dos dentes vizinhos. |
+| NaN–NaN s | O melhor caminho começa entendendo o seu caso. | O melhor caminho começa entendendo o seu caso. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Comente IMPLANTE aqui embaixo.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Quer entender melhor? Comente IMPLANTE. |
+
+
+## N03 — Dentadura é a única opção?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/03_DENTADURA_UNICA_OPCAO.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n03_cover_v01.png` |
+| **Legenda** | `exports/reels/03_DENTADURA_UNICA_OPCAO.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | proteses |
+| **Objetivo** | abrir o leque de reabilitação para quem perdeu vários dentes |
+| **Caption** | ver `CAPTIONS.md` → N03 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **PRÓTESES**<br>Perdeu vários dentes? Dentadura é a única opção? | Perdeu vários dentes. Dentadura é a única opção? |
+| NaN–NaN s | Não necessariamente. | Não necessariamente. |
+| NaN–NaN s | Hoje existem diferentes maneiras de reabilitar.<br>• Próteses removíveis<br>• Próteses fixas<br>• Tratamentos com implantes | Hoje existem diferentes maneiras de reabilitar a ausência de vários dentes. |
+| NaN–NaN s | A decisão olha a boca inteira.<br>_Quantidade e qualidade do osso, gengiva, mordida e saúde geral._ | Osso, gengiva, mordida, saúde geral e as expectativas do paciente fazem parte dessa decisão. |
+| NaN–NaN s | Por isso a conversa vem antes da escolha. | Por isso a conversa vem antes da escolha. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Comente PRÓTESE aqui embaixo.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Quer conhecer as possibilidades? Comente PRÓTESE. |
+
+
+## N04 — Aparelho ou alinhador?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/04_APARELHO_OU_ALINHADOR.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n04_cover_v01.png` |
+| **Legenda** | `exports/reels/04_APARELHO_OU_ALINHADOR.srt` |
+| **Duração** | NaN s · 7 cenas · 30 fps |
+| **Pilar** | ortodontia |
+| **Objetivo** | tirar a escolha do campo da estética e levar para o campo do planejamento |
+| **Caption** | ver `CAPTIONS.md` → N04 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **ORTODONTIA**<br>Aparelho ou alinhador? | Aparelho ou alinhador: qual escolher? |
+| NaN–NaN s | O alinhador não é um aparelho invisível. | Alinhador transparente não é simplesmente uma versão invisível do aparelho. |
+| NaN–NaN s | Cada sistema tem características próprias. | Cada sistema possui características próprias. |
+| NaN–NaN s | **O QUE PESA NA ESCOLHA**<br>A escolha depende:<br>• Da posição dos dentes e da mordida<br>• Dos movimentos necessários<br>• Da disciplina de uso | A escolha depende da posição dos dentes, da mordida, dos movimentos e da disciplina do paciente. |
+| NaN–NaN s | O primeiro passo não é escolher o aparelho. | Por isso, o primeiro passo não é escolher o aparelho. |
+| NaN–NaN s | É fazer uma avaliação. | É fazer uma avaliação ortodôntica. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Comente APARELHO aqui embaixo.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Quer saber mais? Comente APARELHO. |
+
+
+## N05 — Clareamento enfraquece o dente?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/05_CLAREAMENTO_ENFRAQUECE.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n05_cover_v01.png` |
+| **Legenda** | `exports/reels/05_CLAREAMENTO_ENFRAQUECE.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | estetica |
+| **Objetivo** | desfazer o mito do desgaste sem prometer resultado |
+| **Caption** | ver `CAPTIONS.md` → N05 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **CLAREAMENTO**<br>Clareamento enfraquece o dente? | Clareamento enfraquece o dente? |
+| NaN–NaN s | Ele não funciona desgastando o dente.<br>_Quando corretamente indicado e feito com orientação profissional._ | Quando corretamente indicado e realizado com orientação profissional, o clareamento não funciona desgastando o dente. |
+| NaN–NaN s | O agente atua sobre os pigmentos.<br>_São eles os responsáveis pela alteração de cor._ | O agente clareador atua sobre os pigmentos responsáveis pela alteração de cor. |
+| NaN–NaN s | **ATENÇÃO**<br>Sensibilidade pode acontecer em alguns casos. | Sensibilidade pode acontecer em alguns pacientes. |
+| NaN–NaN s | Por isso tudo é individualizado:<br>• A concentração<br>• O tempo de uso<br>• O acompanhamento | Por isso concentração, tempo de uso e acompanhamento precisam ser individualizados. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Comente CLAREAMENTO aqui embaixo.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Quer entender como funciona? Comente CLAREAMENTO. |
+
+
+## N06 — Faltam vários dentes
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/06_FALTAM_VARIOS_DENTES.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n06_cover_v01.png` |
+| **Legenda** | `exports/reels/06_FALTAM_VARIOS_DENTES.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | proteses |
+| **Objetivo** | mostrar o impacto funcional e abrir caminhos de reabilitação |
+| **Caption** | ver `CAPTIONS.md` → N06 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **REABILITAÇÃO**<br>Quando faltam vários dentes… | Quando faltam vários dentes, o que dá para fazer? |
+| NaN–NaN s | **O QUE MUDA**<br>Não é só a aparência.<br>• A mastigação muda<br>• A mordida se reorganiza<br>• A fala e o conforto sentem | A ausência de vários dentes pode afetar mastigação, mordida, fala e conforto. |
+| NaN–NaN s | Existem diferentes possibilidades.<br>_De próteses removíveis a soluções fixas e tratamentos com implantes._ | Existem diferentes possibilidades, desde próteses removíveis até soluções fixas e tratamentos envolvendo implantes. |
+| NaN–NaN s | Mas não existe opção universal. | Mas não existe uma opção universal. |
+| NaN–NaN s | A escolha depende da boca inteira.<br>_E das necessidades daquela pessoa._ | A escolha depende da boca inteira e das necessidades daquela pessoa. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Comente PRÓTESE aqui embaixo.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Quer conhecer as possibilidades? Comente PRÓTESE. |
+
+
+## N07 — Por dentro da JP
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/07_POR_DENTRO_DA_JP.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n07_cover_v01.png` |
+| **Legenda** | `exports/reels/07_POR_DENTRO_DA_JP.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | clinica |
+| **Objetivo** | transmitir confiança mostrando a rotina real, com as fotos da clínica |
+| **Caption** | ver `CAPTIONS.md` → N07 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **A CLÍNICA**<br>Você conhece a JP por dentro? | Você conhece a JP por dentro? |
+| NaN–NaN s | Existe muito mais que a cadeira do consultório. | Por trás de cada atendimento existe muito mais do que a cadeira do consultório. |
+| NaN–NaN s | **ANTES DE VOCÊ CHEGAR**<br>A rotina que não aparece.<br>• Preparação das salas<br>• Organização dos materiais<br>• Processamento dos instrumentos | Preparação das salas, organização dos materiais e processamento dos instrumentos. |
+| NaN–NaN s | Cada etapa tem um responsável.<br>_Prontuários, planejamento e uma equipe acompanhando o processo._ | Prontuários, planejamento e uma equipe para que cada etapa aconteça com cuidado. |
+| NaN–NaN s | Essa é um pouco da rotina da JP. | Essa é um pouco da rotina da JP Clínica Odontológica. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Cuidando de sorrisos desde 2002.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Cuidando de sorrisos desde dois mil e dois, aqui na região da Freguesia do Ó. |
+
+
+## N08 — Bruxismo acontece só dormindo?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/08_BRUXISMO_SO_DORMINDO.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n08_cover_v01.png` |
+| **Legenda** | `exports/reels/08_BRUXISMO_SO_DORMINDO.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | duvidas |
+| **Objetivo** | mostrar o bruxismo em vigília sem diagnosticar ninguém |
+| **Caption** | ver `CAPTIONS.md` → N08 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **BRUXISMO**<br>Bruxismo acontece só enquanto dormimos? | Bruxismo acontece só enquanto dormimos? |
+| NaN–NaN s | Não. | Não. |
+| NaN–NaN s | Existe também o bruxismo em vigília.<br>_Quando a pessoa aperta ou mantém os dentes em contato durante o dia._ | Ele pode acontecer no sono, mas também existe o bruxismo em vigília: apertar os dentes durante o dia. |
+| NaN–NaN s | **SINAIS POSSÍVEIS**<br>Sinais que podem aparecer:<br>• Dor muscular na face<br>• Desgaste dentário<br>• Sensação de tensão | Dor muscular, desgaste dentário ou sensação de tensão podem aparecer. |
+| NaN–NaN s | Mas esses sinais têm outras causas também. | Mas esses sinais também têm outras causas. A avaliação ajuda a entender o quadro. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Sentiu algo parecido?<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Sentiu algo parecido? Vale conversar com um dentista. |
+
+
+## N09 — Tratamento de canal dói?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/09_TRATAMENTO_CANAL_DOI.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n09_cover_v01.png` |
+| **Legenda** | `exports/reels/09_TRATAMENTO_CANAL_DOI.srt` |
+| **Duração** | NaN s · 5 cenas · 30 fps |
+| **Pilar** | duvidas |
+| **Objetivo** | responder sem prometer ausência de dor |
+| **Caption** | ver `CAPTIONS.md` → N09 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **ENDODONTIA**<br>Tratamento de canal dói? | Tratamento de canal dói? |
+| NaN–NaN s | É feito com anestesia local.<br>_E trata alterações na parte interna do dente._ | O tratamento de canal é feito com anestesia local e trata alterações na parte interna do dente. |
+| NaN–NaN s | A experiência varia conforme cada situação.<br>_E conforme o estágio em que o problema chega._ | A experiência varia conforme cada situação e o estágio do problema. |
+| NaN–NaN s | **O QUE COSTUMA ACONTECER**<br>Em muitos casos, a dor já estava lá.<br>• A inflamação é o que dói<br>• O tratamento trata a origem<br>• Cada caso tem um percurso | Em muitos casos, a dor que levou o paciente ao consultório está relacionada à própria inflamação, e não ao tratamento em si. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Comente DOR aqui embaixo.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Está com dúvida? Comente DOR. |
+
+
+## N10 — Dente sensível é cárie?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/10_SENSIBILIDADE_E_CARIE.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n10_cover_v01.png` |
+| **Legenda** | `exports/reels/10_SENSIBILIDADE_E_CARIE.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | duvidas |
+| **Objetivo** | mostrar que o mesmo sintoma tem várias causas |
+| **Caption** | ver `CAPTIONS.md` → N10 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **SENSIBILIDADE**<br>Dente sensível é cárie? | Dente sensível é sempre cárie? |
+| NaN–NaN s | Nem sempre. | Nem sempre. |
+| NaN–NaN s | O frio e o doce podem incomodar por vários motivos. | Sensibilidade ao frio ou ao doce pode acontecer por diferentes motivos. |
+| NaN–NaN s | **CAUSAS POSSÍVEIS**<br>Cárie é uma das possibilidades.<br>• Desgaste do esmalte<br>• Retração gengival<br>• Trincas no dente | Cárie é uma possibilidade, mas desgaste do esmalte, retração gengival e trincas também causam sintomas parecidos. |
+| NaN–NaN s | Descobrir a causa vem antes de tratar. | É justamente por existirem várias causas que a avaliação vem antes do tratamento. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Descobrir a causa vem antes.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Descobrir a causa vem antes de tratar. |
+
+
+## N11 — Por que a gengiva retrai?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/11_RETRACAO_GENGIVAL.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n11_cover_v01.png` |
+| **Legenda** | `exports/reels/11_RETRACAO_GENGIVAL.srt` |
+| **Duração** | NaN s · 5 cenas · 30 fps |
+| **Pilar** | duvidas |
+| **Objetivo** | explicar retração e derrubar a ideia de que trocar a pasta resolve |
+| **Caption** | ver `CAPTIONS.md` → N11 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **GENGIVA**<br>Sua gengiva parece estar mudando de lugar? | Sua gengiva parece estar mudando de lugar? |
+| NaN–NaN s | A margem muda de posição e expõe mais o dente. | A retração gengival acontece quando a margem da gengiva muda de posição e deixa uma parte maior do dente exposta. |
+| NaN–NaN s | **O QUE PODE CONTRIBUIR**<br>Vários fatores somam.<br>• Escovação traumática<br>• Inflamação periodontal<br>• Posição dos dentes | Escovação traumática, inflamação periodontal, posição dos dentes e outros fatores podem contribuir. |
+| NaN–NaN s | O tratamento depende da causa.<br>_Então trocar a pasta de dente pode não resolver._ | O tratamento depende da causa. Então simplesmente trocar a pasta de dente pode não resolver. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Percebeu mudança na gengiva?<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Percebeu mudança na gengiva? Procure uma avaliação. |
+
+
+## N12 — Todo siso precisa ser arrancado?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/12_TODO_SISO_PRECISA_EXTRAIR.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n12_cover_v01.png` |
+| **Legenda** | `exports/reels/12_TODO_SISO_PRECISA_EXTRAIR.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | duvidas |
+| **Objetivo** | tirar o automatismo da extração e colocar a avaliação no lugar |
+| **Caption** | ver `CAPTIONS.md` → N12 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **SISO**<br>Todo siso precisa ser arrancado? | Todo siso precisa ser arrancado? |
+| NaN–NaN s | Não. | Não. Nem todo dente do siso precisa ser removido. |
+| NaN–NaN s | **O QUE A DECISÃO OLHA**<br>A decisão depende:<br>• Da posição e do espaço<br>• Da higiene e dos sintomas<br>• Dos dentes vizinhos | A decisão depende da posição, do espaço disponível, da higiene, dos sintomas e dos dentes vizinhos. |
+| NaN–NaN s | E de como ele aparece nos exames.<br>_Existem sisos que pedem acompanhamento e casos em que a extração é indicada._ | E de como ele aparece nos exames. Há sisos que pedem acompanhamento e casos em que a extração é indicada. |
+| NaN–NaN s | Avaliar, não adivinhar. | O importante é avaliar, não remover automaticamente. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Seu siso merece avaliação.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Seu siso merece avaliação, não adivinhação. |
+
+
+## N13 — Gengiva sangrando é normal?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/13_GENGIVA_SANGRANDO.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n13_cover_v01.png` |
+| **Legenda** | `exports/reels/13_GENGIVA_SANGRANDO.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | prevencao |
+| **Objetivo** | tirar o sangramento do lugar de normalidade |
+| **Caption** | ver `CAPTIONS.md` → N13 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **SAÚDE GENGIVAL**<br>Gengiva sangrando é normal? | Gengiva sangrando é normal? |
+| NaN–NaN s | Sangramento frequente não deveria ser rotina.<br>_Nem na escovação, nem no uso do fio dental._ | Sangramento frequente na escovação ou no fio dental não deve ser tratado como normal. |
+| NaN–NaN s | **PODE ESTAR LIGADO A**<br>Vale investigar.<br>• Inflamação gengival<br>• Acúmulo de biofilme<br>• Outros fatores de saúde | Ele pode estar associado a inflamação gengival, acúmulo de biofilme ou outros fatores. |
+| NaN–NaN s | Parar de escovar a região não resolve. | Parar de escovar a região geralmente não resolve o problema. |
+| NaN–NaN s | O ideal é entender a causa. | O ideal é entender a causa e melhorar o controle da saúde gengival. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Acontece com frequência?<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Se acontece com frequência, vale investigar. |
+
+
+## N14 — Boca seca e risco de cárie
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/14_BOCA_SECA_E_CARIE.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n14_cover_v01.png` |
+| **Legenda** | `exports/reels/14_BOCA_SECA_E_CARIE.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | prevencao |
+| **Objetivo** | explicar o papel da saliva sem citar marcas de medicamento |
+| **Caption** | ver `CAPTIONS.md` → N14 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **PREVENÇÃO**<br>Boca seca aumenta o risco de cárie? | Boca seca pode aumentar o risco de cárie? |
+| NaN–NaN s | Pode. | Pode. |
+| NaN–NaN s | **O QUE A SALIVA FAZ**<br>Ela trabalha o dia inteiro.<br>• Ajuda a limpar a boca<br>• Neutraliza ácidos<br>• Protege os dentes | A saliva ajuda a limpar a boca, neutralizar ácidos e proteger os dentes. |
+| NaN–NaN s | Com menos saliva, o equilíbrio pode mudar. | Quando a produção de saliva diminui, esse equilíbrio pode mudar. |
+| NaN–NaN s | Medicamentos, hábitos e condições de saúde entram nisso. | Medicamentos, hábitos e algumas condições de saúde podem estar envolvidos. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Boca seca com frequência?<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Se a sensação de boca seca é frequente, vale conversar com um profissional. |
+
+
+## N15 — Escovar remove tártaro?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/15_ESCOVAR_REMOVE_TARTARO.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n15_cover_v01.png` |
+| **Legenda** | `exports/reels/15_ESCOVAR_REMOVE_TARTARO.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | prevencao |
+| **Objetivo** | separar biofilme de cálculo e justificar a limpeza profissional |
+| **Caption** | ver `CAPTIONS.md` → N15 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **TÁRTARO**<br>Escovar bem remove tártaro? | Escovar bem remove tártaro? |
+| NaN–NaN s | Não. | Não. |
+| NaN–NaN s | A escova age antes de endurecer.<br>_Escova e fio removem o biofilme antes que ele se mineralize._ | A escova e o fio dental ajudam a remover o biofilme antes que ele se mineralize. |
+| NaN–NaN s | Depois que vira cálculo dental, a escova não alcança. | Quando esse depósito endurece e vira cálculo dental, o famoso tártaro, a escovação comum não consegue removê-lo. |
+| NaN–NaN s | **COMO SAI**<br>A remoção é profissional.<br>• Com instrumentos adequados<br>• No consultório<br>• Com prevenção diária em casa | A remoção precisa ser feita profissionalmente, com instrumentos adequados. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Prevenção diária + acompanhamento.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Prevenção diária em casa, mais acompanhamento profissional. |
+
+
+## N16 — Afta que não melhora
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/16_AFTA_QUE_NAO_MELHORA.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n16_cover_v01.png` |
+| **Legenda** | `exports/reels/16_AFTA_QUE_NAO_MELHORA.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | duvidas |
+| **Objetivo** | orientar sem assustar e sem citar diagnóstico |
+| **Caption** | ver `CAPTIONS.md` → N16 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **LESÕES NA BOCA**<br>Uma afta que não melhora merece atenção? | Uma afta que não melhora merece atenção? |
+| NaN–NaN s | Lesões na boca são comuns.<br>_E muitas desaparecem sozinhas em poucos dias._ | Lesões na boca são comuns, e muitas desaparecem espontaneamente. |
+| NaN–NaN s | **O QUE MUDA O QUADRO**<br>O que pede avaliação:<br>• A ferida que persiste<br>• A que volta sempre<br>• A que está diferente do habitual | Mas uma ferida persistente, recorrente ou diferente do habitual merece avaliação profissional. |
+| NaN–NaN s | Nem toda lesão é uma simples afta. | Nem toda lesão na boca é uma simples afta. |
+| NaN–NaN s | Não tente diagnosticar sozinho. | Se algo não parece normal para você, não tente diagnosticar sozinho. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Persistiu ou mudou?<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Persistiu ou mudou? Procure uma avaliação. |
+
+
+## N17 — Clareamento resolve todo escurecimento?
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/17_CLAREAMENTO_TODO_ESCURECIMENTO.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_n17_cover_v01.png` |
+| **Legenda** | `exports/reels/17_CLAREAMENTO_TODO_ESCURECIMENTO.srt` |
+| **Duração** | NaN s · 6 cenas · 30 fps |
+| **Pilar** | estetica |
+| **Objetivo** | mostrar que a causa da cor decide a conduta |
+| **Caption** | ver `CAPTIONS.md` → N17 |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–NaN s | **COR DO DENTE**<br>Todo dente escuro resolve com clareamento? | Todo dente escuro resolve com clareamento? |
+| NaN–NaN s | Não. | Não. |
+| NaN–NaN s | O motivo da alteração faz toda diferença. | O motivo da alteração de cor faz toda diferença. |
+| NaN–NaN s | **APARÊNCIAS PARECIDAS**<br>Causas diferentes:<br>• Pigmentos externos e envelhecimento<br>• Restaurações antigas<br>• Trauma e alterações internas | Os pigmentos externos, o envelhecimento, restaurações e alterações internas podem produzir aparências parecidas. |
+| NaN–NaN s | Aparências iguais, condutas diferentes.<br>_Antes de clarear, é preciso entender por que aquele dente mudou de cor._ | Mas exigem abordagens diferentes. Antes de clarear, é preciso entender por que o dente mudou de cor. |
+| NaN–NaN s | **PRÓXIMO PASSO**<br>Comente CLAREAMENTO aqui embaixo.<br>_JP Clínica Odontológica · Vila Bruna, região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | Quer entender como funciona? Comente CLAREAMENTO. |
+
 
 ## R01 — Implante dói?
 
@@ -346,4 +719,34 @@ A coluna **narração** é o texto para ler na câmera quando a versão com a eq
 | 15.7–20.5 s | **ONDE ESTAMOS**<br>Hoje, na Freguesia do Ó.<br>_R. Rio Verde, 1029 — Vila Bruna, São Paulo._ | Hoje, na Freguesia do Ó: Rua Rio Verde, 1029, Vila Bruna — perto de Pirituba, Limão e Brasilândia. |
 | 20.5–25.7 s | **EM NÚMEROS** | 24 anos de história. 4,6 no Google, com 192 avaliações. |
 | 25.7–29.7 s | **PRÓXIMO PASSO**<br>A trajetória continua.<br>_JP Clínica Odontológica · R. Rio Verde, 1029, Vila Bruna — região da Freguesia do Ó_<br>`WhatsApp (11) 97616-5117` | A trajetória continua. Fale com a equipe da JP pelo WhatsApp. |
+
+
+## ZZ — Provas — ilustrações novas
+
+| | |
+| --- | --- |
+| **Arquivo** | `exports/reels/zz_provas_ilustracoes.mp4` |
+| **Capa** | `exports/reel-covers/jp_ig_reel_zz_cover_v01.png` |
+| **Legenda** | `exports/reels/zz_provas_ilustracoes.srt` |
+| **Duração** | 55.7 s · 14 cenas · 30 fps |
+| **Pilar** | interno |
+| **Objetivo** | folha de contato das ilustrações da segunda leva; não vai para o ar |
+| **Caption** | ver `CAPTIONS.md` → ZZ |
+
+| Tempo | Na tela | Narração (versão com a equipe) |
+| --- | --- | --- |
+| 0.0–4.5 s | dente · canal |  |
+| 4.5–8.5 s | dente · sensibilidade |  |
+| 8.5–12.7 s | gengiva · retração |  |
+| 12.7–16.7 s | gengiva · inflamação |  |
+| 16.7–20.9 s | siso · inclinado |  |
+| 20.9–24.7 s | arcada · falta um |  |
+| 24.7–28.5 s | arcada · faltam vários |  |
+| 28.5–32.1 s | orto · fixo x alinhador |  |
+| 32.1–35.7 s | cor · escala |  |
+| 35.7–39.1 s | cor · origens |  |
+| 39.1–42.5 s | saliva · seca |  |
+| 42.5–47.3 s | tártaro |  |
+| 47.3–51.7 s | lesão · tempo |  |
+| 51.7–55.7 s | bruxismo |  |
 

@@ -62,13 +62,13 @@
           "registro": "{{equipe.0.registro}}"
         },
         {
-          "foto": "/src/assets/matheus-fraga.webp",
+          "foto": "/src/assets/hugo-leonardo.webp",
           "nome": "{{equipe.1.nome}}",
           "papel": "{{equipe.1.papel}}",
           "registro": "{{equipe.1.registro}}"
         },
         {
-          "foto": "/src/assets/hugo-leonardo.webp",
+          "foto": "/src/assets/leonardo-aversa.webp",
           "nome": "{{equipe.2.nome}}",
           "papel": "{{equipe.2.papel}}",
           "registro": "{{equipe.2.registro}}"

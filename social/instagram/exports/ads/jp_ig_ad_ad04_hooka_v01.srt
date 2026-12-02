@@ -1,23 +1,30 @@
 1
-00:00:00,150 --> 00:00:03,400
+00:00:00,235 --> 00:00:01,917
 Conheça a JP por dentro.
 
 2
-00:00:03,650 --> 00:00:07,000
+00:00:03,003 --> 00:00:05,321
 A recepção: aqui começa o cuidado.
 
 3
-00:00:07,250 --> 00:00:10,600
+00:00:06,419 --> 00:00:08,692
 Os consultórios, com luz natural.
 
 4
-00:00:10,850 --> 00:00:14,600
-A esterilização: instrumental processado em rotina própria a cada atendimento.
+00:00:09,787 --> 00:00:14,047
+A esterilização: instrumental processado
+em rotina própria a cada atendimento.
 
 5
-00:00:14,850 --> 00:00:19,800
-24 anos de história. 4,6 no Google, com 192 avaliações.
+00:00:15,147 --> 00:00:21,187
+24 anos de história. 4,6 no
+Google, com 192 avaliações.
 
 6
-00:00:20,050 --> 00:00:23,1000
-Fale com a equipe da JP. Avaliação com hora marcada, na região da Freguesia do Ó.
+00:00:22,283 --> 00:00:26,210
+Fale com a equipe da JP.
+Avaliação com hora marcada,
+
+7
+00:00:26,250 --> 00:00:27,966
+na região da Freguesia do Ó.

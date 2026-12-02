@@ -32,7 +32,7 @@
 | --- | --- | --- | --- |
 | `jp_ig_car_pin03_01_v01` | A JP | 24 anos. E a conta que importa é outra. | Quem já sentou na nossa cadeira — e o que disse depois. |
 | `jp_ig_car_pin03_02_v01` | A TRAJETÓRIA | Desde 2002. Hoje, na Freguesia do Ó. | A clínica nasceu em Pirituba e mudou para a Vila Bruna em 2024.<br>Mesma equipe, mesma forma de atender, endereço novo. |
-| `jp_ig_car_pin03_03_v01` | NO GOOGLE | 4,6 de nota, com 192 avaliações. | Números públicos, conferidos em 10/09/2026.<br>Você pode conferir agora mesmo — é isso que faz deles uma prova. |
+| `jp_ig_car_pin03_03_v01` | NO GOOGLE | 4,6 de nota, com 213 avaliações. | Números públicos, conferidos em 16/11/2026.<br>Você pode conferir agora mesmo — é isso que faz deles uma prova. |
 | `jp_ig_car_pin03_04_v01` | QUEM DISSE | “Um ambiente limpo, organizado e aconchegante.” | Avaliação real de paciente no Google.<br>Mari Nozzolillo |
 | `jp_ig_car_pin03_05_v01` | QUEM DISSE | “Já faço meus tratamentos com eles há mais de 3 anos.” | Avaliação real de paciente no Google.<br>Valéria C. |
 | `jp_ig_car_pin03_06_v01` | A ESTRUTURA | E a clínica existe mesmo. | Foto real da recepção da JP, na Vila Bruna. |
