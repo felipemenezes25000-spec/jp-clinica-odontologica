@@ -43,11 +43,19 @@ const telefoneE164 = CLINICA.telefoneHref.replace("tel:", "");
 function consultorio() {
   return {
     "@context": "https://schema.org",
-    "@type": "Dentist",
+    /* `MedicalClinic` junto de `Dentist` porque `availableService` só é
+       definido para Hospital, MedicalClinic e Physician (Schema.org V30.1) —
+       sob `Dentist` sozinho a propriedade fica fora do vocabulário. */
+    "@type": ["Dentist", "MedicalClinic"],
     "@id": `${SITE_URL}/#clinica`,
     name: CLINICA.nome,
     legalName: CLINICA.razaoSocial,
     taxID: CLINICA.cnpj,
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "CRO-SP (pessoa jurídica)",
+      value: CLINICA.inscricaoCro.replace(/^CRO-SP\s*/u, ""),
+    },
     url: SITE_URL,
     image: `${SITE_URL}/og.png`,
     logo: `${SITE_URL}/og.png`,
@@ -117,6 +125,18 @@ function consultorio() {
   };
 }
 
+function site() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#site`,
+    url: SITE_URL,
+    name: CLINICA.nome,
+    inLanguage: "pt-BR",
+    publisher: { "@id": `${SITE_URL}/#clinica` },
+  };
+}
+
 function perguntas() {
   return {
     "@context": "https://schema.org",
@@ -143,8 +163,21 @@ export function dadosDoTratamento(t: Tratamento) {
     name: t.titulo,
     description: t.desc,
     inLanguage: "pt-BR",
+    isPartOf: { "@id": `${SITE_URL}/#site` },
     about: { "@type": "MedicalProcedure", name: t.titulo, description: t.desc },
     provider: { "@id": `${SITE_URL}/#clinica` },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: t.titulo,
+          item: `${SITE_URL}/tratamentos/${t.slug}`,
+        },
+      ],
+    },
     mainEntity: {
       "@type": "FAQPage",
       mainEntity: t.faq.map((f) => ({
@@ -157,7 +190,7 @@ export function dadosDoTratamento(t: Tratamento) {
 }
 
 /** Tudo o que vai no `<head>` da home, já serializado. */
-export const DADOS_ESTRUTURADOS = JSON.stringify([consultorio(), perguntas()]);
+export const DADOS_ESTRUTURADOS = JSON.stringify([consultorio(), site(), perguntas()]);
 
 /** O mesmo, para uma página de tratamento. */
 export const dadosEstruturadosDoTratamento = (t: Tratamento) =>

@@ -23,7 +23,7 @@ A fonte de verdade é `src/lib/jp.ts`. Não copie telefone, endereço, avaliaç�
 - atendimento: segunda a sexta, 08:00–18:00;
 - responsável técnica: Dra. Juliana Pelisser Barbosa — CROSP 75.159;
 - fundação: 17/08/2002 — 24 anos em 2026;
-- prova social exibida atualmente: 4,6 no Google, 192 avaliações.
+- prova social exibida atualmente: ver `AVALIACOES` em `src/lib/jp.ts` (não copie o número para cá — ele já ficou desatualizado aqui uma vez).
 
 A seção pública de equipe filtra placeholders, registros fictícios e membros inativos no ponto de exibição. Não publique profissional de um tratamento específico sem dado verificável.
 
@@ -36,22 +36,22 @@ npm run dev
 
 Scripts do `package.json`:
 
-| Comando | Função |
-| --- | --- |
-| `npm run dev` | desenvolvimento com Vite |
-| `npm run build` | build de produção com Vite + Nitro |
-| `npm run preview` | preview do build |
-| `npm run lint` | ESLint |
-| `npm run format` | Prettier |
-| `npm run typecheck` | TypeScript sem emissão |
-| `npm run test` | testes unitários/contratuais com Vitest |
-| `npm run test:integracao` | testes que exigem infraestrutura de integração |
-| `npm run e2e` | Playwright do CRC |
-| `npm run e2e:site` | Playwright do site público e funil pago, sem banco |
-| `npm run schema:status` | verifica estado das migrations |
-| `npm run schema:aplicar` | aplica schema conforme o script do projeto |
-| `npm run check` | lint + typecheck + test + build |
-| `npm run tour:build` | build do subprojeto `apresentacao/` |
+| Comando                   | Função                                             |
+| ------------------------- | -------------------------------------------------- |
+| `npm run dev`             | desenvolvimento com Vite                           |
+| `npm run build`           | build de produção com Vite + Nitro                 |
+| `npm run preview`         | preview do build                                   |
+| `npm run lint`            | ESLint                                             |
+| `npm run format`          | Prettier                                           |
+| `npm run typecheck`       | TypeScript sem emissão                             |
+| `npm run test`            | testes unitários/contratuais com Vitest            |
+| `npm run test:integracao` | testes que exigem infraestrutura de integração     |
+| `npm run e2e`             | Playwright do CRC                                  |
+| `npm run e2e:site`        | Playwright do site público e funil pago, sem banco |
+| `npm run schema:status`   | verifica estado das migrations                     |
+| `npm run schema:aplicar`  | aplica schema conforme o script do projeto         |
+| `npm run check`           | lint + typecheck + test + build                    |
+| `npm run tour:build`      | build do subprojeto `apresentacao/`                |
 
 Não fixe em documentação viva a quantidade de testes, arquivos ou tabelas: esses números mudam a cada commit. O CI é a fonte para a execução atual.
 
@@ -101,14 +101,14 @@ apresentacao/             tour/vídeo do CRC
 
 ## Sistemas e rotas
 
-| Área | Rotas principais | Documento |
-| --- | --- | --- |
-| Site | `/`, `/tratamentos/*` | este README + [`DESIGN.md`](DESIGN.md) |
-| LPs de mídia | `/implante-dentario` e outras 7 rotas curtas | [`docs/ANUNCIAR.md`](docs/ANUNCIAR.md) |
-| Carreiras | `/carreiras`, `/carreiras/<slug>`, `/trabalhe-conosco` | [`docs/PORTAL-RH.md`](docs/PORTAL-RH.md) |
-| RH interno | `/rh` | [`docs/PORTAL-RH.md`](docs/PORTAL-RH.md) |
-| CRC | `/crc` | [`docs/crc/README.md`](docs/crc/README.md) |
-| Tour CRC | `/crc-institucional` | [`apresentacao/README.md`](apresentacao/README.md) |
+| Área         | Rotas principais                                       | Documento                                          |
+| ------------ | ------------------------------------------------------ | -------------------------------------------------- |
+| Site         | `/`, `/tratamentos/*`                                  | este README + [`DESIGN.md`](DESIGN.md)             |
+| LPs de mídia | `/implante-dentario` e outras 7 rotas curtas           | [`docs/ANUNCIAR.md`](docs/ANUNCIAR.md)             |
+| Carreiras    | `/carreiras`, `/carreiras/<slug>`, `/trabalhe-conosco` | [`docs/PORTAL-RH.md`](docs/PORTAL-RH.md)           |
+| RH interno   | `/rh`                                                  | [`docs/PORTAL-RH.md`](docs/PORTAL-RH.md)           |
+| CRC          | `/crc`                                                 | [`docs/crc/README.md`](docs/crc/README.md)         |
+| Tour CRC     | `/crc-institucional`                                   | [`apresentacao/README.md`](apresentacao/README.md) |
 
 `/crc-vitrine` é ferramenta de demonstração/desenvolvimento; não use como rota operacional do CRC.
 

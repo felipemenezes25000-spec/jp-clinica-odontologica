@@ -71,6 +71,29 @@ const META_POR_EVENTO: Partial<Record<Evento, string>> = {
   treatment_view: "ViewContent",
 };
 
+/**
+ * O que a Meta pode receber junto de um evento — e só isto.
+ *
+ * O `dataLayer` (GTM/GA4) recebe a carga completa, porque é nele que o
+ * relatório de funil por tratamento é montado. A Meta, não: `treatment`,
+ * `pagina`, `rotulo`, `origem`, `landing_page` e os UTMs (o `utm_term` de
+ * busca paga é a própria palavra digitada, como "implante dentário") revelam o
+ * interesse de uma pessoa num procedimento de saúde. A otimização de `Lead`
+ * não precisa de nenhum deles; ela precisa do evento e do `eventID`.
+ *
+ * Lista de PERMITIDOS, e não de proibidos: um campo novo adicionado à carga
+ * amanhã fica fora da Meta até alguém decidir, de propósito, que ele pode ir.
+ */
+const CAMPOS_PERMITIDOS_NA_META = new Set(["channel"]);
+
+export function cargaParaMeta(carga: DadosDeEvento): DadosDeEvento {
+  const saida: DadosDeEvento = {};
+  for (const [chave, valor] of Object.entries(carga)) {
+    if (CAMPOS_PERMITIDOS_NA_META.has(chave)) saida[chave] = valor;
+  }
+  return saida;
+}
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -136,8 +159,9 @@ export function rastrear(evento: Evento, dados: DadosDeEvento = {}): void {
     if (meta !== undefined && typeof window.fbq === "function") {
       // `eventID` (camelCase) é o nome que a Meta espera, e é o que faz o
       // evento do navegador casar com o do servidor quando houver CAPI.
-      if (eventId !== null) window.fbq("track", meta, carga, { eventID: eventId });
-      else window.fbq("track", meta, carga);
+      const paraMeta = cargaParaMeta(carga);
+      if (eventId !== null) window.fbq("track", meta, paraMeta, { eventID: eventId });
+      else window.fbq("track", meta, paraMeta);
     }
   } catch {
     // Medição nunca pode derrubar um CTA. Se falhar, falha calada.

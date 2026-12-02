@@ -53,6 +53,8 @@ import { Suspense, lazy, useEffect, useMemo, useState, type ReactElement } from 
 import { CLASSE_CRC } from "@/components/crc/estilos-crc";
 
 export const Route = createFileRoute("/crc-vitrine")({
+  // Em produção a rota responde 200 com um aviso: ferramenta interna, fora do índice.
+  head: () => ({ meta: [{ name: "robots", content: "noindex, nofollow" }] }),
   component: Vitrine,
 });
 

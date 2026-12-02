@@ -215,7 +215,16 @@ if (FOLHAS_GLOBAIS.every((f) => existsSync(join(fonteDasFolhas, f)))) {
    * seletor global não está nela, ele está pendurado num pedaço preguiçoso —
    * que é exatamente o defeito.
    */
-  const eager = doNavegador.filter((c) => /[/\\]index-[^/\\]*\.css$/u.test(c));
+  /*
+   * Desde `estilos-crc.ts` (commit 1b4f6c1) o CSS global do CRC viaja na folha
+   * da PRÓPRIA rota, `crc-<hash>.css`, que o SSR de /crc linka no <head> — e
+   * não mais em `index-*.css`, que é baixada por todas as páginas do site. As
+   * duas contam como "carregada de imediato" para quem abre /crc; as folhas de
+   * aba (`crc-omnichannel-<hash>.css`, `Agenda-<hash>.css`...) não.
+   */
+  const eager = doNavegador.filter((c) =>
+    /[/\\](?:index-[^/\\]*|crc-[A-Za-z0-9_-]{8})\.css$/u.test(c),
+  );
 
   if (eager.length === 0) {
     problemas.push(
