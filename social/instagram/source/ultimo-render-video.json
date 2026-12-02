@@ -3,16 +3,14 @@
   "mudo": false,
   "videos": [
     {
-      "id": "AD04-A",
-      "arquivo": "jp_ig_ad_ad04_hooka_v01.mp4",
-      "duracao": 29.424,
+      "id": "AD06-C",
+      "arquivo": "jp_ig_ad_ad06_hookc_v01.mp4",
+      "duracao": 37.559999999999995,
       "fps": 30,
-      "trilha": "trilha 29.5s · 104 bpm · pico -1.6 dBFS · rms -16.4 dBFS · voz pt-BR-Antonio"
+      "trilha": "trilha 37.6s · 100 bpm · pico -1.7 dBFS · rms -16.4 dBFS · voz pt-BR-Antonio"
     }
   ],
   "avisos": [
-    "AD04-A: cena 1 termina de entrar a 0.42s do corte — pouco tempo de leitura",
-    "AD04-A: cena 2 termina de entrar a 0.63s do corte — pouco tempo de leitura",
-    "AD04-A: cena 3 termina de entrar a 0.64s do corte — pouco tempo de leitura"
+    "AD06-C: cena 1 termina de entrar a 0.70s do corte — pouco tempo de leitura"
   ]
 }

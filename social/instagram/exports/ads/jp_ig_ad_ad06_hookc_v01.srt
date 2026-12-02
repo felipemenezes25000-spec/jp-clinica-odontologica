@@ -1,23 +1,46 @@
 1
-00:00:00,150 --> 00:00:03,500
-O que dizem os que já sentaram na nossa cadeira.
+00:00:00,235 --> 00:00:02,743
+O que dizem os que já
+sentaram na nossa cadeira.
 
 2
-00:00:03,750 --> 00:00:08,700
-4,6 de nota no Google, com 192 avaliações públicas.
+00:00:03,843 --> 00:00:08,426
+4,6 de nota no Google, com
+192 avaliações públicas.
 
 3
-00:00:08,950 --> 00:00:13,300
-Um ambiente limpo, organizado e aconchegante. Mari Nozzolillo, no Google.
+00:00:09,515 --> 00:00:12,346
+Um ambiente limpo,
+organizado e aconchegante.
 
 4
-00:00:13,550 --> 00:00:17,700
-Já faço meus tratamentos com eles há mais de três anos. Valéria C., no Google.
+00:00:12,891 --> 00:00:14,763
+Mari Nozzolillo, no Google.
 
 5
-00:00:17,950 --> 00:00:22,500
-Hoje, na Freguesia do Ó: Rua Rio Verde, 1029, Vila Bruna — perto de Pirituba, Limão e Brasilândia.
+00:00:15,859 --> 00:00:18,824
+Já faço meus tratamentos com
+eles há mais de três anos.
 
 6
-00:00:22,750 --> 00:00:26,700
-Fale com a equipe da JP. Avaliação com hora marcada, na região da Freguesia do Ó.
+00:00:19,369 --> 00:00:21,185
+Valéria C., no Google.
+
+7
+00:00:22,275 --> 00:00:27,145
+Hoje, na Freguesia do
+Ó: Rua Rio Verde, 1029,
+
+8
+00:00:27,185 --> 00:00:29,314
+Vila Bruna — perto de
+Pirituba, Limão e Brasilândia.
+
+9
+00:00:30,419 --> 00:00:34,346
+Fale com a equipe da JP.
+Avaliação com hora marcada,
+
+10
+00:00:34,386 --> 00:00:36,102
+na região da Freguesia do Ó.
