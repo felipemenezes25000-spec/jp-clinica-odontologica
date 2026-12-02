@@ -28,3 +28,10 @@ Ambiente: Linux, Node v22.23.5 e npm 10.9.9 (o CI usa `node-version: 22` em todo
 
 - `npm run e2e` (CRC) e `test:integracao`: exigem Postgres de teste.
 - Workflows do GitHub Actions: a API respondeu com rate limit e não há credencial nem push. O status remoto não foi verificado.
+
+## Terceira rodada: CI real no GitHub (PR #13)
+
+- No GitHub, `CRC Integração`, `CRC Smoke` e `Quality` falhavam em `main` havia semanas, porque o `npm ci` quebrava (D-01). Com a instalação corrigida, o CRC Smoke passou e o CRC Integração chegou ao E2E pela primeira vez. Aí apareceu uma falha **escondida até então**: `multi-clinica.spec.ts`, "usuário restrito à unidade A não enxerga paciente da unidade B".
+- **Investigação, reproduzida com Postgres e PostgREST locais (Docker, mesmas imagens do CI).** O filtro de produção (`buscarPacientes` → `ctx.alcanca`) está correto. A causa é uma corrida no teste: `criarUsuario` grava o usuário e só depois os vínculos de clínica, mas o teste só esperava o usuário. Quando o DELETE do vínculo B chegava antes do INSERT, a pessoa ficava com as duas unidades. **Não é vazamento no produto.** O teste agora espera o vínculo existir, confere a resposta do DELETE e confere que o vínculo sumiu. Resultado: 6/6 com `--repeat-each=3`, e a suíte E2E completa do CRC passou 79/79 localmente.
+- **Cadeia de suprimentos:** o portão `npm audit --audit-level=high` falhava em `main` por causa do vitest 3 (tinypool e @vitest/mocker, críticos). Atualizei para o **vitest 5**: 2533 testes unitários e 132 de integração passam, e o audit fica com 0 vulnerabilidades. O lock perdeu só pacotes do vitest 3; os 102 binários de plataforma e o lru-cache continuam lá.
+- **"Dependency review" continua falhando por configuração do repositório:** o Dependency graph está desligado em Settings → Code security. Não alterei configurações do repositório.

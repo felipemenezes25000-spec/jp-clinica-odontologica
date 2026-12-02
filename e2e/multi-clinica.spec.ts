@@ -49,7 +49,8 @@ test("usuário restrito à unidade A não enxerga paciente da unidade B", async 
   await abrirAba(page, "Equipe");
 
   const jaExiste = await lerDoBanco(`crc_users?email=eq.${RECEPCAO.email}&select=id`);
-  if (jaExiste.length === 0) {
+  const criadaAgora = jaExiste.length === 0;
+  if (criadaAgora) {
     await page.getByRole("button", { name: "Cadastrar pessoa" }).first().click();
     await page.getByLabel("Nome").fill(RECEPCAO.nome);
     await page.getByLabel("E-mail").fill(RECEPCAO.email);
@@ -73,13 +74,32 @@ test("usuário restrito à unidade A não enxerga paciente da unidade B", async 
   );
   if (usuario === undefined) throw new Error("usuário não encontrado depois de criado");
 
-  await fetch(
+  /*
+   * ESPERA O VÍNCULO COM B EXISTIR ANTES DE APAGAR. `criarUsuario` grava a
+   * linha de `crc_users` e só DEPOIS os vínculos, um a um. A espera acima é só
+   * pelo usuário — no CI (02/12/2026) o DELETE chegou antes do INSERT do
+   * vínculo com B, a pessoa ficou com as duas unidades e o teste acusou um
+   * vazamento que o código não tem.
+   */
+  const vinculoB = `crc_user_clinics?user_id=eq.${usuario.id}&clinic_id=eq.${CLINICA_B.id}&select=user_id`;
+  if (criadaAgora) {
+    await expect
+      .poll(async () => (await lerDoBanco(vinculoB)).length, {
+        timeout: 10_000,
+        message: "o vínculo com a unidade B não foi criado",
+      })
+      .toBe(1);
+  }
+
+  const apagou = await fetch(
     `${URL_BANCO}${PREFIXO}/crc_user_clinics?user_id=eq.${usuario.id}&clinic_id=eq.${CLINICA_B.id}`,
     {
       method: "DELETE",
       headers: { apikey: CHAVE_BANCO, authorization: `Bearer ${CHAVE_BANCO}` },
     },
   );
+  expect(apagou.ok).toBe(true);
+  expect(await lerDoBanco(vinculoB)).toHaveLength(0);
 
   // --- 3. O admin sai, e ela entra ------------------------------------------
   await page.getByRole("button", { name: "Sair do CRC" }).click();
