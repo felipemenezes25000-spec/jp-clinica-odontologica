@@ -17,3 +17,9 @@
 | 13  | Testes manuais de teclado e leitor de tela                                       | Pessoa testando                   | Validação              |
 | 14  | Rich Results Test do Google                                                      | Interface web                     | Validação              |
 | 15  | Política de cookies e consentimento específico para dado de saúde                | Jurídico                          | Autorização            |
+
+| 16 | Limite de taxa em /api/crc/lead | Decisão de armazenamento (KV/Postgres) | Autorização |
+| 17 | Regenerar exports do Instagram sem ex-integrantes | Toolchain de render e aprovação | Autorização |
+| 18 | Rodar a consulta de RLS no Supabase de produção | Acesso ao banco | Autorização |
+
+O item 3 (Guilherme) foi resolvido: removido a pedido do usuário em 02/12/2026.

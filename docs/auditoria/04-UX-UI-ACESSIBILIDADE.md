@@ -15,3 +15,10 @@
 - Revisão visual comparada por screenshot. Não houve mudança visual neste trabalho, então não havia regressão a comparar.
 
 Nenhuma mudança de UI foi feita: não encontrei defeito comprovado que a justificasse.
+
+## Segunda rodada
+
+- **Teclado (Playwright, Tab ×40):** em /@390, /@1440, /tratamentos/implantes-dentarios@390 e /implante-dentario@390, o primeiro Tab é "Pular para o conteúdo". Nenhum elemento focado ficou sem indicador visível nem invisível.
+- **Links:** varredura a partir de / (12 páginas internas). Todas respondem 200 e nenhum link vazio foi encontrado. Externos: só `wa.me` e Google Maps.
+- **Screenshots** em 360, 390, 430, 768, 1024, 1440 e 1920 px (home e implantes): encontrado e corrigido o D-19.
+- **Leitor de tela real (NVDA/VoiceOver):** continua pendente.

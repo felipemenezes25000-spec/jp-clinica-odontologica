@@ -22,3 +22,7 @@ Os commits `b7f231e` (Dr. Matheus Fraga) e `386de4d` (Felipe Mendes e Vitor Mend
 - `source/ultimo-render-video.json` contém `1120000000`. Parece um número de render ou placeholder, não telefone, mas convém conferir.
 - Fotos de pacientes e rostos de terceiros: não auditei imagem por imagem (são centenas de PNGs). Antes de publicar, cada peça com rosto precisa de autorização de uso de imagem registrada.
 - O calendário existente segue válido como estrutura (pilares, formatos e objetivos em CONTENT-STRATEGY e CALENDAR-30D), mas as datas e a equipe precisam ser revistas antes do uso.
+
+## Segunda rodada
+
+`dados-jp.json` foi regenerado e agora a equipe tem Ana Beatriz, Hugo Leonardo, Leonardo Aversa, Daniela Morello Braga e Natália Lopes. **Continuam pendentes**: regenerar os exports (`renderizar.mjs` e `montar-entrega.mjs`), que dependem de toolchain de vídeo e fotos novas, e revisar os .md editoriais que citam Matheus Fraga. O PNG `jp_ig_dst_equipe_04_matheus_fraga.png` não deve ser publicado.

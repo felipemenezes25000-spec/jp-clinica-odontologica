@@ -14,3 +14,17 @@
 - **vitest 3 → 5** (tinypool e @vitest/mocker, críticos, só em desenvolvimento e CI): é uma mudança major que precisa de PR próprio.
 - **RLS/Supabase:** há 51 `enable row level security` em `supabase/*.sql`. Não auditei policy por policy nem conectei ao banco. Não executei migrations nem toquei em dados de produção.
 - Nenhum segredo versionado: só `.env.example`. O CI já verifica o bundle contra segredos.
+
+## Rotas de API (segunda rodada, leitura de código)
+
+| Rota                                              | Proteção                                                                         |
+| ------------------------------------------------- | -------------------------------------------------------------------------------- |
+| /api/crc/motor, /pulso, /instalar; /api/rh/varrer | Bearer `CRON_SECRET`, comparação em tempo constante; 503 se não configurado      |
+| /api/crc/whatsapp, /whatsapp.$canal               | verify_token em tempo constante e assinatura do corpo cru                        |
+| /api/crc/meta.$canal                              | sessão mais permissão `ver_analytics_gerencial` (401/403)                        |
+| /api/crc/mcp                                      | token Bearer com hash SHA-256 no banco e comparação em tempo constante           |
+| /api/rh/curriculo/$id                             | sessão de admin do RH. Produção sem sessão: 401 (conferido)                      |
+| /api/crc/lead                                     | pública (formulário), honeypot e corte de tamanho. **Sem limite de taxa** (D-20) |
+| /api/crc/saude                                    | pública, só status                                                               |
+
+**RLS:** o schema habilita RLS em parte por `DO $$ … loop` (por exemplo `02-crc-schema.sql`), então a contagem estática não serve. Para verificar no banco real, rode: `select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity;`. O resultado deve vir vazio.

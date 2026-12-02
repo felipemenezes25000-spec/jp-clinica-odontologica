@@ -67,3 +67,11 @@ Ver 10, com 15 itens. As primeiras ações são revisar e mesclar esta branch, f
 | Monitoramento de IA                    | Protocolo CONCLUÍDO; execução PENDENTE                                             |
 | CSP, vitest 5 e RLS                    | NÃO IMPLEMENTADA, COM JUSTIFICATIVA (ver 08)                                       |
 | CI verde no GitHub                     | AGUARDANDO VALIDAÇÃO EXTERNA (sem push)                                            |
+
+## Segunda rodada
+
+- Guilherme Fazzato removido do site e dos dados do Instagram, mais os outros três que já tinham saído do site. CONCLUÍDA E VALIDADA.
+- Landings com só canonical. CONCLUÍDA E VALIDADA.
+- Sobreposição em 1024 px corrigida. CONCLUÍDA E VALIDADA (screenshot).
+- Teclado, links e APIs auditados. CONCLUÍDA E VALIDADA.
+- Cadeia final: `npm ci`, lint, typecheck, 2533 testes, build e bundle passam. E2E 96/96 (com `ignoreHTTPSErrors` por causa do proxy do sandbox).

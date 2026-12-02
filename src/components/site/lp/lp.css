@@ -180,9 +180,16 @@
     border-top: 1px solid var(--borda);
   }
   @media (min-width: 640px) {
+    /* Flex com quebra, e não três colunas `auto`: na coluna estreita do
+       topo entre 640 e ~1200px as três não cabem, e o grid espremia a
+       primeira até os avatares cobrirem "5 dentistas". */
     .lp-confianca {
-      grid-template-columns: repeat(3, auto);
+      display: flex;
+      flex-wrap: wrap;
       justify-content: start;
+    }
+    .lp-confianca li > span:last-child {
+      white-space: nowrap;
     }
   }
   .lp-confianca li {

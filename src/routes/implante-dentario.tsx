@@ -27,7 +27,6 @@ export const Route = createFileRoute("/implante-dentario")({
       meta: [
         { title },
         { name: "description", content: DESCRIPTION },
-        { name: "robots", content: "noindex,follow" },
         { property: "og:title", content: title },
         { property: "og:description", content: DESCRIPTION },
         { property: "og:url", content: url },
