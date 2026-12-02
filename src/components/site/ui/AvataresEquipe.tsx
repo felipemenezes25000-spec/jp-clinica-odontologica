@@ -18,7 +18,7 @@ export function AvataresEquipe({
   const resto = DENTISTAS.length - visiveis.length;
 
   return (
-    <span className={`flex items-center ${className}`} aria-hidden="true">
+    <span className={`flex shrink-0 items-center ${className}`} aria-hidden="true">
       {visiveis.map((d, i) => (
         <img
           key={d.nome}

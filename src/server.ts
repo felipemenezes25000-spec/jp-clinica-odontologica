@@ -93,21 +93,61 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+/**
+ * Cabeçalhos de segurança de base, nas respostas do servidor (HTML e APIs).
+ *
+ * Medido em 02/12/2026: produção só enviava HSTS. Sem CSP por enquanto — GTM e
+ * Pixel injetam scripts de terceiros e uma política errada derrubaria a
+ * medição (ver docs/auditoria/08-SEGURANCA.md). SAMEORIGIN, e não DENY, porque
+ * /crc-institucional enquadra /crc-tour/ da própria origem.
+ *
+ * Aplicado aqui, e não em routeRules do Nitro, porque o preset da Vercel gera
+ * uma rota de cabeçalho sem `continue` — validar esse roteamento exige deploy.
+ */
+export const CABECALHOS_DE_SEGURANCA: Readonly<Record<string, string>> = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+};
+
+export function comCabecalhosDeSeguranca(response: Response): Response {
+  const faltando = Object.entries(CABECALHOS_DE_SEGURANCA).filter(
+    ([nome]) => !response.headers.has(nome),
+  );
+  if (faltando.length === 0) return response;
+  try {
+    for (const [nome, valor] of faltando) response.headers.set(nome, valor);
+    return response;
+  } catch {
+    // Headers imutáveis (resposta de fetch): copia para uma resposta nova.
+    const headers = new Headers(response.headers);
+    for (const [nome, valor] of faltando) headers.set(nome, valor);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       // Antes de qualquer coisa: recusar o corpo grande demais sem lê-lo.
-      if (corpoGrandeDemais(request)) return respostaCorpoGrandeDemais();
+      if (corpoGrandeDemais(request)) return comCabecalhosDeSeguranca(respostaCorpoGrandeDemais());
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return comCabecalhosDeSeguranca(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return comCabecalhosDeSeguranca(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
     }
   },
 };

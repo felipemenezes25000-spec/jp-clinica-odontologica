@@ -5,12 +5,12 @@
   "siteUrl": "https://www.jpclinicaodontologica.com.br",
   "avaliacoes": {
     "nota": 4.6,
-    "total": 210,
-    "conferidoEm": "2026-10-30",
-    "conferidoEmBR": "30/10/2026",
+    "total": 213,
+    "conferidoEm": "2026-11-16",
+    "conferidoEmBR": "16/11/2026",
     "notaBR": "4,6",
     "provaCurta": "4,6 no Google",
-    "provaLonga": "4,6★ no Google · 210 avaliações"
+    "provaLonga": "4,6★ no Google · 213 avaliações"
   },
   "clinica": {
     "nome": "JP Clínica Integrada Odontológica",
@@ -60,29 +60,24 @@
       "papel": "Coordenadora e cirurgiã-dentista"
     },
     {
-      "nome": "Dr. Matheus Fraga",
-      "registro": "CROSP 168.512",
-      "papel": "Odontopediatria e endodontia"
-    },
-    {
       "nome": "Dr. Hugo Leonardo",
       "registro": "CROSP 75.157",
       "papel": "Ortodontia"
     },
     {
-      "nome": "Vitor Mendes",
-      "registro": "CROSP 149.313",
-      "papel": "Implante e cirurgia"
+      "nome": "Dr. Leonardo Aversa",
+      "registro": "CROSP 168.921",
+      "papel": "Cirurgião-dentista"
     },
     {
-      "nome": "Guilherme Fazzato",
-      "registro": null,
-      "papel": "Recepcionista"
+      "nome": "Daniela Morello Braga",
+      "registro": "CROSP 97.740",
+      "papel": "Cirurgia e implante"
     },
     {
-      "nome": "Felipe Mendes",
-      "registro": "CROSP 168.799",
-      "papel": "Prótese e dentística"
+      "nome": "Dra. Natália Lopes",
+      "registro": "CREFITO-3 259428-F",
+      "papel": "Fisioterapeuta"
     }
   ],
   "tratamentos": [
