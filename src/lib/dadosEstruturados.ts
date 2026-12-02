@@ -1,7 +1,10 @@
 import {
   CLINICA,
   CUIDADOS_COMPLEMENTARES,
+  EQUIPE,
   FAQ_SITE,
+  FUNDADORA,
+  GESTOR,
   HISTORIA,
   PAGAMENTO,
   RESPONSAVEL_TECNICA,
@@ -40,6 +43,81 @@ const endereco = {
 
 const telefoneE164 = CLINICA.telefoneHref.replace("tel:", "");
 
+/** Fragmento estável para o @id de uma pessoa: "Dra. Ana Beatriz" → "ana-beatriz". */
+export function slugPessoa(nome: string): string {
+  return nome
+    .replace(/^(Dra?\.)\s+/u, "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/gu, "-")
+    .replace(/^-|-$/gu, "");
+}
+
+export const idPessoa = (nome: string) => `${SITE_URL}/#pessoa-${slugPessoa(nome)}`;
+
+/** "CROSP 75.159" → conselho "CROSP", número "75.159". */
+function registroComoIdentificador(registro: string) {
+  const [conselho = registro, ...resto] = registro.split(/\s+/u);
+  return { "@type": "PropertyValue", propertyID: conselho, value: resto.join(" ") || registro };
+}
+
+/**
+ * As pessoas que o site MOSTRA (seção de equipe, bloco de história, rodapé).
+ * Só o que está visível: nome, papel, registro no conselho e, para a
+ * fundadora, a formação que o bloco de história exibe. Sem foto (o caminho
+ * com hash muda a cada build) e sem dado pessoal além disso.
+ */
+function pessoas() {
+  const clinica = { "@id": `${SITE_URL}/#clinica` };
+  const rt = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": idPessoa(RESPONSAVEL_TECNICA.nome),
+    name: RESPONSAVEL_TECNICA.nome,
+    jobTitle: RESPONSAVEL_TECNICA.papel,
+    identifier: registroComoIdentificador(RESPONSAVEL_TECNICA.registro),
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Graduação",
+      name: FUNDADORA.formacao,
+    },
+    worksFor: clinica,
+  };
+  const gestor = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": idPessoa(GESTOR.nome),
+    name: GESTOR.nome,
+    jobTitle: GESTOR.papel,
+    worksFor: clinica,
+  };
+  const equipe = EQUIPE.map((p) => ({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": idPessoa(p.nome),
+    name: p.nome,
+    ...(p.papel ? { jobTitle: p.papel } : {}),
+    ...(p.registro ? { identifier: registroComoIdentificador(p.registro) } : {}),
+    worksFor: clinica,
+  }));
+  return [rt, gestor, ...equipe];
+}
+
+function paginaInicial() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/#pagina`,
+    url: `${SITE_URL}/`,
+    name: CLINICA.nome,
+    inLanguage: "pt-BR",
+    isPartOf: { "@id": `${SITE_URL}/#site` },
+    about: { "@id": `${SITE_URL}/#clinica` },
+    mainEntity: { "@id": `${SITE_URL}/#clinica` },
+  };
+}
+
 function consultorio() {
   return {
     "@context": "https://schema.org",
@@ -50,6 +128,9 @@ function consultorio() {
     "@id": `${SITE_URL}/#clinica`,
     name: CLINICA.nome,
     legalName: CLINICA.razaoSocial,
+    alternateName: "JP Clínica Odontológica",
+    slogan: CLINICA.assinatura,
+    medicalSpecialty: "https://schema.org/Dentistry",
     taxID: CLINICA.cnpj,
     identifier: {
       "@type": "PropertyValue",
@@ -60,6 +141,21 @@ function consultorio() {
     image: `${SITE_URL}/og.png`,
     logo: `${SITE_URL}/og.png`,
     telephone: telefoneE164,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: telefoneE164,
+        availableLanguage: "pt-BR",
+        areaServed: "BR",
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "WhatsApp",
+        telephone: `+${CLINICA.whatsappHref.replace(/\D+/gu, "")}`,
+        availableLanguage: "pt-BR",
+      },
+    ],
     address: endereco,
     geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng },
     hasMap: CLINICA.mapsHref,
@@ -78,14 +174,8 @@ function consultorio() {
       },
     ],
 
-    employee: [
-      {
-        "@type": "Person",
-        name: RESPONSAVEL_TECNICA.nome,
-        jobTitle: RESPONSAVEL_TECNICA.papel,
-        identifier: RESPONSAVEL_TECNICA.registro,
-      },
-    ],
+    founder: [{ "@id": idPessoa(RESPONSAVEL_TECNICA.nome) }, { "@id": idPessoa(GESTOR.nome) }],
+    employee: [RESPONSAVEL_TECNICA, GESTOR, ...EQUIPE].map((p) => ({ "@id": idPessoa(p.nome) })),
 
     /* As três regiões vêm de `CLINICA.regioes`, e não mais só a do endereço.
        A clínica informou em 15/09/2026 que quer atender Freguesia do Ó,
@@ -190,7 +280,13 @@ export function dadosDoTratamento(t: Tratamento) {
 }
 
 /** Tudo o que vai no `<head>` da home, já serializado. */
-export const DADOS_ESTRUTURADOS = JSON.stringify([consultorio(), site(), perguntas()]);
+export const DADOS_ESTRUTURADOS = JSON.stringify([
+  consultorio(),
+  site(),
+  paginaInicial(),
+  ...pessoas(),
+  perguntas(),
+]);
 
 /** O mesmo, para uma página de tratamento. */
 export const dadosEstruturadosDoTratamento = (t: Tratamento) =>

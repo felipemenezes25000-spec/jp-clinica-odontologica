@@ -152,7 +152,7 @@
 
 ## dst-equipe
 
-`source/manifests/28-dst-equipe.json` → `exports/highlights/equipe/` · 10 peças
+`source/manifests/28-dst-equipe.json` → `exports/highlights/equipe/` · 9 peças
 
 > Destaque Equipe. Nome, função e CRO saem de src/lib/jp.ts pelo extrator — nenhum registro foi digitado nestes cartões. Quem não é do conselho não recebe campo de registro.
 
@@ -161,8 +161,10 @@
 | `jp_ig_dst_equipe_01_capa` | EQUIPE | Gente real, com nome e registro. | Quem atende você na JP — um cartão por pessoa. |
 | `jp_ig_dst_equipe_02_juliana` | RESPONSÁVEL TÉCNICA | Dra. Juliana Pelisser Barbosa | Gestora, fundadora e responsável técnica<br>CROSP 75.159 |
 | `jp_ig_dst_equipe_03_ana_beatriz` | EQUIPE | Dra. Ana Beatriz | Coordenadora e cirurgiã-dentista<br>CROSP 177.801 |
-| `jp_ig_dst_equipe_04_matheus_fraga` | EQUIPE | Dr. Matheus Fraga | Odontopediatria e endodontia<br>CROSP 168.512 |
-| `jp_ig_dst_equipe_06_hugo_leonardo` | EQUIPE | Dr. Hugo Leonardo | Ortodontia<br>CROSP 75.157 |
+| `jp_ig_dst_equipe_04_leonardo_aversa` | EQUIPE | Dr. Leonardo Aversa | Cirurgião-dentista<br>CROSP 168.921 |
+| `jp_ig_dst_equipe_05_daniela_morello_braga` | EQUIPE | Daniela Morello Braga | Cirurgia e implante<br>CROSP 97.740 |
+| `jp_ig_dst_equipe_06_natalia_lopes` | EQUIPE | Dra. Natália Lopes | Fisioterapeuta<br>CREFITO-3 259428-F |
+| `jp_ig_dst_equipe_07_hugo_leonardo` | EQUIPE | Dr. Hugo Leonardo | Ortodontia<br>CROSP 75.157 |
 | `jp_ig_dst_equipe_09_jeferson` | GESTÃO | Jeferson Barbosa | Gestor e fundador · Comunicação Social — Relações Públicas |
 | `jp_ig_dst_equipe_10_cta` | PRÓXIMO PASSO | Marque com quem você já conhece. | Segunda a sexta, 08:00 às 18:00. Nossa recepção responde e explica como funciona a avaliação.<br>**CTA:** WhatsApp (11) 97616-5117 |
 

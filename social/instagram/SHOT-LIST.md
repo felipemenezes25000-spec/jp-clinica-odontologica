@@ -1,3 +1,5 @@
+> **HISTÓRICO — não usar como plano atual (02/12/2026).** Este documento é de set–out/2026 e cita o Dr. Matheus Fraga, que saiu da equipe. A equipe atual sai de `src/lib/jp.ts` → `source/dados-jp.json`; o calendário vigente é [`CALENDARIO-DEZ2026-JAN2027.md`](CALENDARIO-DEZ2026-JAN2027.md). Os cards de equipe foram regerados em 02/12/2026.
+
 # Shot list — sessão mensal de foto e vídeo
 
 > Uma sessão de **2 a 3 horas por mês** abastece o Instagram inteiro. Este documento é o que se leva impresso no dia.

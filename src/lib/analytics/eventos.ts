@@ -222,7 +222,13 @@ export function decidirEventoDeClique(clique: Clique): EventoPlanejado | null {
     // contato. Assim a campanha aprende com quem realmente iniciou uma conversa
     // sobre avaliação, sem inflar qualquer clique genérico em WhatsApp.
     return pedeLeadComercial(href)
-      ? { evento: "generate_lead", dados: { ...comum, channel: "whatsapp" } }
+      ? // `lead_stage` separa no relatório o CLIQUE (intenção) do lead recebido,
+        // que só o CRC confirma. O nome do evento fica, para não quebrar a
+        // conversão já configurada no Ads; ver ANALYTICS-CONVERSOES.md.
+        {
+          evento: "generate_lead",
+          dados: { ...comum, channel: "whatsapp", lead_stage: "intencao" },
+        }
       : { evento: "contact_click", dados: { ...comum, channel: "whatsapp" } };
   }
 

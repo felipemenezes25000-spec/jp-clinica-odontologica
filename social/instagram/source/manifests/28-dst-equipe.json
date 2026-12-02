@@ -36,16 +36,34 @@
       "registro": "CROSP 177.801"
     },
     {
-      "arquivo": "jp_ig_dst_equipe_04_matheus_fraga",
+      "arquivo": "jp_ig_dst_equipe_04_leonardo_aversa",
       "tipo": "story-equipe",
       "chip": "EQUIPE",
-      "foto": "/src/assets/matheus-fraga.webp",
-      "nome": "Dr. Matheus Fraga",
-      "papel": "Odontopediatria e endodontia",
-      "registro": "CROSP 168.512"
+      "foto": "/src/assets/leonardo-aversa.webp",
+      "nome": "{{equipe.2.nome}}",
+      "papel": "{{equipe.2.papel}}",
+      "registro": "{{equipe.2.registro}}"
     },
     {
-      "arquivo": "jp_ig_dst_equipe_06_hugo_leonardo",
+      "arquivo": "jp_ig_dst_equipe_05_daniela_morello_braga",
+      "tipo": "story-equipe",
+      "chip": "EQUIPE",
+      "foto": "/src/assets/daniela-morello-braga.webp",
+      "nome": "{{equipe.3.nome}}",
+      "papel": "{{equipe.3.papel}}",
+      "registro": "{{equipe.3.registro}}"
+    },
+    {
+      "arquivo": "jp_ig_dst_equipe_06_natalia_lopes",
+      "tipo": "story-equipe",
+      "chip": "EQUIPE",
+      "foto": "/src/assets/natalia-lopes.webp",
+      "nome": "{{equipe.4.nome}}",
+      "papel": "{{equipe.4.papel}}",
+      "registro": "{{equipe.4.registro}}"
+    },
+    {
+      "arquivo": "jp_ig_dst_equipe_07_hugo_leonardo",
       "tipo": "story-equipe",
       "chip": "EQUIPE",
       "foto": "/src/assets/hugo-leonardo.webp",

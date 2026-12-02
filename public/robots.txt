@@ -1,6 +1,16 @@
-# Áreas internas continuam fora do crawl. /trabalhe-conosco fica acessível ao
-# robô porque a própria rota envia `noindex`: bloquear aqui impediria o Google
-# de ler justamente a diretiva que pede para não indexá-la.
+# Áreas internas ficam fora do crawl para todos os robôs: /rh e /api/.
+# /crc, /crc-vitrine e /crc-institucional NÃO são bloqueadas aqui: as três
+# enviam `noindex`, e o robô precisa conseguir ler a página para obedecer.
+# /trabalhe-conosco fica acessível porque a própria rota envia `noindex`:
+# bloquear aqui impediria o robô de ler justamente essa diretiva.
+#
+# Robôs de IA (decisão de 02/12/2026, registrada em docs/auditoria/AEO-GEO-ESTRATEGIA.md):
+# os de BUSCA e de acesso a pedido do usuário (OAI-SearchBot, ChatGPT-User,
+# PerplexityBot, Claude-SearchBot, Claude-User) estão liberados — são eles que
+# fazem a clínica aparecer como fonte numa resposta. Os de TREINAMENTO (GPTBot,
+# ClaudeBot, Google-Extended, CCBot) também estão liberados, porque o site só
+# publica informação institucional pública; bloqueá-los é decisão da clínica e
+# basta trocar "Allow: /" por "Disallow: /" no bloco correspondente.
 
 User-agent: Googlebot
 Allow: /
@@ -8,6 +18,24 @@ Disallow: /rh
 Disallow: /api/
 
 User-agent: Bingbot
+Allow: /
+Disallow: /rh
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+Disallow: /rh
+Disallow: /api/
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
 Allow: /
 Disallow: /rh
 Disallow: /api/

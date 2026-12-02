@@ -1,3 +1,5 @@
+> **HISTÓRICO — não usar como plano atual (02/12/2026).** Este documento é de set–out/2026 e cita o Dr. Matheus Fraga, que saiu da equipe. A equipe atual sai de `src/lib/jp.ts` → `source/dados-jp.json`; o calendário vigente é [`CALENDARIO-DEZ2026-JAN2027.md`](CALENDARIO-DEZ2026-JAN2027.md). Os cards de equipe foram regerados em 02/12/2026.
+
 # Inventário de imagens
 
 > Auditoria de tudo o que existe em `src/assets/` — o que pode ir ao Instagram, o que não pode, e por quê.
@@ -94,13 +96,13 @@ Os arquivos terminados em `-completa.webp` (1080×1080) **não** são a versão 
 
 Oito retratos reais, todos enviados pela clínica.
 
-| Arquivo                  | Pessoa                                       | Medida  | Fundo            | Tratamento                      |
-| ------------------------ | -------------------------------------------- | ------- | ---------------- | ------------------------------- |
-| `ana-beatriz.webp`       | Dra. Ana Beatriz — CROSP 177.801             | 600×728 | transparente     | silhueta sobre a forma de marca |
-| `matheus-fraga.webp`     | Dr. Matheus Fraga — CROSP 168.512            | 600×728 | transparente     | silhueta                        |
-| `hugo-leonardo.webp`     | Dr. Hugo Leonardo — CROSP 75.157             | 600×728 | transparente     | silhueta                        |
-| `juliana-pelisser.webp`  | Dra. Juliana Pelisser Barbosa — CROSP 75.159 | 560×683 | **branco opaco** | moldura reta                    |
-| `jeferson-barbosa.webp`  | Jeferson Barbosa — Gestor e fundador         | 318×336 | **cinza opaco**  | moldura reta                    |
+| Arquivo                 | Pessoa                                       | Medida  | Fundo            | Tratamento                      |
+| ----------------------- | -------------------------------------------- | ------- | ---------------- | ------------------------------- |
+| `ana-beatriz.webp`      | Dra. Ana Beatriz — CROSP 177.801             | 600×728 | transparente     | silhueta sobre a forma de marca |
+| `matheus-fraga.webp`    | Dr. Matheus Fraga — CROSP 168.512            | 600×728 | transparente     | silhueta                        |
+| `hugo-leonardo.webp`    | Dr. Hugo Leonardo — CROSP 75.157             | 600×728 | transparente     | silhueta                        |
+| `juliana-pelisser.webp` | Dra. Juliana Pelisser Barbosa — CROSP 75.159 | 560×683 | **branco opaco** | moldura reta                    |
+| `jeferson-barbosa.webp` | Jeferson Barbosa — Gestor e fundador         | 318×336 | **cinza opaco**  | moldura reta                    |
 
 **Por que dois recebem moldura reta.** A silhueta só funciona com PNG vazado. Forçar recorte em foto de fundo opaco inventaria um contorno que a foto não tem — e recorte mal feito em retrato de pessoa real é pior do que moldura honesta.
 

@@ -192,11 +192,11 @@ const POSTAR = [
   ],
   ["16_REEL_Dentadura-e-a-unica-opcao", "Reel “Dentadura é a única opção?”", "R", 2, "R02"],
   [
-    "17_POST_Equipe-Matheus-Fraga",
-    "Card Dr. Matheus Fraga",
+    "17_POST_Equipe-Leonardo-Aversa",
+    "Card Dr. Leonardo Aversa",
     "P",
-    "jp_ig_feed_equipe_matheus_fraga_v01",
-    "equipe:matheus",
+    "jp_ig_feed_equipe_leonardo_aversa_v01",
+    "equipe:leonardo",
   ],
   ["18_REEL_Aparelho-ou-alinhador", "Reel “Aparelho ou alinhador?”", "R", 14, "R14"],
   [
@@ -374,8 +374,10 @@ const DESTAQUES = [
     [
       ["01_Juliana", "02_juliana"],
       ["02_Ana-Beatriz", "03_ana_beatriz"],
-      ["03_Matheus-Fraga", "04_matheus_fraga"],
-      ["05_Hugo-Leonardo", "06_hugo_leonardo"],
+      ["03_Leonardo-Aversa", "04_leonardo_aversa"],
+      ["04_Daniela-Morello-Braga", "05_daniela_morello_braga"],
+      ["05_Natalia-Lopes", "06_natalia_lopes"],
+      ["06_Hugo-Leonardo", "07_hugo_leonardo"],
       ["08_Jeferson", "09_jeferson"],
       ["09_CTA", "10_cta"],
     ],

@@ -1,3 +1,5 @@
+> **HISTÓRICO — não usar como plano atual (02/12/2026).** Este documento é de set–out/2026 e cita o Dr. Matheus Fraga, que saiu da equipe. A equipe atual sai de `src/lib/jp.ts` → `source/dados-jp.json`; o calendário vigente é [`CALENDARIO-DEZ2026-JAN2027.md`](CALENDARIO-DEZ2026-JAN2027.md). Os cards de equipe foram regerados em 02/12/2026.
+
 # JP Clínica Odontológica — Ordem de Publicação
 
 Este arquivo define **somente**:

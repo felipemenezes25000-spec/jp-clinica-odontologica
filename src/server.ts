@@ -109,6 +109,28 @@ export const CABECALHOS_DE_SEGURANCA: Readonly<Record<string, string>> = {
   "X-Frame-Options": "SAMEORIGIN",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  /*
+   * CSP EM MODO RELATÓRIO — não bloqueia nada. O navegador só avisa (console e
+   * /api/csp-relatorio) o que a política BLOQUEARIA. Depois de algumas semanas
+   * sem relatório legítimo, troca-se o nome do cabeçalho para aplicar.
+   * 'unsafe-inline' em script porque GTM, Pixel, consentimento e a hidratação
+   * do TanStack usam script inline; nonce é o passo seguinte.
+   */
+  "Content-Security-Policy-Report-Only": [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https:",
+    "media-src 'self' blob:",
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.facebook.com https://connect.facebook.net",
+    "frame-src 'self' https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
+    "frame-ancestors 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+    "report-uri /api/csp-relatorio",
+  ].join("; "),
 };
 
 export function comCabecalhosDeSeguranca(response: Response): Response {

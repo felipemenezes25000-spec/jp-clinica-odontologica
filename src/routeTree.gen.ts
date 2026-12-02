@@ -17,6 +17,7 @@ import { Route as CrcVitrineRouteImport } from './routes/crc-vitrine'
 import { Route as HarmonizacaoFacialRouteImport } from './routes/harmonizacao-facial'
 import { Route as ImplanteDentarioRouteImport } from './routes/implante-dentario'
 import { Route as LimpezaDentalRouteImport } from './routes/limpeza-dental'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as OdontopediatriaRouteImport } from './routes/odontopediatria'
 import { Route as OrtodontiaRouteImport } from './routes/ortodontia'
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
@@ -24,6 +25,7 @@ import { Route as ProteseDentariaRouteImport } from './routes/protese-dentaria'
 import { Route as RestauracaoDentariaRouteImport } from './routes/restauracao-dentaria'
 import { Route as RhRouteImport } from './routes/rh'
 import { Route as TrabalheConoscoRouteImport } from './routes/trabalhe-conosco'
+import { Route as ApiCspRelatorioRouteImport } from './routes/api/csp-relatorio'
 import { Route as CarreirasIndexRouteImport } from './routes/carreiras/index'
 import { Route as CarreirasSlugRouteImport } from './routes/carreiras/$slug'
 import { Route as CrcIndexRouteImport } from './routes/crc/index'
@@ -81,6 +83,11 @@ const LimpezaDentalRoute = LimpezaDentalRouteImport.update({
   path: '/limpeza-dental',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OdontopediatriaRoute = OdontopediatriaRouteImport.update({
   id: '/odontopediatria',
   path: '/odontopediatria',
@@ -114,6 +121,11 @@ const RhRoute = RhRouteImport.update({
 const TrabalheConoscoRoute = TrabalheConoscoRouteImport.update({
   id: '/trabalhe-conosco',
   path: '/trabalhe-conosco',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCspRelatorioRoute = ApiCspRelatorioRouteImport.update({
+  id: '/api/csp-relatorio',
+  path: '/api/csp-relatorio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CarreirasIndexRoute = CarreirasIndexRouteImport.update({
@@ -206,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/harmonizacao-facial': typeof HarmonizacaoFacialRoute
   '/implante-dentario': typeof ImplanteDentarioRoute
   '/limpeza-dental': typeof LimpezaDentalRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/odontopediatria': typeof OdontopediatriaRoute
   '/ortodontia': typeof OrtodontiaRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
@@ -213,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/restauracao-dentaria': typeof RestauracaoDentariaRoute
   '/rh': typeof RhRoute
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
+  '/api/csp-relatorio': typeof ApiCspRelatorioRoute
   '/carreiras/$slug': typeof CarreirasSlugRoute
   '/crc/$tela': typeof CrcTelaRoute
   '/tratamentos/$slug': typeof TratamentosSlugRoute
@@ -238,6 +252,7 @@ export interface FileRoutesByTo {
   '/harmonizacao-facial': typeof HarmonizacaoFacialRoute
   '/implante-dentario': typeof ImplanteDentarioRoute
   '/limpeza-dental': typeof LimpezaDentalRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/odontopediatria': typeof OdontopediatriaRoute
   '/ortodontia': typeof OrtodontiaRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
@@ -245,6 +260,7 @@ export interface FileRoutesByTo {
   '/restauracao-dentaria': typeof RestauracaoDentariaRoute
   '/rh': typeof RhRoute
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
+  '/api/csp-relatorio': typeof ApiCspRelatorioRoute
   '/carreiras/$slug': typeof CarreirasSlugRoute
   '/crc/$tela': typeof CrcTelaRoute
   '/tratamentos/$slug': typeof TratamentosSlugRoute
@@ -272,6 +288,7 @@ export interface FileRoutesById {
   '/harmonizacao-facial': typeof HarmonizacaoFacialRoute
   '/implante-dentario': typeof ImplanteDentarioRoute
   '/limpeza-dental': typeof LimpezaDentalRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/odontopediatria': typeof OdontopediatriaRoute
   '/ortodontia': typeof OrtodontiaRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
@@ -279,6 +296,7 @@ export interface FileRoutesById {
   '/restauracao-dentaria': typeof RestauracaoDentariaRoute
   '/rh': typeof RhRoute
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
+  '/api/csp-relatorio': typeof ApiCspRelatorioRoute
   '/carreiras/$slug': typeof CarreirasSlugRoute
   '/crc/$tela': typeof CrcTelaRoute
   '/tratamentos/$slug': typeof TratamentosSlugRoute
@@ -307,6 +325,7 @@ export interface FileRouteTypes {
     | '/harmonizacao-facial'
     | '/implante-dentario'
     | '/limpeza-dental'
+    | '/llms.txt'
     | '/odontopediatria'
     | '/ortodontia'
     | '/politica-de-privacidade'
@@ -314,6 +333,7 @@ export interface FileRouteTypes {
     | '/restauracao-dentaria'
     | '/rh'
     | '/trabalhe-conosco'
+    | '/api/csp-relatorio'
     | '/carreiras/$slug'
     | '/crc/$tela'
     | '/tratamentos/$slug'
@@ -339,6 +359,7 @@ export interface FileRouteTypes {
     | '/harmonizacao-facial'
     | '/implante-dentario'
     | '/limpeza-dental'
+    | '/llms.txt'
     | '/odontopediatria'
     | '/ortodontia'
     | '/politica-de-privacidade'
@@ -346,6 +367,7 @@ export interface FileRouteTypes {
     | '/restauracao-dentaria'
     | '/rh'
     | '/trabalhe-conosco'
+    | '/api/csp-relatorio'
     | '/carreiras/$slug'
     | '/crc/$tela'
     | '/tratamentos/$slug'
@@ -372,6 +394,7 @@ export interface FileRouteTypes {
     | '/harmonizacao-facial'
     | '/implante-dentario'
     | '/limpeza-dental'
+    | '/llms.txt'
     | '/odontopediatria'
     | '/ortodontia'
     | '/politica-de-privacidade'
@@ -379,6 +402,7 @@ export interface FileRouteTypes {
     | '/restauracao-dentaria'
     | '/rh'
     | '/trabalhe-conosco'
+    | '/api/csp-relatorio'
     | '/carreiras/$slug'
     | '/crc/$tela'
     | '/tratamentos/$slug'
@@ -406,6 +430,7 @@ export interface RootRouteChildren {
   HarmonizacaoFacialRoute: typeof HarmonizacaoFacialRoute
   ImplanteDentarioRoute: typeof ImplanteDentarioRoute
   LimpezaDentalRoute: typeof LimpezaDentalRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   OdontopediatriaRoute: typeof OdontopediatriaRoute
   OrtodontiaRoute: typeof OrtodontiaRoute
   PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
@@ -413,6 +438,7 @@ export interface RootRouteChildren {
   RestauracaoDentariaRoute: typeof RestauracaoDentariaRoute
   RhRoute: typeof RhRoute
   TrabalheConoscoRoute: typeof TrabalheConoscoRoute
+  ApiCspRelatorioRoute: typeof ApiCspRelatorioRoute
   CarreirasSlugRoute: typeof CarreirasSlugRoute
   TratamentosSlugRoute: typeof TratamentosSlugRoute
   CarreirasIndexRoute: typeof CarreirasIndexRoute
@@ -486,6 +512,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LimpezaDentalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/odontopediatria': {
       id: '/odontopediatria'
       path: '/odontopediatria'
@@ -533,6 +566,13 @@ declare module '@tanstack/react-router' {
       path: '/trabalhe-conosco'
       fullPath: '/trabalhe-conosco'
       preLoaderRoute: typeof TrabalheConoscoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/csp-relatorio': {
+      id: '/api/csp-relatorio'
+      path: '/api/csp-relatorio'
+      fullPath: '/api/csp-relatorio'
+      preLoaderRoute: typeof ApiCspRelatorioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/carreiras/': {
@@ -683,6 +723,7 @@ const rootRouteChildren: RootRouteChildren = {
   HarmonizacaoFacialRoute: HarmonizacaoFacialRoute,
   ImplanteDentarioRoute: ImplanteDentarioRoute,
   LimpezaDentalRoute: LimpezaDentalRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   OdontopediatriaRoute: OdontopediatriaRoute,
   OrtodontiaRoute: OrtodontiaRoute,
   PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
@@ -690,6 +731,7 @@ const rootRouteChildren: RootRouteChildren = {
   RestauracaoDentariaRoute: RestauracaoDentariaRoute,
   RhRoute: RhRoute,
   TrabalheConoscoRoute: TrabalheConoscoRoute,
+  ApiCspRelatorioRoute: ApiCspRelatorioRoute,
   CarreirasSlugRoute: CarreirasSlugRoute,
   TratamentosSlugRoute: TratamentosSlugRoute,
   CarreirasIndexRoute: CarreirasIndexRoute,

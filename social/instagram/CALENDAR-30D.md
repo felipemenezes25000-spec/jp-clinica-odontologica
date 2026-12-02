@@ -1,3 +1,5 @@
+> **HISTÓRICO — não usar como plano atual (02/12/2026).** Este documento é de set–out/2026 e cita o Dr. Matheus Fraga, que saiu da equipe. A equipe atual sai de `src/lib/jp.ts` → `source/dados-jp.json`; o calendário vigente é [`CALENDARIO-DEZ2026-JAN2027.md`](CALENDARIO-DEZ2026-JAN2027.md). Os cards de equipe foram regerados em 02/12/2026.
+
 # Calendário — 30 dias
 
 > Segue o documento da clínica, [`ORDEM_DE_PUBLICACAO_JP.md`](ORDEM_DE_PUBLICACAO_JP.md) (18/09/2026). A pasta `ENTREGA/POSTAR` usa a mesma numeração: o post nº 7 daqui é a pasta `07_POST_Avaliacoes-Google` de lá.

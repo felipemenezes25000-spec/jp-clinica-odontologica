@@ -212,7 +212,7 @@ Regras de campanha, UTM e segmentação: [`PAID-MEDIA.md`](../../PAID-MEDIA.md).
 
 | Tempo | Na tela |
 | --- | --- |
-| 0.0–3.5 s | 4,6 no Google, com 192 avaliações.<br>_E você pode conferir agora._ |
+| 0.0–3.5 s | 4,6 no Google, com 213 avaliações.<br>_E você pode conferir agora._ |
 | 3.5–8.7 s | **EM NÚMEROS** |
 | 8.7–13.3 s | **AVALIAÇÃO REAL**<br>“Um ambiente limpo, organizado e aconchegante.”<br>_Mari Nozzolillo · Google_ |
 | 13.3–17.7 s | **AVALIAÇÃO REAL**<br>“Já faço meus tratamentos com eles há mais de 3 anos.”<br>_Valéria C. · Google_ |
