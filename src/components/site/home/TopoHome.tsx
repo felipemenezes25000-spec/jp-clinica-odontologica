@@ -1,7 +1,5 @@
 import { ArrowUpRight, Phone, Quote, ShieldCheck } from "lucide-react";
 
-import fotoCadeira from "@/assets/consultorio-implantes-1.webp";
-
 import { AVALIACOES, CLINICA, DEPOIMENTOS, HISTORIA, RESPONSAVEL_TECNICA, notaBR } from "@/lib/jp";
 import { CONVENIOS_SITE } from "@/components/site/convenios-do-site";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
@@ -14,6 +12,7 @@ import {
 import { AvataresEquipe } from "@/components/site/ui/AvataresEquipe";
 import { AVATAR_POR_NOME, DENTISTAS } from "@/components/site/ui/avatares";
 import { Estrelas } from "@/components/site/ui/Estrelas";
+import { FOTO_DO_TOPO } from "./foto-do-topo";
 import "./topo-home.css";
 
 /**
@@ -119,10 +118,11 @@ export function TopoHome() {
         <div className="topo-home-midia">
           <MolduraCoroa proporcao={4 / 5} className="topo-home-foto">
             <img
-              src={fotoCadeira}
+              src={FOTO_DO_TOPO.src}
+              srcSet={FOTO_DO_TOPO.srcSet}
               width={1200}
               height={1500}
-              sizes="(min-width: 1024px) 40vw, 92vw"
+              sizes={FOTO_DO_TOPO.sizes}
               alt="Consultório da JP Clínica Odontológica, com a cadeira pronta para o atendimento"
               fetchPriority="high"
               decoding="sync"

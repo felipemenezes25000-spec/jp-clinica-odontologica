@@ -19,8 +19,7 @@ import { ComoFunciona } from "@/components/site/home/ComoFunciona";
 import { SITE_URL } from "@/lib/jp";
 import { FECHO_LOCAL, descricaoLocal, tituloLocal } from "@/lib/seo";
 import { DADOS_ESTRUTURADOS } from "@/lib/dadosEstruturados";
-// A foto do topo (home/TopoHome.tsx). Mudou lá, muda aqui.
-import fotoDoTopo from "@/assets/consultorio-implantes-1.webp";
+import { FOTO_DO_TOPO } from "@/components/site/home/foto-do-topo";
 
 // 73 caracteres antes, e o Google corta perto de 60: o título terminava dentro
 // de "São Paulo". Agora "Dentista na Freguesia do Ó" -- que é a busca -- vem
@@ -51,7 +50,14 @@ export const Route = createFileRoute("/")({
       { rel: "canonical", href: `${SITE_URL}/` },
       // A foto do topo é o LCP. Sem o preload o navegador só a acha depois de
       // ler o HTML inteiro do topo; com ele, a descoberta sai junto com o CSS.
-      { rel: "preload", as: "image", href: fotoDoTopo, fetchPriority: "high" },
+      {
+        rel: "preload",
+        as: "image",
+        href: FOTO_DO_TOPO.src,
+        imageSrcSet: FOTO_DO_TOPO.srcSet,
+        imageSizes: FOTO_DO_TOPO.sizes,
+        fetchPriority: "high",
+      },
     ],
     scripts: [
       // Os dados estruturados vivem em @/lib/dadosEstruturados, montados a
