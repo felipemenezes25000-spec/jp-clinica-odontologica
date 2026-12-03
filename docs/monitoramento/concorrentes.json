@@ -1,0 +1,60 @@
+{
+  "data": "2026-12-03T16:05:07.188Z",
+  "retratos": {
+    "OdontoCompany Freguesia do Ó": {
+      "url": "https://odontocompany.com/spfreguesiadoo",
+      "status": 200,
+      "titulo": "Dentista/Clínica Odontológica OdontoCompany em São Paulo - Freguesia do Ó",
+      "descricao": "Dentista/Clínica Odontológica OdontoCompany em São Paulo - Freguesia do Ó. Clique e agende agora sua avaliação!",
+      "h1": ["São Paulo - Freguesia do Ó"],
+      "h2": [
+        "Tratamentos Disponíveis Nessa Unidade",
+        "Responsável Técnico(a)",
+        "Contato",
+        "Veja o que a imprensa já falou sobre a Odontocompany :"
+      ],
+      "tiposJsonLd": [],
+      "urlsNoSitemap": null,
+      "hashTexto": "e6d9ce653a6e222f"
+    },
+    "Sorridents Freguesia do Ó": {
+      "url": "https://sorridents.com.br/unidade/freguesia-do-o",
+      "status": 403,
+      "titulo": null,
+      "descricao": null,
+      "h1": [],
+      "h2": [],
+      "tiposJsonLd": [],
+      "urlsNoSitemap": null,
+      "hashTexto": "e3b0c44298fc1c14"
+    },
+    "Oral Unic Freguesia do Ó": {
+      "url": "https://oralunic.com.br/freguesia-do-o-sp",
+      "status": 200,
+      "titulo": "Oral Unic - Freguesia do Ó",
+      "descricao": "",
+      "h1": [
+        "Conheça seu novo dentista",
+        "Forneça seus dados para agendar uma avaliação",
+        "Revele seu melhor sorriso",
+        "Faça-nos uma visita",
+        "Com você durante todo o seu tratamento!"
+      ],
+      "h2": [
+        "Giuliano Verrastro",
+        "Conheça os tratamentos odontológicos que vão transformar a sua qualidade de vida",
+        "Esperamos você com café quentinho e o melhor atendimento.",
+        "Conheça os tratamentos odontológicos que vão transformar a sua qualidade de vida",
+        "(11) 3999-4129",
+        "CRO/CL 028713"
+      ],
+      "tiposJsonLd": ["Dentist", "PostalAddress"],
+      "urlsNoSitemap": 1,
+      "hashTexto": "59734c6e2406a8a6"
+    },
+    "Clínica Passioli": {
+      "url": "https://clinicapassioli.com.br/",
+      "erro": "fetch failed"
+    }
+  }
+}
