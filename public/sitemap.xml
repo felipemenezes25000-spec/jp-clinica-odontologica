@@ -17,4 +17,10 @@
        deixaria de fora as publicadas depois do último deploy. Quem leva o robô até
        elas são os links da própria /carreiras. -->
   <url><loc>https://www.jpclinicaodontologica.com.br/carreiras</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/gengiva-sangrando</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/siso-precisa-extrair</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/dor-na-mandibula-dtm</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

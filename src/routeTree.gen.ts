@@ -28,6 +28,8 @@ import { Route as TrabalheConoscoRouteImport } from './routes/trabalhe-conosco'
 import { Route as ApiCspRelatorioRouteImport } from './routes/api/csp-relatorio'
 import { Route as CarreirasIndexRouteImport } from './routes/carreiras/index'
 import { Route as CarreirasSlugRouteImport } from './routes/carreiras/$slug'
+import { Route as ConteudoIndexRouteImport } from './routes/conteudo/index'
+import { Route as ConteudoSlugRouteImport } from './routes/conteudo/$slug'
 import { Route as CrcIndexRouteImport } from './routes/crc/index'
 import { Route as CrcTelaRouteImport } from './routes/crc/$tela'
 import { Route as TratamentosSlugRouteImport } from './routes/tratamentos/$slug'
@@ -138,6 +140,16 @@ const CarreirasSlugRoute = CarreirasSlugRouteImport.update({
   path: '/carreiras/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConteudoIndexRoute = ConteudoIndexRouteImport.update({
+  id: '/conteudo/',
+  path: '/conteudo/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConteudoSlugRoute = ConteudoSlugRouteImport.update({
+  id: '/conteudo/$slug',
+  path: '/conteudo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CrcIndexRoute = CrcIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -228,9 +240,11 @@ export interface FileRoutesByFullPath {
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
   '/api/csp-relatorio': typeof ApiCspRelatorioRoute
   '/carreiras/$slug': typeof CarreirasSlugRoute
+  '/conteudo/$slug': typeof ConteudoSlugRoute
   '/crc/$tela': typeof CrcTelaRoute
   '/tratamentos/$slug': typeof TratamentosSlugRoute
   '/carreiras/': typeof CarreirasIndexRoute
+  '/conteudo/': typeof ConteudoIndexRoute
   '/crc/': typeof CrcIndexRoute
   '/api/crc/instalar': typeof ApiCrcInstalarRoute
   '/api/crc/lead': typeof ApiCrcLeadRoute
@@ -262,9 +276,11 @@ export interface FileRoutesByTo {
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
   '/api/csp-relatorio': typeof ApiCspRelatorioRoute
   '/carreiras/$slug': typeof CarreirasSlugRoute
+  '/conteudo/$slug': typeof ConteudoSlugRoute
   '/crc/$tela': typeof CrcTelaRoute
   '/tratamentos/$slug': typeof TratamentosSlugRoute
   '/carreiras': typeof CarreirasIndexRoute
+  '/conteudo': typeof ConteudoIndexRoute
   '/crc': typeof CrcIndexRoute
   '/api/crc/instalar': typeof ApiCrcInstalarRoute
   '/api/crc/lead': typeof ApiCrcLeadRoute
@@ -298,9 +314,11 @@ export interface FileRoutesById {
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
   '/api/csp-relatorio': typeof ApiCspRelatorioRoute
   '/carreiras/$slug': typeof CarreirasSlugRoute
+  '/conteudo/$slug': typeof ConteudoSlugRoute
   '/crc/$tela': typeof CrcTelaRoute
   '/tratamentos/$slug': typeof TratamentosSlugRoute
   '/carreiras/': typeof CarreirasIndexRoute
+  '/conteudo/': typeof ConteudoIndexRoute
   '/crc/': typeof CrcIndexRoute
   '/api/crc/instalar': typeof ApiCrcInstalarRoute
   '/api/crc/lead': typeof ApiCrcLeadRoute
@@ -335,9 +353,11 @@ export interface FileRouteTypes {
     | '/trabalhe-conosco'
     | '/api/csp-relatorio'
     | '/carreiras/$slug'
+    | '/conteudo/$slug'
     | '/crc/$tela'
     | '/tratamentos/$slug'
     | '/carreiras/'
+    | '/conteudo/'
     | '/crc/'
     | '/api/crc/instalar'
     | '/api/crc/lead'
@@ -369,9 +389,11 @@ export interface FileRouteTypes {
     | '/trabalhe-conosco'
     | '/api/csp-relatorio'
     | '/carreiras/$slug'
+    | '/conteudo/$slug'
     | '/crc/$tela'
     | '/tratamentos/$slug'
     | '/carreiras'
+    | '/conteudo'
     | '/crc'
     | '/api/crc/instalar'
     | '/api/crc/lead'
@@ -404,9 +426,11 @@ export interface FileRouteTypes {
     | '/trabalhe-conosco'
     | '/api/csp-relatorio'
     | '/carreiras/$slug'
+    | '/conteudo/$slug'
     | '/crc/$tela'
     | '/tratamentos/$slug'
     | '/carreiras/'
+    | '/conteudo/'
     | '/crc/'
     | '/api/crc/instalar'
     | '/api/crc/lead'
@@ -440,8 +464,10 @@ export interface RootRouteChildren {
   TrabalheConoscoRoute: typeof TrabalheConoscoRoute
   ApiCspRelatorioRoute: typeof ApiCspRelatorioRoute
   CarreirasSlugRoute: typeof CarreirasSlugRoute
+  ConteudoSlugRoute: typeof ConteudoSlugRoute
   TratamentosSlugRoute: typeof TratamentosSlugRoute
   CarreirasIndexRoute: typeof CarreirasIndexRoute
+  ConteudoIndexRoute: typeof ConteudoIndexRoute
   ApiCrcInstalarRoute: typeof ApiCrcInstalarRoute
   ApiCrcLeadRoute: typeof ApiCrcLeadRoute
   ApiCrcMcpRoute: typeof ApiCrcMcpRoute
@@ -589,6 +615,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CarreirasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/conteudo/': {
+      id: '/conteudo/'
+      path: '/conteudo'
+      fullPath: '/conteudo/'
+      preLoaderRoute: typeof ConteudoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conteudo/$slug': {
+      id: '/conteudo/$slug'
+      path: '/conteudo/$slug'
+      fullPath: '/conteudo/$slug'
+      preLoaderRoute: typeof ConteudoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/crc/': {
       id: '/crc/'
       path: '/'
@@ -733,8 +773,10 @@ const rootRouteChildren: RootRouteChildren = {
   TrabalheConoscoRoute: TrabalheConoscoRoute,
   ApiCspRelatorioRoute: ApiCspRelatorioRoute,
   CarreirasSlugRoute: CarreirasSlugRoute,
+  ConteudoSlugRoute: ConteudoSlugRoute,
   TratamentosSlugRoute: TratamentosSlugRoute,
   CarreirasIndexRoute: CarreirasIndexRoute,
+  ConteudoIndexRoute: ConteudoIndexRoute,
   ApiCrcInstalarRoute: ApiCrcInstalarRoute,
   ApiCrcLeadRoute: ApiCrcLeadRoute,
   ApiCrcMcpRoute: ApiCrcMcpRoute,

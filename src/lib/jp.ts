@@ -625,6 +625,7 @@ export const NAV_RODAPE = [
   { label: "Avaliações", href: "/#depoimentos" },
   { label: "Estrutura", href: "/#estrutura" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Dúvidas de saúde bucal", href: "/conteudo" },
   { label: "Contato", href: "/#fale" },
   { label: "Carreiras", href: "/carreiras" },
 ];

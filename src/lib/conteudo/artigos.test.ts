@@ -85,17 +85,15 @@ describe("revisora externa e rascunhos", () => {
     expect(e).toMatch(/registro/u);
   });
 
-  it("rascunhos não estão publicados e já cumprem o contrato de conteúdo", () => {
-    const slugs = new Set(ARTIGOS.map((a) => a.slug));
-    for (const r of RASCUNHOS) {
-      expect(slugs.has(r.slug)).toBe(false);
-      const simulado = exemplo({
-        ...r,
-        autor: "Dra. X",
-        revisor: "Dra. X",
-        revisorExterno: { nome: "Dra. X", registro: "CRO-SP 1" },
+  it("todo texto aprovado está publicado com a RT como revisora e data real", () => {
+    expect(ARTIGOS.map((a) => a.slug).sort()).toEqual(RASCUNHOS.map((r) => r.slug).sort());
+    for (const a of ARTIGOS) {
+      expect(a.revisor).toBe(RESPONSAVEL_TECNICA.nome);
+      expect(a.autor).toBeUndefined();
+      expect(validarArtigo(a, new Date(2026, 11, 3))).toEqual([]);
+      expect(dadosDoArtigo(a).author).toEqual({
+        "@id": "https://www.jpclinicaodontologica.com.br/#clinica",
       });
-      expect(validarArtigo(simulado, new Date(2026, 11, 3)), r.slug).toEqual([]);
     }
   });
 });
