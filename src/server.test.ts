@@ -26,3 +26,17 @@ describe("cabeçalhos de segurança", () => {
     expect(r.status).toBe(302);
   });
 });
+
+describe("CSP report-only", () => {
+  it("cobre as origens que a navegação real em produção usou", () => {
+    const csp = CABECALHOS_DE_SEGURANCA["Content-Security-Policy-Report-Only"] ?? "";
+    for (const origem of [
+      "https://www.googletagmanager.com",
+      "https://analytics.google.com",
+      "https://pagead2.googlesyndication.com",
+    ]) {
+      expect(csp).toContain(origem);
+    }
+    expect(csp).toContain("report-uri /api/csp-relatorio");
+  });
+});

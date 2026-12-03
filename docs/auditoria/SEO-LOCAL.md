@@ -1,9 +1,9 @@
 # SEO local
 
-> Rodada de 02/12/2026 sobre a `main` em `b108aea` (PR #13). Evidência entre parênteses. Documentos das rodadas anteriores: `historico/2026-12-02-rodadas-1-a-3/`.
+> Rodada de 03/12/2026 sobre a `main` em `0b81749` (PR #14), branch `claude/finalizacao-360`. Versões anteriores: `historico/`.
 
-- NAP: fonte única `jp.ts`; repetido idêntico em HTML, JSON-LD e llms.txt (teste).
-- Facebook oficial publica **comercial@jpclinicaodontologica.com.br**; o site não publica e-mail. Adicionar só se a clínica confirmar que o endereço é monitorado.
-- Regiões: Freguesia do Ó, Cachoeirinha, Pirituba (declaradas pela clínica). **Brasilândia não** — não criar página.
-- Diretórios encontrados: dentmap (lista "clínico geral" e cita uma "Dra. Luiza" que não está na equipe atual), Waze, Serasa. Corrigir dentmap exige reivindicar o perfil.
-- Ver GOOGLE-BUSINESS-PROFILE.md.
+- NAP: fonte única, idêntico em HTML, JSON-LD e llms.txt (testes).
+- Diretórios vistos nas buscas: dentmap (2 perfis listados; cita profissional fora da equipe), Waze, Serasa, encontreumdentista (Dra. Juliana), `jpodonto.codental.site` aparece na busca por "telefone" da JP — **verificar** se é perfil de outra empresa.
+- Regiões: Freguesia do Ó, Cachoeirinha e Pirituba declaradas; ausente nas buscas de Pirituba/Cachoeirinha/Brasilândia. Não criar páginas de bairro sem conteúdo próprio.
+- Convênios: site 8 (logos carregam); CRC 6. Confirmar a lista oficial com a clínica antes de mexer.
+- Ver GOOGLE-BUSINESS-PROFILE.md (checklist da rodada anterior, ainda válido).

@@ -115,15 +115,19 @@ export const CABECALHOS_DE_SEGURANCA: Readonly<Record<string, string>> = {
    * sem relatório legítimo, troca-se o nome do cabeçalho para aplicar.
    * 'unsafe-inline' em script porque GTM, Pixel, consentimento e a hidratação
    * do TanStack usam script inline; nonce é o passo seguinte.
+   *
+   * 03/12/2026: navegação real em produção (com e sem consentimento) só
+   * acusou `pagead2.googlesyndication.com` (pings do Consent Mode do Ads) e
+   * `analytics.google.com` (coleta do GA4) em connect-src. Os dois entraram.
    */
   "Content-Security-Policy-Report-Only": [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net",
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: blob: https:",
     "media-src 'self' blob:",
-    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.facebook.com https://connect.facebook.net",
+    "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.facebook.com https://connect.facebook.net",
     "frame-src 'self' https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
     "frame-ancestors 'self'",
     "base-uri 'self'",

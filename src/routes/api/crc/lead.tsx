@@ -26,7 +26,7 @@
  */
 import { createFileRoute } from "@tanstack/react-router";
 
-import { criarLimite, ipDoPedido } from "@/lib/limite-de-taxa";
+import { criarLimiteCompartilhado, ipDoPedido } from "@/lib/limite-de-taxa";
 
 function json(corpo: unknown, status: number): Response {
   return new Response(JSON.stringify(corpo), {
@@ -38,8 +38,12 @@ function json(corpo: unknown, status: number): Response {
   });
 }
 
-/** 10 envios por IP a cada 10 minutos, por instância. Ver limite-de-taxa.ts. */
-const permitirEnvio = criarLimite({ maximo: 10, janelaMs: 10 * 60 * 1000 });
+/** 10 envios por IP a cada 10 minutos, contados no banco (supabase/47); sem banco, por instância. */
+const permitirEnvio = criarLimiteCompartilhado({
+  nome: "lead",
+  maximo: 10,
+  janelaMs: 10 * 60 * 1000,
+});
 
 export const Route = createFileRoute("/api/crc/lead")({
   server: {
@@ -49,7 +53,7 @@ export const Route = createFileRoute("/api/crc/lead")({
 
         // O formulário abre o WhatsApp de qualquer jeito: um 429 aqui não
         // impede ninguém de falar com a clínica, só de encher o CRC.
-        if (!permitirEnvio(ipDoPedido(request))) {
+        if (!(await permitirEnvio(ipDoPedido(request)))) {
           registrar("aviso", "Envio de lead recusado pelo limite de taxa.");
           return json({ ok: false, erro: "Muitos envios seguidos. Fale pelo WhatsApp." }, 429);
         }

@@ -34,6 +34,10 @@ export function gerarLlmsTxt(): string {
       `Até ${String(HISTORIA.mudanca)} ficava em ${HISTORIA.regiaoAnterior}; até ${String(HISTORIA.renomeacao)} se chamava "${HISTORIA.nomeAnterior}".`,
   );
   l.push("");
+  l.push(
+    `Para não confundir com marcas de nome parecido: esta é a clínica de endereço único na ${CLINICA.local.logradouro}, CNPJ ${CLINICA.cnpj}, domínio ${SITE_URL}.`,
+  );
+  l.push("");
   l.push("## Dados da clínica");
   l.push(`- Endereço: ${CLINICA.endereco}`);
   l.push(`- Telefone: ${CLINICA.telefone}`);

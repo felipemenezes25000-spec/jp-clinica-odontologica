@@ -99,13 +99,30 @@ export function scriptDoGTM(): string | null {
   const id = idDoGTM();
   if (id === null) return null;
 
-  // O snippet oficial, com `async`: ele não bloqueia a renderização, e é por
-  // isso que o LCP do site não muda por existir medição.
+  /*
+   * O snippet oficial, com UMA diferença: o gtm.js só é pedido depois do
+   * `load` (em ociosidade, com teto de 1,5 s) ou na primeira interação.
+   *
+   * Medido em produção em 03/12/2026 (Lighthouse mobile): o GTM ocupava
+   * 580–760 ms da thread principal justamente enquanto a foto do topo, já
+   * baixada, esperava para ser pintada — LCP da home entre 3,5 e 8,8 s.
+   * `async` evita bloquear o parser, mas não evita disputar a thread.
+   *
+   * O que NÃO se perde: o `gtm.start` é gravado na hora (o tempo de carga
+   * continua certo) e tudo o que for empurrado no `dataLayer` antes de o
+   * GTM chegar fica na fila e é processado quando ele chega — inclusive o
+   * clique no WhatsApp, que além disso dispara o carregamento na hora. O que
+   * pode se perder: a visita de quem fecha a aba no primeiro segundo e meio
+   * sem tocar em nada.
+   */
   return [
     "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
-    "var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;",
-    "j.src='https://www.googletagmanager.com/gtm.js?id='+i;",
-    `f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`,
+    "function c(){if(w.__jpGtm)return;w.__jpGtm=1;var j=d.createElement(s);j.async=true;",
+    "j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}",
+    "function a(){(w.requestIdleCallback||function(f){setTimeout(f,1)})(c,{timeout:1500});}",
+    "if(d.readyState==='complete')a();else w.addEventListener('load',a);",
+    "['pointerdown','keydown','touchstart','scroll'].forEach(function(e){w.addEventListener(e,c,{once:true,passive:true});});",
+    `})(window,document,'script','dataLayer','${id}');`,
   ].join("");
 }
 

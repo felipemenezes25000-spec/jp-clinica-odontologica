@@ -1,0 +1,507 @@
+[
+  {
+    "estagio": "descoberta",
+    "pergunta": "Quando procurar um dentista?",
+    "pagina": "/ (FAQ)"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Gengiva sangrando é normal?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Dente sensível ao gelado: o que pode ser?",
+    "pagina": "/tratamentos/restauracoes"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Dor de dente à noite: o que fazer?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Mau hálito pode ser problema na gengiva?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Dente amarelado tem solução?",
+    "pagina": "/tratamentos/clareamento-dental"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Perdi um dente, o que fazer?",
+    "pagina": "/tratamentos/implantes-dentarios"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Dor na mandíbula pode ser DTM?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Ranger os dentes à noite faz mal?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Com que idade levar a criança ao dentista?",
+    "pagina": "/tratamentos/odontopediatria"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Dente de leite com cárie precisa tratar?",
+    "pagina": "/tratamentos/odontopediatria"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Siso nascendo dói: precisa tirar?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Boca seca aumenta o risco de cárie?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Tártaro sai com escovação?",
+    "pagina": "/tratamentos/limpeza-profilaxia"
+  },
+  {
+    "estagio": "descoberta",
+    "pergunta": "Dentes tortos em adulto têm tratamento?",
+    "pagina": "/tratamentos/ortodontia"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Como funciona um implante dentário?",
+    "pagina": "/tratamentos/implantes-dentarios"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Implante dói?",
+    "pagina": "/tratamentos/implantes-dentarios"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Quanto tempo leva um implante do início ao fim?",
+    "pagina": "/tratamentos/implantes-dentarios"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "O que é prótese protocolo?",
+    "pagina": "/tratamentos/proteses-dentarias"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Como funciona o tratamento de canal?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Tratamento de canal dói?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Como funciona o clareamento de consultório?",
+    "pagina": "/tratamentos/clareamento-dental"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Clareamento enfraquece os dentes?",
+    "pagina": "/tratamentos/clareamento-dental"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "De quanto em quanto tempo fazer limpeza?",
+    "pagina": "/tratamentos/limpeza-profilaxia"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Restauração de resina dura quanto tempo?",
+    "pagina": "/tratamentos/restauracoes"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "O que é harmonização orofacial?",
+    "pagina": "/tratamentos/harmonizacao-orofacial"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Quanto tempo dura um tratamento ortodôntico?",
+    "pagina": "/tratamentos/ortodontia"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "O que é periodontite?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Retração gengival tem tratamento?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Como é feita a extração do siso?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "O que é óxido nitroso na odontopediatria?",
+    "pagina": "/tratamentos/odontopediatria"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Fisioterapia ajuda na DTM?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "informação",
+    "pergunta": "Faceta dental é a mesma coisa que lente de contato?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Implante ou prótese: qual a diferença?",
+    "pagina": "/tratamentos/proteses-dentarias"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Dentadura ou protocolo?",
+    "pagina": "/tratamentos/proteses-dentarias"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Aparelho fixo ou alinhador transparente?",
+    "pagina": "/tratamentos/ortodontia"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Clareamento caseiro ou de consultório?",
+    "pagina": "/tratamentos/clareamento-dental"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Restauração ou coroa?",
+    "pagina": "/tratamentos/restauracoes"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Canal ou extração?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Ponte fixa ou implante?",
+    "pagina": "/tratamentos/proteses-dentarias"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Resina ou faceta de porcelana?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Limpeza comum ou raspagem?",
+    "pagina": "/tratamentos/limpeza-profilaxia"
+  },
+  {
+    "estagio": "comparação",
+    "pergunta": "Plano odontológico ou particular?",
+    "pagina": "/ (Convênios)"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Quanto custa um implante dentário?",
+    "pagina": "/tratamentos/implantes-dentarios"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Quanto custa um aparelho ortodôntico?",
+    "pagina": "/tratamentos/ortodontia"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Quanto custa clareamento dental?",
+    "pagina": "/tratamentos/clareamento-dental"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Quem pode fazer implante?",
+    "pagina": "/tratamentos/implantes-dentarios"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Diabético pode fazer implante?",
+    "pagina": "/tratamentos/implantes-dentarios"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Idoso pode fazer implante?",
+    "pagina": "/tratamentos/implantes-dentarios"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Gestante pode ir ao dentista?",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Adulto pode usar aparelho?",
+    "pagina": "/tratamentos/ortodontia"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Clareamento serve para quem tem restauração?",
+    "pagina": "/tratamentos/clareamento-dental"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Harmonização orofacial é feita por dentista?",
+    "pagina": "/tratamentos/harmonizacao-orofacial"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Atendem pacientes com necessidades especiais?",
+    "pagina": "/ (cuidados complementares)"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "A clínica tem acessibilidade para cadeirantes?",
+    "pagina": "/ (estrutura) — parte A_CONFIRMAR"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Quais convênios a JP aceita?",
+    "pagina": "/ (Convênios)"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "A JP aceita OdontoPrev?",
+    "pagina": "/ (Convênios)"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "A JP aceita SulAmérica?",
+    "pagina": "/ (Convênios)"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Quais as formas de pagamento?",
+    "pagina": "/ (FAQ)"
+  },
+  {
+    "estagio": "consideração",
+    "pergunta": "Dá para parcelar o tratamento?",
+    "pagina": "/ (FAQ) — condições não publicadas"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Dentista na Freguesia do Ó",
+    "pagina": "/"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Clínica odontológica na Vila Bruna",
+    "pagina": "/"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Implante dentário na Freguesia do Ó",
+    "pagina": "/tratamentos/implantes-dentarios"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Prótese dentária na Freguesia do Ó",
+    "pagina": "/tratamentos/proteses-dentarias"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Ortodontista na Freguesia do Ó",
+    "pagina": "/tratamentos/ortodontia"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Odontopediatra na Freguesia do Ó",
+    "pagina": "/tratamentos/odontopediatria"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Clareamento dental na Freguesia do Ó",
+    "pagina": "/tratamentos/clareamento-dental"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Limpeza dental na Freguesia do Ó",
+    "pagina": "/tratamentos/limpeza-profilaxia"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Tratamento de canal na Freguesia do Ó",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Dentista perto da Av. Edgar Facó",
+    "pagina": "/ (como chegar)"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Dentista em Pirituba",
+    "pagina": "/ (história)"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Dentista na Cachoeirinha",
+    "pagina": "/ (areaServed)"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Quem é a JP Clínica Integrada Odontológica?",
+    "pagina": "/, llms.txt"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "A JP Clínica é a mesma coisa que a JP Odonto?",
+    "pagina": "— (aguarda posição da clínica)"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "JP Clínica Odontológica é boa?",
+    "pagina": "/ (avaliações Google)"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Quantas avaliações a JP tem no Google?",
+    "pagina": "/ (AVALIACOES)"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Há quanto tempo a JP existe?",
+    "pagina": "/ (história)"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Quem é a responsável técnica da JP?",
+    "pagina": "/ (história), JSON-LD"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "Quais dentistas atendem na JP?",
+    "pagina": "/ (equipe), JSON-LD"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "A JP tem fisioterapeuta para ATM?",
+    "pagina": "/ (equipe)"
+  },
+  {
+    "estagio": "decisão",
+    "pergunta": "A JP se chamava Sempre Sorrindo?",
+    "pagina": "/ (história)"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Como agendar na JP Clínica?",
+    "pagina": "/ (FAQ)"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Qual o WhatsApp da JP Clínica?",
+    "pagina": "/, llms.txt"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Qual o telefone da JP Clínica?",
+    "pagina": "/, llms.txt"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Qual o horário da JP Clínica?",
+    "pagina": "/, llms.txt"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "A JP abre sábado?",
+    "pagina": "/ (horário: seg–sex)"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Onde fica a JP Clínica?",
+    "pagina": "/ (localização)"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Como chegar à JP Clínica de transporte público?",
+    "pagina": "/ (como chegar) — lacuna"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Tem estacionamento?",
+    "pagina": "— lacuna (perguntar à clínica)"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Como é a primeira consulta/avaliação?",
+    "pagina": "/ (FAQ), carrossel c04"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Preciso levar exames na avaliação?",
+    "pagina": "— lacuna"
+  },
+  {
+    "estagio": "agendamento",
+    "pergunta": "Atende urgência odontológica?",
+    "pagina": "— não declarado; não afirmar"
+  },
+  {
+    "estagio": "pós-atendimento",
+    "pergunta": "Cuidados depois do implante",
+    "pagina": "/tratamentos/implantes-dentarios — carrossel c05"
+  },
+  {
+    "estagio": "pós-atendimento",
+    "pergunta": "Posso comer depois do clareamento?",
+    "pagina": "/tratamentos/clareamento-dental"
+  },
+  {
+    "estagio": "pós-atendimento",
+    "pergunta": "Sensibilidade depois da restauração é normal?",
+    "pagina": "/tratamentos/restauracoes"
+  },
+  {
+    "estagio": "pós-atendimento",
+    "pergunta": "Como higienizar prótese protocolo?",
+    "pagina": "/tratamentos/proteses-dentarias"
+  },
+  {
+    "estagio": "pós-atendimento",
+    "pergunta": "Cuidados depois de extrair o siso",
+    "pagina": "sem página"
+  },
+  {
+    "estagio": "pós-atendimento",
+    "pergunta": "Como limpar aparelho fixo?",
+    "pagina": "/tratamentos/ortodontia"
+  },
+  {
+    "estagio": "pós-atendimento",
+    "pergunta": "Contenção depois do aparelho é obrigatória?",
+    "pagina": "/tratamentos/ortodontia"
+  },
+  {
+    "estagio": "pós-atendimento",
+    "pergunta": "Com que frequência voltar para revisão?",
+    "pagina": "/tratamentos/limpeza-profilaxia"
+  },
+  {
+    "estagio": "pós-atendimento",
+    "pergunta": "Como pedir segunda via de orçamento?",
+    "pagina": "— CRC"
+  }
+]

@@ -1,8 +1,13 @@
 # Performance
 
-> Rodada de 02/12/2026 sobre a `main` em `b108aea` (PR #13). Evidência entre parênteses. Documentos das rodadas anteriores: `historico/2026-12-02-rodadas-1-a-3/`.
+> Rodada de 03/12/2026 sobre a `main` em `0b81749` (PR #14), branch `claude/finalizacao-360`. Versões anteriores: `historico/`.
 
-- Dado de campo: **indisponível** (PageSpeed Insights API sem cota nesta sessão; sem Search Console). Sem ele não há como afirmar p75.
-- Lab em produção (rodada anterior): mobile LCP 3,3–3,6 s, TBT 410–520 ms, CLS 0. Desktop LCP 1,4–1,9 s.
-- Nenhuma mudança de performance nesta rodada: as alavancas restantes (JS inicial ~162 KiB não usado, hidratação, animações de entrada) mexem no comportamento visual e devem ser guiadas por dado de campo.
-- Ação: habilitar relatório de Core Web Vitals no Search Console; se p75 de LCP mobile > 2,5 s, atacar primeiro o JS da home (Lenis/Embla carregados sob demanda).
+Lighthouse 12, mobile, produção, 03/12/2026 (laboratório, não dado de campo):
+
+| Página                           | Perf                                    | LCP   | TBT    | CLS | Obs.                                     |
+| -------------------------------- | --------------------------------------- | ----- | ------ | --- | ---------------------------------------- |
+| /                                | 42 (e 3,5–4,8 s de LCP em 2 repetições) | 8,8 s | 840 ms | 0   | render delay 7,6 s; GTM 757 ms de thread |
+| /tratamentos/implantes-dentarios | 75                                      | 3,2 s | 600 ms | 0   | GTM 579 ms                               |
+| /implante-dentario               | 76                                      | 3,0 s | 640 ms | 0   | GTM 698 ms                               |
+
+A variação grande da home indica disputa de thread principal (JS próprio ~1,4–1,8 s de bootup + GTM). Ação desta rodada: GTM adiado. Próximas alavancas (não feitas, exigem teste visual): JS não usado ~280 KiB (Lenis/Embla/animações carregados sob demanda). Dado de campo (CrUX/PSI/Search Console): indisponível — API do PSI sem cota.
