@@ -1,18 +1,20 @@
 # Analytics e conversões
 
-> Rodada de 02/12/2026 sobre a `main` em `b108aea` (PR #13). Evidência entre parênteses. Documentos das rodadas anteriores: `historico/2026-12-02-rodadas-1-a-3/`.
+> Rodada de 03/12/2026 sobre a `main` em `0b81749` (PR #14), branch `claude/finalizacao-360`. Versões anteriores: `historico/`.
 
-| Etapa                                     | Onde é medida hoje                                         | Situação                |
-| ----------------------------------------- | ---------------------------------------------------------- | ----------------------- |
-| Visualização de página                    | GA4 via GTM; Pixel PageView                                | ok (com consentimento)  |
-| Visualização de tratamento                | `treatment_view`                                           | ok                      |
-| Clique no WhatsApp                        | `generate_lead` (`lead_stage=intencao`) ou `contact_click` | **novo: lead_stage**    |
-| Formulário enviado                        | `generate_lead` (`lead_stage=formulario_enviado`)          | **novo**                |
-| Conversa recebida                         | CRC (webhook WhatsApp)                                     | não volta para Ads/Meta |
-| Agendamento / comparecimento / tratamento | CRC                                                        | não volta para Ads/Meta |
+## Medido em produção (03/12)
 
-**Por que não renomeei `generate_lead`:** a conversão do Google Ads está configurada sobre ele; renomear apaga o histórico de otimização. `lead_stage` permite, no GA4, separar intenção de recebimento já agora.
+- GTM `GTM-TV9TN55M` e GA4 `G-523WBTJLEP` ativos; Google Ads (`AW-…`) via Consent Mode — com consentimento recusado, só pings sem cookie (`ccm/collect`).
+- **Nenhuma requisição ao Meta Pixel** em produção: `VITE_META_PIXEL_ID` não está configurado (ou o Pixel está desligado). Toda a minimização para a Meta está pronta para quando for ligado.
 
-**Próximo passo (autorização):** conversões offline a partir do CRC (Google Ads: upload por gclid/gbraid; Meta: CAPI com `event_id` já gerado no navegador), enviando só identificador de clique e etapa — **nunca** tratamento, nome ou telefone.
+## Mudança desta rodada
 
-Meta recebe só `channel` (lista de permitidos, teste). `lead_stage` não vai para a Meta.
+GTM adiado: `gtm.start` gravado na hora; `gtm.js` pedido após `load` (ociosidade, teto 1,5 s) ou na 1ª interação. Eventos ficam na fila do `dataLayer`. Risco: visitas que saem em <1,5 s sem tocar em nada podem não ser contadas. **Comparar sessões GA4 das duas semanas antes e depois.**
+
+## Funil
+
+Visualização (GA4) → treatment_view → clique (`generate_lead`, lead_stage=intencao / contact_click) → formulário (lead_stage=formulario_enviado) → conversa recebida (CRC) → agendamento → comparecimento → tratamento (CRC). As 4 últimas etapas só existem no CRC.
+
+## Conversões offline (arquitetura proposta, não implementada)
+
+CRC guarda `gclid/gbraid/wbraid` (já capturados na atribuição) por conversa → job diário envia ao Google Ads só {click id, nome da etapa, data, valor opcional agregado}. Meta: CAPI com `event_id` + `fbclid`. Nada clínico, nome, telefone ou tratamento. Requer: base legal (jurídico), autorização, credenciais das contas.
