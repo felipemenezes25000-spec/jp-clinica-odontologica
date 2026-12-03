@@ -157,6 +157,47 @@ export function comCabecalhosDeSeguranca(response: Response): Response {
   }
 }
 
+/**
+ * Cache de CDN para as páginas públicas que são iguais para todo visitante.
+ *
+ * Medido em 03/12/2026: a home saía da função a cada pedido (`x-vercel-cache:
+ * MISS`, `max-age=0`), com TTFB de 290–370 ms medido daqui e 700–860 ms no
+ * Lighthouse mobile. O HTML dessas rotas não depende de cookie nem de sessão
+ * (o "aberto agora" é calculado no navegador), e cada deploy da Vercel limpa
+ * o cache — então guardar 10 min na borda e servir velho por até um dia
+ * enquanto revalida não publica nada errado por mais de um deploy.
+ *
+ * LISTA DE PERMITIDOS, e não de proibidos: /crc, /rh, /api, /carreiras (vagas
+ * mudam) e /trabalhe-conosco nunca entram por acidente.
+ */
+const ROTAS_CACHEAVEIS = [
+  /^\/$/u,
+  /^\/tratamentos\/[a-z0-9-]+$/u,
+  /^\/(implante-dentario|clareamento-dental|limpeza-dental|ortodontia|odontopediatria|protese-dentaria|restauracao-dentaria|harmonizacao-facial|politica-de-privacidade)$/u,
+];
+export const CACHE_DE_PAGINA_PUBLICA =
+  "public, max-age=0, s-maxage=600, stale-while-revalidate=86400";
+
+export function comCacheDePaginaPublica(request: Request, response: Response): Response {
+  if (request.method !== "GET" || response.status !== 200) return response;
+  if (!(response.headers.get("content-type") ?? "").includes("text/html")) return response;
+  if (response.headers.has("set-cookie")) return response;
+  const { pathname } = new URL(request.url);
+  if (!ROTAS_CACHEAVEIS.some((r) => r.test(pathname))) return response;
+  try {
+    response.headers.set("Cache-Control", CACHE_DE_PAGINA_PUBLICA);
+    return response;
+  } catch {
+    const headers = new Headers(response.headers);
+    headers.set("Cache-Control", CACHE_DE_PAGINA_PUBLICA);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
@@ -165,7 +206,9 @@ export default {
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return comCabecalhosDeSeguranca(await normalizeCatastrophicSsrResponse(response));
+      return comCabecalhosDeSeguranca(
+        comCacheDePaginaPublica(request, await normalizeCatastrophicSsrResponse(response)),
+      );
     } catch (error) {
       console.error(error);
       return comCabecalhosDeSeguranca(

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { CABECALHOS_DE_SEGURANCA, comCabecalhosDeSeguranca } from "./server";
+import {
+  CABECALHOS_DE_SEGURANCA,
+  CACHE_DE_PAGINA_PUBLICA,
+  comCabecalhosDeSeguranca,
+  comCacheDePaginaPublica,
+} from "./server";
 
 describe("cabeçalhos de segurança", () => {
   it("acrescenta os que faltam sem mudar status nem corpo", async () => {
@@ -38,5 +43,51 @@ describe("CSP report-only", () => {
       expect(csp).toContain(origem);
     }
     expect(csp).toContain("report-uri /api/csp-relatorio");
+  });
+});
+
+describe("cache de CDN das páginas públicas", () => {
+  const html = (extra: Record<string, string> = {}, status = 200) =>
+    new Response("<html></html>", {
+      status,
+      headers: { "content-type": "text/html; charset=utf-8", ...extra },
+    });
+  const pedir = (p: string, method = "GET") => new Request(`https://x${p}`, { method });
+
+  it.each(["/", "/tratamentos/ortodontia", "/implante-dentario", "/politica-de-privacidade"])(
+    "%s vai para a borda",
+    (p) => {
+      expect(comCacheDePaginaPublica(pedir(p), html()).headers.get("Cache-Control")).toBe(
+        CACHE_DE_PAGINA_PUBLICA,
+      );
+    },
+  );
+
+  it.each([
+    "/crc",
+    "/rh",
+    "/carreiras",
+    "/carreiras/vaga-x",
+    "/trabalhe-conosco",
+    "/api/crc/lead",
+    "/crc-vitrine",
+  ])("%s nunca", (p) => {
+    expect(comCacheDePaginaPublica(pedir(p), html()).headers.get("Cache-Control")).toBeNull();
+  });
+
+  it("nem 404, nem POST, nem resposta com cookie, nem JSON", () => {
+    expect(
+      comCacheDePaginaPublica(pedir("/"), html({}, 404)).headers.get("Cache-Control"),
+    ).toBeNull();
+    expect(
+      comCacheDePaginaPublica(pedir("/", "POST"), html()).headers.get("Cache-Control"),
+    ).toBeNull();
+    expect(
+      comCacheDePaginaPublica(pedir("/"), html({ "set-cookie": "a=b" })).headers.get(
+        "Cache-Control",
+      ),
+    ).toBeNull();
+    const json = new Response("{}", { headers: { "content-type": "application/json" } });
+    expect(comCacheDePaginaPublica(pedir("/"), json).headers.get("Cache-Control")).toBeNull();
   });
 });

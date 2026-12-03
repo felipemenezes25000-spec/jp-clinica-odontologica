@@ -10,3 +10,9 @@
 - **Token GitHub colado no chat em 02/12:** não versionado, mas **segue válido** até ser revogado. Remoção do repositório não neutraliza credencial exposta.
 - Consulta para conferir RLS no banco real:
   `select relname from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity;` (esperado: vazio)
+
+## Rodada 6
+
+- Cache de CDN só para GET 200 HTML de rotas públicas em lista de permitidos e sem `set-cookie`; /crc, /rh, /api, /carreiras, /trabalhe-conosco nunca (teste).
+- Migração 47: **não reexecutada**. Verificação no banco real (responsável): `select has_function_privilege('anon','public.rh_proximo_protocolo(integer)','execute'), has_function_privilege('anon','public.crc_consumir_limite(text,integer,integer)','execute');` → esperado `false | false`; e `select count(*) from public.crc_limites_de_taxa;` existe.
+- Monitores de terceiros: só leitura pública, robots.txt respeitado, user-agent identificado.

@@ -1,0 +1,41 @@
+{
+  "_leia": "Páginas PÚBLICAS de concorrentes locais. URL null = ainda não identificada com segurança; preencher só com a página oficial da unidade da região. O monitor respeita robots.txt e só lê HTML público.",
+  "concorrentes": [
+    {
+      "nome": "OdontoCompany Freguesia do Ó",
+      "url": "https://odontocompany.com/spfreguesiadoo"
+    },
+    {
+      "nome": "Sorridents Freguesia do Ó",
+      "url": "https://sorridents.com.br/unidade/freguesia-do-o"
+    },
+    {
+      "nome": "Oral Unic Freguesia do Ó",
+      "url": "https://oralunic.com.br/freguesia-do-o-sp"
+    },
+    {
+      "nome": "Clínica Passioli",
+      "url": "https://clinicapassioli.com.br/"
+    },
+    {
+      "nome": "OIT Odontologia",
+      "url": null
+    },
+    {
+      "nome": "Ridere",
+      "url": null
+    },
+    {
+      "nome": "Sensitive Odonto",
+      "url": null
+    },
+    {
+      "nome": "Odontomais",
+      "url": null
+    },
+    {
+      "nome": "C&P Odontologia",
+      "url": null
+    }
+  ]
+}

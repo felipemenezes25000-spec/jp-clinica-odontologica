@@ -1,0 +1,13 @@
+# Monitoramento
+
+> Rodada de 03/12/2026 · base `main` em `ef465ee` (PR #15, em produção) · branch `claude/engenharia-performance`.
+
+| Rotina                                           | Como                                                                                        | Onde                                     | Estado                                                                                              |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Disponibilidade, cabeçalhos, 404                 | workflow diário                                                                             | `.github/workflows/monitor-producao.yml` | implementado (roda após merge)                                                                      |
+| SEO de produção                                  | `node scripts/auditar-seo.mjs <base>`                                                       | idem                                     | implementado; prod: 12 páginas, 0 problemas                                                         |
+| Orçamento de carregamento                        | `node scripts/medir-bundle.mjs <base> --limites`                                            | idem + E2E                               | implementado; prod dentro do teto                                                                   |
+| Concorrentes (HTML público, respeita robots.txt) | `node scripts/monitor-concorrentes.mjs --gravar`                                            | `docs/monitoramento/concorrentes.json`   | 1º retrato gravado (4 URLs; Sorridents responde 403 a robôs; Passioli falhou; 5 sem URL confirmada) |
+| AEO via APIs oficiais                            | `OPENAI_API_KEY/PERPLEXITY_API_KEY/GEMINI_API_KEY node scripts/monitor-aeo.mjs --limite 20` | `docs/monitoramento/aeo/AAAA-MM.jsonl`   | implementado; **nunca executado** (sem chaves)                                                      |
+| IndexNow                                         | `node scripts/indexnow.mjs` após deploy                                                     | —                                        | executado em 03/12 (HTTP 202)                                                                       |
+| Indexação Google                                 | Search Console API                                                                          | —                                        | bloqueado por acesso                                                                                |

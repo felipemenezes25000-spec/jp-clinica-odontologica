@@ -1,0 +1,23 @@
+{
+  "_leia": "Teto em KB gzip do que cada página pede no carregamento (HTML + scripts/modulepreload + CSS). Linha de base 03/12/2026 + ~8%. Subir o teto exige justificar no PR.",
+  "/": {
+    "jsKbGz": 208,
+    "cssKbGz": 33,
+    "htmlKbGz": 65
+  },
+  "/tratamentos/implantes-dentarios": {
+    "jsKbGz": 163,
+    "cssKbGz": 33,
+    "htmlKbGz": 40
+  },
+  "/tratamentos/ortodontia": {
+    "jsKbGz": 163,
+    "cssKbGz": 33,
+    "htmlKbGz": 26
+  },
+  "/implante-dentario": {
+    "jsKbGz": 152,
+    "cssKbGz": 29,
+    "htmlKbGz": 39
+  }
+}
