@@ -366,7 +366,12 @@ test("o direct do Instagram entra na Inbox, e a resposta da recepção sai", asy
   await expect(conversa).toBeVisible({ timeout: 15_000 });
   await conversa.click();
 
-  await expect(page.getByText("quanto custa um implante?")).toBeVisible();
+  // Dentro do painel de mensagens: a prévia da conversa na lista também
+  // mostra o texto quando ele cabe, e o `getByText` solto acusava dois
+  // elementos (falha intermitente no CI de 03/12/2026, conforme a ordem).
+  await expect(
+    page.getByRole("region", { name: "Mensagens" }).getByText("quanto custa um implante?"),
+  ).toBeVisible();
 
   /*
    * ASSUMIR É OBRIGATÓRIO, E A ESPERA TAMBÉM — §28.
