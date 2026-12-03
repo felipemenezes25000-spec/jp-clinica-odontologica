@@ -39,3 +39,14 @@
 | Dashboard de aquisição            | NÃO IMPLEMENTADO                    | sem fonte de dados conectada (GA4/Ads/CRC agregado); construir sem dado seria inventar métricas | —                                | —                             |
 | Conversões offline                | NÃO IMPLEMENTADO                    | depende de jurídico + contas                                                                    | ANALYTICS-CONVERSOES.md          | —                             |
 | Migração 47 em produção           | NÃO VERIFICÁVEL DAQUI               | sem credencial; responsável relatou execução                                                    | SEGURANCA-LGPD.md                | —                             |
+
+## Produção após o PR #16 (03/12/2026)
+
+| Item                         | Estado                               | Evidência                                                                                                                                      |
+| ---------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cache de CDN                 | CONCLUÍDO E VALIDADO                 | home e /tratamentos/ortodontia com `x-vercel-cache: HIT`; /carreiras e /crc MISS; TTFB 125–375 ms (curl), 104–197 ms (Lighthouse)              |
+| Foto do LCP responsiva       | CONCLUÍDO E VALIDADO                 | HTML de produção referencia `consultorio-implantes-1-900`                                                                                      |
+| Auditor de SEO em produção   | CONCLUÍDO E VALIDADO                 | 12 páginas, 0 problemas                                                                                                                        |
+| Orçamento de carregamento    | CONCLUÍDO E VALIDADO                 | produção dentro do teto                                                                                                                        |
+| Lighthouse mobile (produção) | PARCIAL                              | home 64–73 (LCP 3,3–3,4 s; antes 3,5–8,8 s), implantes 78 (LCP 3,1 s); meta 90 / 2,5 s não atingida — TBT 570–1140 ms do JS do framework + GTM |
+| Rascunhos de artigos         | BLOQUEADO POR APROVAÇÃO PROFISSIONAL | 5 rascunhos aguardando revisão                                                                                                                 |

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { ARTIGOS, dadosDoArtigo, validarArtigo, type Artigo } from "./artigos";
+import { RASCUNHOS } from "./rascunhos";
 import { EQUIPE, GESTOR, RESPONSAVEL_TECNICA } from "@/lib/jp";
 
 const exemplo = (parcial: Partial<Artigo> = {}): Artigo => ({
@@ -58,5 +59,43 @@ describe("biblioteca editorial", () => {
     const j = dadosDoArtigo(exemplo());
     expect(j.reviewedBy["@id"]).toMatch(/#pessoa-juliana-pelisser-barbosa$/u);
     expect(j.lastReviewed).toBe("2026-11-02");
+  });
+});
+
+describe("revisora externa e rascunhos", () => {
+  it("aceita dentista de fora com CRO, como autora e revisora", () => {
+    const a = exemplo({
+      autor: "Dra. Fulana Exemplo",
+      revisor: "Dra. Fulana Exemplo",
+      revisorExterno: { nome: "Dra. Fulana Exemplo", registro: "CRO-SP 123456" },
+    });
+    expect(validarArtigo(a, new Date(2026, 11, 3))).toEqual([]);
+    const j = dadosDoArtigo(a);
+    expect(j.reviewedBy).toMatchObject({
+      "@type": "Person",
+      identifier: { propertyID: "CRO-SP", value: "123456" },
+    });
+  });
+
+  it("recusa registro fora do formato e nome divergente", () => {
+    const e = validarArtigo(
+      exemplo({ revisor: "Dra. A", revisorExterno: { nome: "Dra. B", registro: "123" } }),
+    ).join();
+    expect(e).toMatch(/igual a revisor/u);
+    expect(e).toMatch(/registro/u);
+  });
+
+  it("rascunhos não estão publicados e já cumprem o contrato de conteúdo", () => {
+    const slugs = new Set(ARTIGOS.map((a) => a.slug));
+    for (const r of RASCUNHOS) {
+      expect(slugs.has(r.slug)).toBe(false);
+      const simulado = exemplo({
+        ...r,
+        autor: "Dra. X",
+        revisor: "Dra. X",
+        revisorExterno: { nome: "Dra. X", registro: "CRO-SP 1" },
+      });
+      expect(validarArtigo(simulado, new Date(2026, 11, 3)), r.slug).toEqual([]);
+    }
   });
 });

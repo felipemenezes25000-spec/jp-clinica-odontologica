@@ -35,6 +35,13 @@ export type Artigo = {
   autor: string;
   /** Dentista com CRO que APROVOU o texto. Nome exatamente como em jp.ts. */
   revisor: string;
+  /**
+   * Revisora de FORA da equipe da clínica — cirurgiã-dentista que aprovou o
+   * texto por escrito. Quando presente, `revisor` deve ser o mesmo nome.
+   * Registro no formato "CRO-SP 12345". Não entra como funcionária da clínica
+   * no grafo: aparece só como revisora daquele artigo.
+   */
+  revisorExterno?: { nome: string; registro: string };
   /** ISO AAAA-MM-DD. */
   publicadoEm: string;
   revisadoEm: string;
@@ -62,10 +69,18 @@ export function validarArtigo(a: Artigo, hoje = new Date()): string[] {
   for (const r of a.referencias)
     if (!/^https:\/\//u.test(r.url)) erros.push(`referência sem https: ${r.titulo}`);
 
-  if (!PESSOAS.some((p) => p.nome === a.autor)) erros.push("autor não está na equipe de jp.ts");
-  const revisor = PESSOAS.find((p) => p.nome === a.revisor);
-  if (revisor === undefined || !ehDentista(revisor))
-    erros.push("revisor precisa ser dentista com CRO da equipe");
+  const externo = a.revisorExterno;
+  if (externo !== undefined) {
+    if (externo.nome !== a.revisor) erros.push("revisorExterno.nome deve ser igual a revisor");
+    if (!/^CRO-?[A-Z]{2}\s?[\d.]+$/u.test(externo.registro))
+      erros.push("registro do revisor externo inválido");
+  } else {
+    const revisor = PESSOAS.find((p) => p.nome === a.revisor);
+    if (revisor === undefined || !ehDentista(revisor))
+      erros.push("revisor precisa ser dentista com CRO da equipe");
+  }
+  if (!PESSOAS.some((p) => p.nome === a.autor) && a.autor !== externo?.nome)
+    erros.push("autor precisa ser da equipe ou a própria revisora");
 
   if (!DATA.test(a.publicadoEm) || !DATA.test(a.revisadoEm)) erros.push("datas em AAAA-MM-DD");
   else {
@@ -77,6 +92,21 @@ export function validarArtigo(a: Artigo, hoje = new Date()): string[] {
   const achado = PROIBIDO.exec(corpo);
   if (achado) erros.push(`linguagem vedada (Res. CFO 196/2019): "${achado[0]}"`);
   return erros;
+}
+
+function pessoaDoArtigo(a: Artigo, nome: string) {
+  const externo = a.revisorExterno;
+  if (externo !== undefined && externo.nome === nome) {
+    const [conselho = externo.registro, ...resto] = externo.registro.split(/\s+/u);
+    return {
+      "@type": "Person",
+      "@id": idPessoa(nome),
+      name: nome,
+      jobTitle: "Cirurgiã-dentista",
+      identifier: { "@type": "PropertyValue", propertyID: conselho, value: resto.join(" ") },
+    };
+  }
+  return { "@id": idPessoa(nome) };
 }
 
 /** JSON-LD do artigo: só existe para artigo válido, e o revisor é um #pessoa-*. */
@@ -92,8 +122,8 @@ export function dadosDoArtigo(a: Artigo) {
     inLanguage: "pt-BR",
     isPartOf: { "@id": `${SITE_URL}/#site` },
     publisher: { "@id": `${SITE_URL}/#clinica` },
-    author: { "@id": idPessoa(a.autor) },
-    reviewedBy: { "@id": idPessoa(a.revisor) },
+    author: pessoaDoArtigo(a, a.autor),
+    reviewedBy: pessoaDoArtigo(a, a.revisor),
     datePublished: a.publicadoEm,
     lastReviewed: a.revisadoEm,
     citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, url: r.url })),
