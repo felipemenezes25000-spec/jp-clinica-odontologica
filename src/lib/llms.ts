@@ -12,6 +12,7 @@ import {
   SITE_URL,
   TRATAMENTOS,
 } from "@/lib/jp";
+import { ARTIGOS } from "@/lib/conteudo/artigos";
 
 /**
  * /llms.txt — um resumo em Markdown dos FATOS que o site já publica.
@@ -74,6 +75,14 @@ export function gerarLlmsTxt(): string {
     l.push(`- ${p.nome}${p.papel ? ` — ${p.papel}` : ""}${p.registro ? ` — ${p.registro}` : ""}`);
   }
   l.push("");
+  if (ARTIGOS.length > 0) {
+    l.push(
+      `## Dúvidas de saúde bucal (revisadas por ${RESPONSAVEL_TECNICA.nome}, ${RESPONSAVEL_TECNICA.registro})`,
+    );
+    for (const a of ARTIGOS)
+      l.push(`- [${a.pergunta}](${SITE_URL}/conteudo/${a.slug}): ${a.respostaDireta}`);
+    l.push("");
+  }
   l.push("## Perguntas frequentes");
   for (const f of FAQ_SITE) {
     l.push(`### ${f.q}`);

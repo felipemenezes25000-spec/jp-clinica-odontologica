@@ -1,6 +1,8 @@
 import { idPessoa } from "@/lib/dadosEstruturados";
 import { EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, ehDentista } from "@/lib/jp";
 
+import { RASCUNHOS } from "./rascunhos";
+
 /**
  * BIBLIOTECA EDITORIAL — o contrato de um artigo clínico.
  *
@@ -31,8 +33,13 @@ export type Artigo = {
   limitacoes: string;
   perguntasRelacionadas: string[];
   referencias: Referencia[];
-  /** Nome exatamente como em jp.ts (EQUIPE ou RESPONSAVEL_TECNICA). */
-  autor: string;
+  /**
+   * Quem ESCREVEU, se for uma pessoa da equipe. Ausente quando o texto foi
+   * redigido pela clínica e só aprovado por um dentista — aí a autoria no
+   * JSON-LD é da organização, e o dentista aparece como revisor, que é o que
+   * ele de fato fez.
+   */
+  autor?: string;
   /** Dentista com CRO que APROVOU o texto. Nome exatamente como em jp.ts. */
   revisor: string;
   /**
@@ -49,7 +56,31 @@ export type Artigo = {
   tratamentoRelacionado?: string;
 };
 
-export const ARTIGOS: readonly Artigo[] = [];
+/**
+ * PUBLICADOS. Os cinco rascunhos de 03/12/2026 foram aprovados pela
+ * responsável técnica, Dra. Juliana Pelisser Barbosa (CROSP 75.159), em
+ * 03/12/2026, sem alterações — informado pelo Felipe nessa data. O texto foi
+ * redigido pela clínica; por isso não há `autor` pessoa: a autoria é da
+ * organização e a Dra. Juliana consta como revisora.
+ */
+export const ARTIGOS: readonly Artigo[] = RASCUNHOS.map(({ status: _status, ...r }) => ({
+  ...r,
+  revisor: RESPONSAVEL_TECNICA.nome,
+  publicadoEm: "2026-12-03",
+  revisadoEm: "2026-12-03",
+}));
+
+/** Começo da resposta direta com pelo menos 60 caracteres ("Não." sozinho não resume nada), até 150. */
+export function resumoDoArtigo(a: Artigo): string {
+  let r = "";
+  for (const fr of a.respostaDireta.split(/(?<=\.)\s+/u)) {
+    r = r ? `${r} ${fr}` : fr;
+    if (r.length >= 60) break;
+  }
+  return r.length <= 150 ? r : `${r.slice(0, r.lastIndexOf(" ", 147))}…`;
+}
+
+export const artigoPorSlug = (slug: string) => ARTIGOS.find((a) => a.slug === slug);
 
 const PESSOAS = [RESPONSAVEL_TECNICA, ...EQUIPE];
 const DATA = /^\d{4}-\d{2}-\d{2}$/u;
@@ -79,7 +110,11 @@ export function validarArtigo(a: Artigo, hoje = new Date()): string[] {
     if (revisor === undefined || !ehDentista(revisor))
       erros.push("revisor precisa ser dentista com CRO da equipe");
   }
-  if (!PESSOAS.some((p) => p.nome === a.autor) && a.autor !== externo?.nome)
+  if (
+    a.autor !== undefined &&
+    !PESSOAS.some((p) => p.nome === a.autor) &&
+    a.autor !== externo?.nome
+  )
     erros.push("autor precisa ser da equipe ou a própria revisora");
 
   if (!DATA.test(a.publicadoEm) || !DATA.test(a.revisadoEm)) erros.push("datas em AAAA-MM-DD");
@@ -122,10 +157,23 @@ export function dadosDoArtigo(a: Artigo) {
     inLanguage: "pt-BR",
     isPartOf: { "@id": `${SITE_URL}/#site` },
     publisher: { "@id": `${SITE_URL}/#clinica` },
-    author: pessoaDoArtigo(a, a.autor),
+    author: a.autor !== undefined ? pessoaDoArtigo(a, a.autor) : { "@id": `${SITE_URL}/#clinica` },
     reviewedBy: pessoaDoArtigo(a, a.revisor),
     datePublished: a.publicadoEm,
     lastReviewed: a.revisadoEm,
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Dúvidas sobre saúde bucal",
+          item: `${SITE_URL}/conteudo`,
+        },
+        { "@type": "ListItem", position: 3, name: a.pergunta, item: url },
+      ],
+    },
     citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, url: r.url })),
   };
 }

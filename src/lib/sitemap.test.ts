@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { ARTIGOS } from "./conteudo/artigos";
 import { SITE_URL, TRATAMENTOS } from "./jp";
 
 /**
@@ -24,7 +25,11 @@ describe("public/sitemap.xml", () => {
   });
 
   it("tem exatamente a home, as páginas fixas e cada tratamento", () => {
-    const esperado = [...FIXAS, ...TRATAMENTOS.map((t) => `/tratamentos/${t.slug}`)].sort();
+    const esperado = [
+      ...FIXAS,
+      ...TRATAMENTOS.map((t) => `/tratamentos/${t.slug}`),
+      ...(ARTIGOS.length > 0 ? ["/conteudo", ...ARTIGOS.map((a) => `/conteudo/${a.slug}`)] : []),
+    ].sort();
     expect([...caminhos].sort()).toEqual(esperado);
   });
 

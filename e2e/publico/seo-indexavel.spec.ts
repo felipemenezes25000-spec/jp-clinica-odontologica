@@ -17,6 +17,12 @@ const INDEXAVEIS = [
   "/tratamentos/harmonizacao-orofacial",
   "/politica-de-privacidade",
   "/carreiras",
+  "/conteudo",
+  "/conteudo/tratamento-de-canal",
+  "/conteudo/gengiva-sangrando",
+  "/conteudo/siso-precisa-extrair",
+  "/conteudo/dentadura-ou-protocolo",
+  "/conteudo/dor-na-mandibula-dtm",
 ];
 
 const pegar = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => m[1] ?? "");

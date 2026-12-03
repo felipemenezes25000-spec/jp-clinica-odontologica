@@ -1,13 +1,11 @@
 /**
- * RASCUNHOS — escritos para REVISÃO por cirurgião-dentista. NÃO PUBLICADOS.
+ * TEXTOS CLÍNICOS — redigidos pela clínica em 03/12/2026 e APROVADOS sem
+ * alterações pela responsável técnica, Dra. Juliana Pelisser Barbosa
+ * (CROSP 75.159), em 03/12/2026. São publicados por `ARTIGOS` (artigos.ts),
+ * que acrescenta revisora e datas.
  *
- * Nada aqui vai ao ar: o site lê só `ARTIGOS` (artigos.ts). Para publicar um
- * rascunho, a dentista revisora edita o texto, preenche revisor, registro e
- * datas reais, e o artigo é movido para `ARTIGOS` — onde `validarArtigo`
- * confere tudo no CI.
- *
- * Escritos em 03/12/2026 a partir das referências listadas em cada um. Sem
- * preço, sem promessa de resultado (Res. CFO 196/2019).
+ * Mudar qualquer texto aqui exige nova aprovação e nova `revisadoEm`.
+ * Sem preço, sem promessa de resultado (Res. CFO 196/2019).
  *
  * Sem imports com "@/" para o script de exportação ler direto pelo Node.
  */
@@ -17,7 +15,7 @@ export type Rascunho = Omit<
   Artigo,
   "autor" | "revisor" | "revisorExterno" | "publicadoEm" | "revisadoEm"
 > & {
-  status: "aguardando-revisao";
+  status: "aprovado";
 };
 
 export const RASCUNHOS: readonly Rascunho[] = [
@@ -65,7 +63,7 @@ export const RASCUNHOS: readonly Rascunho[] = [
       },
     ],
     tratamentoRelacionado: "restauracoes",
-    status: "aguardando-revisao",
+    status: "aprovado",
   },
   {
     slug: "gengiva-sangrando",
@@ -111,7 +109,7 @@ export const RASCUNHOS: readonly Rascunho[] = [
       },
     ],
     tratamentoRelacionado: "limpeza-profilaxia",
-    status: "aguardando-revisao",
+    status: "aprovado",
   },
   {
     slug: "siso-precisa-extrair",
@@ -157,7 +155,7 @@ export const RASCUNHOS: readonly Rascunho[] = [
         fonte: "Cochrane",
       },
     ],
-    status: "aguardando-revisao",
+    status: "aprovado",
   },
   {
     slug: "dentadura-ou-protocolo",
@@ -204,7 +202,7 @@ export const RASCUNHOS: readonly Rascunho[] = [
       },
     ],
     tratamentoRelacionado: "proteses-dentarias",
-    status: "aguardando-revisao",
+    status: "aprovado",
   },
   {
     slug: "dor-na-mandibula-dtm",
@@ -250,6 +248,6 @@ export const RASCUNHOS: readonly Rascunho[] = [
         fonte: "BVS/LILACS",
       },
     ],
-    status: "aguardando-revisao",
+    status: "aprovado",
   },
 ];
