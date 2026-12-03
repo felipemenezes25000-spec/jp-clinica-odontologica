@@ -12,3 +12,9 @@
 | 17/08                | idade da clínica                                                                              | o teste falha até `HISTORIA.anos` mudar; regerar peças                                             |
 | Trimestral           | `npm audit`, consulta de RLS no banco real                                                    | SEGURANCA-LGPD.md                                                                                  |
 | Cada artigo          | fluxo de AUTORIDADE-CLINICA.md                                                                | `validarArtigo` no CI                                                                              |
+
+## Rodada 6
+
+- Diário (automático): `Monitor de produção`.
+- Mensal: `monitor-concorrentes.mjs --gravar` (commit do retrato) e `monitor-aeo.mjs` (se houver chaves).
+- Todo PR: orçamento de carregamento no E2E; subir teto só com justificativa.

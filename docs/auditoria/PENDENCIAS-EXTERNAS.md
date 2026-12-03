@@ -19,3 +19,12 @@
 | Leitor de tela real (NVDA/VoiceOver)                                               | Pessoa               | Validação              |
 | Dependency graph no GitHub                                                         | Admin do repositório | Configuração           |
 | Reivindicar perfis no dentmap                                                      | Clínica              | Autorização            |
+
+## Rodada 6
+
+- Merge desta branch e deploy (autorização).
+- Conferir em produção após deploy: `x-vercel-cache: HIT` na 2ª visita à home.
+- Chaves de API (OpenAI/Perplexity/Gemini) para o monitor AEO — custo por consulta.
+- URLs oficiais de OIT Odontologia, Ridere, Sensitive Odonto, Odontomais e C&P Odontologia (unidades da região).
+- Conferir migração 47 no Supabase com a consulta de SEGURANCA-LGPD.md (não verificável daqui).
+- Fonte de dados para o dashboard (GA4 Data API, Ads, export agregado do CRC).

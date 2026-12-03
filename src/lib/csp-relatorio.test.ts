@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { resumirRelatorio } from "./csp-relatorio";
+import { resumirRelatorio } from "@/routes/api/csp-relatorio";
 
 describe("relatório de CSP", () => {
   it("guarda só diretiva e origem, sem caminho nem query", () => {
