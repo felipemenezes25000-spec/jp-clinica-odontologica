@@ -1,0 +1,41 @@
+name: Monitor de produção
+
+# Só leitura contra o site no ar. Falha = alerta por e-mail do GitHub para quem
+# acompanha o repositório. Não altera nada, não faz deploy, não grava dado.
+on:
+  schedule:
+    - cron: "17 10 * * *" # todo dia, 07:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  producao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://www.jpclinicaodontologica.com.br
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Disponibilidade e cabeçalhos
+        run: |
+          set -e
+          for p in / /tratamentos/implantes-dentarios /llms.txt /robots.txt /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p")
+            echo "$code $p"; test "$code" = 200
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/nao-existe-$RANDOM")" = 404
+          h=$(curl -sI "$SITE/")
+          echo "$h" | grep -qi '^x-content-type-options: nosniff'
+          echo "$h" | grep -qi '^strict-transport-security'
+
+      - name: SEO (sitemap, canonical, H1, title, JSON-LD, links)
+        run: node scripts/auditar-seo.mjs "$SITE"
+
+      - name: Orçamento de carregamento
+        run: node scripts/medir-bundle.mjs "$SITE" --limites
