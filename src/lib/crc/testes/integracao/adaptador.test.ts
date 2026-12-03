@@ -224,7 +224,7 @@ describe("as RPCs novas, pelo adaptador", () => {
 describe("contar funciona em tabela sem coluna `id`", () => {
   /*
    * ==========================================================================
-   *  DOZE TABELAS DO CRC NÃO TÊM `id`: ligação, estado por chave composta,
+   *  AS TABELAS DO CRC QUE NÃO TÊM `id`: ligação, estado por chave composta,
    *  configuração. `contar` fixava `select=id`, e contra qualquer uma delas o
    *  PostgREST devolvia 400 — `column ... does not exist`.
    *
@@ -240,6 +240,7 @@ describe("contar funciona em tabela sem coluna `id`", () => {
     "crc_ai_gastos",
     "crc_ai_orcamentos",
     "crc_feature_flags",
+    "crc_limites_de_taxa",
     "crc_patient_tags",
     "crc_runtime_heartbeats",
     "crc_scan_state",
