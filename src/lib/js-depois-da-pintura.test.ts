@@ -173,19 +173,28 @@ describe("comJsDepoisDaPintura", () => {
   });
 
   it("HTML grande, com emoji e acento, em pedaços de bytes de tamanhos variados: sai idêntico", async () => {
-    // ~60 KB, com caracteres de 2, 3 e 4 bytes em UTF-8 (o emoji é um par
-    // UTF-16) espalhados, e as tags no meio do texto. Pedaços de tamanho primo
-    // cortam bytes no meio de um caractere e a retenção no meio de um par.
-    const miolo = Array.from(
-      { length: 1200 },
-      (_, i) => `<p>Sorriso ${String(i)} 😀 ação — ✓ ${"x".repeat(i % 13)}</p>`,
-    ).join("");
-    const grande = HTML.replace("<main>", `<main>${miolo}`).replace(
-      '<link rel="stylesheet"',
-      `<style>/*${"😀".repeat(500)}*/</style><link rel="stylesheet"`,
-    );
-    const bytes = new TextEncoder().encode(grande);
-    for (const tamanho of [1, 7, 97, 401, 997, 4093]) {
+    // Caracteres de 2, 3 e 4 bytes em UTF-8 (o emoji é um par UTF-16)
+    // espalhados, e as tags no meio do texto. Pedaços de tamanho primo cortam
+    // bytes no meio de um caractere e a retenção no meio de um par.
+    const montar = (paragrafos: number, emojis: number) =>
+      HTML.replace(
+        "<main>",
+        `<main>${Array.from(
+          { length: paragrafos },
+          (_, i) => `<p>Sorriso ${String(i)} 😀 ação — ✓ ${"x".repeat(i % 13)}</p>`,
+        ).join("")}`,
+      ).replace(
+        '<link rel="stylesheet"',
+        `<style>/*${"😀".repeat(emojis)}*/</style><link rel="stylesheet"`,
+      );
+    // Byte a byte num HTML de ~3 KB (sobre 60 KB a passada levava 3 s e
+    // estourava o tempo no CI); os demais tamanhos passam pelos ~60 KB.
+    const casos: [number, string][] = [
+      [1, montar(60, 25)],
+      ...[7, 97, 401, 997, 4093].map((t): [number, string] => [t, montar(1200, 500)]),
+    ];
+    for (const [tamanho, grande] of casos) {
+      const bytes = new TextEncoder().encode(grande);
       const corpo = new ReadableStream<Uint8Array>({
         start(c) {
           for (let i = 0; i < bytes.length; i += tamanho) c.enqueue(bytes.slice(i, i + tamanho));
