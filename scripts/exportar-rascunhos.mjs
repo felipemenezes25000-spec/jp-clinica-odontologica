@@ -8,19 +8,32 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { APROVACOES } from "../src/lib/conteudo/aprovacoes.ts";
 import { RASCUNHOS } from "../src/lib/conteudo/rascunhos.ts";
+import { versaoDoTexto } from "../src/lib/conteudo/versao.ts";
+
+/** Publicado nesta versão, nunca aprovado, ou alterado depois da aprovação. */
+function situacao(r) {
+  const versao = versaoDoTexto(r);
+  const doSlug = APROVACOES.filter((a) => a.slug === r.slug);
+  const vigente = doSlug.find((a) => a.versao === versao);
+  if (vigente)
+    return `PUBLICADO — versão aprovada por ${vigente.revisor} (${vigente.registro}) em ${vigente.aprovadoEm}`;
+  if (doSlug.length > 0) return "TEXTO ALTERADO DEPOIS DA APROVAÇÃO — fora do ar até nova revisão";
+  return "AGUARDANDO REVISÃO — não publicado";
+}
 
 const l = [
-  "# Rascunhos para revisão clínica",
+  "# Textos clínicos e revisão",
   "",
-  "> Gerado de `src/lib/conteudo/rascunhos.ts`. **Nada disto está publicado.** Para cada texto: corrija o que precisar, marque a checklist e informe nome completo, CRO e a data da aprovação. Só depois ele vai ao site.",
+  "> Gerado de `src/lib/conteudo/rascunhos.ts` + `aprovacoes.ts` (`node scripts/exportar-rascunhos.mjs`). Só vai ao site o texto cuja **versão** foi aprovada por escrito. Para aprovar: corrija o que precisar, marque a checklist e devolva nome completo, CRO, data **e a versão** indicada no texto.",
   "",
 ];
 for (const r of RASCUNHOS) {
   l.push(
     `## ${r.pergunta}`,
     "",
-    `\`/conteudo/${r.slug}\``,
+    `\`/conteudo/${r.slug}\` · versão \`${versaoDoTexto(r)}\` · **${situacao(r)}**`,
     "",
     `**Resposta direta.** ${r.respostaDireta}`,
     "",
@@ -51,7 +64,7 @@ for (const r of RASCUNHOS) {
     "- [ ] Referências adequadas (trocar/acrescentar se preciso)",
     "- [ ] Aprovo a publicação com meu nome e CRO",
     "",
-    "Nome: ____________________  CRO: ____________  Data: ___/___/______",
+    `Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: ${versaoDoTexto(r)}`,
     "",
     "---",
     "",

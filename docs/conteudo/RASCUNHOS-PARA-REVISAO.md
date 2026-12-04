@@ -1,10 +1,10 @@
-# Rascunhos para revisão clínica
+# Textos clínicos e revisão
 
-> Gerado de `src/lib/conteudo/rascunhos.ts`. **Nada disto está publicado.** Para cada texto: corrija o que precisar, marque a checklist e informe nome completo, CRO e a data da aprovação. Só depois ele vai ao site.
+> Gerado de `src/lib/conteudo/rascunhos.ts` + `aprovacoes.ts` (`node scripts/exportar-rascunhos.mjs`). Só vai ao site o texto cuja **versão** foi aprovada por escrito. Para aprovar: corrija o que precisar, marque a checklist e devolva nome completo, CRO, data **e a versão** indicada no texto.
 
 ## Quando é preciso fazer tratamento de canal?
 
-`/conteudo/tratamento-de-canal`
+`/conteudo/tratamento-de-canal` · versão `1355e256ba727f` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-03**
 
 **Resposta direta.** O tratamento de canal (endodontia) é indicado quando a polpa — o tecido com nervos e vasos dentro do dente — está inflamada de forma irreversível ou infectada, em geral por cárie profunda, trinca ou trauma. Ele remove esse tecido, limpa e veda o interior do dente para tentar mantê-lo na boca.
 
@@ -42,13 +42,13 @@ Este texto é informativo e não substitui o exame. Nem toda dor de dente é cas
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1355e256ba727f
 
 ---
 
 ## Gengiva sangrando ao escovar é normal?
 
-`/conteudo/gengiva-sangrando`
+`/conteudo/gengiva-sangrando` · versão `1bb10f14993a76` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-03**
 
 **Resposta direta.** Não. Gengiva saudável não sangra com escovação ou fio dental. Sangramento frequente costuma ser sinal de gengivite — inflamação causada pelo acúmulo de placa bacteriana — que tem tratamento e, no início, é reversível.
 
@@ -86,13 +86,13 @@ Sangramento gengival também pode ter outras causas (alguns medicamentos, altera
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1bb10f14993a76
 
 ---
 
 ## Todo siso precisa ser extraído?
 
-`/conteudo/siso-precisa-extrair`
+`/conteudo/siso-precisa-extrair` · versão `175ad75d96fa61` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-03**
 
 **Resposta direta.** Não. O siso (terceiro molar) que nasceu bem posicionado, consegue ser higienizado e não causa problema pode ser mantido. A extração é indicada quando há dor, infecção recorrente da gengiva ao redor, cárie que não dá para tratar, dano ao dente vizinho, cisto ou outra alteração vista no exame.
 
@@ -130,13 +130,13 @@ Texto informativo. A indicação de extrair ou manter depende do exame clínico 
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 175ad75d96fa61
 
 ---
 
 ## Qual a diferença entre dentadura e prótese protocolo?
 
-`/conteudo/dentadura-ou-protocolo`
+`/conteudo/dentadura-ou-protocolo` · versão `065737bf7be34f` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-03**
 
 **Resposta direta.** A dentadura (prótese total convencional) fica apoiada sobre a gengiva e é removível. A prótese protocolo é uma prótese total fixada sobre implantes, que só o dentista remove. Existe ainda a overdenture: removível, mas presa a implantes por encaixes. Cada opção tem indicações, etapas e custos diferentes.
 
@@ -174,13 +174,13 @@ Texto informativo, sem valores: custo e prazo dependem do plano de cada paciente
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 065737bf7be34f
 
 ---
 
 ## Dor na mandíbula pode ser DTM?
 
-`/conteudo/dor-na-mandibula-dtm`
+`/conteudo/dor-na-mandibula-dtm` · versão `0c51520bf8f734` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-03**
 
 **Resposta direta.** Pode. DTM (disfunção temporomandibular) é o nome de um grupo de alterações da articulação da mandíbula e dos músculos da mastigação. Dor perto do ouvido, estalos, cansaço ao mastigar e dificuldade de abrir a boca são sinais comuns — mas dor nessa região também tem outras causas, por isso o diagnóstico é clínico.
 
@@ -218,6 +218,6 @@ Texto informativo. Dor facial pode ter origem dentária, nos seios da face, neur
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0c51520bf8f734
 
 ---

@@ -1,10 +1,13 @@
 /**
- * TEXTOS CLÍNICOS — redigidos pela clínica em 03/12/2026 e APROVADOS sem
- * alterações pela responsável técnica, Dra. Juliana Pelisser Barbosa
- * (CROSP 75.159), em 03/12/2026. São publicados por `ARTIGOS` (artigos.ts),
- * que acrescenta revisora e datas.
+ * TEXTOS CLÍNICOS — todos os redigidos, aprovados ou não.
  *
- * Mudar qualquer texto aqui exige nova aprovação e nova `revisadoEm`.
+ * ESTAR AQUI NÃO PUBLICA NADA. Só vai ao ar o texto cuja VERSÃO (versao.ts)
+ * tem uma aprovação registrada em aprovacoes.ts — é `ARTIGOS` (artigos.ts)
+ * que cruza os dois. Rascunho novo entra aqui e fica fora do site, do sitemap
+ * e do llms.txt até a revisora aprovar aquela versão.
+ *
+ * Mudar qualquer frase de um texto já publicado muda a versão: o artigo sai do
+ * ar até nova aprovação, e o teste de artigos avisa antes do deploy.
  * Sem preço, sem promessa de resultado (Res. CFO 196/2019).
  *
  * Sem imports com "@/" para o script de exportação ler direto pelo Node.
@@ -14,9 +17,7 @@ import type { Artigo } from "./artigos";
 export type Rascunho = Omit<
   Artigo,
   "autor" | "revisor" | "revisorExterno" | "publicadoEm" | "revisadoEm"
-> & {
-  status: "aprovado";
-};
+>;
 
 export const RASCUNHOS: readonly Rascunho[] = [
   {
@@ -63,7 +64,6 @@ export const RASCUNHOS: readonly Rascunho[] = [
       },
     ],
     tratamentoRelacionado: "restauracoes",
-    status: "aprovado",
   },
   {
     slug: "gengiva-sangrando",
@@ -109,7 +109,6 @@ export const RASCUNHOS: readonly Rascunho[] = [
       },
     ],
     tratamentoRelacionado: "limpeza-profilaxia",
-    status: "aprovado",
   },
   {
     slug: "siso-precisa-extrair",
@@ -155,7 +154,6 @@ export const RASCUNHOS: readonly Rascunho[] = [
         fonte: "Cochrane",
       },
     ],
-    status: "aprovado",
   },
   {
     slug: "dentadura-ou-protocolo",
@@ -202,7 +200,6 @@ export const RASCUNHOS: readonly Rascunho[] = [
       },
     ],
     tratamentoRelacionado: "proteses-dentarias",
-    status: "aprovado",
   },
   {
     slug: "dor-na-mandibula-dtm",
@@ -248,6 +245,5 @@ export const RASCUNHOS: readonly Rascunho[] = [
         fonte: "BVS/LILACS",
       },
     ],
-    status: "aprovado",
   },
 ];

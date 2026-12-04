@@ -1,15 +1,17 @@
 import { idPessoa } from "@/lib/dadosEstruturados";
 import { EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, ehDentista } from "@/lib/jp";
 
-import { RASCUNHOS } from "./rascunhos";
+import { APROVACOES, type Aprovacao } from "./aprovacoes";
+import { RASCUNHOS, type Rascunho } from "./rascunhos";
+import { versaoDoTexto } from "./versao";
 
 /**
  * BIBLIOTECA EDITORIAL — o contrato de um artigo clínico.
  *
- * Está vazia de propósito: nenhum texto clínico entra no ar sem um dentista da
- * equipe ter revisado e aprovado. O contrato existe para que, no dia em que o
- * primeiro artigo chegar, ele já nasça com autor, revisor, datas e fontes — e
- * para que a validação abaixo impeça o atalho de publicar sem isso.
+ * Nenhum texto clínico entra no ar sem uma cirurgiã-dentista ter aprovado
+ * AQUELA versão dele: rascunhos.ts guarda os textos, aprovacoes.ts guarda quem
+ * aprovou qual versão, e `ARTIGOS` publica só o cruzamento. A validação abaixo
+ * impede ainda o atalho de publicar sem revisor, datas ou fontes.
  *
  * Fluxo: docs/auditoria/AUTORIDADE-CLINICA.md.
  */
@@ -57,18 +59,45 @@ export type Artigo = {
 };
 
 /**
- * PUBLICADOS. Os cinco rascunhos de 03/12/2026 foram aprovados pela
- * responsável técnica, Dra. Juliana Pelisser Barbosa (CROSP 75.159), em
- * 03/12/2026, sem alterações — informado pelo Felipe nessa data. O texto foi
- * redigido pela clínica; por isso não há `autor` pessoa: a autoria é da
- * organização e a Dra. Juliana consta como revisora.
+ * Aprovação cuja versão confere com o texto ATUAL do rascunho, ou nada.
+ * Linhas antigas do registro (versões anteriores) não publicam o texto novo.
  */
-export const ARTIGOS: readonly Artigo[] = RASCUNHOS.map(({ status: _status, ...r }) => ({
-  ...r,
-  revisor: RESPONSAVEL_TECNICA.nome,
-  publicadoEm: "2026-12-03",
-  revisadoEm: "2026-12-03",
-}));
+export function aprovacaoVigente(
+  r: Rascunho,
+  aprovacoes: readonly Aprovacao[] = APROVACOES,
+): Aprovacao | undefined {
+  const versao = versaoDoTexto(r);
+  return aprovacoes
+    .filter((a) => a.slug === r.slug && a.versao === versao)
+    .sort((a, b) => b.aprovadoEm.localeCompare(a.aprovadoEm))[0];
+}
+
+/**
+ * O cruzamento que publica: só rascunho com aprovação da versão atual. O
+ * texto foi redigido pela clínica; por isso não há `autor` pessoa — a autoria
+ * é da organização e a dentista que aprovou consta como revisora.
+ */
+export function artigosPublicaveis(
+  rascunhos: readonly Rascunho[],
+  aprovacoes: readonly Aprovacao[] = APROVACOES,
+): Artigo[] {
+  return rascunhos.flatMap((r) => {
+    const ap = aprovacaoVigente(r, aprovacoes);
+    if (ap === undefined) return [];
+    return [
+      {
+        ...r,
+        revisor: ap.revisor,
+        ...(ap.externa ? { revisorExterno: { nome: ap.revisor, registro: ap.registro } } : {}),
+        publicadoEm: ap.publicadoEm,
+        revisadoEm: ap.aprovadoEm,
+      },
+    ];
+  });
+}
+
+/** PUBLICADOS — e nada além deles chega a rota, sitemap, llms.txt ou JSON-LD. */
+export const ARTIGOS: readonly Artigo[] = artigosPublicaveis(RASCUNHOS);
 
 /** Começo da resposta direta com pelo menos 60 caracteres ("Não." sozinho não resume nada), até 150. */
 export function resumoDoArtigo(a: Artigo): string {
