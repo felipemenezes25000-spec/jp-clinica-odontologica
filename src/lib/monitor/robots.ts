@@ -91,11 +91,43 @@ export function podeColetar(
 /**
  * O que fazer conforme o status do GET /robots.txt (RFC 9309, 2.3.1):
  * 2xx lê e aplica; 4xx = não há regras (permitido); 5xx ou erro de rede =
- * indisponível, e indisponível NÃO autoriza coletar.
+ * indisponível, e indisponível NÃO autoriza coletar. O 429 é a exceção entre
+ * os 4xx: é limite de taxa, não "arquivo inexistente"; sem ler as regras de
+ * verdade, trata como indisponível (bloqueado), nunca como "tudo permitido".
  */
 export function politicaPorStatus(status: number | null): "aplicar" | "permitido" | "bloqueado" {
   if (status === null) return "bloqueado";
   if (status >= 200 && status < 300) return "aplicar";
+  if (status === 429) return "bloqueado";
   if (status >= 400 && status < 500) return "permitido";
   return "bloqueado";
+}
+
+/** Saltos de redirecionamento aceitos no robots.txt (RFC 9309, 2.3.1.2). */
+export const MAX_SALTOS_ROBOTS = 5;
+
+const semWww = (host: string) => host.toLowerCase().replace(/^www\./u, "");
+
+/**
+ * Redirecionamento do robots.txt só é seguido dentro do mesmo site: o mesmo
+ * host ou apex <-> www do mesmo domínio. Outro domínio = lacuna, não coleta.
+ */
+export function mesmoSiteRobots(origem: string, destino: string): boolean {
+  try {
+    return semWww(new URL(origem).hostname) === semWww(new URL(destino).hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** Motivo gravado na lacuna quando o robots.txt não pôde ser lido. */
+export function motivoRobotsIndisponivel(status: number | null, erro?: string): string {
+  const http =
+    status === 429
+      ? "HTTP 429 (limite de taxa; regras não lidas)"
+      : status !== null
+        ? `HTTP ${String(status)}`
+        : null;
+  const causa = [http, erro].filter((x) => x !== null && x !== undefined && x !== "").join("; ");
+  return `robots.txt indisponível (${causa === "" ? "sem resposta" : causa}); não coletar`;
 }

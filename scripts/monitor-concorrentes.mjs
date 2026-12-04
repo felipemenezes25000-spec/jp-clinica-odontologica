@@ -35,7 +35,14 @@ import {
   extrairTextos,
   lacunasPersistentes,
 } from "../src/lib/monitor/retrato.ts";
-import { parsearRobots, podeColetar, politicaPorStatus } from "../src/lib/monitor/robots.ts";
+import {
+  MAX_SALTOS_ROBOTS,
+  mesmoSiteRobots,
+  motivoRobotsIndisponivel,
+  parsearRobots,
+  podeColetar,
+  politicaPorStatus,
+} from "../src/lib/monitor/robots.ts";
 import {
   gravarSnapshot,
   lerSnapshots,
@@ -60,10 +67,15 @@ if (problemas.length > 0) {
   process.exit(2);
 }
 
-/** GET que só segue redirecionamento para o MESMO host (até 3 saltos). */
-async function ler(url) {
+/**
+ * GET que só segue redirecionamento para o MESMO host (até 3 saltos). Para o
+ * robots.txt, `robots: true` segue até 5 saltos e aceita apex <-> www do mesmo
+ * domínio (RFC 9309).
+ */
+async function ler(url, { robots = false } = {}) {
   let atual = url;
-  for (let salto = 0; salto <= 3; salto++) {
+  const maxSaltos = robots ? MAX_SALTOS_ROBOTS : 3;
+  for (let salto = 0; salto <= maxSaltos; salto++) {
     let r;
     try {
       r = await buscarComRetry(
@@ -90,7 +102,8 @@ async function ler(url) {
       const destino = r.headers.get("location");
       if (!destino) return { status: r.status, corpo: "", erro: "redirecionamento sem destino" };
       const novo = new URL(destino, atual);
-      if (novo.host !== new URL(url).host) {
+      const mesmo = robots ? mesmoSiteRobots(url, novo.href) : novo.host === new URL(url).host;
+      if (!mesmo) {
         return { status: r.status, corpo: "", erro: "redirecionamento para outro host" };
       }
       atual = novo.href;
@@ -112,13 +125,13 @@ for (const c of config.concorrentes) {
   const u = new URL(c.url);
   const caminho = `${u.pathname}${u.search}`;
 
-  const robots = await ler(`${u.origin}/robots.txt`);
+  const robots = await ler(`${u.origin}/robots.txt`, { robots: true });
   const politica = politicaPorStatus(robots.status);
   if (politica === "bloqueado") {
     retratos[c.nome] = classificarRetrato({
       url: c.url,
       status: robots.status,
-      lacuna: "robots.txt indisponível; não coletar",
+      lacuna: motivoRobotsIndisponivel(robots.status, robots.erro),
     });
     continue;
   }

@@ -146,13 +146,18 @@ const CAMPOS: readonly { campo: string; ler: (r: RetratoOk) => string | null }[]
   { campo: "corpo", ler: (r) => r.hashCorpo },
 ];
 
-/** Só compara ok × ok. Lacuna de qualquer lado não gera "mudou". */
+/**
+ * Só compara ok × ok. Lacuna de qualquer lado não gera "mudou"; urlsNoSitemap
+ * só compara quando os DOIS lados têm número (null × número não é mudança).
+ */
 export function compararRetratos(anterior: Retrato | null, atual: Retrato): Mudanca[] {
   if (anterior === null || anterior.estado !== "ok" || atual.estado !== "ok") return [];
   const saida: Mudanca[] = [];
   for (const { campo, ler } of CAMPOS) {
     const de = ler(anterior);
     const para = ler(atual);
+    // Contagem do sitemap: null = não lida nesta rodada, e "não lida" não é mudança.
+    if (campo === "urlsNoSitemap" && (de === null || para === null)) continue;
     if (de !== para) saida.push({ campo, de, para });
   }
   return saida;

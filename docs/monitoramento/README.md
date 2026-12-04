@@ -25,9 +25,9 @@ Compare rodadas com o mesmo conjunto de perguntas e a mesma versão do esquema. 
 
 `node scripts/monitor-concorrentes.mjs` imprime; `--gravar` cria o snapshot do dia; `--texto` mostra títulos/H1/H2 só no console.
 
-- Só **HTML público**, uma requisição por vez, com pausa. Respeita `robots.txt` (RFC 9309: `Allow`, curingas, grupo do nosso agente). `robots.txt` fora do ar (5xx ou rede) significa **não coletar**.
+- Só **HTML público**, uma requisição por vez, com pausa. Respeita `robots.txt` (RFC 9309: `Allow`, curingas, grupo do nosso agente). `robots.txt` fora do ar (5xx, **429** ou rede) significa **não coletar**, e o motivo fica gravado na lacuna. O redirecionamento do `robots.txt` é seguido até 5 saltos dentro do mesmo site (inclusive apex <-> www do mesmo domínio); para outro domínio vira lacuna.
 - Guarda **só metadados e hashes** (título, descrição, H1, H2, tipos de JSON-LD, nº de URLs do sitemap, hash do corpo normalizado). Não guarda texto de terceiros.
-- **403, erro de rede, robots negado e corpo vazio são lacuna**, não retrato. Lacuna não gera "mudou" e aparece em `cobertura` (por exemplo `3/4`).
+- **403, erro de rede, robots negado e corpo vazio são lacuna**, não retrato. Lacuna não gera "mudou" (nem `urlsNoSitemap` com `null` de um dos lados) e aparece em `cobertura` (por exemplo `3/4`).
 - Três lacunas seguidas do mesmo concorrente viram **pendência manual**: alguém abre no navegador e confere. **Nunca** contornar bloqueio, trocar User-Agent ou usar proxy.
 - Concorrente sem URL em `scripts/monitor-concorrentes.json` aparece como "pendente de identificação"; a URL é coletada por uma pessoa, da página oficial da unidade da região.
 

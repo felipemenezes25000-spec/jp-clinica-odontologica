@@ -73,19 +73,19 @@ OPENAI_API_KEY=… PERPLEXITY_API_KEY=… GEMINI_API_KEY=… \
 ### Tetos e custo
 
 - **Teto de consultas:** `--limite` conta o total, não por plataforma. O corte é pergunta a pergunta (todas as plataformas na mesma pergunta), para que um corte preserve a comparação entre plataformas. Sem `--forcar`, no máximo 150.
-- **Teto de gasto:** `--teto-usd` é conferido antes de cada consulta (com reserva do custo, inclusive com concorrência 2) além do corte do plano.
+- **Teto de gasto:** `--teto-usd` é **por tentativa HTTP**, não por consulta. O custo é reservado antes da 1ª tentativa e de novo a cada nova tentativa (`onTentativa`), inclusive com concorrência 2; ao estourar o teto no meio de uma consulta, ela vira linha de erro (`teto_usd_atingido`) e a rodada para. O gasto em `execucao.gastoEstimadoUsd` já conta cada tentativa.
 - **Custo é ESTIMATIVA.** A tabela de preços está em `src/lib/aeo/plataformas.ts`, com `conferidoEm: null` (nunca conferida). Confira na tabela de cada provedor antes de confiar; pela estimativa atual a bateria completa (303 consultas, 3 plataformas) custa cerca de US$ 8 por rodada, e uma rodada de 20 consultas, menos de US$ 1; por isso o padrão é simulação e o gasto exige teto.
 - **Chaves** só por variável de ambiente; o valor nunca é impresso nem gravado. Erros guardam só a causa curta (`HTTP 503`, `timeout`, `credencial_invalida`), nunca cabeçalho, corpo ou URL.
-- **Robustez:** timeout de 60 s, até 3 tentativas com backoff exponencial para 429/500/502/503/504 (respeitando `Retry-After`); **401/403 encerram a plataforma** naquela rodada, sem repetir.
+- **Robustez:** timeout de 60 s e até 3 tentativas com backoff exponencial (respeitando `Retry-After`), mas, por serem APIs pagas, **só o 429 é repetido**: timeout, 5xx e erro de rede não repetem, pois a chamada pode já ter sido cobrada. **401/403 encerram a plataforma** naquela rodada, sem repetir; as consultas que sobrarem dela são contadas em `execucao.puladas` (por plataforma) no `resumo-<runId>.json`.
 
 ### Registro por consulta (esquema v2)
 
 Uma linha JSON por consulta **tentada** em `docs/monitoramento/aeo/AAAA-MM.jsonl` (append-only; nunca regravado):
 
-`esquema`, `runId`, `data` (ISO), `plataforma`, `modeloPedido`, `modeloRetornado`, `ferramentaBusca`, `idioma` (`pt-BR`), `localizacaoDeclarada` (`{cidade, bairro, metodo: parametro_api|prompt}` ou `null`), `canal` (`api`), `pergunta` (exata), `tipo` (`marca`|`descoberta`), `estagio`, `promptEnviado`, `status` (`ok`|`erro`|`sem_credencial`), `erro`, `resposta`, `citacoes` (`{url, titulo, dominio}`), `marcaMencionada`, `marcaPorContato`, `recomendada`, `siteCitado`, `urlsDaJp`, `perfisOficiais`, `concorrentesMencionados`, `urlsConcorrentes`, `homonimoDetectado`.
+`esquema`, `runId`, `data` (ISO), `plataforma`, `modeloPedido`, `modeloRetornado`, `ferramentaBusca`, `idioma` (`pt-BR`), `localizacaoDeclarada` (`{pais, cidade, bairro, metodo: parametro_api|prompt}` ou `null`), `canal` (`api`), `pergunta` (exata), `tipo` (`marca`|`descoberta`), `estagio`, `promptEnviado`, `status` (`ok`|`erro`|`sem_credencial`), `erro`, `resposta`, `citacoes` (`{url, titulo, dominio}`), `marcaMencionada`, `marcaPorContato`, `recomendada`, `siteCitado`, `urlsDaJp`, `perfisOficiais`, `concorrentesMencionados`, `urlsConcorrentes`, `homonimoDetectado`.
 
 - Plataforma sem chave gera **uma** linha `sem_credencial` (sem pergunta).
-- Localização só é declarada em pergunta **localizada** (que nomeia um lugar). OpenAI e Perplexity recebem parâmetro estruturado (`user_location`); o Gemini não tem, e recebe no prompt (`metodo: prompt`). Pergunta de saúde geral não leva localização.
+- Localização só é declarada em pergunta **localizada** (que nomeia um lugar). OpenAI e Perplexity recebem parâmetro estruturado (`user_location`); o Gemini não tem, e recebe no prompt (`metodo: prompt`). Pergunta de saúde geral não leva cidade nem bairro, mas OpenAI e Perplexity continuam recebendo `country: BR`; por isso o registro grava `{pais: "BR", cidade: null, bairro: null, metodo: "parametro_api"}` sempre que o parâmetro é enviado (no Gemini, sem localizar, fica `null`). Citação cujo domínio não se resolve (Gemini: título que não parece domínio e URL de redirecionamento `vertexaisearch`) fica com `dominio: null`, sem requisição extra; `execucao.citacoesSemDominio` conta quantas houve na rodada.
 - Cada rodada deixa `docs/monitoramento/aeo/resumo-<runId>.json`, **imutável** (gravação com `wx`: falha se existir). Duas rodadas no mesmo mês ficam separadas pelo `runId`.
 
 ### Como ler as métricas
