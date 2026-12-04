@@ -8,6 +8,7 @@ import {
   GESTOR,
   HISTORIA,
   PAGAMENTO,
+  PERFIL_GOOGLE,
   RESPONSAVEL_TECNICA,
   SITE_URL,
   TRATAMENTOS,
@@ -65,7 +66,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   l.push(`- Horário: ${CLINICA.horario}`);
   l.push(`- Como chegar: ${COMO_CHEGAR.map((c) => `${c.prefixo} ${c.referencia}`).join("; ")}`);
   l.push(`- Página de localização: ${SITE_URL}/como-chegar`);
-  l.push(`- Mapa: ${CLINICA.mapsHref}`);
+  l.push(`- Ficha no Google (avaliações, fotos e rota): ${PERFIL_GOOGLE.ficha}`);
   l.push(`- Regiões atendidas: ${CLINICA.regioes.join(", ")}`);
   l.push(`- Razão social: ${CLINICA.razaoSocial} — CNPJ ${CLINICA.cnpj} — ${CLINICA.inscricaoCro}`);
   l.push(`- Responsável técnica: ${RESPONSAVEL_TECNICA.nome}, ${RESPONSAVEL_TECNICA.registro}`);

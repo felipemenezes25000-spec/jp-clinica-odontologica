@@ -14,16 +14,16 @@
  * lastmod fixo neste arquivo mentiria no dia em que uma vaga fosse publicada.
  */
 export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assinatura: string }>> = {
-  "/": { lastmod: "2026-12-04", assinatura: "138bf1b852ae0c" },
+  "/": { lastmod: "2026-12-04", assinatura: "0b76964a1e58a0" },
   "/tratamentos": { lastmod: "2026-12-04", assinatura: "0f78c478e29cea" },
-  "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-04", assinatura: "13ecfa301f2280" },
-  "/tratamentos/clareamento-dental": { lastmod: "2026-12-04", assinatura: "189819d122ab46" },
-  "/tratamentos/restauracoes": { lastmod: "2026-12-04", assinatura: "1f9fec8eca80cb" },
-  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-04", assinatura: "1dfe124aa1c40d" },
-  "/tratamentos/proteses-dentarias": { lastmod: "2026-12-04", assinatura: "116ff4573d5884" },
-  "/tratamentos/ortodontia": { lastmod: "2026-12-04", assinatura: "134baecb1012be" },
-  "/tratamentos/odontopediatria": { lastmod: "2026-12-04", assinatura: "1277481e6ee2de" },
-  "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-04", assinatura: "065c70773a5df1" },
+  "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-04", assinatura: "0de60fa16e9fb2" },
+  "/tratamentos/clareamento-dental": { lastmod: "2026-12-04", assinatura: "10163a336ff1b0" },
+  "/tratamentos/restauracoes": { lastmod: "2026-12-04", assinatura: "1311773ecd921a" },
+  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-04", assinatura: "062d34067561b4" },
+  "/tratamentos/proteses-dentarias": { lastmod: "2026-12-04", assinatura: "0614ed4f81a81d" },
+  "/tratamentos/ortodontia": { lastmod: "2026-12-04", assinatura: "0399edf25cdae6" },
+  "/tratamentos/odontopediatria": { lastmod: "2026-12-04", assinatura: "193fbeb72c3a5a" },
+  "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-04", assinatura: "07bc4f6308e93b" },
   "/como-chegar": { lastmod: "2026-12-04", assinatura: "1b6a6dae826d1b" },
   "/politica-de-privacidade": { lastmod: "2026-12-04", assinatura: "0672963f3afd2e" },
 };

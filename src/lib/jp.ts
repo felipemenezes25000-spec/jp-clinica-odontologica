@@ -37,8 +37,8 @@ const ENDERECO = {
  *
  * O motivo é concreto: o total sobe toda semana, e enquanto ele era literal em
  * cada tela o site publicava três respostas diferentes para a mesma pergunta.
- * Quem abria a home via 192, quem caía na página de limpeza via 176, e quem
- * comparava as duas via uma clínica que não sabe quantos pacientes avaliou.
+ * Quem abria a home via um total, quem caía na página de limpeza via outro, e
+ * quem comparava as duas via uma clínica que não sabe quantos pacientes avaliou.
  * Prova social que se contradiz vira o contrário de prova social.
  *
  * Para atualizar: mexa em `nota` e `total` AQUI, em lugar nenhum mais. Tudo o
@@ -53,7 +53,7 @@ const ENDERECO = {
 export const AVALIACOES = {
   nota: 4.6,
   total: 215,
-  /** Total confirmado pelo Felipe em 04/12/2026, igual ao visto na ficha do Google no mesmo dia (antes 213, em 16/11; 211, em 06/11). */
+  /** Dia em que o total foi conferido na ficha do Google (confirmado pelo Felipe). O site mostra a data junto do número. */
   conferidoEm: "2026-12-04",
 };
 
@@ -62,6 +62,9 @@ export const notaBR = AVALIACOES.nota.toLocaleString("pt-BR", {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
+
+/** "04/12/2026": o dia da conferência, como o Brasil escreve, para acompanhar o total na tela. */
+export const avaliacoesConferidasEm = AVALIACOES.conferidoEm.split("-").reverse().join("/");
 
 /**
  * Quanto da última estrela fica pintada, em porcentagem inteira.

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { AVALIACOES, CLINICA, DEPOIMENTOS, notaBR } from "@/lib/jp";
+import { AVALIACOES, DEPOIMENTOS, PERFIL_GOOGLE, avaliacoesConferidasEm, notaBR } from "@/lib/jp";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { CarrosselAvaliacoes } from "@/components/site/ui/CarrosselAvaliacoes";
 import { Contador } from "@/components/site/ui/Contador";
@@ -16,9 +16,11 @@ import "./home/avaliacoes.css";
  * texto, e atribuir 5/5 sem a nota individual registrada seria transformar
  * ausência de dado em afirmação.
  *
- * O link "Ver as avaliações no Google" aponta para CLINICA.mapsHref e o
- * rastreio o conta como `review_click` pelo texto do link ("avalia…"), então
- * a frase não deve perder essa raiz.
+ * O link "Ver as avaliações no Google" aponta para a FICHA da clínica
+ * (PERFIL_GOOGLE.ficha, por CID), não para uma busca no mapa, e o rastreio o
+ * conta como `review_click` pelo texto do link ("avalia…"), então a frase não
+ * deve perder essa raiz. A data da conferência fica ao lado do total: número de
+ * avaliação sem data envelhece calado.
  */
 export function ReviewsSection() {
   const wa = useContatoWhatsApp("agendar");
@@ -56,8 +58,11 @@ export function ReviewsSection() {
                 </span>
               </span>
             </div>
+            <p className="text-pequeno text-tinta-suave">
+              Consultado na ficha do Google em {avaliacoesConferidasEm}.
+            </p>
             <a
-              href={CLINICA.mapsHref}
+              href={PERFIL_GOOGLE.ficha}
               target="_blank"
               rel="noopener noreferrer"
               className="link avaliacoes-ver"

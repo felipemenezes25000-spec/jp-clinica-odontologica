@@ -12,7 +12,15 @@ import { CarrosselAvaliacoes } from "@/components/site/ui/CarrosselAvaliacoes";
 import { Contador } from "@/components/site/ui/Contador";
 import { Estrelas } from "@/components/site/ui/Estrelas";
 import { FaixaRolante } from "@/components/site/ui/FaixaRolante";
-import { AVALIACOES, CLINICA, DEPOIMENTOS, HISTORIA, RESPONSAVEL_TECNICA, notaBR } from "@/lib/jp";
+import {
+  AVALIACOES,
+  CLINICA,
+  DEPOIMENTOS,
+  HISTORIA,
+  RESPONSAVEL_TECNICA,
+  avaliacoesConferidasEm,
+  notaBR,
+} from "@/lib/jp";
 import "./lp.css";
 
 /*
@@ -506,7 +514,7 @@ export function Avaliacoes({
           <Chamada
             href={href}
             rotulo={rotulo}
-            apoio={`Nota ${notaBR} de 5 no Google, com ${String(AVALIACOES.total)} avaliações.`}
+            apoio={`Nota ${notaBR} de 5 no Google, com ${String(AVALIACOES.total)} avaliações (consultado em ${avaliacoesConferidasEm}).`}
             className="lp-chamada-baixo"
           />
         </div>

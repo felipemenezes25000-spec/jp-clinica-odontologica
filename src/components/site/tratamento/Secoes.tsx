@@ -10,7 +10,9 @@ import {
   CLINICA,
   DEPOIMENTOS,
   HISTORIA,
+  PERFIL_GOOGLE,
   RESPONSAVEL_TECNICA,
+  avaliacoesConferidasEm,
   notaBR,
   type Tratamento,
 } from "@/lib/jp";
@@ -322,9 +324,10 @@ export function Avaliacoes() {
             </h2>
           </div>
           <a
-            href={CLINICA.mapsHref}
+            href={PERFIL_GOOGLE.ficha}
             target="_blank"
             rel="noopener noreferrer"
+            title={`Consultado na ficha do Google em ${avaliacoesConferidasEm}`}
             className="selo tt-selo-google"
             data-item
             style={passo(2)}
@@ -334,6 +337,7 @@ export function Avaliacoes() {
             </span>
             <span>
               <strong>{notaBR}</strong> · {AVALIACOES.total} avaliações
+              <span className="sr-only"> (consultado em {avaliacoesConferidasEm})</span>
             </span>
             <ArrowUpRight aria-hidden="true" />
           </a>

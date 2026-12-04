@@ -141,6 +141,19 @@ describe("cada tipo de link produz exatamente um evento", () => {
       "review_click",
     ],
     [
+      "ficha do Google por CID (link de avaliações)",
+      clique({
+        href: "https://maps.google.com/?cid=6648580948861687252",
+        rotulo: "Ver as avaliações no Google",
+      }),
+      "review_click",
+    ],
+    [
+      "ficha do Google por CID sem texto de avaliação conta como mapa",
+      clique({ href: "https://maps.google.com/?cid=6648580948861687252", rotulo: "Ver no mapa" }),
+      "map_click",
+    ],
+    [
       "candidatura",
       clique({ href: "/trabalhe-conosco?vaga=recepcao", rotulo: "Quero me candidatar" }),
       "career_apply",

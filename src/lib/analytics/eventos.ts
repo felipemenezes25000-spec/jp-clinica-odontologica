@@ -334,9 +334,10 @@ export function decidirEventoDeClique(clique: Clique): EventoPlanejado | null {
     return { evento: "phone_click", dados: { ...comum, channel: "telefone" } };
   }
 
-  if (href.includes("google.com/maps")) {
-    // O selo de avaliações também aponta para o Maps. Diferenciar pelo texto
-    // evita contar clique no selo ("N avaliações") como pedido de rota.
+  if (href.includes("google.com/maps") || href.includes("maps.google.com")) {
+    // O selo de avaliações aponta para a ficha no Maps (maps.google.com/?cid=…).
+    // Diferenciar pelo texto evita contar clique no selo ("N avaliações") como
+    // pedido de rota.
     return /avalia|★|estrela/iu.test(rotulo)
       ? { evento: "review_click", dados: comum }
       : { evento: "map_click", dados: comum };
