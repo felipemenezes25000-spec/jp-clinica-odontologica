@@ -42,7 +42,7 @@ Este texto é informativo e não substitui o exame. Nem toda dor de dente é cas
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1355e256ba727f
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1355e256ba727f
 
 ---
 
@@ -86,7 +86,7 @@ Sangramento gengival também pode ter outras causas (alguns medicamentos, altera
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1bb10f14993a76
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1bb10f14993a76
 
 ---
 
@@ -130,7 +130,7 @@ Texto informativo. A indicação de extrair ou manter depende do exame clínico 
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 175ad75d96fa61
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 175ad75d96fa61
 
 ---
 
@@ -174,7 +174,7 @@ Texto informativo, sem valores: custo e prazo dependem do plano de cada paciente
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 065737bf7be34f
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 065737bf7be34f
 
 ---
 
@@ -218,7 +218,7 @@ Texto informativo. Dor facial pode ter origem dentária, nos seios da face, neur
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0c51520bf8f734
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0c51520bf8f734
 
 ---
 
@@ -262,7 +262,7 @@ Texto informativo, que não substitui o exame e não permite diagnóstico à dis
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 09969b8ebf137b
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 09969b8ebf137b
 
 ---
 
@@ -307,7 +307,7 @@ Texto informativo, que não substitui o exame: o cheiro não permite saber a cau
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 020e6f77f9d055
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 020e6f77f9d055
 
 ---
 
@@ -352,7 +352,7 @@ Texto informativo, que não substitui o exame. O mesmo sintoma pode ter outras c
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1314760378713f
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1314760378713f
 
 ---
 
@@ -397,7 +397,7 @@ Texto informativo, sem indicação de medicamento ou produto específico. A boca
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1d5be1eb54babf
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1d5be1eb54babf
 
 ---
 
@@ -441,7 +441,7 @@ Texto informativo, sem indicação de medicamento. Gestação de alto risco ou o
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0ff50f942efe43
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0ff50f942efe43
 
 ---
 
@@ -485,7 +485,7 @@ Texto informativo, que não substitui o exame da criança. Nem toda mancha é c�
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0bf31f8fb76a8c
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0bf31f8fb76a8c
 
 ---
 
@@ -534,7 +534,7 @@ Este texto explica o que influencia o orçamento e não informa valores nem indi
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0340f1e9f41596
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0340f1e9f41596
 
 ---
 
@@ -583,7 +583,7 @@ Estes critérios mostram regularidade e boas práticas, mas não medem a qualida
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 080c7a83d6f4f3
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 080c7a83d6f4f3
 
 ---
 
@@ -631,7 +631,230 @@ Este texto compara os formatos de modo geral e não diz qual serve para você ne
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0d954d74ae6a0d
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0d954d74ae6a0d
+
+---
+
+## Como funciona o implante dentário e a cirurgia dói?
+
+`/conteudo/implante-dentario-como-funciona-e-dor` · versão `071040cf1fe065` · **AGUARDANDO REVISÃO — não publicado**
+
+**Resposta direta.** O implante é um pino, em geral de titânio, colocado no osso da mandíbula ou da maxila para servir de raiz a uma coroa, ponte ou prótese. A colocação costuma ser feita com anestesia local, e a pessoa não sente dor durante o procedimento; o incômodo vem depois e, em geral, é controlado com a orientação do dentista.
+
+### As etapas, de modo geral
+
+Primeiro vem a avaliação, com exame da boca, radiografias e, quando indicado, moldagem ou tomografia, para planejar o caso. Se faltar osso, pode ser necessário um enxerto antes, o que alonga o tratamento. Na cirurgia, o dentista afasta a gengiva, prepara o osso, coloca o implante e fecha a gengiva com pontos. Depois há um período de cicatrização, para o osso se unir ao implante, e só então são feitas as etapas da peça que vai sobre ele (coroa, ponte ou prótese). Serviços de saúde do Reino Unido citam, como referência geral, pelo menos cerca de três meses de espera antes de apoiar os dentes novos e, em alguns casos, uma segunda pequena cirurgia para expor o implante. O prazo real depende de cada pessoa.
+
+### E a dor?
+
+Durante a cirurgia, a região fica anestesiada. Depois que a anestesia passa, é esperado algum desconforto, inchaço e, às vezes, hematoma nos primeiros dias; um serviço hospitalar do NHS descreve dolorimento que pode durar até cerca de uma semana. A intensidade varia conforme a complexidade do caso e a pessoa. O dentista orienta o que fazer e quais cuidados seguir, e é ele quem deve indicar qualquer medicamento. Dor que piora com o passar dos dias merece contato com a clínica.
+
+### Quem precisa de mais cuidado na avaliação
+
+O tabagismo atrasa a cicatrização e aumenta a chance de o implante falhar. Doença da gengiva não tratada, diabetes mal controlado e pouca quantidade de osso também entram na conversa antes de decidir. Nada disso, sozinho, torna o tratamento possível ou impossível: é o exame, com o histórico de saúde, que mostra se há indicação e o que precisa ser resolvido antes.
+
+### Quando procurar avaliação
+
+Se você perdeu um dente ou usa prótese que incomoda e quer saber se o implante é uma opção, agende uma avaliação. Depois de uma cirurgia, procure a clínica se houver dor que aumenta, sangramento que não cede, inchaço crescente, febre ou pus.
+
+### Limitações
+
+Este texto é informativo: não diz se o implante serve para o seu caso, quanto tempo levará nem como será a cirurgia na sua boca. Há riscos, como o implante não se integrar ao osso, infecção e lesão de estruturas vizinhas, que o dentista explica na avaliação. Nenhum resultado pode ser prometido.
+
+**Perguntas relacionadas:** Quanto tempo leva o tratamento com implante? · Quais cuidados tomar depois de colocar o implante? · Implante ou prótese: qual a diferença?
+
+**Referências:**
+
+- [Having a dental implant (Como é colocar um implante dentário) — Guy's and St Thomas' NHS Foundation Trust](https://guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant) — NHS (hospital universitário)
+- [After having a dental implant (Depois de colocar um implante dentário) — Guy's and St Thomas' NHS Foundation Trust](https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant) — NHS (hospital universitário)
+- [Dental implants in restorative dentistry (Implantes dentários) — Cambridge University Hospitals NHS Foundation Trust](https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/) — NHS (hospital universitário)
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Referências adequadas (trocar/acrescentar se preciso)
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 071040cf1fe065
+
+---
+
+## Quais cuidados tomar depois de colocar um implante dentário?
+
+`/conteudo/cuidados-depois-do-implante-dentario` · versão `03a7c8f49ae04f` · **AGUARDANDO REVISÃO — não publicado**
+
+**Resposta direta.** Nos primeiros dias, a regra geral é seguir a orientação escrita do dentista que fez a cirurgia: controlar o inchaço, manter a higiene sem machucar a região, comer alimentos adequados e comparecer ao retorno para retirar os pontos e conferir a cicatrização. Os detalhes mudam conforme o caso, por isso a orientação da sua clínica vale mais que qualquer lista geral.
+
+### Primeiros dias
+
+Inchaço e algum hematoma são esperados. Serviços de saúde do Reino Unido orientam compressa fria sobre a face, sempre protegida por um pano, nas primeiras horas. Se houver sangramento, a orientação comum é comprimir a região com gaze ou pano limpo por cerca de 30 minutos; se não parar, procurar atendimento. Álcool costuma ser desaconselhado no primeiro dia, e a alimentação normal pode ser retomada, com preferência por alimentos macios quando o dentista indicar.
+
+### Higiene e hábitos
+
+Alguns serviços pedem para não escovar diretamente a região operada na primeira semana e usar um enxaguante prescrito. Isso varia de serviço para serviço, então siga o que o seu dentista passar. Fumar atrapalha a cicatrização e aumenta a chance de falha do implante; parar, antes e depois da cirurgia, ajuda. Quem usa prótese removível pode ter de ficar sem ela por um tempo, conforme a orientação.
+
+### Retornos e cuidado a longo prazo
+
+O retorno de uma a duas semanas costuma servir para retirar os pontos e avaliar a cicatrização. Depois que a coroa ou a prótese está instalada, o implante também precisa de higiene cuidadosa e de consultas periódicas, porque a gengiva ao redor pode inflamar, como acontece com os dentes naturais.
+
+### Quando procurar avaliação
+
+Entre em contato com a clínica se a dor aumentar em vez de diminuir, se o sangramento não parar com compressão, se o inchaço crescer depois dos primeiros dias, se houver febre, pus ou mau gosto persistente. Se o inchaço dificultar engolir ou respirar, ou houver sangramento intenso, procure um pronto atendimento.
+
+### Limitações
+
+As orientações variam com a técnica, a quantidade de implantes, a necessidade de enxerto e a saúde de cada pessoa. Este texto reúne práticas gerais descritas por serviços de saúde e não substitui a orientação do dentista que operou você. Não indica medicamento nem dose.
+
+**Perguntas relacionadas:** Implante dói? · Posso fumar depois do implante? · Quanto tempo leva a cicatrização do implante?
+
+**Referências:**
+
+- [After having a dental implant (Depois de colocar um implante dentário) — Guy's and St Thomas' NHS Foundation Trust](https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant) — NHS (hospital universitário)
+- [Having a dental implant (Como é colocar um implante dentário) — Guy's and St Thomas' NHS Foundation Trust](https://guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant) — NHS (hospital universitário)
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Referências adequadas (trocar/acrescentar se preciso)
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 03a7c8f49ae04f
+
+---
+
+## Por que o dente fica sensível ao gelado?
+
+`/conteudo/dente-sensivel-ao-gelado` · versão `078c837461b35a` · **AGUARDANDO REVISÃO — não publicado**
+
+**Resposta direta.** Em geral, porque a dentina, camada mais mole que fica sob o esmalte ou a gengiva, ficou exposta, e o frio chega mais fácil ao nervo do dente. Isso pode ter causas simples, como desgaste do esmalte ou gengiva retraída, ou problemas que precisam de tratamento, como cárie, trinca ou restauração desgastada. Só o exame mostra qual é o caso.
+
+### Causas mais citadas
+
+A Associação Dentária Americana lista cárie, dente trincado ou quebrado, restaurações desgastadas, doença da gengiva, esmalte desgastado e raízes expostas por retração da gengiva. A Cleveland Clinic acrescenta ranger os dentes, que desgasta o esmalte, e lembra que alguns produtos clareadores e certos enxaguantes ácidos podem aumentar a sensibilidade. Depois de uma restauração, limpeza ou outro procedimento, uma sensibilidade passageira também pode aparecer.
+
+### O que o dentista pode propor
+
+Dependendo da causa, as opções descritas incluem pasta dessensibilizante, aplicação de flúor em consultório, restauração ou outra forma de reconstruir o dente, enxerto de gengiva para proteger uma raiz exposta e, em casos graves e persistentes que seguem sem resposta a outras medidas, tratamento de canal. A pasta dessensibilizante costuma pedir vários usos até fazer diferença, e ela não trata uma cárie ou uma trinca: se a causa for essa, o problema continua.
+
+### Higiene e hábitos
+
+A higiene diária bem feita é apontada como base para evitar a dor de dente sensível. Mudar de pasta por conta própria não resolve se a causa for outra, e a sensibilidade que só dura segundos e passa é diferente da dor que continua depois do estímulo ou que aparece sozinha: esta última pede avaliação mais cedo.
+
+### Quando procurar avaliação
+
+Procure o dentista se a sensibilidade for frequente, se piorar, se afetar só um dente, se continuar depois de o gelado sair da boca ou vier com dor ao morder, inchaço ou escurecimento do dente. Com febre ou inchaço no rosto, não espere.
+
+### Limitações
+
+Este texto explica causas gerais e não permite saber qual é a do seu dente. Não indica produto nem tratamento para o seu caso, e a ausência de dor forte não descarta cárie ou outro problema.
+
+**Perguntas relacionadas:** Dente sensível ao doce ou ao quente: é a mesma coisa? · Pasta para dente sensível funciona? · Retração gengival tem tratamento?
+
+**Referências:**
+
+- [Sensitive Teeth (Dentes sensíveis) — MouthHealthy, American Dental Association](https://www.mouthhealthy.org/en/az-topics/s/sensitive-teeth) — ADA
+- [Teeth Sensitivity (Sensibilidade dentária) — Cleveland Clinic](https://my.clevelandclinic.org/health/symptoms/10954-teeth-sensitivity) — Cleveland Clinic
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Referências adequadas (trocar/acrescentar se preciso)
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 078c837461b35a
+
+---
+
+## Por que o dente fica amarelado e o clareamento enfraquece o dente?
+
+`/conteudo/dente-amarelado-e-clareamento` · versão `0481c54299d314` · **AGUARDANDO REVISÃO — não publicado**
+
+**Resposta direta.** O dente pode amarelar por manchas na superfície (café, chá, vinho, tabaco), por mudanças dentro do dente (alguns medicamentos usados na infância, trauma, cárie) e pelo envelhecimento, quando o esmalte afina e a dentina, mais amarelada, aparece mais. As fontes consultadas descrevem como efeitos mais comuns do clareamento a sensibilidade e a irritação da gengiva, em geral temporárias; ainda assim, ele exige avaliação antes.
+
+### Por que amarela
+
+As manchas externas se acumulam no esmalte e costumam ser as mais fáceis de tratar. As internas começam dentro do dente: aparecem com certos medicamentos, flúor em excesso na infância, trauma, cárie ou materiais restauradores. Com a idade, o esmalte afina e fica mais translúcido, e a dentina por baixo, naturalmente mais amarela, passa a transparecer. A cor natural também varia de pessoa para pessoa por fatores genéticos.
+
+### O clareamento enfraquece o dente?
+
+A ADA descreve a sensibilidade temporária como o efeito mais comum, e a irritação da gengiva quando a moldeira não encaixa bem ou o gel encosta nela. Aponta também que o clareamento pode alterar a rugosidade da superfície do esmalte, o que pode afetar a união de restaurações novas ao dente, e que misturas abrasivas caseiras, como carvão com sal, podem desgastar o esmalte. Por isso a indicação é fazer o clareamento com acompanhamento de dentista, que avalia a boca antes. Um texto como este não permite afirmar que o clareamento é inofensivo para todos: depende do produto, do tempo de uso e do estado dos dentes.
+
+### Nem todo amarelado é só cor
+
+Um único dente que escurece de repente, principalmente depois de uma pancada, pode indicar cárie, hematoma interno ou perda de vitalidade e não se resolve sozinho. Restaurações, coroas e facetas não mudam de cor com o clareamento, o que precisa entrar no planejamento.
+
+### Quando procurar avaliação
+
+Procure o dentista antes de clarear e se um dente mudar de cor de modo repentino ou depois de trauma, ou se a cor vier com dor, sangramento da gengiva, mau hálito ou buracos nos dentes.
+
+### Limitações
+
+Este texto não diz a causa do amarelado nos seus dentes, se há indicação de clareamento nem quanto a cor mudaria: isso varia e não pode ser prometido. Gestantes, crianças e adolescentes e pessoas com cárie ou doença da gengiva precisam de orientação específica.
+
+**Perguntas relacionadas:** Clareamento caseiro ou no consultório: qual a diferença? · Posso comer o que quiser depois do clareamento? · Pasta clareadora funciona?
+
+**Referências:**
+
+- [Whitening (Clareamento) — American Dental Association](https://www.ada.org/resources/ada-library/oral-health-topics/whitening) — ADA
+- [Tooth Discoloration (Descoloração dos dentes) — Cleveland Clinic](https://my.clevelandclinic.org/health/symptoms/10958-tooth-discoloration) — Cleveland Clinic
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Referências adequadas (trocar/acrescentar se preciso)
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0481c54299d314
+
+---
+
+## Retração gengival tem tratamento?
+
+`/conteudo/retracao-gengival-tem-tratamento` · versão `0df737e81a5a6b` · **AGUARDANDO REVISÃO — não publicado**
+
+**Resposta direta.** Tem, mas o tratamento depende da causa e do quanto a gengiva recuou. A retração deixa a raiz do dente à mostra e pode ser sinal de doença da gengiva (periodontite), que precisa ser controlada. A gengiva que já recuou não costuma voltar sozinha; em alguns casos, o dentista pode indicar enxerto de gengiva para proteger a raiz.
+
+### O que é e como aparece
+
+Na retração, a gengiva se afasta do dente e ele parece mais comprido. O NIDCR, instituto de pesquisa dos Estados Unidos, lista a gengiva que se afasta dos dentes entre os sinais de doença periodontal, junto com sangramento, dentes sensíveis ou amolecidos, dor ao mastigar e mau hálito persistente. A raiz exposta também pode causar sensibilidade ao frio. A doença da gengiva pode existir sem sintomas, e por isso o exame periódico importa.
+
+### Gengivite e periodontite
+
+A gengivite é o estágio inicial: gengiva vermelha, inchada e que sangra, e costuma regredir com limpeza profissional e higiene diária. A periodontite é o estágio avançado, em que o osso e os tecidos de sustentação são destruídos e os dentes podem ficar moles. Para diferenciar, o dentista mede a profundidade das bolsas ao redor dos dentes, verifica sangramento e retração e pede radiografias para ver a perda de osso.
+
+### Opções de tratamento
+
+O objetivo principal é controlar a infecção. Conforme a gravidade, o NIDCR cita raspagem e alisamento radicular (limpeza profunda abaixo da gengiva), medicação, como enxaguante, e cirurgia nos casos avançados. A ADA cita o enxerto de gengiva para proteger a raiz exposta. Em qualquer caso, a higiene diária e o acompanhamento são parte do tratamento, e o tabagismo, principal fator de risco, atrapalha os resultados. Não se pode prever se a gengiva voltará ao lugar anterior.
+
+### Quando procurar avaliação
+
+Procure o dentista se notar a gengiva recuando, dentes que parecem mais longos, sangramento frequente, mau hálito persistente, dentes amolecidos ou sensibilidade nova. Com dor intensa, pus ou inchaço, procure logo.
+
+### Limitações
+
+Este texto é informativo e não permite dizer a causa da retração nem qual tratamento serve a você. Diabetes, tabagismo e outras condições mudam o risco e a conduta. O encaminhamento a um periodontista, quando necessário, é decisão do dentista após o exame.
+
+**Perguntas relacionadas:** Gengiva sangrando ao escovar é normal? · O que é periodontite? · Por que o dente fica sensível ao gelado?
+
+**Referências:**
+
+- [Gum Disease (Doença da gengiva) — National Institute of Dental and Craniofacial Research (NIDCR)](https://www.nidcr.nih.gov/health-info/gum-disease) — NIDCR/NIH
+- [Gum Disease (Doença da gengiva) — MouthHealthy, American Dental Association](https://www.mouthhealthy.org/all-topics-a-z/gum-disease) — ADA
+- [Gum disease (Doença da gengiva) — NHS](https://www.nhs.uk/conditions/gum-disease/) — NHS
+- [Sensitive Teeth (Dentes sensíveis) — MouthHealthy, American Dental Association](https://www.mouthhealthy.org/en/az-topics/s/sensitive-teeth) — ADA
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Referências adequadas (trocar/acrescentar se preciso)
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0df737e81a5a6b
 
 ---
 
@@ -673,7 +896,7 @@ Em geral, basta escovar os dentes antes e contar à equipe sobre doenças, remé
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento limpeza-profilaxia
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento limpeza-profilaxia
 
 ---
 
@@ -711,7 +934,7 @@ Pode haver sensibilidade ao frio, ao calor ou ao mastigar depois do atendimento.
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento restauracoes
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento restauracoes
 
 ---
 
@@ -749,7 +972,7 @@ Com o tempo a boca muda, e uma prótese antiga pode ficar frouxa, machucar ou di
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento proteses-dentarias
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento proteses-dentarias
 
 ---
 
@@ -787,7 +1010,7 @@ Sim. O implante precisa de higiene cuidadosa, com escovação e limpeza entre os
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento implantes-dentarios
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento implantes-dentarios
 
 ---
 
@@ -828,7 +1051,7 @@ Não. Fontes de saúde explicam que o efeito não é permanente e que hábitos c
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento clareamento-dental
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento clareamento-dental
 
 ---
 
@@ -865,7 +1088,7 @@ A higiene pede mais atenção: escovar com pasta com flúor, limpar entre os den
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento ortodontia
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento ortodontia
 
 ---
 
@@ -907,7 +1130,7 @@ Muitos responsáveis querem ficar perto da criança, e a conversa com a equipe a
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento odontopediatria
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento odontopediatria
 
 ---
 
@@ -944,7 +1167,7 @@ Não. A primeira conversa serve para avaliação, esclarecer dúvidas e entender
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento harmonizacao-orofacial
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento harmonizacao-orofacial
 
 ---
 
@@ -960,7 +1183,7 @@ A porta de entrada é a Unidade Básica de Saúde (UBS) do seu bairro, que costu
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: FAQ
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: FAQ
 
 ---
 
