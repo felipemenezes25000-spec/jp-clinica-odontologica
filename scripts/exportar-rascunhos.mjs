@@ -2,8 +2,9 @@
 /**
  * Gera docs/conteudo/RASCUNHOS-PARA-REVISAO.md a partir de
  * src/lib/conteudo/rascunhos.ts (já aprovados) + em-revisao.ts (aguardando) +
- * tratamentos-em-revisao.ts (tratamentos, FAQ e urgência, aguardando) — o
- * documento que vai para a dentista revisar.
+ * tratamentos-em-revisao.ts (tratamentos e FAQ: parte publicada em 04/12/2026,
+ * parte retida) + urgencia.ts (publicado) — o documento que vai para a
+ * dentista revisar.
  *
  *   node scripts/exportar-rascunhos.mjs
  */
@@ -16,8 +17,8 @@ import { RASCUNHOS } from "../src/lib/conteudo/rascunhos.ts";
 import {
   FAQ_EM_REVISAO,
   TRATAMENTOS_EM_REVISAO,
-  URGENCIA_EM_REVISAO,
 } from "../src/lib/conteudo/tratamentos-em-revisao.ts";
+import { URGENCIA_TEXTO } from "../src/lib/conteudo/urgencia.ts";
 import { versaoDoTexto } from "../src/lib/conteudo/versao.ts";
 
 /** Publicado nesta versão, nunca aprovado, ou alterado depois da aprovação. */
@@ -105,9 +106,9 @@ const fontes = (refs) => [
 ];
 
 l.push(
-  "# Tratamentos, FAQ e urgência (aguardando revisão)",
+  "# Tratamentos, FAQ e urgência",
   "",
-  "> De `src/lib/conteudo/tratamentos-em-revisao.ts`. Nada disto está no site. Depois de aprovado, cada bloco entra na página do tratamento, na FAQ ou na página de urgência.",
+  "> De `src/lib/conteudo/tratamentos-em-revisao.ts` e `urgencia.ts`. Em 04/12/2026 a RT aprovou (informado pelo Felipe no chat) e foram ao site, sem alteração, as perguntas de limpeza, restaurações, próteses, ortodontia, implantes e odontopediatria (só 2), 3 perguntas da FAQ e o texto da urgência. Seguem fora do site, sem resposta da clínica: clareamento, harmonização orofacial, as perguntas de escovação do bebê e de acompanhante na odontopediatria, a pergunta do SUS, e a resposta direta, o texto de custo e as referências de cada tratamento (não há lugar no site para eles).",
   "",
 );
 for (const t of TRATAMENTOS_EM_REVISAO) {
@@ -125,12 +126,18 @@ for (const t of TRATAMENTOS_EM_REVISAO) {
 l.push("## Perguntas frequentes (FAQ do site)", "");
 for (const f of FAQ_EM_REVISAO) l.push(`### ${f.q}`, "", f.a, "");
 assinatura("FAQ");
-const u = URGENCIA_EM_REVISAO;
-l.push(`## Urgência: ${u.titulo}`, "", `**Resposta direta.** ${u.respostaDireta}`, "");
+const u = URGENCIA_TEXTO;
+l.push(
+  `## Urgência: ${u.titulo}`,
+  "",
+  "**PUBLICADO** em `/urgencia-odontologica`, aprovado pela RT (informado pelo Felipe em 04/12/2026).",
+  "",
+  `**Resposta direta.** ${u.respostaDireta}`,
+  "",
+);
 for (const s of u.secoes) l.push(`### ${s.titulo}`, "", s.texto, "");
 l.push("### Sinais de alarme", "", u.sinaisDeAlarme, "");
-l.push(...fontes(u.referencias), ...pendencias(u.preencher));
-assinatura("urgência");
+l.push(...fontes(u.referencias));
 
 const saida = join(import.meta.dirname, "..", "docs/conteudo/RASCUNHOS-PARA-REVISAO.md");
 mkdirSync(join(saida, ".."), { recursive: true });

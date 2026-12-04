@@ -24,16 +24,28 @@ describe("relações reais entre tratamento e artigo", () => {
   it("artigosDoTratamento devolve só o que a RT ligou ao tratamento", () => {
     expect(artigosDoTratamento("limpeza-profilaxia").map((a) => a.slug)).toEqual([
       "gengiva-sangrando",
+      "mau-halito-gengiva",
+      "boca-seca-carie",
+      "gestante-no-dentista",
     ]);
     expect(artigosDoTratamento("proteses-dentarias").map((a) => a.slug)).toEqual([
       "dentadura-ou-protocolo",
     ]);
-    expect(artigosDoTratamento("restauracoes").map((a) => a.slug)).toEqual(["tratamento-de-canal"]);
+    expect(artigosDoTratamento("restauracoes").map((a) => a.slug)).toEqual([
+      "tratamento-de-canal",
+      "dor-de-dente-a-noite",
+    ]);
+    expect(artigosDoTratamento("implantes-dentarios").map((a) => a.slug)).toEqual([
+      "quanto-custa-implante-dentario",
+    ]);
+    expect(artigosDoTratamento("odontopediatria").map((a) => a.slug)).toEqual([
+      "carie-no-dente-de-leite",
+    ]);
   });
 
   it("tratamento sem artigo devolve lista vazia — sem relação inventada por palavra-chave", () => {
     expect(artigosDoTratamento("ortodontia")).toEqual([]);
-    expect(artigosDoTratamento("implantes-dentarios")).toEqual([]);
+    expect(artigosDoTratamento("clareamento-dental")).toEqual([]);
     expect(artigosDoTratamento("inexistente")).toEqual([]);
   });
 

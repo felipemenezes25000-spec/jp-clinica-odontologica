@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { RESUMOS } from "@/components/site/tratamento/resumos";
 
+import { URGENCIA_TEXTO } from "./conteudo/urgencia";
 import { CUIDADOS_COMPLEMENTARES, FAQ_SITE, TRATAMENTOS } from "./jp";
 
 /**
@@ -26,6 +27,10 @@ const textos = [
   ...Object.values(RESUMOS),
   ...FAQ_SITE.flatMap((f) => [f.q, f.a]),
   ...CUIDADOS_COMPLEMENTARES,
+  URGENCIA_TEXTO.titulo,
+  URGENCIA_TEXTO.respostaDireta,
+  URGENCIA_TEXTO.sinaisDeAlarme,
+  ...URGENCIA_TEXTO.secoes.flatMap((s) => [s.titulo, s.texto]),
 ];
 
 describe("palavras de risco do CFO no texto institucional", () => {

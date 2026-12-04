@@ -42,7 +42,7 @@ Este texto é informativo e não substitui o exame. Nem toda dor de dente é cas
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1355e256ba727f
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1355e256ba727f
 
 ---
 
@@ -86,7 +86,7 @@ Sangramento gengival também pode ter outras causas (alguns medicamentos, altera
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1bb10f14993a76
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1bb10f14993a76
 
 ---
 
@@ -130,7 +130,7 @@ Texto informativo. A indicação de extrair ou manter depende do exame clínico 
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 175ad75d96fa61
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 175ad75d96fa61
 
 ---
 
@@ -174,7 +174,7 @@ Texto informativo, sem valores: custo e prazo dependem do plano de cada paciente
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 065737bf7be34f
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 065737bf7be34f
 
 ---
 
@@ -218,13 +218,13 @@ Texto informativo. Dor facial pode ter origem dentária, nos seios da face, neur
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0c51520bf8f734
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0c51520bf8f734
 
 ---
 
 ## Dor de dente à noite: o que pode ser e o que fazer?
 
-`/conteudo/dor-de-dente-a-noite` · versão `09969b8ebf137b` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/dor-de-dente-a-noite` · versão `09969b8ebf137b` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-04**
 
 **Resposta direta.** Dor de dente que aparece ou piora à noite costuma ter origem em cárie profunda, restauração quebrada, trinca, infecção na raiz ou na gengiva, siso nascendo ou ranger dos dentes. A hora da dor não indica a causa: só o exame mostra, e dor que persiste por mais de 2 dias pede avaliação do dentista.
 
@@ -262,13 +262,13 @@ Texto informativo, que não substitui o exame e não permite diagnóstico à dis
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 09969b8ebf137b
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 09969b8ebf137b
 
 ---
 
 ## Mau hálito pode ser problema na gengiva?
 
-`/conteudo/mau-halito-gengiva` · versão `020e6f77f9d055` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/mau-halito-gengiva` · versão `020e6f77f9d055` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-04**
 
 **Resposta direta.** Pode. Na maior parte dos casos o mau hálito (halitose) vem da própria boca: placa e inflamação na gengiva, cáries, restaurações ou próteses mal adaptadas e, muito comumente, a saburra, a camada de bactérias sobre a língua. Causas fora da boca existem, mas são menos frequentes. A avaliação do dentista é o primeiro passo.
 
@@ -307,13 +307,13 @@ Texto informativo, que não substitui o exame: o cheiro não permite saber a cau
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 020e6f77f9d055
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 020e6f77f9d055
 
 ---
 
 ## Ranger ou apertar os dentes faz mal?
 
-`/conteudo/ranger-os-dentes-bruxismo` · versão `1314760378713f` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/ranger-os-dentes-bruxismo` · versão `1314760378713f` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-04**
 
 **Resposta direta.** Pode fazer. O bruxismo é o ato de ranger ou apertar os dentes, acordado ou dormindo. Casos leves às vezes não precisam de tratamento, mas o hábito pode desgastar, trincar ou quebrar dentes e causar dor na mandíbula e dor de cabeça. Como muita gente não percebe que faz isso, o dentista costuma ser quem identifica os sinais.
 
@@ -352,13 +352,13 @@ Texto informativo, que não substitui o exame. O mesmo sintoma pode ter outras c
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1314760378713f
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1314760378713f
 
 ---
 
 ## Boca seca aumenta o risco de cárie?
 
-`/conteudo/boca-seca-carie` · versão `1d5be1eb54babf` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/boca-seca-carie` · versão `1d5be1eb54babf` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-04**
 
 **Resposta direta.** Sim. A saliva lava restos de alimento e contém minerais que ajudam o esmalte a se recuperar. Com pouca saliva, o risco de cárie e de infecções na boca aumenta. A boca seca tem causas variadas, como medicamentos e doenças, e vale investigar a origem e reforçar a prevenção com o dentista.
 
@@ -397,13 +397,13 @@ Texto informativo, sem indicação de medicamento ou produto específico. A boca
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1d5be1eb54babf
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1d5be1eb54babf
 
 ---
 
 ## Gestante pode ir ao dentista?
 
-`/conteudo/gestante-no-dentista` · versão `0ff50f942efe43` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/gestante-no-dentista` · versão `0ff50f942efe43` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-04**
 
 **Resposta direta.** Pode e deve. O Ministério da Saúde orienta que a consulta odontológica faça parte do pré-natal e que os tratamentos de rotina não sejam limitados a um trimestre específico: o dentista avalia o risco e o benefício de cada procedimento junto com a gestante. Dor, sangramento da gengiva e infecção não devem esperar o parto.
 
@@ -441,13 +441,13 @@ Texto informativo, sem indicação de medicamento. Gestação de alto risco ou o
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0ff50f942efe43
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0ff50f942efe43
 
 ---
 
 ## Dente de leite com cárie precisa tratar?
 
-`/conteudo/carie-no-dente-de-leite` · versão `0bf31f8fb76a8c` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/carie-no-dente-de-leite` · versão `0bf31f8fb76a8c` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-04**
 
 **Resposta direta.** Em geral, sim. Os dentes de leite guardam espaço para os permanentes, e a cárie neles pode avançar, causar dor e infecção. Se houver suspeita de cárie, o recomendado é levar a criança ao dentista logo: ele define o tratamento conforme a idade, o tamanho da lesão e o tempo que falta para o dente cair.
 
@@ -485,13 +485,13 @@ Texto informativo, que não substitui o exame da criança. Nem toda mancha é c�
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0bf31f8fb76a8c
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0bf31f8fb76a8c
 
 ---
 
 ## O que muda o orçamento de um implante dentário?
 
-`/conteudo/quanto-custa-implante-dentario` · versão `0340f1e9f41596` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/quanto-custa-implante-dentario` · versão `0340f1e9f41596` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-04**
 
 **Resposta direta.** Não existe um valor único para o implante dentário, porque cada boca pede um plano diferente. O orçamento depende de fatores como exames, estado do osso e da gengiva, número de dentes, tipo de prótese e etapas extras. Por isso ele só é feito depois da avaliação.
 
@@ -534,13 +534,13 @@ Este texto explica o que influencia o orçamento e não informa valores nem indi
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0340f1e9f41596
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0340f1e9f41596
 
 ---
 
 ## Como saber se um dentista é bom?
 
-`/conteudo/como-saber-se-um-dentista-e-bom` · versão `080c7a83d6f4f3` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/como-saber-se-um-dentista-e-bom` · versão `080c7a83d6f4f3` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-04**
 
 **Resposta direta.** Não há teste único, mas dá para checar sinais objetivos: inscrição ativa no conselho regional (CRO), responsável técnico identificado, explicação clara do diagnóstico e das alternativas, cuidados de biossegurança visíveis e avaliações públicas lidas com senso crítico.
 
@@ -583,7 +583,7 @@ Estes critérios mostram regularidade e boas práticas, mas não medem a qualida
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 080c7a83d6f4f3
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 080c7a83d6f4f3
 
 ---
 
@@ -631,13 +631,13 @@ Este texto compara os formatos de modo geral e não diz qual serve para você ne
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0d954d74ae6a0d
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0d954d74ae6a0d
 
 ---
 
-# Tratamentos, FAQ e urgência (aguardando revisão)
+# Tratamentos, FAQ e urgência
 
-> De `src/lib/conteudo/tratamentos-em-revisao.ts`. Nada disto está no site. Depois de aprovado, cada bloco entra na página do tratamento, na FAQ ou na página de urgência.
+> De `src/lib/conteudo/tratamentos-em-revisao.ts` e `urgencia.ts`. Em 04/12/2026 a RT aprovou (informado pelo Felipe no chat) e foram ao site, sem alteração, as perguntas de limpeza, restaurações, próteses, ortodontia, implantes e odontopediatria (só 2), 3 perguntas da FAQ e o texto da urgência. Seguem fora do site, sem resposta da clínica: clareamento, harmonização orofacial, as perguntas de escovação do bebê e de acompanhante na odontopediatria, a pergunta do SUS, e a resposta direta, o texto de custo e as referências de cada tratamento (não há lugar no site para eles).
 
 ## Tratamento: `/tratamentos/limpeza-profilaxia`
 
@@ -673,7 +673,7 @@ Em geral, basta escovar os dentes antes e contar à equipe sobre doenças, remé
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento limpeza-profilaxia
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento limpeza-profilaxia
 
 ---
 
@@ -711,7 +711,7 @@ Pode haver sensibilidade ao frio, ao calor ou ao mastigar depois do atendimento.
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento restauracoes
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento restauracoes
 
 ---
 
@@ -749,7 +749,7 @@ Com o tempo a boca muda, e uma prótese antiga pode ficar frouxa, machucar ou di
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento proteses-dentarias
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento proteses-dentarias
 
 ---
 
@@ -787,7 +787,7 @@ Sim. O implante precisa de higiene cuidadosa, com escovação e limpeza entre os
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento implantes-dentarios
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento implantes-dentarios
 
 ---
 
@@ -828,7 +828,7 @@ Não. Fontes de saúde explicam que o efeito não é permanente e que hábitos c
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento clareamento-dental
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento clareamento-dental
 
 ---
 
@@ -865,7 +865,7 @@ A higiene pede mais atenção: escovar com pasta com flúor, limpar entre os den
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento ortodontia
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento ortodontia
 
 ---
 
@@ -907,7 +907,7 @@ Muitos responsáveis querem ficar perto da criança, e a conversa com a equipe a
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento odontopediatria
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento odontopediatria
 
 ---
 
@@ -944,27 +944,15 @@ Não. A primeira conversa serve para avaliação, esclarecer dúvidas e entender
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento harmonizacao-orofacial
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento harmonizacao-orofacial
 
 ---
 
 ## Perguntas frequentes (FAQ do site)
 
-### Qual o valor de uma consulta no dentista?
-
-O valor muda de clínica para clínica e depende do que a pessoa precisa: só avaliação, exames como radiografia, ou já algum procedimento. Por isso o site não informa valores. Na JP Clínica, a avaliação define o plano de tratamento, e o dentista explica o que será feito antes de qualquer decisão.
-
-### Como saber se um dentista é bom?
-
-Comece pelo registro: todo dentista precisa de inscrição ativa no CRO, que você consulta no site do CRO-SP. Veja também quem é o responsável técnico da clínica, se o plano é explicado com clareza antes de começar e o que outros pacientes dizem nas avaliações públicas, como as do Google. Quem explica e tira dúvidas merece atenção.
-
 ### Onde encontro dentista pelo SUS?
 
 A porta de entrada é a Unidade Básica de Saúde (UBS) do seu bairro, que costuma ter equipe de saúde bucal. Se for preciso, a UBS encaminha para um Centro de Especialidades Odontológicas (CEO), dentro do programa Brasil Sorridente. A JP Clínica é uma clínica privada e não faz parte da rede pública de saúde.
-
-### Quanto custa colocar um dente?
-
-Depende do caso. Pode ser um implante, uma prótese ou outro tipo de reposição, e há fatores como a quantidade de dentes, a condição do osso e da gengiva, a necessidade de enxerto e os materiais usados. Só o exame mostra o caminho indicado. Na JP Clínica, a avaliação define o plano de tratamento.
 
 **Checklist da revisora:**
 
@@ -972,11 +960,13 @@ Depende do caso. Pode ser um implante, uma prótese ou outro tipo de reposição
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: FAQ
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: FAQ
 
 ---
 
 ## Urgência: Urgência odontológica: o que fazer e quando procurar atendimento
+
+**PUBLICADO** em `/urgencia-odontologica`, aprovado pela RT (informado pelo Felipe em 04/12/2026).
 
 **Resposta direta.** Urgência odontológica é dor forte que não passa, inchaço no rosto, dente quebrado ou que saiu do lugar, sangramento que não para ou restauração que soltou causando dor. A JP Clínica atende urgência odontológica de segunda a sexta, das 9h às 18h. Chame primeiro pelo WhatsApp (11) 97616-5117. Se houver inchaço que dificulta respirar ou engolir, procure um pronto-socorro na hora.
 
@@ -1010,23 +1000,3 @@ Procure um pronto-socorro ou ligue para o SAMU (192) sem esperar a clínica abri
 - [Dental abscess (abscesso dentário): sintomas e sinais de alerta](https://www.nhs.uk/conditions/dental-abscess/) — NHS (Reino Unido)
 - [Dental emergencies (emergências odontológicas, incluindo dente que saiu)](https://www.mouthhealthy.org/dental-care/dental-emergencies/) — ADA, Mouth Healthy
 - [SAMU 192](https://www.gov.br/saude/pt-br/composicao/saes/samu-192) — Ministério da Saúde
-
-**Depende da clínica:**
-
-- Confirmar com a clínica se o atendimento de urgência exige agendamento pelo WhatsApp ou aceita paciente sem hora marcada; o texto apenas orienta chamar antes.
-- Resolvido em 04/12/2026: o site separa o horário de urgência (URGENCIA em jp.ts, segunda a sexta, 09:00 às 18:00) do horário da clínica (08:00 às 18:00).
-- Confirmar se a clínica atende urgência de convênio e particular, ou só de um deles; o texto não afirma nada.
-- Se a clínica quiser citar uma UPA ou pronto-socorro da região, o dono precisa informar e confirmar; o texto cita só orientação genérica.
-- Fontes: dor de dente, abscesso e dente avulsionado estão em inglês (NHS e ADA), sem equivalente em português com as mesmas orientações. A responsável técnica pode indicar fonte do CFO. As 4 URLs responderam 200 e os títulos batem (gov.br só com User-Agent de navegador).
-- O texto cita enxágue com água e sal e leite para dente avulsionado, apoiados em NHS e ADA; a Dra. Juliana deve revisar essas duas condutas.
-- Aprovação da Dra. Juliana Pelisser Barbosa (CROSP 75.159) pendente antes de publicar.
-
-**Checklist da revisora:**
-
-- [ ] Informação clínica correta e atual
-- [ ] Nenhuma promessa de resultado nem afirmação absoluta
-- [ ] Aprovo a publicação com meu nome e CRO
-
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: urgência
-
----

@@ -26,6 +26,7 @@ import { EQUIPE, GESTOR, RESPONSAVEL_TECNICA } from "@/lib/jp";
  * data de 03/12 virava "publicação no futuro".
  */
 const DIA_03_12 = new Date("2026-12-03T15:00:00Z");
+const DIA_04_12 = new Date("2026-12-04T15:00:00Z");
 
 const exemplo = (parcial: Partial<Artigo> = {}): Artigo => ({
   slug: "exemplo",
@@ -108,20 +109,29 @@ describe("revisora externa e rascunhos", () => {
     expect(e).toMatch(/registro/u);
   });
 
-  it("os cinco textos aprovados em 03/12/2026 estão publicados com a RT como revisora e data real", () => {
-    expect(ARTIGOS.map((a) => a.slug).sort()).toEqual(
-      [
-        "dentadura-ou-protocolo",
-        "dor-na-mandibula-dtm",
-        "gengiva-sangrando",
-        "siso-precisa-extrair",
-        "tratamento-de-canal",
-      ].sort(),
-    );
+  it("os treze textos aprovados pela RT (5 em 03/12/2026 e 8 em 04/12/2026) estão publicados com a RT como revisora e data real", () => {
+    const antigos = [
+      "dentadura-ou-protocolo",
+      "dor-na-mandibula-dtm",
+      "gengiva-sangrando",
+      "siso-precisa-extrair",
+      "tratamento-de-canal",
+    ];
+    const novos = [
+      "dor-de-dente-a-noite",
+      "mau-halito-gengiva",
+      "ranger-os-dentes-bruxismo",
+      "boca-seca-carie",
+      "gestante-no-dentista",
+      "carie-no-dente-de-leite",
+      "quanto-custa-implante-dentario",
+      "como-saber-se-um-dentista-e-bom",
+    ];
+    expect(ARTIGOS.map((a) => a.slug).sort()).toEqual([...antigos, ...novos].sort());
     for (const a of ARTIGOS) {
       expect(a.revisor).toBe(RESPONSAVEL_TECNICA.nome);
       expect(a.autor).toBeUndefined();
-      expect(validarArtigo(a, DIA_03_12)).toEqual([]);
+      expect(validarArtigo(a, novos.includes(a.slug) ? DIA_04_12 : DIA_03_12)).toEqual([]);
       expect(dadosDoArtigo(a).author).toMatchObject({
         "@id": "https://www.jpclinicaodontologica.com.br/#clinica",
         name: expect.any(String),

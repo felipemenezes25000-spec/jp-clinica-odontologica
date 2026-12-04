@@ -98,7 +98,6 @@ describe("docs/auditoria/aeo-perguntas.json", () => {
       "Quanto custa clareamento dental?",
       "Dá para parcelar o tratamento?",
       "Tem estacionamento?",
-      "Atende urgência odontológica?",
       "A JP abre sábado?",
       "A JP Clínica é a mesma coisa que a JP Odonto?",
       "A clínica tem acessibilidade para cadeirantes?",

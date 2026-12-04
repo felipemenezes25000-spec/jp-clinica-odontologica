@@ -561,6 +561,10 @@ export const EQUIPE: MembroEquipe[] = [
      * foi conferida (a consulta pública do CFO/CROSP pede CAPTCHA). Só trocar
      * por "especialista em ortodontia" com o registro de especialidade em mãos
      * (Resolução CFO 196/2019; prompt de 04/12/2026, item 2.5).
+     *
+     * Em 04/12/2026 o Felipe confirmou no chat que as áreas exibidas estão
+     * corretas. Continua "atua em": confirmar a área não é ter o registro de
+     * especialidade em mãos.
      */
     papel: "Cirurgião-dentista · atua em ortodontia",
     foto: fotoHugo,
@@ -592,6 +596,9 @@ export const EQUIPE: MembroEquipe[] = [
      * por isso o nome vai sem título e o papel diz só a área. "Atua em" pelo
      * mesmo motivo do Dr. Hugo: a especialidade não foi conferida no CRO
      * (prompt de 04/12/2026, item 2.5).
+     *
+     * Em 04/12/2026 o Felipe confirmou no chat que a área exibida está correta.
+     * O site mantém "atua em".
      */
     nome: "Daniela Morello Braga",
     registro: "CROSP 97.740",
@@ -775,6 +782,22 @@ export const TRATAMENTOS: Tratamento[] = [
         q: "Qual é o intervalo ideal?",
         a: "Não existe um intervalo único para todas as pessoas. A periodicidade é definida de acordo com o seu caso.",
       },
+      {
+        q: "A limpeza desgasta o dente?",
+        a: "Não, esse não é o objetivo da limpeza. Ela remove placa e tártaro que ficam sobre os dentes e perto da gengiva. Se você sentir sensibilidade durante o atendimento, avise a equipe. A conduta é adaptada ao que for visto na avaliação dos seus dentes e da sua gengiva.",
+      },
+      {
+        q: "Minha gengiva sangra ao escovar. Posso fazer a limpeza?",
+        a: "O sangramento ao escovar pode ser sinal de inflamação na gengiva, muitas vezes ligada ao acúmulo de placa. A avaliação mostra se basta uma limpeza ou se é preciso outro cuidado. Continue escovando e usando fio dental e procure a clínica para avaliar o seu caso.",
+      },
+      {
+        q: "Escovar bem em casa substitui a limpeza profissional?",
+        a: "Não substitui. Escovação e fio dental removem a placa no dia a dia. Já o tártaro, que é a placa endurecida, só sai com limpeza feita por profissional. Por isso os dois cuidados se somam: o de casa mantém a rotina e o da clínica revisa o que a escova não alcança.",
+      },
+      {
+        q: "Preciso me preparar para a consulta de limpeza?",
+        a: "Em geral, basta escovar os dentes antes e contar à equipe sobre doenças, remédios em uso e incômodos, como sensibilidade ou sangramento na gengiva. Essas informações ajudam a avaliar dentes e gengiva com segurança e a adaptar a limpeza ao seu caso.",
+      },
     ],
     destaque: "Cuidar antes de incomodar.",
   },
@@ -883,6 +906,22 @@ export const TRATAMENTOS: Tratamento[] = [
         q: "Restauração pode precisar ser trocada?",
         a: "Restaurações precisam de acompanhamento. A necessidade de reparo ou troca é avaliada caso a caso.",
       },
+      {
+        q: "Qual é a diferença entre restauração e coroa?",
+        a: "Restauração recompõe uma parte do dente que se perdeu, geralmente por cárie ou fratura. A coroa cobre o dente inteiro e costuma ser considerada quando a perda de estrutura é maior. Só o exame mostra qual é a indicação em cada caso, e o dentista explica a escolha.",
+      },
+      {
+        q: "A restauração pode ficar da cor do dente?",
+        a: "Existem materiais restauradores da cor do dente e outros de cor diferente. A escolha depende do dente tratado, do tamanho da perda e da indicação do dentista. Na avaliação, a equipe explica as opções possíveis para o seu caso, com as vantagens e os limites de cada uma.",
+      },
+      {
+        q: "O dente restaurado pode ter cárie de novo?",
+        a: "O dente restaurado continua sujeito à cárie, inclusive nas bordas da restauração. Escovar com creme dental com flúor, limpar entre os dentes todos os dias e manter as consultas de revisão ajuda a acompanhar a restauração e a perceber problemas cedo.",
+      },
+      {
+        q: "É normal sentir sensibilidade depois da restauração?",
+        a: "Pode haver sensibilidade ao frio, ao calor ou ao mastigar depois do atendimento. Se ela continuar, ou se a mordida parecer alta, avise a clínica para revisar a restauração. Só a avaliação mostra a causa e define se é preciso algum ajuste.",
+      },
     ],
     destaque: "Forma e função voltando a conversar.",
   },
@@ -974,6 +1013,22 @@ export const TRATAMENTOS: Tratamento[] = [
         a: "É uma consulta para examinar a região, conversar sobre o seu histórico e indicar quais exames ajudam no planejamento. A partir dela a equipe explica as possibilidades para o seu caso.",
       },
       {
+        q: "Qual é a diferença entre implante e prótese?",
+        a: "O implante é o pino colocado no osso do maxilar, que faz o papel de raiz. A prótese, como a coroa de um dente só, é a parte que substitui o dente visível e fica apoiada nele. São partes diferentes, que se completam no mesmo tratamento de reabilitação.",
+      },
+      {
+        q: "Como o implante fica firme no osso?",
+        a: "Depois que o implante é colocado, o osso cresce ao redor dele e o mantém no lugar. Esse processo se chama osseointegração e leva um tempo que varia de pessoa para pessoa. A equipe define, caso a caso, o momento certo de colocar a parte protética.",
+      },
+      {
+        q: "Diabetes ou cigarro impedem o implante?",
+        a: "Doenças crônicas, como diabetes, e o uso de tabaco podem atrapalhar a cicatrização. Isso não define sozinho se o implante é possível. Avise a equipe sobre seu histórico de saúde e hábitos, pois a indicação é feita caso a caso, às vezes com apoio do seu médico.",
+      },
+      {
+        q: "O implante precisa de cuidados e retornos depois de pronto?",
+        a: "Sim. O implante precisa de higiene cuidadosa, com escovação e limpeza entre os dentes e ao redor da prótese, como a equipe orientar. Os retornos permitem revisar a gengiva, a mordida e a prótese. Cada caso pede cuidados específicos, explicados no acompanhamento.",
+      },
+      {
         q: "Onde fica a clínica?",
         a: `A ${CLINICA.nome} fica na ${CLINICA.local.logradouro} — ${CLINICA.local.bairro}, região da ${HISTORIA.regiaoAtual}, em ${CLINICA.local.cidade}. Atendemos ${CLINICA.horario.toLowerCase()}.`,
       },
@@ -1031,6 +1086,22 @@ export const TRATAMENTOS: Tratamento[] = [
         q: "Prótese precisa de manutenção?",
         a: "Sim. O acompanhamento ajuda a revisar adaptação, higiene e condições dos tecidos de suporte.",
       },
+      {
+        q: "Qual é a diferença entre prótese fixa e removível?",
+        a: "A prótese fixa fica presa a dentes ou a implantes e não é retirada pelo paciente. A removível é colocada e tirada da boca, por exemplo para a limpeza. A escolha depende de quantos dentes faltam, da saúde dos dentes e da gengiva e das prioridades de cada pessoa.",
+      },
+      {
+        q: "Como limpar a prótese?",
+        a: "A prótese removível costuma ser limpa fora da boca, com escova macia e o produto indicado pelo dentista. Gengiva, língua e dentes que restam também precisam de escovação. A fixa pede higiene entre os dentes e sob a peça, com fio ou escova indicados pela equipe.",
+      },
+      {
+        q: "É normal a prótese incomodar no começo?",
+        a: "É comum haver um período de adaptação, com sensação de peça estranha e mudança ao falar e mastigar. Se algum ponto machucar, avise a clínica para que seja ajustado. Não lixe nem tente corrigir a prótese por conta própria, pois isso pode piorar o encaixe.",
+      },
+      {
+        q: "Minha prótese antiga está frouxa. Dá para revisar?",
+        a: "Com o tempo a boca muda, e uma prótese antiga pode ficar frouxa, machucar ou dificultar a mastigação. Esses sinais merecem avaliação. Conforme o caso, a equipe pode indicar ajuste, reparo ou uma nova prótese, depois de examinar a prótese e os tecidos da boca.",
+      },
     ],
     destaque: "Conforto para voltar ao que importa.",
   },
@@ -1085,6 +1156,22 @@ export const TRATAMENTOS: Tratamento[] = [
         q: "Quanto tempo dura?",
         a: "O tempo varia conforme o diagnóstico, o objetivo e a resposta individual ao tratamento.",
       },
+      {
+        q: "Com que idade a criança deve ser avaliada?",
+        a: "Alterações de mordida costumam ficar visíveis entre 6 e 12 anos, e o tratamento muitas vezes começa entre 8 e 14, segundo a ADA. Cada criança tem seu ritmo. A avaliação com o dentista mostra se já é hora de tratar ou só de acompanhar.",
+      },
+      {
+        q: "Preciso usar contenção depois de tirar o aparelho?",
+        a: "Em geral, sim. A contenção é um dispositivo que ajuda a manter os dentes na nova posição, porque eles podem voltar a se mover. O dentista explica qual tipo usar e por quanto tempo, de acordo com o seu caso.",
+      },
+      {
+        q: "Aparelho incomoda?",
+        a: "Nos primeiros dias, os dentes podem ficar doloridos e a pessoa pode precisar de comida mais macia. Isso costuma diminuir com o tempo. Se a dor durar mais do que o esperado ou o aparelho machucar ou quebrar, procure a clínica para avaliar.",
+      },
+      {
+        q: "Como cuidar dos dentes com aparelho?",
+        a: "A higiene pede mais atenção: escovar com pasta com flúor, limpar entre os dentes e em volta do aparelho e manter as consultas. Alimentos duros ou pegajosos podem quebrar o aparelho, e muito açúcar favorece cárie. O dentista dá orientações para o seu caso.",
+      },
     ],
     destaque: "Um movimento por vez. Um plano inteiro por trás.",
   },
@@ -1138,6 +1225,14 @@ export const TRATAMENTOS: Tratamento[] = [
       {
         q: "E se a criança tiver medo?",
         a: "A adaptação pode ser gradual. O atendimento busca respeitar o tempo da criança e construir confiança.",
+      },
+      {
+        q: "Dente de leite precisa de cuidado se vai cair?",
+        a: "Sim. Os dentes de leite ajudam a mastigar, a falar e a guardar espaço para os dentes permanentes. Cárie neles pode causar dor e afetar os dentes que vêm depois. Por isso a higiene e as consultas de rotina importam desde cedo.",
+      },
+      {
+        q: "Chupeta e chupar o dedo prejudicam os dentes?",
+        a: "Podem afetar a posição dos dentes quando o hábito é intenso ou continua por muito tempo. Muitas crianças abandonam por volta de 2 a 4 anos. Se notar mudanças nos dentes ou tiver dúvida, converse com o dentista, que orienta como ajudar a criança.",
       },
     ],
     destaque: "Pequenos sorrisos. Grandes memórias.",
@@ -1478,9 +1573,9 @@ const PERGUNTA_DE_PAGAMENTO = "Quais são as formas de pagamento?";
  * Urgência (04/12/2026). Confirmado pelo Felipe, gestor do site: "a clínica
  * atende de segunda a sexta das 9 às 18 urgências". O horário não é o da
  * clínica (que abre às 8h), por isso a constante é própria. Só fato
- * operacional: o que é ou não urgência, e o que fazer até a consulta, é texto
- * clínico e espera a aprovação da responsável técnica (rascunho em
- * src/lib/conteudo/tratamentos-em-revisao.ts).
+ * operacional. O texto clínico (o que é urgência, o que fazer até a consulta)
+ * é de src/lib/conteudo/urgencia.ts, aprovado pela responsável técnica em
+ * 04/12/2026.
  */
 export const URGENCIA = {
   horario: "Segunda a sexta, 09:00 às 18:00",
@@ -1577,6 +1672,18 @@ export const FAQ = [
      * adulto com medo, a resposta não promete sedação.
      */
     a: "A sedação consciente por óxido nitroso é usada na clínica só no atendimento de crianças, para reduzir a ansiedade durante o tratamento, e a indicação depende de avaliação profissional. Se você é adulto e tem medo, conte isso no agendamento: a equipe conversa com você na avaliação, antes de qualquer procedimento.",
+  },
+  {
+    q: "Qual o valor de uma consulta no dentista?",
+    a: "O valor muda de clínica para clínica e depende do que a pessoa precisa: só avaliação, exames como radiografia, ou já algum procedimento. Por isso o site não informa valores. Na JP Clínica, a avaliação define o plano de tratamento, e o dentista explica o que será feito antes de qualquer decisão.",
+  },
+  {
+    q: "Como saber se um dentista é bom?",
+    a: "Comece pelo registro: todo dentista precisa de inscrição ativa no CRO, que você consulta no site do CRO-SP. Veja também quem é o responsável técnico da clínica, se o plano é explicado com clareza antes de começar e o que outros pacientes dizem nas avaliações públicas, como as do Google. Quem explica e tira dúvidas merece atenção.",
+  },
+  {
+    q: "Quanto custa colocar um dente?",
+    a: "Depende do caso. Pode ser um implante, uma prótese ou outro tipo de reposição, e há fatores como a quantidade de dentes, a condição do osso e da gengiva, a necessidade de enxerto e os materiais usados. Só o exame mostra o caminho indicado. Na JP Clínica, a avaliação define o plano de tratamento.",
   },
 ];
 

@@ -7,6 +7,7 @@ import { RESUMOS } from "@/components/site/tratamento/resumos";
 import { RELACIONADOS } from "@/components/site/tratamento/midia";
 
 import { ARTIGOS } from "./conteudo/artigos";
+import { artigosDoTratamento } from "./conteudo/relacionados";
 import { impressaoDigital } from "./conteudo/versao";
 import {
   ATENDIMENTO,
@@ -31,6 +32,7 @@ import {
   TRATAMENTOS,
   URGENCIA,
 } from "./jp";
+import { URGENCIA_TEXTO } from "./conteudo/urgencia";
 import { DATAS_DO_SITEMAP } from "./sitemap-datas";
 
 /**
@@ -197,7 +199,14 @@ const FONTES: Record<string, () => string> = {
       `/tratamentos/${t.slug}`,
       () =>
         assinar(
-          [CLINICA, t, RELACIONADOS[t.slug], RESUMOS[t.slug], DEPOIMENTOS],
+          [
+            CLINICA,
+            t,
+            RELACIONADOS[t.slug],
+            RESUMOS[t.slug],
+            DEPOIMENTOS,
+            artigosDoTratamento(t.slug).map((a) => [a.slug, a.pergunta]),
+          ],
           [
             ...CORPO_DO_TRATAMENTO,
             ...(CORPO_LP[t.slug] ?? []),
@@ -225,7 +234,13 @@ const FONTES: Record<string, () => string> = {
     ),
   "/urgencia-odontologica": () =>
     assinar(
-      [CLINICA, URGENCIA, RESPONSAVEL_TECNICA, ARTIGOS.map((a) => [a.slug, a.pergunta])],
+      [
+        CLINICA,
+        URGENCIA,
+        URGENCIA_TEXTO,
+        RESPONSAVEL_TECNICA,
+        ARTIGOS.map((a) => [a.slug, a.pergunta]),
+      ],
       ["src/routes/urgencia-odontologica.tsx"],
     ),
 };

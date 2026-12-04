@@ -21,6 +21,14 @@ const ARTIGOS = [
   "siso-precisa-extrair",
   "dentadura-ou-protocolo",
   "dor-na-mandibula-dtm",
+  "dor-de-dente-a-noite",
+  "mau-halito-gengiva",
+  "ranger-os-dentes-bruxismo",
+  "boca-seca-carie",
+  "gestante-no-dentista",
+  "carie-no-dente-de-leite",
+  "quanto-custa-implante-dentario",
+  "como-saber-se-um-dentista-e-bom",
 ];
 
 const pegar = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => m[1] ?? "");

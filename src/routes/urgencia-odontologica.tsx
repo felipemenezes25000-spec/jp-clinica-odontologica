@@ -9,6 +9,7 @@ import { LINK_DA_ROTA } from "@/components/site/comoChegar/dados";
 import { Trilha } from "@/components/site/conteudo/Trilha";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { ARTIGOS } from "@/lib/conteudo/artigos";
+import { URGENCIA_TEXTO } from "@/lib/conteudo/urgencia";
 import { dadosEstruturadosDaUrgencia } from "@/lib/dadosEstruturados";
 import { CLINICA, HISTORIA, RESPONSAVEL_TECNICA, SITE_URL, URGENCIA } from "@/lib/jp";
 import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
@@ -16,11 +17,12 @@ import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } f
 /**
  * URGÊNCIA ODONTOLÓGICA (04/12/2026).
  *
- * Só fato operacional confirmado: o horário de urgência (URGENCIA, jp.ts), o
- * WhatsApp principal, o fixo e o endereço. O que é ou não urgência e o que
- * fazer até a consulta é texto clínico: fica em rascunho até a responsável
- * técnica aprovar. As dúvidas clínicas apontam para os artigos que ela já
- * aprovou, e só os publicados entram (um artigo despublicado some daqui).
+ * Fato operacional confirmado: o horário de urgência (URGENCIA, jp.ts), o
+ * WhatsApp principal, o fixo e o endereço. O texto clínico (o que é urgência,
+ * o que fazer até a consulta, sinais de alarme) é URGENCIA_TEXTO, aprovado pela
+ * responsável técnica em 04/12/2026 e renderizado sem alteração. As dúvidas
+ * clínicas apontam para os artigos que ela já aprovou, e só os publicados
+ * entram (um artigo despublicado some daqui).
  */
 const TITULO = tituloLocal("Urgência odontológica");
 const DESCRICAO = descricaoLocal(
@@ -95,6 +97,10 @@ function Urgencia() {
           </a>
         </div>
 
+        <p className="cartao text-corpo mt-[var(--ritmo-3)] max-w-[46rem] p-5 font-medium">
+          {URGENCIA_TEXTO.respostaDireta}
+        </p>
+
         <div className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
           <section className="cartao p-5" aria-labelledby="urg-horario">
             <h2 id="urg-horario" className="text-frase flex items-center gap-2">
@@ -150,6 +156,38 @@ function Urgencia() {
           </section>
         </div>
 
+        <div className="max-w-[46rem]">
+          {URGENCIA_TEXTO.secoes.map((s) => (
+            <section key={s.titulo} className="mt-[var(--ritmo-3)]">
+              <h2 className="text-frase">{s.titulo}</h2>
+              <p className="text-corpo mt-[var(--ritmo-1)]">{s.texto}</p>
+            </section>
+          ))}
+
+          <section className="mt-[var(--ritmo-3)]" aria-labelledby="urg-alarme">
+            <h2 id="urg-alarme" className="text-frase">
+              Sinais de alarme
+            </h2>
+            <p className="text-corpo mt-[var(--ritmo-1)]">{URGENCIA_TEXTO.sinaisDeAlarme}</p>
+          </section>
+
+          <section className="mt-[var(--ritmo-3)]" aria-labelledby="urg-referencias">
+            <h2 id="urg-referencias" className="text-frase">
+              Referências
+            </h2>
+            <ul className="text-pequeno mt-[var(--ritmo-1)] list-disc space-y-2 pl-5">
+              {URGENCIA_TEXTO.referencias.map((r) => (
+                <li key={r.url}>
+                  <a href={r.url} className="link" target="_blank" rel="noopener noreferrer">
+                    {r.titulo}
+                  </a>{" "}
+                  — {r.fonte}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
         {RELACIONADOS.length > 0 && (
           <section className="mt-[var(--ritmo-3)]" aria-labelledby="urg-duvidas">
             <h2 id="urg-duvidas" className="text-frase">
@@ -171,7 +209,8 @@ function Urgencia() {
         )}
 
         <p className="text-pequeno mt-[var(--ritmo-3)] max-w-[60ch] text-tinta-suave">
-          Esta página traz horário e contato. Ela não substitui a avaliação de um
+          Conteúdo informativo, aprovado por {RESPONSAVEL_TECNICA.nome},{" "}
+          {RESPONSAVEL_TECNICA.registro}, em 04/12/2026. Não substitui a avaliação de um
           cirurgião-dentista.
         </p>
       </main>
