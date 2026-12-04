@@ -88,7 +88,7 @@ const FAQ = [
       "Não existe um número único para todas as pessoas. O protocolo e o acompanhamento são definidos de acordo com o caso e com a resposta ao tratamento.",
   },
   {
-    pergunta: "O resultado fica igual para todo mundo?",
+    pergunta: "O clareamento funciona igual para todo mundo?",
     resposta:
       "Não. A resposta ao clareamento varia. O objetivo é trabalhar dentro do que é possível e indicado para cada sorriso, sem prometer um tom específico.",
   },

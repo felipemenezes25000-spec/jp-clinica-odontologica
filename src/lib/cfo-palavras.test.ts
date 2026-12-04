@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+
+import { RESUMOS } from "@/components/site/tratamento/resumos";
+
+import { CUIDADOS_COMPLEMENTARES, FAQ_SITE, TRATAMENTOS } from "./jp";
+
+/**
+ * Palavras de risco para o CFO (Resolução 196/2019; prompt de 04/12/2026, item
+ * 2.7) no texto institucional que o site publica a partir de jp.ts: tratamentos,
+ * resumos, FAQ e áreas complementares. Superlativo, promessa e "gratuito" viram
+ * descrição do processo. Depoimentos ficam de fora (são texto do paciente,
+ * reproduzido sem edição, e têm a flag PUBLICAR_DEPOIMENTOS); os textos
+ * clínicos aprovados têm trava própria em validarArtigo.
+ */
+const RISCO =
+  /\b(o|a) melhor\b|\bmelhores\b|\bo mais\b|garantid|\bgarantia\b|sem dor|indolor|perfeit|gratuit|grátis|especializad|\bespecialista/iu;
+
+const textos = [
+  ...TRATAMENTOS.flatMap((t) => [
+    t.titulo,
+    t.short,
+    t.desc,
+    ...Object.values(t).filter((v): v is string => typeof v === "string"),
+    ...t.faq.flatMap((f) => [f.q, f.a]),
+  ]),
+  ...Object.values(RESUMOS),
+  ...FAQ_SITE.flatMap((f) => [f.q, f.a]),
+  ...CUIDADOS_COMPLEMENTARES,
+];
+
+describe("palavras de risco do CFO no texto institucional", () => {
+  it("nenhum superlativo, promessa, 'gratuito' ou 'especialista' sem registro", () => {
+    const achados = textos.filter((t) => RISCO.test(t));
+    expect(achados).toEqual([]);
+  });
+});

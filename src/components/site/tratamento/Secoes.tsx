@@ -465,7 +465,7 @@ export function ChamadaFinal({ wa }: { wa: string }) {
               Fale com a equipe.
             </h2>
             <p className="text-frase" data-item style={passo(2)}>
-              A melhor próxima etapa é a que começa com informação sobre o seu caso.
+              A próxima etapa começa com informação sobre o seu caso.
             </p>
             <div className="tt-chamada-acoes" data-item style={passo(3)}>
               <a

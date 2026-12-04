@@ -78,7 +78,7 @@ const DUVIDAS_CHAVE = [
     icone: Puzzle,
     titulo: "Uso prótese removível",
     texto:
-      "Quem usa prótese pode conversar sobre alternativas com implantes para melhorar estabilidade, quando houver indicação.",
+      "Quem usa prótese pode conversar sobre alternativas com implantes na avaliação, quando houver indicação.",
   },
   {
     icone: Bone,

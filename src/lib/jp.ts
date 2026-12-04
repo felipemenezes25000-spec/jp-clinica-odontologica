@@ -787,7 +787,7 @@ export const TRATAMENTOS: Tratamento[] = [
     icone: "sun",
     kicker: "Estética com indicação, não com pressa.",
     manifesto:
-      "Clarear o sorriso começa por entender a condição dos dentes e o resultado possível para o seu caso. A proposta é buscar naturalidade com acompanhamento profissional.",
+      "Clarear o sorriso começa por entender a condição dos dentes e o que é possível no seu caso. A proposta é buscar naturalidade com acompanhamento profissional.",
     paraQuem: [
       "Quem deseja um sorriso visualmente mais claro",
       "Pacientes aptos após avaliação clínica",
@@ -826,7 +826,7 @@ export const TRATAMENTOS: Tratamento[] = [
         a: "Não. A indicação depende da avaliação clínica, da saúde bucal e de características individuais.",
       },
       {
-        q: "O resultado fica igual para todas as pessoas?",
+        q: "O clareamento funciona igual para todas as pessoas?",
         a: "Não. A resposta ao clareamento varia, por isso o planejamento é individualizado.",
       },
     ],

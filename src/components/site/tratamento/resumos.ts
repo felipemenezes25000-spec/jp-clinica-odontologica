@@ -17,6 +17,6 @@ export const RESUMOS: Record<string, string> = {
     "Reposição de dentes perdidos com planejamento individual e acompanhamento.",
   "proteses-dentarias": "Devolvemos função e estética com próteses confortáveis e personalizadas.",
   ortodontia: "Alinhamento dos dentes e da mordida com opções discretas e eficientes.",
-  odontopediatria: "Cuidado especializado para a saúde bucal de crianças e adolescentes.",
+  odontopediatria: "Consultas e cuidados de saúde bucal para crianças e adolescentes.",
   "harmonizacao-orofacial": "Procedimentos estéticos faciais realizados mediante avaliação.",
 };
