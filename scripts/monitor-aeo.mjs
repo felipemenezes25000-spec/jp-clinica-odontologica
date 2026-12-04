@@ -112,13 +112,14 @@ const resultado = await executarPlano(plano.itens, {
     linhas.push(linha);
     anexarLinha(arquivo, linha);
   },
-  consultar: (item) =>
+  consultar: (item, onTentativa) =>
     perguntarPlataforma(
       PLATAFORMAS[item.plataforma],
       process.env[PLATAFORMAS[item.plataforma].chaveEnv] ?? "",
       item.pergunta.pergunta,
       item.pergunta.localizada,
-      { tentativas: 3, baseMs: 2000, maxMs: 30_000, timeoutMs: 60_000 },
+      // Teto por TENTATIVA: onTentativa reserva o custo de cada uma; só 429 repete.
+      { tentativas: 3, baseMs: 2000, maxMs: 30_000, timeoutMs: 60_000, onTentativa },
     ),
 });
 
@@ -149,5 +150,5 @@ for (const [nome, r] of Object.entries(resumo.porPlataforma)) {
   );
 }
 console.log(
-  `${String(resultado.consultasFeitas)} consultas feitas${resultado.paradaPor ? `, paradas por ${resultado.paradaPor}` : ""}; gasto estimado US$ ${resultado.gastoEstimadoUsd.toFixed(4)}.\nLinhas: ${arquivo}\nResumo: ${arquivoResumo}`,
+  `${String(resultado.consultasFeitas)} consultas feitas${resultado.paradaPor ? `, paradas por ${resultado.paradaPor}` : ""}; gasto estimado US$ ${resultado.gastoEstimadoUsd.toFixed(4)} (por tentativa).${Object.keys(resultado.puladas).length > 0 ? `\nPuladas por credencial recusada: ${JSON.stringify(resultado.puladas)}.` : ""}${resultado.citacoesSemDominio > 0 ? `\nCitações sem domínio resolvido: ${String(resultado.citacoesSemDominio)}.` : ""}\nLinhas: ${arquivo}\nResumo: ${arquivoResumo}`,
 );

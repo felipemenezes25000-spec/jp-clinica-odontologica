@@ -61,10 +61,20 @@ describe("executor", () => {
       status: "ok",
       marcaMencionada: true,
       siteCitado: true,
-      localizacaoDeclarada: { cidade: "São Paulo", bairro: null, metodo: "parametro_api" },
+      localizacaoDeclarada: {
+        pais: "BR",
+        cidade: "São Paulo",
+        bairro: null,
+        metodo: "parametro_api",
+      },
     });
-    // pergunta não localizada: nenhuma localização declarada
-    expect(linhas[1]?.localizacaoDeclarada).toBeNull();
+    // pergunta não localizada: o OpenAI recebe só country BR, e o registro diz isso
+    expect(linhas[1]?.localizacaoDeclarada).toEqual({
+      pais: "BR",
+      cidade: null,
+      bairro: null,
+      metodo: "parametro_api",
+    });
   });
 
   it("falha vira linha de erro (indisponível), sem segredo, e o laço segue", async () => {
