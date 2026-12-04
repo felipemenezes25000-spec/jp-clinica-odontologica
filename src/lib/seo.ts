@@ -71,6 +71,13 @@ export function descricaoLocal(...frases: string[]): string {
 export const FECHO_LOCAL = `${CLINICA.local.bairro}, região da ${HISTORIA.regiaoAtual}, ${CLINICA.local.cidade}.`;
 
 /**
+ * Fecho da home (04/12/2026, item 9): quem busca "dentista zona norte" não lê
+ * "Freguesia do Ó" como Zona Norte, e a home era a única página sem a região.
+ * Fica só na home; nas outras páginas o fecho curto cabe melhor no limite.
+ */
+export const FECHO_ZONA_NORTE = `${CLINICA.local.bairro}, ${HISTORIA.regiaoAtual}, Zona Norte de ${CLINICA.local.cidade}.`;
+
+/**
  * Corta no último espaço que cabe e fecha com reticências. Nunca no meio de uma
  * palavra: um resultado de busca que termina em "odontoló…" parece erro de
  * digitação, e é o que o corte seco do Google faz com texto que passa do limite.

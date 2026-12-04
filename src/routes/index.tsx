@@ -17,7 +17,7 @@ import { AtendimentoSection } from "@/components/site/AtendimentoSection";
 import { FaqSection } from "@/components/site/FaqSection";
 import { ComoFunciona } from "@/components/site/home/ComoFunciona";
 import { SITE_URL } from "@/lib/jp";
-import { FECHO_LOCAL, descricaoLocal, tituloLocal } from "@/lib/seo";
+import { FECHO_ZONA_NORTE, descricaoLocal, tituloLocal } from "@/lib/seo";
 import { DADOS_ESTRUTURADOS } from "@/lib/dadosEstruturados";
 import { FOTO_DO_TOPO } from "@/components/site/home/foto-do-topo";
 
@@ -27,7 +27,7 @@ import { FOTO_DO_TOPO } from "@/components/site/home/foto-do-topo";
 const TITLE = tituloLocal("Dentista");
 const DESCRIPTION = descricaoLocal(
   "Odontologia para crianças, adultos e idosos, com planejamento individual e atendimento humano.",
-  FECHO_LOCAL,
+  FECHO_ZONA_NORTE,
 );
 
 export const Route = createFileRoute("/")({

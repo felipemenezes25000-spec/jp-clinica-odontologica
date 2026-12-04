@@ -14,7 +14,7 @@
  * lastmod fixo neste arquivo mentiria no dia em que uma vaga fosse publicada.
  */
 export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assinatura: string }>> = {
-  "/": { lastmod: "2026-12-04", assinatura: "0478950c40f250" },
+  "/": { lastmod: "2026-12-04", assinatura: "05e6fa8a2534ce" },
   "/tratamentos": { lastmod: "2026-12-04", assinatura: "0f373fec4eea94" },
   "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-04", assinatura: "070928cf1377ba" },
   "/tratamentos/clareamento-dental": { lastmod: "2026-12-04", assinatura: "16eb67125d2588" },

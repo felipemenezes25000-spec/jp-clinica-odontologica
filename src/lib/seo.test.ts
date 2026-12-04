@@ -4,6 +4,7 @@ import { ARTIGOS } from "@/lib/conteudo/artigos";
 import { SITE_URL, TRATAMENTOS } from "@/lib/jp";
 import { Route as RotaArtigo } from "@/routes/conteudo/$slug";
 import { Route as RotaIndice } from "@/routes/conteudo/index";
+import { Route as RotaHome } from "@/routes/index";
 import { Route as RotaTratamento } from "@/routes/tratamentos/$slug";
 
 import {
@@ -94,6 +95,15 @@ describe("descrições", () => {
       expect(d.length, `${slug}: ${d}`).toBeGreaterThanOrEqual(DESCRICAO_MIN);
       expect(d.length, `${slug}: ${d}`).toBeLessThanOrEqual(DESCRICAO_MAX);
     }
+  });
+
+  it("a home cita bairro, Freguesia do Ó e Zona Norte, inteira no limite (item 9)", () => {
+    const d = meta(cabecalho(RotaHome, {}), "description") ?? "";
+    expect(d).toContain("Vila Bruna");
+    expect(d).toContain("Freguesia do Ó");
+    expect(d).toContain("Zona Norte");
+    expect(d.length, d).toBeGreaterThanOrEqual(DESCRICAO_MIN);
+    expect(d.length, d).toBeLessThanOrEqual(DESCRICAO_MAX);
   });
 
   it("os títulos das rotas de tratamento e de artigo respeitam 60 caracteres", () => {
