@@ -59,8 +59,10 @@
   }
   /* Parada por preferência do sistema: não há o que pausar. */
   @media (prefers-reduced-motion: reduce) {
-    .faixa-rolante-pausa,
-    .carrossel-pausa {
+    /* Especificidade maior que `.carrossel-seta { display: grid }`, que vem
+       depois no arquivo e, igualando, venceria este `none`. */
+    .faixa-rolante-caixa .faixa-rolante-pausa,
+    .carrossel .carrossel-pausa {
       display: none;
     }
   }
