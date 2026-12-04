@@ -89,7 +89,7 @@ function Urgencia() {
             <MessageCircle aria-hidden="true" />
             WhatsApp {CLINICA.whatsapp} <ArrowUpRight aria-hidden="true" />
           </a>
-          <a href={CLINICA.telefoneFixoHref} className="botao botao-claro">
+          <a href={CLINICA.telefoneFixoHref} className="botao botao-chao">
             <Phone aria-hidden="true" />
             Ligar para o fixo {CLINICA.telefoneFixo}
           </a>
@@ -140,7 +140,7 @@ function Urgencia() {
                 href={LINK_DA_ROTA}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="botao botao-claro"
+                className="botao botao-chao"
               >
                 Traçar rota
               </a>

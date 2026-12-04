@@ -56,7 +56,7 @@ export function ComoChegar() {
               href={CLINICA.mapsHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="botao botao-claro"
+              className="botao botao-chao"
             >
               Abrir no Google Maps
             </a>
@@ -120,7 +120,7 @@ export function ComoChegar() {
       </div>
 
       <div className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
-        <figure className="cartao overflow-hidden">
+        <figure className="cartao self-start overflow-hidden">
           <img
             src={fachada}
             alt={`Fachada verde da ${CLINICA.nome}, na Rua Rio Verde`}
@@ -193,7 +193,7 @@ export function ComoChegar() {
         ) : (
           <button
             type="button"
-            className="botao botao-claro mt-3"
+            className="botao botao-chao mt-3"
             onClick={() => {
               setMapaAberto(true);
             }}
