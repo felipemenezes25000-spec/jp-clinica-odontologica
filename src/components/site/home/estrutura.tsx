@@ -3,7 +3,7 @@ import { ArrowUpRight, Expand, Instagram } from "lucide-react";
 
 import { CLINICA } from "@/lib/jp";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
-import { GALLERY } from "./galeria-dados";
+import { conjuntoDeFontes, GALLERY, tamanhosDoLadrilho } from "./galeria-dados";
 import { VisorFoto } from "./galeria-visor";
 import "./estrutura.css";
 
@@ -63,6 +63,8 @@ export function Estrutura() {
                   <MolduraCoroa as="span" medir className="estrutura-foto">
                     <img
                       src={imagem.src}
+                      srcSet={conjuntoDeFontes(imagem.src, imagem.largura, item.menores)}
+                      sizes={tamanhosDoLadrilho(item.forma)}
                       alt={item.title}
                       width={imagem.largura}
                       height={imagem.altura}
