@@ -229,7 +229,7 @@ export function fotosDaPagina(slug: string): { entenda: Foto; paraQuem: Foto } {
 export const RELACIONADOS: Record<string, readonly string[]> = {
   "limpeza-profilaxia": ["clareamento-dental", "restauracoes", "odontopediatria"],
   "clareamento-dental": ["limpeza-profilaxia", "restauracoes", "harmonizacao-orofacial"],
-  restauracoes: ["limpeza-profilaxia", "clareamento-dental", "proteses-dentarias"],
+  restauracoes: ["limpeza-profilaxia", "proteses-dentarias", "implantes-dentarios"],
   "implantes-dentarios": ["proteses-dentarias", "ortodontia", "restauracoes"],
   "proteses-dentarias": ["implantes-dentarios", "restauracoes", "limpeza-profilaxia"],
   ortodontia: ["clareamento-dental", "harmonizacao-orofacial", "odontopediatria"],
