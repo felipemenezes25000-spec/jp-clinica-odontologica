@@ -1,5 +1,5 @@
 import { atribuicaoDaSessao, camposDeAtribuicao } from "./atribuicao";
-import { tratamentoDaRota } from "./rotas";
+import { ehPaginaSensivel, tratamentoDaRota } from "./rotas";
 
 /**
  * A CAMADA DE EVENTOS — uma ação do usuário, um evento.
@@ -52,7 +52,98 @@ export type Canal = "whatsapp" | "telefone" | "formulario";
 export type DadosDeEvento = Record<string, string>;
 
 /**
- * De evento nosso para evento padrão da Meta.
+ * O DICIONÁRIO DE EVENTOS — a especificação que o código obedece e o documento
+ * (`docs/auditoria/ANALYTICS-CONVERSOES.md`) espelha.
+ *
+ * Existe para que um evento ou parâmetro novo NÃO entre sem revisão de
+ * privacidade: `eventos.test.ts` exige uma entrada por valor de `Evento`, exige
+ * que cada parâmetro realmente emitido esteja em `parametros`, e exige que o
+ * documento cite cada evento e cada parâmetro. Quem configura GTM/GA4 lê o
+ * documento; quem mexe no código esbarra no teste.
+ *
+ *   meta            nome do evento padrão da Meta, quando há. Sem ele, o evento
+ *                   NUNCA vai ao Pixel.
+ *   parametros      TUDO o que pode viajar no `dataLayer` com este evento (o
+ *                   `event_id` e a atribuição só vão em `generate_lead`).
+ *
+ * Todos os eventos passam por consentimento: o Consent Mode do GTM os trata como
+ * negados até o "aceito", e o Pixel fica em `fbq('consent','revoke')`.
+ */
+const ATRIBUICAO = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "gclid",
+  "fbclid",
+  "gbraid",
+  "wbraid",
+  "landing_page",
+] as const;
+const DO_CLIQUE = ["origem", "rotulo", "pagina", "treatment"] as const;
+
+export type EspecificacaoDeEvento = {
+  /** Quando o evento é emitido. */
+  gatilho: string;
+  /** Evento padrão da Meta correspondente; ausente = nunca vai à Meta. */
+  meta?: string;
+  /** Parâmetros que podem acompanhar o evento no `dataLayer`. */
+  parametros: readonly string[];
+};
+
+export const ESPECIFICACAO_DE_EVENTOS: Readonly<Record<Evento, EspecificacaoDeEvento>> = {
+  generate_lead: {
+    gatilho:
+      "Clique em WhatsApp com pedido de avaliação/valores (lead_stage=intencao) ou envio do formulário (lead_stage=formulario_enviado). A única conversão.",
+    meta: "Lead",
+    parametros: [...ATRIBUICAO, "event_id", ...DO_CLIQUE, "formulario", "channel", "lead_stage"],
+  },
+  contact_click: {
+    gatilho: "Clique em WhatsApp sem intenção comercial específica.",
+    meta: "Contact",
+    parametros: [...DO_CLIQUE, "channel"],
+  },
+  phone_click: {
+    gatilho: "Clique em link tel:.",
+    meta: "Contact",
+    parametros: [...DO_CLIQUE, "channel"],
+  },
+  treatment_view: {
+    // Sem `meta` de propósito: o ViewContent na Meta enviaria a URL de uma página
+    // de tratamento (interesse de saúde) e nada que otimize Lead precisa dele.
+    gatilho:
+      "Abertura de página de tratamento (orgânica ou de anúncio), inclusive navegação interna.",
+    parametros: ["pagina", "treatment"],
+  },
+  form_start: {
+    gatilho: "Primeiro foco em campo de um formulário público.",
+    parametros: ["pagina", "formulario"],
+  },
+  form_submit: {
+    gatilho: "Envio de formulário público; acompanha o generate_lead, não é conversão.",
+    parametros: ["pagina", "formulario"],
+  },
+  map_click: {
+    gatilho: "Clique em link do Google Maps (rota).",
+    parametros: [...DO_CLIQUE],
+  },
+  review_click: {
+    gatilho: "Clique no selo/link de avaliações do Google.",
+    parametros: [...DO_CLIQUE],
+  },
+  career_view: {
+    gatilho: "Abertura de /carreiras ou de uma vaga.",
+    parametros: ["pagina", "vaga"],
+  },
+  career_apply: {
+    gatilho: "CTA para /trabalhe-conosco (etapa=cta) ou envio da candidatura (etapa=submit).",
+    parametros: [...DO_CLIQUE, "formulario", "etapa", "vaga"],
+  },
+};
+
+/**
+ * De evento nosso para evento padrão da Meta — derivado da especificação acima.
  *
  * A Meta só otimiza campanha em cima do vocabulário dela — `generate_lead` não
  * entra em otimização de conversão; `Lead`, sim.
@@ -62,14 +153,14 @@ export type DadosDeEvento = Record<string, string>;
  * ensinaria o algoritmo a buscar quem procura endereço e quem procura emprego.
  * `form_submit` também fica fora, e por um motivo diferente — ele acompanha um
  * `generate_lead` na mesma ação, e mandar os dois seria reabrir a dupla
- * contagem por outra porta.
+ * contagem por outra porta. `treatment_view` fica fora por privacidade (ver a
+ * especificação).
  */
-const META_POR_EVENTO: Partial<Record<Evento, string>> = {
-  generate_lead: "Lead",
-  contact_click: "Contact",
-  phone_click: "Contact",
-  treatment_view: "ViewContent",
-};
+export const META_POR_EVENTO: Partial<Record<Evento, string>> = Object.fromEntries(
+  (Object.entries(ESPECIFICACAO_DE_EVENTOS) as [Evento, EspecificacaoDeEvento][])
+    .filter(([, e]) => e.meta !== undefined)
+    .map(([nome, e]) => [nome, e.meta]),
+);
 
 /**
  * O que a Meta pode receber junto de um evento — e só isto.
@@ -156,7 +247,14 @@ export function rastrear(evento: Evento, dados: DadosDeEvento = {}): void {
     window.dataLayer.push({ event: evento, ...carga });
 
     const meta = META_POR_EVENTO[evento];
-    if (meta !== undefined && typeof window.fbq === "function") {
+    // Página que revela saúde nunca fala com a Meta, nem com o Pixel já
+    // carregado por uma navegação interna: a URL vai junto do evento (ver
+    // `ehPaginaSensivel`). O `dataLayer` acima segue valendo para o GA4.
+    if (
+      meta !== undefined &&
+      typeof window.fbq === "function" &&
+      !ehPaginaSensivel(window.location.pathname)
+    ) {
       // `eventID` (camelCase) é o nome que a Meta espera, e é o que faz o
       // evento do navegador casar com o do servidor quando houver CAPI.
       const paraMeta = cargaParaMeta(carga);

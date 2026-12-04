@@ -23,6 +23,8 @@
  * como sem consentimento.
  */
 
+import { ehPaginaSensivel, PREFIXOS_SENSIVEIS, ROTAS_PAGAS } from "./rotas";
+
 /**
  * OS IDs SÃO VALIDADOS ANTES DE ENTRAR NO SCRIPT, e não por preciosismo.
  *
@@ -127,25 +129,64 @@ export function scriptDoGTM(): string | null {
 }
 
 /**
+ * Decide se o Pixel da Meta pode carregar NESTA URL. Pura, para o teste provar
+ * a regra sem navegador; o script inline abaixo repete exatamente a mesma
+ * decisão com os mesmos dados (`ROTAS_PAGAS`, `PREFIXOS_SENSIVEIS`), e
+ * `scripts-pixel.test.ts` roda os dois sobre as mesmas URLs.
+ *
+ * Fica de fora:
+ *   - páginas que revelam saúde só pelo caminho (`ehPaginaSensivel`);
+ *   - qualquer URL com `utm_term`: em busca paga ele é a palavra digitada
+ *     ("implante dentário", "gengiva sangrando"), e o Pixel manda a URL inteira
+ *     (`dl`) junto do `PageView`. Aqui a página poderia até ser a home.
+ */
+export function decidirCargaDoPixel(
+  pathname: string,
+  search = "",
+): { carregar: true } | { carregar: false; motivo: "pagina_sensivel" | "utm_term" } {
+  if (ehPaginaSensivel(pathname)) return { carregar: false, motivo: "pagina_sensivel" };
+  if (/[?&]utm_term=/u.test(search)) return { carregar: false, motivo: "utm_term" };
+  return { carregar: true };
+}
+
+/**
  * O Pixel da Meta.
  *
- * `fbq('consent','revoke')` sai ANTES do `init` quando a escolha não é "aceito":
- * o Pixel guarda os eventos e só envia se o consentimento for concedido depois.
- * Sem essa linha, o `PageView` do próprio `init` viajaria antes de qualquer
- * pergunta.
+ * TRÊS PROTEÇÕES, nesta ordem, todas antes de qualquer pedido à Meta:
+ *
+ *   1. A GUARDA. Em página que revela saúde (ver `decidirCargaDoPixel`) o
+ *      script retorna sem nem baixar o `fbevents.js`: não há o que vazar
+ *      porque não há Pixel. Como o `<head>` é idêntico no servidor e no
+ *      navegador, a decisão é tomada em tempo de execução, pela URL real.
+ *   2. `fbq('consent','revoke')` quando a escolha não é "aceito": o Pixel
+ *      guarda os eventos e só envia se o consentimento vier depois. Sem essa
+ *      linha o `PageView` do próprio `init` viajaria antes de qualquer pergunta.
+ *   3. `autoConfig` DESLIGADO antes do `init`. A configuração automática lê o
+ *      DOM sozinha (rótulos de botões, campos de formulário, metadados) e
+ *      manda à Meta o que nunca revisamos. Só vai o que nós empurramos.
+ *
+ * Mesmo carregado numa página neutra, a navegação interna (SPA) para uma página
+ * sensível não envia nada: `rastrear` não chama `fbq` ali (ver `eventos.ts`).
  */
 export function scriptDoPixel(): string | null {
   const id = idDoPixel();
   if (id === null) return null;
 
   return [
+    "(function(){var p=location.pathname.replace(/\\/+$/,'')||'/';",
+    `var R=${JSON.stringify(Object.keys(ROTAS_PAGAS))},X=${JSON.stringify(PREFIXOS_SENSIVEIS)};`,
+    "if(R.indexOf(p)>-1)return;",
+    "for(var i=0;i<X.length;i++){if(p==='/'+X[i]||p.indexOf('/'+X[i]+'/')===0)return;}",
+    "if(/[?&]utm_term=/.test(location.search))return;",
     "!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?",
     "n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;",
     "n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;",
     "t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}",
     "(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');",
     "try{if(localStorage.getItem('jp:consentimento')!=='aceito'){fbq('consent','revoke');}}catch(e){fbq('consent','revoke');}",
+    `fbq('set','autoConfig',false,'${id}');`,
     `fbq('init','${id}');fbq('track','PageView');`,
+    "})();",
   ].join("");
 }
 

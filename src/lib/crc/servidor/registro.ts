@@ -68,14 +68,14 @@ const CHAVES_DOCUMENTO = /^(cpf|rg|documento|document)$/iu;
  * (ou com ciclo) travaria a função, e travar o logger derruba o handler que ele
  * deveria estar ajudando a depurar.
  */
-export function mascarar(valor: unknown, profundidade = 0): unknown {
+export function mascarar(valor: unknown, profundidade = 0, porValor = false): unknown {
   if (profundidade > 6) return "[profundo demais]";
   if (valor === null || valor === undefined) return valor;
 
   if (Array.isArray(valor)) {
     // Lista longa vira amostra: 5.000 pacientes num log não ajudam ninguém e
     // custam armazenamento.
-    const amostra = valor.slice(0, 20).map((v) => mascarar(v, profundidade + 1));
+    const amostra = valor.slice(0, 20).map((v) => mascarar(v, profundidade + 1, porValor));
     return valor.length > 20 ? [...amostra, `… mais ${String(valor.length - 20)}`] : amostra;
   }
 
@@ -91,17 +91,48 @@ export function mascarar(valor: unknown, profundidade = 0): unknown {
       } else if (CHAVES_DOCUMENTO.test(chave)) {
         saida[chave] = "[documento oculto]";
       } else {
-        saida[chave] = mascarar(v, profundidade + 1);
+        saida[chave] = mascarar(v, profundidade + 1, porValor);
       }
     }
     return saida;
   }
 
-  if (typeof valor === "string" && valor.length > 500) {
-    return `${valor.slice(0, 500)}… (${String(valor.length)} caracteres)`;
+  if (typeof valor === "string") {
+    const texto = porValor ? mascararTexto(valor) : valor;
+    return texto.length > 500
+      ? `${texto.slice(0, 500)}… (${String(texto.length)} caracteres)`
+      : texto;
   }
 
   return valor;
+}
+
+/**
+ * Máscara para LOG (stdout da Vercel): além das chaves, olha o VALOR.
+ *
+ * `mascarar` age pelo nome da chave, e um erro do banco chega como texto solto
+ * (`detalhe: "Key (telefone)=(11976165117) already exists"`): a chave é
+ * `detalhe`, e o telefone iria ao log sem máscara. Fica separada de `mascarar`
+ * de propósito: auditoria e dead letter guardam payload para reprocessar, e ali
+ * um id numérico longo trocado por "[número oculto]" estragaria o reprocesso.
+ */
+export function mascararParaLog(valor: unknown): unknown {
+  return mascarar(valor, 0, true);
+}
+
+/**
+ * Troca, dentro de uma string, o que parece dado pessoal:
+ *   - e-mail                         → `[email oculto]`
+ *   - 10+ dígitos, com ou sem separadores comuns (telefone, CPF 123.456.789-09,
+ *     CNPJ, +55 (11) 97616-5117)     → `[número oculto]`
+ *
+ * Pode ocultar um id numérico longo legítimo; entre diagnóstico e vazamento, o
+ * lado seguro é esconder.
+ */
+export function mascararTexto(texto: string): string {
+  return texto
+    .replace(/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/gu, "[email oculto]")
+    .replace(/\d(?:[\s().-]{0,3}\d){9,}/gu, "[número oculto]");
 }
 
 /** `maria@exemplo.com` → `m***a@exemplo.com`. Domínio fica: ele ajuda a depurar. */
@@ -127,7 +158,7 @@ export function registrar(nivel: Nivel, mensagem: string, contexto: ContextoLog 
     t: agoraIso(),
     nivel,
     escopo: "crc",
-    msg: mensagem,
+    msg: mascararTexto(mensagem),
     /*
      * A CORRELAÇÃO ENTRA EM TODA LINHA — Fase I.
      *
@@ -142,7 +173,7 @@ export function registrar(nivel: Nivel, mensagem: string, contexto: ContextoLog 
      * linha específica do que o pedido inteiro sabe.
      */
     ...camposDeCorrelacao(),
-    ...(mascarar(contexto) as Record<string, unknown>),
+    ...(mascararParaLog(contexto) as Record<string, unknown>),
   });
 
   if (nivel === "erro") console.error(linha);

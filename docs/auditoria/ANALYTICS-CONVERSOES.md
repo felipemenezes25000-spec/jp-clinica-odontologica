@@ -18,3 +18,48 @@ Visualização (GA4) → treatment_view → clique (`generate_lead`, lead_stage=
 ## Conversões offline (arquitetura proposta, não implementada)
 
 CRC guarda `gclid/gbraid/wbraid` (já capturados na atribuição) por conversa → job diário envia ao Google Ads só {click id, nome da etapa, data, valor opcional agregado}. Meta: CAPI com `event_id` + `fbclid`. Nada clínico, nome, telefone ou tratamento. Requer: base legal (jurídico), autorização, credenciais das contas.
+
+## Dicionário de eventos (04/12/2026)
+
+Fonte da verdade: `ESPECIFICACAO_DE_EVENTOS` em `src/lib/analytics/eventos.ts`. O teste `eventos-contrato.test.ts` falha se um evento ou parâmetro do código não aparecer nesta tabela, ou se a tabela citar um que o código não emite. Evento ou parâmetro novo = atualizar o código, esta tabela e passar pela revisão de privacidade.
+
+**Regra de conversão:** `generate_lead` é a única conversão. Os demais são leitura de funil e não devem ser marcados como conversão em lugar nenhum.
+
+**Destino:** todo evento entra no `dataLayer` (GTM → GA4/Ads, conforme o container). Só os que têm "Meta" na coluna vão ao Pixel, e só com o Pixel carregado (hoje desligado) e fora de páginas sensíveis.
+
+**Consentimento:** todos. O Consent Mode v2 nasce negado no `<head>`; o Pixel nasce em `fbq('consent','revoke')`. Nada depende do aceite para o paciente falar com a clínica.
+
+| Evento           | Gatilho                                                                                                                          | Parâmetros no dataLayer                                                                                                                                                                                                    | Destino                                              | Não é enviado à Meta                           |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------- |
+| `generate_lead`  | Clique em WhatsApp pedindo avaliação ou valores (`lead_stage=intencao`) ou envio do formulário (`lead_stage=formulario_enviado`) | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `gclid`, `fbclid`, `gbraid`, `wbraid`, `landing_page`, `event_id`, `origem`, `rotulo`, `pagina`, `treatment`, `formulario`, `channel`, `lead_stage` | dataLayer; Meta `Lead` (só `channel`, com `eventID`) | tudo menos `channel`; nunca em página sensível |
+| `contact_click`  | Clique em WhatsApp sem intenção comercial específica                                                                             | `origem`, `rotulo`, `pagina`, `treatment`, `channel`                                                                                                                                                                       | dataLayer; Meta `Contact` (só `channel`)             | tudo menos `channel`; nunca em página sensível |
+| `phone_click`    | Clique em link `tel:`                                                                                                            | `origem`, `rotulo`, `pagina`, `treatment`, `channel`                                                                                                                                                                       | dataLayer; Meta `Contact` (só `channel`)             | tudo menos `channel`; nunca em página sensível |
+| `treatment_view` | Abertura de página de tratamento (orgânica ou de anúncio), inclusive navegação interna                                           | `pagina`, `treatment`                                                                                                                                                                                                      | dataLayer                                            | tudo (não existe `ViewContent`)                |
+| `form_start`     | Primeiro foco em campo de formulário público                                                                                     | `pagina`, `formulario`                                                                                                                                                                                                     | dataLayer                                            | tudo                                           |
+| `form_submit`    | Envio de formulário público (acompanha `generate_lead`)                                                                          | `pagina`, `formulario`                                                                                                                                                                                                     | dataLayer                                            | tudo                                           |
+| `map_click`      | Clique em link do Google Maps                                                                                                    | `origem`, `rotulo`, `pagina`, `treatment`                                                                                                                                                                                  | dataLayer                                            | tudo                                           |
+| `review_click`   | Clique no selo/link de avaliações                                                                                                | `origem`, `rotulo`, `pagina`, `treatment`                                                                                                                                                                                  | dataLayer                                            | tudo                                           |
+| `career_view`    | Abertura de `/carreiras` ou de uma vaga                                                                                          | `pagina`, `vaga`                                                                                                                                                                                                           | dataLayer                                            | tudo                                           |
+| `career_apply`   | CTA para `/trabalhe-conosco` (`etapa=cta`) ou envio da candidatura (`etapa=submit`)                                              | `origem`, `rotulo`, `pagina`, `treatment`, `formulario`, `etapa`, `vaga`                                                                                                                                                   | dataLayer                                            | tudo                                           |
+
+Outras entradas no `dataLayer` (não são `Evento`): `gtm.js` (início do container) e `jp_consentimento` (`jp_consentimento=aceito|recusado`, publicado depois do `consent update`).
+
+### O que NUNCA é enviado
+
+- Nome, telefone, e-mail, texto da mensagem do paciente ou qualquer campo digitado em formulário: nenhum evento os carrega (o formulário só informa o `id`/`name` dele).
+- Dado clínico: sintoma, diagnóstico, resultado. O `treatment` é o slug da página visitada, só no `dataLayer`.
+- À Meta: `treatment`, `pagina`, `rotulo`, `origem`, `landing_page`, UTMs e click ids. Lista de permitidos (`CAMPOS_PERMITIDOS_NA_META`): só `channel`.
+- Ao Pixel, em `/conteudo`, `/tratamentos/*` e nas 8 URLs de anúncio: nem o script carrega (`decidirCargaDoPixel`), e `rastrear` não chama `fbq` ali. URL com `utm_term` (a palavra digitada na busca paga) também impede o carregamento.
+- `autoConfig` do Pixel fica desligado antes do `init`: a Meta não lê rótulos de botão nem campos sozinha.
+
+### Ordem dos scripts no `<head>` (testada em `scripts-ordem.test.ts`)
+
+consentimento padrão negado → fila de cliques antes da hidratação → GTM (adiado) → Pixel.
+
+### O que o repositório NÃO prova (AF-02)
+
+O container GTM (`GTM-TV9TN55M`) não está versionado. Portanto, daqui, não é verificável que as tags de Ads/remarketing e Meta deixam de disparar em `/conteudo/*` e `/tratamentos/*`, nem que o container respeita o Consent Mode em todas as tags. Pendente, com acesso ao GTM: (1) exportar o container publicado para `docs/analytics/gtm-container.json`; (2) empurrar `jp_pagina_sensivel` no `dataLayer` a cada rota (alteração em `RastreioDeContato.tsx`, fora desta rodada) e usá-la como exceção nos gatilhos de remarketing e Meta; (3) decidir se `rotulo` (texto do botão, até 60 caracteres) deve sair dos eventos que não são `generate_lead`.
+
+### Decisão do dono pendente: Lead da landing paga na Meta
+
+Com a regra acima, o `generate_lead` feito em URL de anúncio **não** vai ao Pixel, para não mandar a URL do tratamento à Meta. Se a Meta virar canal pago, o caminho correto é a Conversion API no servidor, sem URL, usando `event_id` + `fbclid`; exige conta, token e base legal.
