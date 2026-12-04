@@ -7,9 +7,23 @@
   .faixa-rolante {
     position: relative;
     overflow: hidden;
-    /* As pontas somem no fundo, em vez de cortar o item no meio. */
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    /* As pontas somem no fundo, em vez de cortar o item no meio. A direita
+       esmaece pelo menos 4,5rem: no celular 8% seria mais estreito que o botão
+       de pausa, e os logos passariam nítidos por baixo dele. */
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 min(92%, calc(100% - 4.5rem)),
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 min(92%, calc(100% - 4.5rem)),
+      transparent
+    );
   }
   .faixa-rolante-trilho {
     display: flex;
