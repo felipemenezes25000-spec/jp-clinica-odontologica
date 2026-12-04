@@ -1,41 +1,103 @@
 name: Monitor de produção
 
-# Só leitura contra o site no ar. Falha = alerta por e-mail do GitHub para quem
-# acompanha o repositório. Não altera nada, não faz deploy, não grava dado.
+# Só leitura contra o site no ar: não altera nada, não faz deploy, não grava
+# dado. A ÚNICA escrita é na lista de issues deste repositório: falha abre (ou
+# atualiza) UMA issue com o resumo, e a issue fecha sozinha quando tudo volta ao
+# normal. Antes o alerta era só o e-mail do GitHub para quem editou o cron por
+# último, sem histórico e sem ninguém responsável.
 on:
   schedule:
     - cron: "17 10 * * *" # todo dia, 07:17 em Brasília
   workflow_dispatch:
+    inputs:
+      site:
+        description: "URL base a verificar (vazio = produção). Para provar o alerta: http://127.0.0.1:1"
+        required: false
+        default: ""
 
+# Mínimo no topo; o job acrescenta issues: write porque precisa abrir a issue.
 permissions:
   contents: read
+
+env:
+  TITULO_ISSUE: "Monitor de produção: o site apresentou falhas"
+  ROTULO_ISSUE: monitor-producao
 
 jobs:
   producao:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
     env:
-      SITE: https://www.jpclinicaodontologica.com.br
+      # Entrada manual vai por env, nunca interpolada dentro de `run:`.
+      SITE: ${{ inputs.site != '' && inputs.site || 'https://www.jpclinicaodontologica.com.br' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          # O verificador carrega .ts direto (type stripping), como o monitor-aeo.
+          node-version: 24
 
-      - name: Disponibilidade e cabeçalhos
-        run: |
-          set -e
-          for p in / /tratamentos/implantes-dentarios /llms.txt /robots.txt /sitemap.xml; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$p")
-            echo "$code $p"; test "$code" = 200
-          done
-          test "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/nao-existe-$RANDOM")" = 404
-          h=$(curl -sI "$SITE/")
-          echo "$h" | grep -qi '^x-content-type-options: nosniff'
-          echo "$h" | grep -qi '^strict-transport-security'
+      # Cada verificação roda com continue-on-error para que UMA issue reúna
+      # tudo o que falhou; o último passo reprova o job se algo falhou.
+      - name: Sitemap, cabeçalhos, 404, robots, llms.txt, JSON-LD e canonical
+        id: verificar
+        continue-on-error: true
+        run: node scripts/verificar-producao.mjs "$SITE" --corpo-issue "$RUNNER_TEMP/corpo-issue.md"
 
       - name: SEO (sitemap, canonical, H1, title, JSON-LD, links)
+        id: seo
+        continue-on-error: true
         run: node scripts/auditar-seo.mjs "$SITE"
 
       - name: Orçamento de carregamento
+        id: orcamento
+        continue-on-error: true
         run: node scripts/medir-bundle.mjs "$SITE" --limites
+
+      - name: Abrir, atualizar ou fechar a issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTADOS: ${{ steps.verificar.outcome }} ${{ steps.seo.outcome }} ${{ steps.orcamento.outcome }}
+          EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          aberta=$(gh issue list --label "$ROTULO_ISSUE" --state open --limit 20 \
+            --json number,title --jq '[.[] | select(.title == $ENV.TITULO_ISSUE)][0].number // empty')
+
+          if echo "$RESULTADOS" | grep -q failure; then
+            corpo="$RUNNER_TEMP/corpo-final.md"
+            if [ -s "$RUNNER_TEMP/corpo-issue.md" ]; then
+              cat "$RUNNER_TEMP/corpo-issue.md" > "$corpo"
+            else
+              echo "O monitor falhou em $SITE." > "$corpo"
+            fi
+            {
+              echo
+              echo "Passos (verificador / auditor de SEO / orçamento): $RESULTADOS"
+              echo "Detalhes de cada passo no log da execução: $EXECUCAO"
+            } >> "$corpo"
+            if [ -n "$aberta" ]; then
+              gh issue edit "$aberta" --body-file "$corpo"
+              gh issue comment "$aberta" --body "Ainda com falha em $(date -u +%Y-%m-%d). $EXECUCAO"
+            else
+              gh label create "$ROTULO_ISSUE" --color B60205 \
+                --description "Alerta do monitor diário de produção" 2>/dev/null || true
+              gh issue create --title "$TITULO_ISSUE" --label "$ROTULO_ISSUE" --body-file "$corpo"
+            fi
+          elif [ -n "$aberta" ]; then
+            gh issue close "$aberta" --comment "Voltou ao normal em $(date -u +%Y-%m-%d). $EXECUCAO"
+          fi
+
+      - name: Reprovar o job se algum passo falhou
+        if: always()
+        env:
+          RESULTADOS: ${{ steps.verificar.outcome }} ${{ steps.seo.outcome }} ${{ steps.orcamento.outcome }}
+        run: |
+          if echo "$RESULTADOS" | grep -q failure; then
+            echo "Falhou: $RESULTADOS"
+            exit 1
+          fi

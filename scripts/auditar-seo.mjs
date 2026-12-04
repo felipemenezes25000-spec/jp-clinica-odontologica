@@ -39,6 +39,14 @@ const doSitemap = pegar(sitemap.html, /<loc>([^<]+)<\/loc>/gu).map((u) => {
   return url.pathname;
 });
 
+// Slug inexistente tem de ser 404 de verdade: um refactor do loader que o
+// transformasse em 200 (soft-404) poluiria o índice sem nenhum teste vermelho.
+for (const raiz of ["/conteudo", "/tratamentos"]) {
+  const caminho = `${raiz}/nao-existe-${Date.now().toString(36)}`;
+  const { status } = await obter(caminho);
+  if (status !== 404) problemas.push(`${caminho}: HTTP ${String(status)} (esperado 404)`);
+}
+
 const fila = ["/", ...doSitemap];
 const visitados = new Map();
 const linkadosPor = new Map();
