@@ -72,6 +72,26 @@
     margin-bottom: 0.625rem;
     padding: 0;
   }
+  /* Erro e dica do campo (12/2026): texto comum, não o peso 600 do rótulo. O
+     vermelho #b42318 tem 6,5:1 sobre o branco do cartão. */
+  .form-campo > .form-erro,
+  .form-campo > .form-dica {
+    font-weight: 400;
+  }
+  .form-campo > .form-erro {
+    color: var(--destructive);
+  }
+  .form-campo > .form-dica {
+    color: var(--tinta-suave);
+  }
+  .form-input[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+  /* Antes da hidratação o botão está desligado, mas com a MESMA aparência:
+     esmaecer e voltar meio segundo depois seria um pisca sem informação. */
+  .form-rodape .button-primary:disabled {
+    cursor: progress;
+  }
   .form-opcoes {
     display: flex;
     flex-wrap: wrap;

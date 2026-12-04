@@ -1,10 +1,13 @@
-import { ChangeEvent, FormEvent, useMemo, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 
 import { CONVENIOS_SITE, TRATAMENTOS, whatsappLink } from "@/lib/jp";
 import { useReferenciaDeCampanha } from "@/components/site/useContatoWhatsApp";
 import { rastrearEnvioDeFormulario } from "@/lib/analytics/formulario";
 import "@/components/site/home/contato.css";
+
+/** Mensagem de erro visível por campo; ausente = campo ok. */
+type ErrosDoFormulario = { nome?: string | undefined; telefone?: string | undefined };
 
 const PERIODOS = ["Manhã", "Tarde", "Qualquer horário"];
 const TRATAMENTO_INDEFINIDO = "Ainda não sei";
@@ -24,6 +27,11 @@ const OPCOES_CONVENIO = [...CONVENIOS_SITE.map((c) => c.nome), "Particular", CON
  * `keepalive` é o que faz a requisição sobreviver à troca de contexto. Toda
  * falha é engolida de propósito: um erro nosso não pode virar mensagem de erro
  * para quem só queria marcar uma avaliação.
+ *
+ * UMA RETENTATIVA quando o servidor responde 5xx ou a rede falha (12/2026):
+ * desde então o endpoint responde 503 honesto quando não consegue gravar, em
+ * vez de um 200 "recebido" que ninguém recebeu — e um soluço do banco não
+ * deve custar o lead. 4xx (dado inválido, limite de taxa) não se repete.
  */
 function registrarLead(dados: {
   nome: string;
@@ -35,26 +43,36 @@ function registrarLead(dados: {
   obs: string;
 }): void {
   try {
-    void fetch("/api/crc/lead", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      keepalive: true,
-      body: JSON.stringify({
-        nome: dados.nome,
-        telefone: dados.telefone,
-        mensagem: [
-          `Assunto: ${dados.assunto}`,
-          `Prefere contato por: ${dados.contato}`,
-          `Melhor período: ${dados.periodo}`,
-          `Convênio: ${dados.convenio}`,
-          dados.obs.trim().length > 0 ? `Mensagem: ${dados.obs.trim()}` : "",
-        ]
-          .filter((l) => l.length > 0)
-          .join(" · "),
-        url: typeof window === "undefined" ? "" : window.location.href,
-        empresa: "",
-      }),
-    }).catch(() => undefined);
+    const corpo = JSON.stringify({
+      nome: dados.nome,
+      telefone: dados.telefone,
+      mensagem: [
+        `Assunto: ${dados.assunto}`,
+        `Prefere contato por: ${dados.contato}`,
+        `Melhor período: ${dados.periodo}`,
+        `Convênio: ${dados.convenio}`,
+        dados.obs.trim().length > 0 ? `Mensagem: ${dados.obs.trim()}` : "",
+      ]
+        .filter((l) => l.length > 0)
+        .join(" · "),
+      url: typeof window === "undefined" ? "" : window.location.href,
+      empresa: "",
+    });
+    const enviar = () =>
+      fetch("/api/crc/lead", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        keepalive: true,
+        body: corpo,
+      });
+    // Exatamente UMA retentativa: a segunda falha, qualquer que seja, para aqui.
+    void enviar()
+      .then(
+        (r) => r.status >= 500,
+        () => true,
+      )
+      .then((repetir) => (repetir ? enviar() : undefined))
+      .catch(() => undefined);
   } catch {
     // Falha interna nunca deve impedir o visitante de abrir o WhatsApp.
   }
@@ -114,9 +132,28 @@ export function ContactForm() {
   const [obs, setObs] = useState("");
   const nomeRef = useRef<HTMLInputElement>(null);
   const telefoneRef = useRef<HTMLInputElement>(null);
+  const [erros, setErros] = useState<ErrosDoFormulario>({});
 
-  /** O `required` do navegador aceita "   "; o aviso nativo é o mesmo, com texto nosso. */
-  const limparAviso = (e: ChangeEvent<HTMLInputElement>) => e.target.setCustomValidity("");
+  /*
+   * O BOTÃO SÓ LIGA DEPOIS DA HIDRATAÇÃO (12/2026).
+   *
+   * Antes do JavaScript, o <form> sem `method` é um GET para a própria página:
+   * quem tocasse em enviar cedo demais (rede lenta, celular fraco) mandava
+   * nome e telefone para a URL — histórico, logs de servidor e o
+   * `page_location` da medição. Com o botão padrão desligado, nem o clique
+   * nem o Enter num campo submetem nada (submissão implícita respeita o
+   * botão desligado). `method="post"` fica como segunda trava. Sem JS, o
+   * <noscript> oferece o WhatsApp direto.
+   */
+  const [hidratado, setHidratado] = useState(false);
+  useEffect(() => setHidratado(true), []);
+
+  /*
+   * TRAVA DE ENVIO DUPLO: o segundo toque em menos de 4 s não abre outra aba,
+   * não cria outro lead nem conta outra conversão. Depois disso, reenviar é
+   * permitido (a pessoa pode ter fechado a aba do WhatsApp sem querer).
+   */
+  const ultimoEnvio = useRef(0);
 
   /* A campanha entra na mensagem do formulário pelo mesmo motivo que entra na
      dos CTAs: sem CRC operacional, é a única ponte entre o anúncio pago e a
@@ -150,16 +187,23 @@ export function ContactForm() {
    */
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // Só espaços, ou telefone sem DDD+número: avisa e leva o foco ao campo,
-    // em vez de um clique que não faz nada. O mínimo espelha o que o CRC exige.
-    const invalido = (campo: HTMLInputElement | null, texto: string) => {
-      campo?.setCustomValidity(texto);
-      campo?.reportValidity();
-      return true;
-    };
-    if (nome.trim().length < 2) return void invalido(nomeRef.current, "Informe seu nome.");
-    if (telefone.replace(/\D/g, "").length < 10)
-      return void invalido(telefoneRef.current, "Informe um telefone com DDD.");
+    /*
+     * Validação nossa, com mensagem visível ligada ao campo (aria-invalid +
+     * aria-describedby), e não só o balão nativo, que some sozinho e o leitor
+     * de tela nem sempre anuncia. Só espaços ou telefone sem DDD+número também
+     * reprovam; o mínimo espelha o que o CRC exige. O foco vai ao primeiro
+     * campo com problema.
+     */
+    const novos: ErrosDoFormulario = {};
+    if (nome.trim().length < 2) novos.nome = "Informe seu nome.";
+    if (telefone.replace(/\D/g, "").length < 10) novos.telefone = "Informe um telefone com DDD.";
+    setErros(novos);
+    if (novos.nome !== undefined) return void nomeRef.current?.focus();
+    if (novos.telefone !== undefined) return void telefoneRef.current?.focus();
+
+    const agora = Date.now();
+    if (agora - ultimoEnvio.current < 4000) return;
+    ultimoEnvio.current = agora;
     // A conversão só conta aqui, depois de validar (o form tem
     // `data-rastreio-proprio`, então o ouvinte global não conta a tentativa).
     rastrearEnvioDeFormulario(event.currentTarget);
@@ -177,7 +221,13 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} className="cartao form-contato" data-rastreio-proprio>
+    <form
+      onSubmit={onSubmit}
+      method="post"
+      noValidate
+      className="cartao form-contato"
+      data-rastreio-proprio
+    >
       <header className="form-cab">
         <p className="sobretitulo">Fale com a gente</p>
         <h2 id="fale-titulo" className="text-titulo form-titulo">
@@ -202,12 +252,19 @@ export function ContactForm() {
               maxLength={120}
               value={nome}
               onChange={(e) => {
-                limparAviso(e);
                 setNome(e.target.value);
+                if (erros.nome !== undefined) setErros((x) => ({ ...x, nome: undefined }));
               }}
+              aria-invalid={erros.nome !== undefined}
+              aria-describedby={erros.nome !== undefined ? "erro-nome" : undefined}
               placeholder="Como podemos te chamar?"
               className="form-input"
             />
+            {erros.nome !== undefined && (
+              <span id="erro-nome" className="text-pequeno form-erro">
+                {erros.nome}
+              </span>
+            )}
           </label>
           <label className="form-campo">
             <span className="text-corpo">Telefone com DDD</span>
@@ -222,12 +279,19 @@ export function ContactForm() {
               maxLength={30}
               value={telefone}
               onChange={(e) => {
-                limparAviso(e);
                 setTelefone(e.target.value);
+                if (erros.telefone !== undefined) setErros((x) => ({ ...x, telefone: undefined }));
               }}
+              aria-invalid={erros.telefone !== undefined}
+              aria-describedby={erros.telefone !== undefined ? "erro-telefone" : undefined}
               placeholder="(11) 90000-0000"
               className="form-input"
             />
+            {erros.telefone !== undefined && (
+              <span id="erro-telefone" className="text-pequeno form-erro">
+                {erros.telefone}
+              </span>
+            )}
           </label>
         </div>
 
@@ -261,9 +325,13 @@ export function ContactForm() {
             maxLength={700}
             value={obs}
             onChange={(e) => setObs(e.target.value)}
+            aria-describedby="dica-mensagem"
             placeholder="Uma dúvida, uma queixa, um horário que ajude."
             className="form-input"
           />
+          <span id="dica-mensagem" className="text-pequeno form-dica">
+            Não precisa contar detalhes de saúde aqui: a avaliação é o lugar para isso.
+          </span>
         </label>
       </div>
 
@@ -275,11 +343,26 @@ export function ContactForm() {
       </div>
 
       <div className="form-rodape">
-        <button type="submit" className="button-primary botao-grande" data-ima>
+        <button
+          type="submit"
+          className="button-primary botao-grande"
+          data-ima
+          disabled={!hidratado}
+        >
           <MessageCircle aria-hidden="true" />
           Abrir conversa no WhatsApp
           <ArrowUpRight aria-hidden="true" />
         </button>
+        <noscript>
+          <a
+            className="button-primary botao-grande"
+            href={whatsappLink("Olá! Vim pelo site da JP Clínica Integrada Odontológica.")}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Abrir o WhatsApp da clínica
+          </a>
+        </noscript>
         <p className="text-pequeno form-aviso">
           Ao enviar, seus dados serão usados para responder ao contato, organizar sua avaliação e,
           quando houver parâmetros de campanha no endereço acessado, registrar a origem da

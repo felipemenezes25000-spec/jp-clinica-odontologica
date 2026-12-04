@@ -19,10 +19,13 @@
  *   TETO DE TAMANHO. O corpo é lido com limite; `src/server.ts` já corta o que
  *   é grande demais antes de chegar aqui.
  *
- * A RESPOSTA É SEMPRE 200 PARA O NAVEGADOR, mesmo quando o lead é recusado como
- * duplicata. Dizer "já registramos você hoje" para quem clicou duas vezes é
- * pior do que confirmar — a pessoa acha que falhou e tenta de novo por outro
- * canal.
+ * DUPLICATA E CAMPO-ARMADILHA RESPONDEM 200. Dizer "já registramos você hoje"
+ * para quem clicou duas vezes é pior do que confirmar — a pessoa acha que
+ * falhou e tenta de novo por outro canal.
+ *
+ * FALHA AO GRAVAR RESPONDE 503, NUNCA 200 (12/2026). O formulário abre o
+ * WhatsApp de qualquer jeito e repete o envio uma vez; um "recebido" falso
+ * só esconderia do monitoramento o lead perdido.
  */
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -154,10 +157,16 @@ export const Route = createFileRoute("/api/crc/lead")({
           // Duplicata também responde sucesso. Ver o cabeçalho.
           return json({ ok: true, recebido: true }, 200);
         } catch (erro) {
-          // O visitante nunca vê erro nosso: ele preencheu o formulário
-          // corretamente. O problema é registrado do nosso lado.
+          // Mesmo princípio dos 503 acima: o detalhe do erro fica no nosso log
+          // (mascarado), e o navegador recebe só a verdade — não gravou.
           registrar("erro", "Falha ao registrar lead.", { detalhe: descreverErro(erro) });
-          return json({ ok: true, recebido: true }, 200);
+          return json(
+            {
+              ok: false,
+              erro: "Não conseguimos registrar seu contato agora. Tente de novo em instantes, ou ligue para a clínica.",
+            },
+            503,
+          );
         }
       },
     },
