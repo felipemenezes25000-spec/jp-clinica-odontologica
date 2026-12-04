@@ -1,7 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
 
-import "./ui.css";
 
 /**
  * Faixa que corre sozinha, em laço — para a fileira de convênios.

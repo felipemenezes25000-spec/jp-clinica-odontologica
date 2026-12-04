@@ -4,6 +4,7 @@ import { CLINICA, PAGAMENTO } from "@/lib/jp";
 import {
   CONVENIOS_POR_EXTENSO_SITE,
   CONVENIOS_SITE,
+  TAMANHO_DA_LOGO,
   logoDoConvenio,
 } from "@/components/site/convenios-do-site";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
@@ -26,6 +27,11 @@ const LOGO_ALTA = new Set(["odonto-empresas", "rede-brazil-dental"]);
 
 function CartaoConvenio({ nome, slug }: { nome: string; slug: string }) {
   const logo = logoDoConvenio(slug);
+  const alta = LOGO_ALTA.has(slug);
+  const [w, h] = TAMANHO_DA_LOGO[slug] ?? [1, 1];
+  // A mesma altura do CSS (2,25rem ou 3,25rem = 36 ou 52 px) e a largura na
+  // proporção do arquivo: a caixa já nasce do tamanho certo.
+  const altura = alta ? 52 : 36;
 
   return (
     <li className="convenio-cartao">
@@ -33,11 +39,12 @@ function CartaoConvenio({ nome, slug }: { nome: string; slug: string }) {
         <img
           src={logo}
           alt={nome}
-          height={36}
+          width={Math.round((altura * w) / h)}
+          height={altura}
           loading="lazy"
           decoding="async"
           className="convenio-logo"
-          data-alta={LOGO_ALTA.has(slug) ? "" : undefined}
+          data-alta={alta ? "" : undefined}
         />
       ) : (
         <span className="convenio-nome">{nome}</span>

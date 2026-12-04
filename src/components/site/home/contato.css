@@ -298,6 +298,38 @@
     height: calc(100% + var(--corte));
     border: 0;
   }
+  /* A fachada do mapa (contato.tsx): a caixa inteira é o botão. Um quadriculado
+     discreto lembra um mapa sem imitar o do Google; o rótulo fica abaixo do pino. */
+  .contato-mapa-fachada {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    padding-bottom: 1.5rem;
+    background-color: var(--chao-2);
+    background-image:
+      linear-gradient(var(--borda) 1px, transparent 1px),
+      linear-gradient(90deg, var(--borda) 1px, transparent 1px);
+    background-size: 28px 28px;
+    cursor: pointer;
+  }
+  .contato-mapa-fachada-rotulo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--sobre-campo);
+    font-weight: 600;
+  }
+  .contato-mapa-fachada:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: -3px;
+  }
   .contato-pino {
     position: absolute;
     left: 50%;

@@ -14,7 +14,6 @@ import { CLINICA, HISTORIA, NAV_RODAPE, RESPONSAVEL_TECNICA } from "@/lib/jp";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { BotaoRevisarConsentimento } from "@/components/site/AvisoDeCookies";
 import { tituloDaRota } from "@/lib/analytics/rotas";
-import "@/components/site/global/rodape.css";
 
 /*
  * As colunas de links saem de NAV_RODAPE pelos destinos, não pela posição: se

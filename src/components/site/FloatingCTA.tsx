@@ -3,7 +3,6 @@ import { ArrowUpRight, MessageCircle, Phone, X } from "lucide-react";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import type { Intencao } from "@/lib/contato";
 import { CLINICA } from "@/lib/jp";
-import "@/components/site/global/cta.css";
 
 const CHAVE_DISPENSA = "jp:cta-dispensado";
 

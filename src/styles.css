@@ -9,6 +9,16 @@
  * primeiro byte do HTML e busca em paralelo com este arquivo. */
 @import "./assets/fontes/_faces.css";
 @import "tailwindcss" source(none);
+/* A moldura de toda página pública (cabeçalho, rodapé, barra fixa de contato,
+ * aviso de cookies e o carrossel/faixa da ui) entra AQUI, e não importada pelo
+ * componente. Importada pelo componente, cada uma virava um arquivo CSS próprio
+ * e bloqueante: a home pedia 7 CSS antes de pintar (PageSpeed de 04/12/2026,
+ * ~860 ms). Somadas são ~12 KB sem compressão, que toda página pública usa. */
+@import "./components/site/cabecalho.css";
+@import "./components/site/global/rodape.css";
+@import "./components/site/global/cta.css";
+@import "./components/site/global/cookies.css";
+@import "./components/site/ui/ui.css";
 @source "../src/routes";
 @source "../src/components";
 

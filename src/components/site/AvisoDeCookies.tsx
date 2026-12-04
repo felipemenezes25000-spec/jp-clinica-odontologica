@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 
-import "@/components/site/global/cookies.css";
 import {
   definirConsentimento,
   lerConsentimento,

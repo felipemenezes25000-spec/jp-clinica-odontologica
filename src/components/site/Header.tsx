@@ -10,7 +10,6 @@ import { Movimento } from "@/components/site/sistema/movimento";
 import { MarcaCoroa } from "@/components/site/sistema/Coroa";
 import { pausarRolagem } from "@/components/site/sistema/ambiente";
 import { useSituacao } from "@/components/site/sistema/horario";
-import "./cabecalho.css";
 
 /**
  * O cabeçalho do site — redesenho de 11/2026.

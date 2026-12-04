@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/site/ContactForm";
@@ -21,6 +22,7 @@ import "./contato.css";
 export function Contato() {
   const wa = useContatoWhatsApp("agendar");
   const situacao = useSituacao();
+  const [mapaAtivo, setMapaAtivo] = useState(false);
 
   return (
     <section id="fale" className="contato secao" aria-labelledby="fale-titulo" data-cede-cta>
@@ -133,12 +135,25 @@ export function Contato() {
             </div>
 
             <MolduraCoroa medir proporcao={1.1} className="contato-mapa" data-item>
-              <iframe
-                src={CLINICA.mapsEmbed}
-                title="Mapa com a localização da JP Clínica Integrada Odontológica"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              {/* Fachada: o embed do Google Maps pesa ~1 MB de script e grava
+                  cookies do Google. Ele só carrega quando a pessoa pede; até
+                  lá, o pino e o endereço ao lado já dizem onde fica. */}
+              {mapaAtivo ? (
+                <iframe
+                  src={CLINICA.mapsEmbed}
+                  title="Mapa com a localização da JP Clínica Integrada Odontológica"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              ) : (
+                <button
+                  type="button"
+                  className="contato-mapa-fachada"
+                  onClick={() => setMapaAtivo(true)}
+                >
+                  <span className="contato-mapa-fachada-rotulo">Mostrar o mapa</span>
+                  <span className="text-pequeno text-tinta-suave">Carrega o Google Maps</span>
+                </button>
+              )}
               <span aria-hidden="true" className="contato-pino">
                 <svg width="34" height="46" viewBox="0 0 34 46" fill="none">
                   <path
