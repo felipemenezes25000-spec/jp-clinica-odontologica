@@ -1,32 +1,32 @@
 {
-  "_leia": "Teto em KB gzip do que cada página pede no carregamento (HTML + scripts/modulepreload + CSS). Rebaixado em 04/12/2026 para a medição do build local + ~8% (só desce: onde a medição + 8% passava do teto anterior, ficou o anterior). Rota nova entra aqui com teto = medição + ~8%; rota daqui que não responde 200 ou não tem teto reprova. Subir o teto exige justificar no commit.",
+  "_leia": "Teto em KB gzip do que cada página pede no carregamento (HTML + scripts/modulepreload + CSS). Rebaixado em 04/12/2026 para a medição do build local + ~8% (só desce: onde a medição + 8% passava do teto anterior, ficou o anterior). Rota nova entra aqui com teto = medição + ~8%; rota daqui que não responde 200 ou não tem teto reprova. Subir o teto exige justificar no commit. Subido em 04/12/2026 (tarde) o JS de 5 rotas, para a medição + ~3%: os 8 artigos aprovados pela RT e o FAQ novo entraram no chunk principal (rascunhos.ts +7,8 KB gzip na fonte, jp.ts +2,9 KB); tirar o corpo dos artigos do chunk principal é a pendência para voltar a descer.",
   "/": {
     "jsKbGz": 190,
     "cssKbGz": 33,
     "htmlKbGz": 32
   },
   "/tratamentos/implantes-dentarios": {
-    "jsKbGz": 163,
+    "jsKbGz": 171,
     "cssKbGz": 33,
     "htmlKbGz": 20
   },
   "/tratamentos/ortodontia": {
-    "jsKbGz": 163,
+    "jsKbGz": 171,
     "cssKbGz": 33,
     "htmlKbGz": 14
   },
   "/conteudo": {
-    "jsKbGz": 155,
+    "jsKbGz": 163,
     "cssKbGz": 24,
     "htmlKbGz": 7
   },
   "/conteudo/tratamento-de-canal": {
-    "jsKbGz": 156,
+    "jsKbGz": 168,
     "cssKbGz": 24,
     "htmlKbGz": 8
   },
   "/implante-dentario": {
-    "jsKbGz": 152,
+    "jsKbGz": 160,
     "cssKbGz": 29,
     "htmlKbGz": 18
   }

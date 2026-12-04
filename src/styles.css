@@ -24,6 +24,18 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* `--i` (posição na cascata de entrada) SEM herança. Ele só é lido no próprio
+ * elemento que o define: [data-item] (movimento.tsx e Secoes.tsx), o <li> do
+ * menu móvel e .linhas-topo (que cai no 0). Herdado, cada `--i` gravado pelo
+ * motor de movimento invalidava todo o conteúdo do item: no trace mobile de
+ * 04/12/2026 era um recálculo forçado de 178 ms em 1.146 elementos. Sem
+ * herança, recalcula só o próprio item. Mesmos valores, mesmo visual. */
+@property --i {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @theme inline {
   /* A ESCALA DE RAIO — números redondos, e isso é o ponto.
    *
@@ -1968,9 +1980,11 @@ textarea.rh-campo {
     background: var(--chao);
     scroll-padding-top: calc(var(--altura-cabecalho) + 16px);
     /* O que é fixo embaixo (a faixa de cookies, a barra do celular) publica a
-       própria altura; o navegador rola o elemento focado para cima delas em
-       vez de deixá-lo escondido atrás (WCAG 2.4.11). */
-    scroll-padding-bottom: calc(var(--altura-aviso, 0px) + var(--altura-barra-cta, 0px) + 16px);
+       própria altura e `sistema/alturas-fixas.ts` grava a soma + 16px aqui,
+       inline; o navegador rola o elemento focado para cima delas em vez de
+       deixá-lo escondido atrás (WCAG 2.4.11). Não é mais variável herdada no
+       <html>: cada gravação recalculava o estilo da página inteira. */
+    scroll-padding-bottom: 16px;
   }
   html.rolagem-suave {
     scroll-behavior: auto;

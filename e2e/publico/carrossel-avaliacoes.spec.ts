@@ -141,8 +141,13 @@ test("a faixa de convênios tem botão de pausa que congela a trilha", async ({ 
     page.locator(".faixa-rolante-trilho").evaluate((el) => el.getAnimations()[0]?.playState);
   await expect.poll(estado).toBe("running");
 
-  await page.getByRole("button", { name: "Pausar rolagem automática" }).click();
-  await expect.poll(estado).toBe("paused");
+  // A home hidrata depois da primeira pintura: um clique antes do JS não pausa.
+  // Repete até o estado mudar, como em menu-movel.spec.ts.
+  const pausar = page.getByRole("button", { name: "Pausar rolagem automática" });
+  await expect(async () => {
+    if (await pausar.isVisible()) await pausar.click();
+    await expect.poll(estado, { timeout: 1_000 }).toBe("paused");
+  }).toPass({ timeout: 15_000 });
 
   await page.getByRole("button", { name: "Retomar rolagem automática" }).click();
   // O mouse sai de cima da faixa para o hover não segurá-la.

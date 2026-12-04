@@ -45,9 +45,13 @@ for (const rota of ROTAS) {
   const html = await resposta.text();
   const js = [
     ...new Set(
-      [...html.matchAll(/(?:modulepreload" href|<script[^>]*src)="(\/assets\/[^"]+\.js)"/gu)].map(
-        (m) => m[1],
-      ),
+      // `[`, `,` e `s.src=`: a lista do carregador da home, que pede o JS
+      // depois da primeira pintura (src/lib/js-depois-da-pintura.ts).
+      [
+        ...html.matchAll(
+          /(?:modulepreload" href=|<script[^>]*src=|[[,]|s\.src=)"(\/assets\/[^"]+\.js)"/gu,
+        ),
+      ].map((m) => m[1]),
     ),
   ];
   const css = [

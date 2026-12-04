@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 
+import { alturaDaEntrada, publicarAltura } from "@/components/site/sistema/alturas-fixas";
 import {
   definirConsentimento,
   lerConsentimento,
@@ -58,7 +59,7 @@ function ehFerramentaInterna(pathname: string): boolean {
  * estava fazendo. Quem navega por teclado a encontra na
  * ordem do documento (ela é o último filho do `body`). `Escape` com o foco na
  * faixa vale como recusa, que é o lado seguro do padrão. O CTA flutuante sobe
- * acima dela por `--altura-aviso`.
+ * acima dela pela altura publicada em `sistema/alturas-fixas.ts`.
  */
 export function AvisoDeCookies() {
   const { pathname } = useLocation();
@@ -84,21 +85,22 @@ export function AvisoDeCookies() {
   }, [interna]);
 
   /*
-   * A faixa publica a própria altura em `--altura-aviso` na raiz. O CTA
-   * flutuante soma esse valor ao `bottom` e sobe junto: sem isso a faixa
-   * cobria a barra do celular (e a pílula do desktop), e o botão principal das
-   * LPs ficava sem clique até o visitante decidir. Zerada ao fechar.
+   * A faixa publica a própria altura (alturas-fixas.ts). O CTA flutuante sobe
+   * junto: sem isso a faixa cobria a barra do celular (e a pílula do desktop),
+   * e o botão principal das LPs ficava sem clique até o visitante decidir.
+   * Zerada ao fechar. A altura vem do ResizeObserver, que entrega a primeira
+   * medida logo depois do layout — ler `offsetHeight` aqui forçava um layout
+   * no meio da hidratação.
    */
   useEffect(() => {
     if (!visivel) return;
     const raiz = document.documentElement;
     const el = faixa.current;
     if (!el) return;
-    const publicar = () => {
-      raiz.style.setProperty("--altura-aviso", `${String(el.offsetHeight)}px`);
-    };
-    publicar();
-    const ro = new ResizeObserver(publicar);
+    const ro = new ResizeObserver((entradas) => {
+      const entrada = entradas[entradas.length - 1];
+      if (entrada) publicarAltura("aviso", alturaDaEntrada(entrada));
+    });
     ro.observe(el);
     /* `data-aviso` na raiz diz "há pergunta pendente": é o gancho para um
        atalho "Ir para o aviso de cookies" no SkipLink (a faixa é o último
@@ -106,7 +108,7 @@ export function AvisoDeCookies() {
     raiz.dataset["aviso"] = "";
     return () => {
       ro.disconnect();
-      raiz.style.removeProperty("--altura-aviso");
+      publicarAltura("aviso", 0);
       delete raiz.dataset["aviso"];
     };
   }, [visivel]);

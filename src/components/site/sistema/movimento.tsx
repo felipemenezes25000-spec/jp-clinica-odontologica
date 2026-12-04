@@ -48,10 +48,10 @@ const foraDaTela = (el: Element) => {
 /**
  * Chama `aoEntrar` uma vez, quando o elemento aparece. `preparar` roda já, e
  * só para quem está fora da tela: o que a pessoa já está vendo não some para
- * reaparecer.
+ * reaparecer. `alvos` já vem filtrado (ver `lerAlvosDosEfeitos`).
  */
 function umaVezAoAparecer(
-  seletor: string,
+  alvos: HTMLElement[],
   preparar: (el: HTMLElement) => void,
   aoEntrar: (el: HTMLElement) => void,
   rootMargin = "0px 0px -12% 0px",
@@ -66,8 +66,7 @@ function umaVezAoAparecer(
     },
     { rootMargin, threshold: 0.08 },
   );
-  for (const el of Array.from(document.querySelectorAll<HTMLElement>(seletor))) {
-    if (!foraDaTela(el)) continue;
+  for (const el of alvos) {
     preparar(el);
     io.observe(el);
   }
@@ -110,13 +109,38 @@ function prepararEntradas(): IntersectionObserver | null {
 /* Os efeitos pontuais                                                   */
 /* ------------------------------------------------------------------ */
 
-function montarEfeitos(): () => void {
+type AlvosDosEfeitos = {
+  linhas: HTMLElement[];
+  numeros: HTMLElement[];
+  obturadores: HTMLElement[];
+};
+
+/**
+ * Quem, de cada efeito, está fora da tela. TODAS as leituras de layout de uma
+ * vez, ANTES de qualquer escrita do motor (`data-movimento`, `--i`, `preparar`):
+ * logo depois da pintura o layout está limpo e as leituras saem de graça.
+ * Intercalar leitura e escrita forçava um layout por elemento — no trace
+ * mobile de 04/12/2026, 181 ms de reflow forçado aqui. Nenhuma dessas escritas
+ * muda a geometria (só opacidade/transform/atraso), então o resultado da
+ * leitura é o mesmo de antes.
+ */
+function lerAlvosDosEfeitos(): AlvosDosEfeitos {
+  const fora = (s: string) =>
+    Array.from(document.querySelectorAll<HTMLElement>(s)).filter(foraDaTela);
+  return {
+    linhas: fora("[data-linhas]"),
+    numeros: fora("[data-numero]"),
+    obturadores: fora("[data-obturador]"),
+  };
+}
+
+function montarEfeitos({ linhas, numeros, obturadores }: AlvosDosEfeitos): () => void {
   const desfazer: Array<() => void> = [];
 
   // Título que sobe e acende.
   desfazer.push(
     umaVezAoAparecer(
-      "[data-linhas]",
+      linhas,
       (el) => {
         el.style.opacity = "0";
         el.style.translate = "0 0.5em";
@@ -139,7 +163,7 @@ function montarEfeitos(): () => void {
   // Número que rola. O texto final é o que o servidor escreveu.
   desfazer.push(
     umaVezAoAparecer(
-      "[data-numero]",
+      numeros,
       (el) => {
         const alvo = Number(el.dataset["numero"]);
         if (!Number.isFinite(alvo)) return;
@@ -166,7 +190,7 @@ function montarEfeitos(): () => void {
   // Obturador: a moldura abre de baixo para cima e a foto assenta.
   desfazer.push(
     umaVezAoAparecer(
-      "[data-obturador]",
+      obturadores,
       (el) => {
         el.style.clipPath = "inset(100% 0% 0% 0%)";
       },
@@ -240,14 +264,17 @@ async function montarRolagem(): Promise<() => void> {
 export function Movimento() {
   useEffect(() => {
     const raiz = document.documentElement;
+    const comEfeitos = !querMenosMovimento() && "IntersectionObserver" in window;
+    // Leituras primeiro; só depois as escritas (ver `lerAlvosDosEfeitos`).
+    const alvos = comEfeitos ? lerAlvosDosEfeitos() : null;
     raiz.dataset["movimento"] = "pronto";
     const io = prepararEntradas();
 
     let vivo = true;
     const desmontar: Array<() => void> = [];
 
-    if (!querMenosMovimento() && "IntersectionObserver" in window) {
-      desmontar.push(montarEfeitos());
+    if (alvos !== null) {
+      desmontar.push(montarEfeitos(alvos));
       // A Lenis é um enfeite: se o import dela falhar, a rolagem nativa segue.
       void montarRolagem()
         .then((parar) => {

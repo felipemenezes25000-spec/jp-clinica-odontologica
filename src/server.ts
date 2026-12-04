@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { comJsDepoisDaPintura } from "./lib/js-depois-da-pintura";
 
 /**
  * Teto de corpo aceito por este servidor, em bytes.
@@ -281,7 +282,10 @@ export default {
       return comNoindexEmVercelApp(
         request,
         comCabecalhosDeSeguranca(
-          comCacheDePaginaPublica(request, await normalizeCatastrophicSsrResponse(response)),
+          comCacheDePaginaPublica(
+            request,
+            comJsDepoisDaPintura(request, await normalizeCatastrophicSsrResponse(response)),
+          ),
         ),
       );
     } catch (error) {

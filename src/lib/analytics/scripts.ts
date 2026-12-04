@@ -102,28 +102,58 @@ export function scriptDoGTM(): string | null {
   if (id === null) return null;
 
   /*
-   * O snippet oficial, com UMA diferença: o gtm.js só é pedido depois do
-   * `load` (em ociosidade, com teto de 1,5 s) ou na primeira interação.
+   * O snippet oficial, com UMA diferença: o gtm.js só é pedido na primeira
+   * interação ou 8 s depois do `load` (em ociosidade, com teto de 2 s).
    *
    * Medido em produção em 03/12/2026 (Lighthouse mobile): o GTM ocupava
    * 580–760 ms da thread principal justamente enquanto a foto do topo, já
    * baixada, esperava para ser pintada — LCP da home entre 3,5 e 8,8 s.
    * `async` evita bloquear o parser, mas não evita disputar a thread.
    *
+   * Em 04/12/2026, com o teto de 1,5 s depois do `load`, o GTM e as duas
+   * Google tags (GA4 e Ads) ainda somavam ~1,1 s de thread entre 3,3 e 4,8 s
+   * e empurravam o TTI para 9,8 s (TBT da home 1.670 ms). Os 8 s tiram esse
+   * custo da janela de carregamento: o último trabalho próprio da página
+   * termina por volta de 6,5 s depois do início no Lighthouse mobile, e o
+   * load chega aos ~4,4 s.
+   *
+   * Clique/toque/tecla em um LINK (WhatsApp, telefone, mapa) carrega na hora,
+   * na fase de captura, antes de a navegação acontecer. Outra interação
+   * (rolar, tocar fora de link) agenda a carga para a próxima ociosidade,
+   * uma vez só.
+   *
+   * Clique em link ANTES de o GTM rodar: as conversões do Google Ads do
+   * contêiner (telefone e WhatsApp) usam o gatilho nativo "Clique – Somente
+   * links", cujo ouvinte só existe depois que o gtm.js executa — o toque
+   * pede o gtm.js, mas o `click` chega antes dele. Por isso, enquanto
+   * `google_tag_manager[id]` não existe, o snippet empurra no `dataLayer` o
+   * mesmo `gtm.linkClick` que o GTM empurraria (elemento, URL, id, classes,
+   * alvo), e o GTM o processa ao chegar. Sem `gtm.triggers`, que o gatilho
+   * aceita vazio. Depois que o GTM roda, o snippet não empurra nada: o
+   * ouvinte nativo cuida, sem contagem dupla.
+   *
    * O que NÃO se perde: o `gtm.start` é gravado na hora (o tempo de carga
    * continua certo) e tudo o que for empurrado no `dataLayer` antes de o
-   * GTM chegar fica na fila e é processado quando ele chega — inclusive o
-   * clique no WhatsApp, que além disso dispara o carregamento na hora. O que
-   * pode se perder: a visita de quem fecha a aba no primeiro segundo e meio
-   * sem tocar em nada.
+   * GTM chegar fica na fila e é processado quando ele chega — o
+   * `generate_lead` do site e o `gtm.linkClick` acima. O consentimento
+   * (default e update) já está no `<head>`, antes daqui. O que pode se
+   * perder: o page_view de quem fecha a aba nos primeiros ~8 s depois do
+   * load sem rolar nem tocar em nada.
    */
   return [
     "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
     "function c(){if(w.__jpGtm)return;w.__jpGtm=1;var j=d.createElement(s);j.async=true;",
     "j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}",
-    "function a(){(w.requestIdleCallback||function(f){setTimeout(f,1)})(c,{timeout:1500});}",
-    "if(d.readyState==='complete')a();else w.addEventListener('load',a);",
-    "['pointerdown','keydown','touchstart','scroll'].forEach(function(e){w.addEventListener(e,c,{once:true,passive:true});});",
+    "function a(t){(w.requestIdleCallback||function(f){setTimeout(f,1)})(c,{timeout:t});}",
+    "var p=0;function g(e){if(w.__jpGtm)return;var x=e&&e.target,k=x&&x.closest&&x.closest('a[href]');",
+    "if(k){c();return;}if(!p){p=1;a(2000);}}",
+    "function f(){setTimeout(function(){a(2000);},8000);}",
+    "if(d.readyState==='complete')f();else w.addEventListener('load',f);",
+    "['pointerdown','keydown','touchstart','scroll'].forEach(function(e){w.addEventListener(e,g,{passive:true,capture:true});});",
+    "function n(e){var m=w.google_tag_manager;if(m&&m[i])return;var x=e&&e.target,k=x&&x.closest&&x.closest('a[href]');if(!k)return;",
+    "w[l].push({event:'gtm.linkClick','gtm.element':k,'gtm.elementClasses':k.className||'','gtm.elementId':k.id||'',",
+    "'gtm.elementTarget':k.target||'','gtm.elementUrl':k.href||''});c();}",
+    "w.addEventListener('click',n,true);",
     `})(window,document,'script','dataLayer','${id}');`,
   ].join("");
 }

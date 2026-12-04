@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, MessageCircle, Phone, X } from "lucide-react";
+import {
+  alturaAtual,
+  alturaDaEntrada,
+  assinarAlturas,
+  publicarAltura,
+} from "@/components/site/sistema/alturas-fixas";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import type { Intencao } from "@/lib/contato";
 import { CLINICA } from "@/lib/jp";
@@ -33,9 +39,10 @@ type FloatingCTAProps = {
  *    tempo competiriam. É a única peça do site que flutua de verdade, por isso
  *    é a que tem sombra.
  *
- * As duas sobem pela altura da faixa de cookies (`--altura-aviso`), para nunca
- * ficarem sob ela. A divisão é em 768px nas duas peças: se uma cobrir menos do
- * que a outra, sobra uma faixa de largura sem nenhum CTA.
+ * As duas sobem pela altura da faixa de cookies (`--altura-aviso`, gravada só
+ * nelas a partir de `sistema/alturas-fixas.ts`), para nunca ficarem sob ela.
+ * A divisão é em 768px nas duas peças: se uma cobrir menos do que a outra,
+ * sobra uma faixa de largura sem nenhum CTA.
  *
  * `titulo` e `subtitulo` não ficam escritos na tela — a pílula é pequena de
  * propósito —, mas nomeiam o convite para leitor de tela e dicas de mouse, e
@@ -195,36 +202,54 @@ export function FloatingCTA({
     (barraFixa || (showBar && !cedendoNoCelular)) && !dispensado && !rodapeVisivel;
   const wa = useContatoWhatsApp(intencao, assunto);
   const barraRef = useRef<HTMLElement>(null);
+  const pilulaRef = useRef<HTMLElement>(null);
 
   /**
-   * A barra do celular publica a própria altura em `--altura-barra-cta` na
-   * raiz enquanto está à vista, como a faixa de cookies faz com
-   * `--altura-aviso`. O `scroll-padding-bottom` do <html> soma as duas: quem
-   * navega por teclado nunca fica com o foco escondido atrás delas.
+   * A barra e a pílula sobem pela altura da faixa de cookies. A altura chega
+   * por `alturas-fixas.ts` e vira `--altura-aviso` SÓ nas duas peças (o CSS em
+   * global/cta.css lê dali): gravada no <html>, a variável herdada fazia a
+   * página inteira recalcular o estilo.
+   */
+  useEffect(() => {
+    const aplicar = () => {
+      const px = alturaAtual("aviso");
+      for (const el of [barraRef.current, pilulaRef.current]) {
+        if (!el) continue;
+        if (px > 0) el.style.setProperty("--altura-aviso", `${String(px)}px`);
+        else el.style.removeProperty("--altura-aviso");
+      }
+    };
+    aplicar();
+    return assinarAlturas(aplicar);
+  }, []);
+
+  /**
+   * A barra do celular publica a própria altura enquanto está à vista, como a
+   * faixa de cookies. O `scroll-padding-bottom` do <html> soma as duas
+   * (alturas-fixas.ts): quem navega por teclado nunca fica com o foco
+   * escondido atrás delas. A medida vem do ResizeObserver, sem forçar layout.
    */
   useEffect(() => {
     const barra = barraRef.current;
-    const raiz = document.documentElement;
     if (!barra || !visivelMobile) {
-      raiz.style.removeProperty("--altura-barra-cta");
+      publicarAltura("barraCta", 0);
       return;
     }
     const celular = window.matchMedia("(max-width: 767.98px)");
-    const publicar = () => {
-      if (celular.matches) {
-        raiz.style.setProperty("--altura-barra-cta", `${String(barra.offsetHeight)}px`);
-      } else {
-        raiz.style.removeProperty("--altura-barra-cta");
-      }
-    };
-    publicar();
-    const observador = new ResizeObserver(publicar);
+    let ultima = 0;
+    const publicar = () => publicarAltura("barraCta", celular.matches ? ultima : 0);
+    const observador = new ResizeObserver((entradas) => {
+      const entrada = entradas[entradas.length - 1];
+      if (!entrada) return;
+      ultima = alturaDaEntrada(entrada);
+      publicar();
+    });
     observador.observe(barra);
     celular.addEventListener("change", publicar);
     return () => {
       observador.disconnect();
       celular.removeEventListener("change", publicar);
-      raiz.style.removeProperty("--altura-barra-cta");
+      publicarAltura("barraCta", 0);
     };
   }, [visivelMobile]);
 
@@ -233,6 +258,7 @@ export function FloatingCTA({
       {/* Pílula do desktop. `invisible` além da opacidade tira a peça da ordem
           de Tab enquanto ela está escondida. */}
       <aside
+        ref={pilulaRef}
         id="cta-flutuante"
         aria-label={titulo}
         aria-hidden={!visivelDesktop}
