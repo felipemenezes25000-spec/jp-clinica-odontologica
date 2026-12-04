@@ -302,6 +302,26 @@ function pedeLeadComercial(href: string): boolean {
 }
 
 /**
+ * Link para o Google Maps, decidido pelo host da URL e não por um trecho do
+ * texto: `href.includes("maps.google.com")` também aceitaria
+ * `https://outro.site/?maps.google.com` (alerta do CodeQL
+ * js/incomplete-url-substring-sanitization).
+ */
+function ehLinkDoGoogleMaps(href: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return false;
+  }
+  if (url.hostname === "maps.google.com") return true;
+  return (
+    (url.hostname === "www.google.com" || url.hostname === "google.com") &&
+    url.pathname.startsWith("/maps")
+  );
+}
+
+/**
  * Qual evento — UM — este clique produz. `null` quando não produz nenhum.
  *
  * A ordem dos testes é a ordem de especificidade, e cada ramo termina em
@@ -334,7 +354,7 @@ export function decidirEventoDeClique(clique: Clique): EventoPlanejado | null {
     return { evento: "phone_click", dados: { ...comum, channel: "telefone" } };
   }
 
-  if (href.includes("google.com/maps") || href.includes("maps.google.com")) {
+  if (ehLinkDoGoogleMaps(href)) {
     // O selo de avaliações aponta para a ficha no Maps (maps.google.com/?cid=…).
     // Diferenciar pelo texto evita contar clique no selo ("N avaliações") como
     // pedido de rota.

@@ -154,6 +154,11 @@ describe("cada tipo de link produz exatamente um evento", () => {
       "map_click",
     ],
     [
+      "site qualquer com 'maps.google.com' na URL não conta como mapa",
+      clique({ href: "https://outro.site/?maps.google.com", rotulo: "Ver no mapa" }),
+      null,
+    ],
+    [
       "candidatura",
       clique({ href: "/trabalhe-conosco?vaga=recepcao", rotulo: "Quero me candidatar" }),
       "career_apply",

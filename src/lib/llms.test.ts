@@ -66,12 +66,17 @@ describe("/llms.txt", () => {
 });
 
 /** Todo link do próprio domínio no texto, sem pontuação final. */
-const urlsDoTexto = (t: string) =>
-  [
-    ...t.matchAll(
-      new RegExp(`${SITE_URL.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}[^\\s)>\\]]*`, "gu"),
-    ),
-  ].map((m) => (m[0] ?? "").replace(/[.,;]+$/u, ""));
+const urlsDoTexto = (t: string) => {
+  // Busca por indexOf, sem montar regex a partir do domínio (o CodeQL não
+  // reconhece o escape e acusa js/incomplete-hostname-regexp).
+  const achadas: string[] = [];
+  for (let i = t.indexOf(SITE_URL); i !== -1; i = t.indexOf(SITE_URL, i + 1)) {
+    const resto = t.slice(i);
+    const fim = resto.search(/[\s)>\]]/u);
+    achadas.push((fim === -1 ? resto : resto.slice(0, fim)).replace(/[.,;]+$/u, ""));
+  }
+  return achadas;
+};
 
 describe("paridade /llms.txt x sitemap (SEO-08)", () => {
   const xml = readFileSync(join(process.cwd(), "public/sitemap.xml"), "utf8");

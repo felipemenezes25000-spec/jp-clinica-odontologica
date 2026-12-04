@@ -43,6 +43,12 @@ describe("retrato de concorrente", () => {
     expect(m.map((x) => x.campo)).toEqual(["h1"]);
   });
 
+  it("script com fechamento fora do padrão (</script foo>) não entra no corpo", () => {
+    const comScript = (codigo: string) =>
+      html("T", "H").replace("</body>", `<script>${codigo}</script\n foo></body>`);
+    expect(compararRetratos(ok(comScript("var a = 1")), ok(comScript("var b = 2")))).toEqual([]);
+  });
+
   it("ok x ok idênticos: nada muda", () => {
     expect(compararRetratos(ok(), ok())).toEqual([]);
   });

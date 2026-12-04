@@ -107,13 +107,15 @@ export function classificarRetrato(e: EntradaRetrato): Retrato {
   const tipos = new Set<string>();
   for (const bloco of pegar(
     html,
-    /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script\s*>/giu,
+    /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script[^>]*>/giu,
   )) {
     for (const m of bloco.matchAll(/"@type"\s*:\s*"([^"]+)"/gu)) tipos.add(m[1] ?? "");
   }
   const visivel = html
     .replace(
-      /<script[\s\S]*?<\/script\s*>|<style[\s\S]*?<\/style\s*>|<noscript[\s\S]*?<\/noscript\s*>|<title[\s\S]*?<\/title\s*>|<h[12][\s\S]*?<\/h[12]\s*>/giu,
+      // Fechamento com `[^>]*`: o navegador aceita `</script foo>` e quebra de
+      // linha antes do `>` (alerta do CodeQL js/bad-tag-filter).
+      /<script[\s\S]*?<\/script[^>]*>|<style[\s\S]*?<\/style[^>]*>|<noscript[\s\S]*?<\/noscript[^>]*>|<title[\s\S]*?<\/title[^>]*>|<h[12][\s\S]*?<\/h[12][^>]*>/giu,
       " ",
     )
     .replace(/<[^>]+>/gu, " ");
