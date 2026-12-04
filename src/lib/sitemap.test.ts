@@ -3,8 +3,32 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { RESUMOS } from "@/components/site/tratamento/resumos";
+import { RELACIONADOS } from "@/components/site/tratamento/midia";
+
 import { ARTIGOS } from "./conteudo/artigos";
-import { SITE_URL, TRATAMENTOS } from "./jp";
+import { impressaoDigital } from "./conteudo/versao";
+import {
+  ATENDIMENTO,
+  AVALIACOES,
+  CLINICA,
+  COMO_CHEGAR,
+  CONVENIOS_SITE,
+  CUIDADOS_COMPLEMENTARES,
+  DEPOIMENTOS,
+  EQUIPE,
+  FAQ_SITE,
+  FUNDADORA,
+  GESTOR,
+  HISTORIA,
+  MISSAO,
+  PAGAMENTO,
+  PERFIL_GOOGLE,
+  RESPONSAVEL_TECNICA,
+  SITE_URL,
+  TRATAMENTOS,
+} from "./jp";
+import { DATAS_DO_SITEMAP } from "./sitemap-datas";
 
 /**
  * O sitemap é estático (public/sitemap.xml). Este teste é o que o mantém
@@ -64,13 +88,11 @@ describe("lastmod do sitemap (SEOL-07, SEO-09)", () => {
     expect(lastmodDe(`${SITE_URL}/conteudo`)).toBe(maior);
   });
 
-  it("só artigos e o índice têm lastmod: as demais páginas não têm data verificável", () => {
-    const comLastmod = locs
-      .filter((l) => lastmodDe(l) !== undefined)
+  it("só /carreiras fica sem lastmod (vagas dinâmicas, ver sitemap-datas.ts)", () => {
+    const semLastmod = locs
+      .filter((l) => lastmodDe(l) === undefined)
       .map((l) => l.slice(SITE_URL.length));
-    expect(comLastmod.sort()).toEqual(
-      ["/conteudo", ...ARTIGOS.map((a) => `/conteudo/${a.slug}`)].sort(),
-    );
+    expect(semLastmod).toEqual(["/carreiras"]);
   });
 
   it("a data é ISO válida e não está no futuro", () => {
@@ -80,6 +102,135 @@ describe("lastmod do sitemap (SEOL-07, SEO-09)", () => {
       expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
       expect(new Date(`${d}T00:00:00Z`).getTime()).toBeLessThanOrEqual(Date.now() + 864e5);
     }
+  });
+});
+
+/**
+ * A TRAVA DO LASTMOD. Cada página fixa declara de onde vem o que ela mostra:
+ * os dados de jp.ts e os arquivos com texto fixo. Cabeçalho e rodapé ficam de
+ * fora (são moldura, não conteúdo da página). Do código sai só o que muda a
+ * leitura: imports, comentários e classes CSS não entram, então trocar uma
+ * cor não "atualiza" a página para o Google.
+ */
+const textoDaFonte = (caminho: string): string =>
+  readFileSync(join(process.cwd(), caminho), "utf8")
+    .replace(/\/\*[\s\S]*?\*\//gu, "")
+    .replace(/(^|\s)\/\/.*$/gmu, "$1")
+    .replace(/^import[\s\S]*?;$/gmu, "")
+    .replace(/className=(?:"[^"]*"|\{`[^`]*`\})/gu, "")
+    .replace(/\s+/gu, " ")
+    .trim();
+
+const assinar = (dados: unknown, arquivos: readonly string[]): string =>
+  impressaoDigital(JSON.stringify([dados, arquivos.map(textoDaFonte)]));
+
+const SECOES_DA_HOME = [
+  "src/routes/index.tsx",
+  "src/components/site/home/TopoHome.tsx",
+  "src/components/site/home/clinica.tsx",
+  "src/components/site/home/estrutura.tsx",
+  "src/components/site/home/contato.tsx",
+  "src/components/site/home/ComoFunciona.tsx",
+  "src/components/site/SpecialtiesSection.tsx",
+  "src/components/site/ConveniosSection.tsx",
+  "src/components/site/TeamSection.tsx",
+  "src/components/site/HistorySection.tsx",
+  "src/components/site/ReviewsSection.tsx",
+  "src/components/site/AtendimentoSection.tsx",
+  "src/components/site/FaqSection.tsx",
+  "src/components/site/tratamento/resumos.ts",
+];
+const CORPO_DO_TRATAMENTO = [
+  "src/components/site/PaginaDeTratamento.tsx",
+  "src/components/site/tratamento/Topo.tsx",
+  "src/components/site/tratamento/Secoes.tsx",
+  "src/components/site/tratamento/Organico.tsx",
+  "src/components/site/tratamento/partes-organicas.tsx",
+];
+/** As duas páginas orgânicas que usam o corpo das landings (rota $slug). */
+const CORPO_LP: Record<string, readonly string[]> = {
+  "clareamento-dental": ["src/components/site/PaginaClareamentoAds.tsx"],
+  "implantes-dentarios": ["src/components/site/PaginaImplanteAds.tsx"],
+};
+
+const FONTES: Record<string, () => string> = {
+  "/": () =>
+    assinar(
+      [
+        CLINICA,
+        AVALIACOES,
+        HISTORIA,
+        MISSAO,
+        GESTOR,
+        FUNDADORA,
+        DEPOIMENTOS,
+        RESPONSAVEL_TECNICA,
+        EQUIPE,
+        TRATAMENTOS,
+        CONVENIOS_SITE,
+        PAGAMENTO,
+        ATENDIMENTO,
+        CUIDADOS_COMPLEMENTARES,
+        FAQ_SITE,
+        PERFIL_GOOGLE,
+      ],
+      SECOES_DA_HOME,
+    ),
+  "/tratamentos": () =>
+    assinar(
+      [CLINICA, TRATAMENTOS.map((t) => [t.slug, t.titulo, t.desc]), CUIDADOS_COMPLEMENTARES],
+      ["src/routes/tratamentos/index.tsx", "src/components/site/tratamento/resumos.ts"],
+    ),
+  ...Object.fromEntries(
+    TRATAMENTOS.map((t) => [
+      `/tratamentos/${t.slug}`,
+      () =>
+        assinar(
+          [CLINICA, t, RELACIONADOS[t.slug], RESUMOS[t.slug], DEPOIMENTOS],
+          [
+            ...CORPO_DO_TRATAMENTO,
+            ...(CORPO_LP[t.slug] ?? []),
+            ...(CORPO_LP[t.slug]
+              ? ["src/components/site/lp/Topo.tsx", "src/components/site/lp/Secoes.tsx"]
+              : []),
+          ],
+        ),
+    ]),
+  ),
+  "/como-chegar": () =>
+    assinar(
+      [CLINICA, COMO_CHEGAR],
+      [
+        "src/routes/como-chegar.tsx",
+        "src/components/site/comoChegar/ComoChegar.tsx",
+        "src/components/site/comoChegar/dados.ts",
+      ],
+    ),
+  "/politica-de-privacidade": () => assinar([CLINICA], ["src/routes/politica-de-privacidade.tsx"]),
+};
+
+describe("lastmod das páginas fixas: trava por assinatura (sitemap-datas.ts)", () => {
+  it("toda URL do sitemap fora dos artigos e de /carreiras tem data e fonte registradas", () => {
+    const fixas = caminhos.filter((c) => c !== "/carreiras" && !c.startsWith("/conteudo"));
+    expect(Object.keys(DATAS_DO_SITEMAP).sort()).toEqual([...fixas].sort());
+    expect(Object.keys(FONTES).sort()).toEqual([...fixas].sort());
+  });
+
+  it("o lastmod do XML é o do registro", () => {
+    for (const [c, { lastmod }] of Object.entries(DATAS_DO_SITEMAP))
+      expect(lastmodDe(`${SITE_URL}${c === "/" ? "/" : c}`), c).toBe(lastmod);
+  });
+
+  it("conteúdo mudou ⇒ data e assinatura mudam juntas", () => {
+    const novas = Object.entries(FONTES)
+      .map(([c, f]) => [c, f()] as const)
+      .filter(([c, a]) => DATAS_DO_SITEMAP[c]?.assinatura !== a);
+    expect(
+      novas,
+      "O conteúdo destas páginas mudou. Ponha a data de hoje no lastmod (sitemap-datas.ts e " +
+        "public/sitemap.xml) e a assinatura nova:\n" +
+        novas.map(([c, a]) => `  "${c}": assinatura "${a}"`).join("\n"),
+    ).toEqual([]);
   });
 });
 

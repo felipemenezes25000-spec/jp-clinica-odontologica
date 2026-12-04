@@ -30,7 +30,8 @@ type TextoClinico = Pick<
 
 const normalizar = (s: string) => s.replace(/\s+/gu, " ").trim();
 
-function cyrb53(texto: string): string {
+/** Impressão digital de qualquer texto (14 hex). Também usada pela trava do lastmod (sitemap.test.ts). */
+export function impressaoDigital(texto: string): string {
   let h1 = 0xdeadbeef;
   let h2 = 0x41c6ce57;
   for (let i = 0; i < texto.length; i++) {
@@ -57,5 +58,5 @@ export function versaoDoTexto(r: TextoClinico): string {
     r.perguntasRelacionadas.map(normalizar),
     r.referencias.map((x) => [normalizar(x.titulo), x.url.trim(), normalizar(x.fonte)]),
   ]);
-  return cyrb53(canonico);
+  return impressaoDigital(canonico);
 }
