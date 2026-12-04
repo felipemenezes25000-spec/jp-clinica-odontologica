@@ -7,7 +7,7 @@ import { SkipLink } from "@/components/site/SkipLink";
 import { ComoChegar } from "@/components/site/comoChegar/ComoChegar";
 import { dadosEstruturadosDoComoChegar } from "@/lib/dadosEstruturados";
 import { CLINICA, SITE_URL } from "@/lib/jp";
-import { descricaoLocal, tituloLocal } from "@/lib/seo";
+import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
 
 const TITULO = tituloLocal("Como chegar ao dentista");
 const DESCRICAO = descricaoLocal(
@@ -26,11 +26,14 @@ export const Route = createFileRoute("/como-chegar")({
       { property: "og:url", content: URL },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
-      { property: "og:image", content: `${SITE_URL}${ogImage}` },
+      ...metaImagemSocial({
+        url: `${SITE_URL}${ogImage}`,
+        ...DIMENSOES_FACHADA_OG,
+        alt: `Fachada verde da ${CLINICA.nome}`,
+      }),
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITULO },
       { name: "twitter:description", content: DESCRICAO },
-      { name: "twitter:image", content: `${SITE_URL}${ogImage}` },
     ],
     links: [{ rel: "canonical", href: URL }],
     scripts: [{ type: "application/ld+json", children: dadosEstruturadosDoComoChegar() }],
