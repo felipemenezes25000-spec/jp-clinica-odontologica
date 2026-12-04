@@ -688,6 +688,8 @@ export const NAV_RODAPE = [
   { label: "Dúvidas de saúde bucal", href: "/conteudo" },
   /* Página própria de localização (SEOL-01): endereço, referências e rota. */
   { label: "Como chegar", href: "/como-chegar" },
+  /* Horário e contato para urgência, só fato operacional (04/12/2026). */
+  { label: "Urgência odontológica", href: "/urgencia-odontologica" },
   /* História, equipe, RT e a frase da JP Odonto (04/12/2026). */
   { label: "Sobre a clínica", href: "/sobre" },
   { label: "Contato", href: "/#fale" },
@@ -1474,6 +1476,19 @@ export const COMO_CHEGAR = [
 /** Fica na FAQ do CRC e fora da do site (PAGAMENTO, item 2.4). */
 const PERGUNTA_DE_PAGAMENTO = "Quais são as formas de pagamento?";
 
+/**
+ * Urgência (04/12/2026). Confirmado pelo Felipe, gestor do site: "a clínica
+ * atende de segunda a sexta das 9 às 18 urgências". O horário não é o da
+ * clínica (que abre às 8h), por isso a constante é própria. Só fato
+ * operacional: o que é ou não urgência, e o que fazer até a consulta, é texto
+ * clínico e espera a aprovação da responsável técnica (rascunho em
+ * src/lib/conteudo/tratamentos-em-revisao.ts).
+ */
+export const URGENCIA = {
+  horario: "Segunda a sexta, 09:00 às 18:00",
+  confirmadoEm: "2026-12-04",
+} as const;
+
 export const FAQ = [
   {
     q: "Como faço para agendar uma avaliação?",
@@ -1486,6 +1501,10 @@ export const FAQ = [
      * ("Segunda a sexta…") e aqui vem no meio de outra.
      */
     a: `Você pode falar com a recepção pelo WhatsApp ou por ligação no ${CLINICA.whatsapp} (número principal), ligar para o fixo ${CLINICA.telefoneFixo} ou usar o formulário do site. Atendemos ${CLINICA.horario.toLowerCase()}.`,
+  },
+  {
+    q: "Vocês atendem urgência?",
+    a: `Sim. A clínica atende urgências de ${URGENCIA.horario.toLowerCase()}. Fale com a recepção pelo WhatsApp ou por ligação no ${CLINICA.whatsapp} (número principal) ou ligue para o fixo ${CLINICA.telefoneFixo}. Fora desse horário, em uma emergência, procure um pronto-socorro.`,
   },
   {
     q: "Onde fica a clínica, e como eu chego?",

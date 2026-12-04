@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { ARTIGOS } from "@/lib/conteudo/artigos";
-import { SITE_URL, TRATAMENTOS } from "@/lib/jp";
+import { CLINICA, FAQ_SITE, SITE_URL, TRATAMENTOS, URGENCIA } from "@/lib/jp";
+import { gerarLlmsTxt } from "@/lib/llms";
 import { Route as RotaArtigo } from "@/routes/conteudo/$slug";
 import { Route as RotaIndice } from "@/routes/conteudo/index";
 import { Route as RotaHome } from "@/routes/index";
+import { Route as RotaUrgencia } from "@/routes/urgencia-odontologica";
 import { Route as RotaTratamento } from "@/routes/tratamentos/$slug";
 
 import {
@@ -104,6 +106,22 @@ describe("descrições", () => {
     expect(d).toContain("Zona Norte");
     expect(d.length, d).toBeGreaterThanOrEqual(DESCRICAO_MIN);
     expect(d.length, d).toBeLessThanOrEqual(DESCRICAO_MAX);
+  });
+
+  it("/urgencia-odontologica: horário de urgência e os dois números na descrição, título até 60", () => {
+    const m = cabecalho(RotaUrgencia, {});
+    const d = meta(m, "description") ?? "";
+    expect(d).toContain(URGENCIA.horario.toLowerCase());
+    expect(d).toContain(CLINICA.whatsapp);
+    expect(d.length, d).toBeLessThanOrEqual(DESCRICAO_MAX);
+    expect(titulo(m)?.length).toBeLessThanOrEqual(60);
+  });
+
+  it("a urgência está na FAQ e no llms.txt, com o horário de URGENCIA", () => {
+    const faq = FAQ_SITE.find((f) => f.q === "Vocês atendem urgência?");
+    expect(faq?.a).toContain(URGENCIA.horario.toLowerCase());
+    expect(faq?.a).toContain(CLINICA.telefoneFixo);
+    expect(gerarLlmsTxt()).toContain(`${SITE_URL}/urgencia-odontologica`);
   });
 
   it("os títulos das rotas de tratamento e de artigo respeitam 60 caracteres", () => {

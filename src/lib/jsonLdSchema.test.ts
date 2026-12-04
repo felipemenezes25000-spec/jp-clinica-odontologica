@@ -5,6 +5,7 @@ import {
   DADOS_ESTRUTURADOS,
   dadosDoComoChegar,
   dadosDoHubDeTratamentos,
+  dadosDaUrgencia,
   dadosDoSobre,
   dadosDoTratamento,
   noMinimoDaClinica,
@@ -216,6 +217,10 @@ describe("JSON-LD contra a lista permitida do Schema.org (SEOL-11)", () => {
 
   it("/sobre", () => {
     expect(validar(dadosDoSobre())).toEqual([]);
+  });
+
+  it("/urgencia-odontologica", () => {
+    expect(validar(dadosDaUrgencia())).toEqual([]);
   });
 
   it("o validador recusa propriedade desconhecida, tipo fora da lista e valor vazio", () => {

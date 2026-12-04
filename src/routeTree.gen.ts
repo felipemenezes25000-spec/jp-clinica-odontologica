@@ -28,6 +28,7 @@ import { Route as RestauracaoDentariaRouteImport } from './routes/restauracao-de
 import { Route as RhRouteImport } from './routes/rh'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TrabalheConoscoRouteImport } from './routes/trabalhe-conosco'
+import { Route as UrgenciaOdontologicaRouteImport } from './routes/urgencia-odontologica'
 import { Route as ApiCspRelatorioRouteImport } from './routes/api/csp-relatorio'
 import { Route as CarreirasIndexRouteImport } from './routes/carreiras/index'
 import { Route as CarreirasSlugRouteImport } from './routes/carreiras/$slug'
@@ -142,6 +143,11 @@ const SobreRoute = SobreRouteImport.update({
 const TrabalheConoscoRoute = TrabalheConoscoRouteImport.update({
   id: '/trabalhe-conosco',
   path: '/trabalhe-conosco',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrgenciaOdontologicaRoute = UrgenciaOdontologicaRouteImport.update({
+  id: '/urgencia-odontologica',
+  path: '/urgencia-odontologica',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCspRelatorioRoute = ApiCspRelatorioRouteImport.update({
@@ -265,6 +271,7 @@ export interface FileRoutesByFullPath {
   '/rh': typeof RhRoute
   '/sobre': typeof SobreRoute
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
+  '/urgencia-odontologica': typeof UrgenciaOdontologicaRoute
   '/api/csp-relatorio': typeof ApiCspRelatorioRoute
   '/carreiras/$slug': typeof CarreirasSlugRoute
   '/conteudo/$slug': typeof ConteudoSlugRoute
@@ -305,6 +312,7 @@ export interface FileRoutesByTo {
   '/rh': typeof RhRoute
   '/sobre': typeof SobreRoute
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
+  '/urgencia-odontologica': typeof UrgenciaOdontologicaRoute
   '/api/csp-relatorio': typeof ApiCspRelatorioRoute
   '/carreiras/$slug': typeof CarreirasSlugRoute
   '/conteudo/$slug': typeof ConteudoSlugRoute
@@ -347,6 +355,7 @@ export interface FileRoutesById {
   '/rh': typeof RhRoute
   '/sobre': typeof SobreRoute
   '/trabalhe-conosco': typeof TrabalheConoscoRoute
+  '/urgencia-odontologica': typeof UrgenciaOdontologicaRoute
   '/api/csp-relatorio': typeof ApiCspRelatorioRoute
   '/carreiras/$slug': typeof CarreirasSlugRoute
   '/conteudo/$slug': typeof ConteudoSlugRoute
@@ -390,6 +399,7 @@ export interface FileRouteTypes {
     | '/rh'
     | '/sobre'
     | '/trabalhe-conosco'
+    | '/urgencia-odontologica'
     | '/api/csp-relatorio'
     | '/carreiras/$slug'
     | '/conteudo/$slug'
@@ -430,6 +440,7 @@ export interface FileRouteTypes {
     | '/rh'
     | '/sobre'
     | '/trabalhe-conosco'
+    | '/urgencia-odontologica'
     | '/api/csp-relatorio'
     | '/carreiras/$slug'
     | '/conteudo/$slug'
@@ -471,6 +482,7 @@ export interface FileRouteTypes {
     | '/rh'
     | '/sobre'
     | '/trabalhe-conosco'
+    | '/urgencia-odontologica'
     | '/api/csp-relatorio'
     | '/carreiras/$slug'
     | '/conteudo/$slug'
@@ -513,6 +525,7 @@ export interface RootRouteChildren {
   RhRoute: typeof RhRoute
   SobreRoute: typeof SobreRoute
   TrabalheConoscoRoute: typeof TrabalheConoscoRoute
+  UrgenciaOdontologicaRoute: typeof UrgenciaOdontologicaRoute
   ApiCspRelatorioRoute: typeof ApiCspRelatorioRoute
   CarreirasSlugRoute: typeof CarreirasSlugRoute
   ConteudoSlugRoute: typeof ConteudoSlugRoute
@@ -665,6 +678,13 @@ declare module '@tanstack/react-router' {
       path: '/trabalhe-conosco'
       fullPath: '/trabalhe-conosco'
       preLoaderRoute: typeof TrabalheConoscoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/urgencia-odontologica': {
+      id: '/urgencia-odontologica'
+      path: '/urgencia-odontologica'
+      fullPath: '/urgencia-odontologica'
+      preLoaderRoute: typeof UrgenciaOdontologicaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/csp-relatorio': {
@@ -854,6 +874,7 @@ const rootRouteChildren: RootRouteChildren = {
   RhRoute: RhRoute,
   SobreRoute: SobreRoute,
   TrabalheConoscoRoute: TrabalheConoscoRoute,
+  UrgenciaOdontologicaRoute: UrgenciaOdontologicaRoute,
   ApiCspRelatorioRoute: ApiCspRelatorioRoute,
   CarreirasSlugRoute: CarreirasSlugRoute,
   ConteudoSlugRoute: ConteudoSlugRoute,
@@ -875,7 +896,6 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
 
 import type { getRouter } from './router.tsx'
 import type { startInstance } from './start.ts'

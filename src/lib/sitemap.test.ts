@@ -29,6 +29,7 @@ import {
   RESPONSAVEL_TECNICA,
   SITE_URL,
   TRATAMENTOS,
+  URGENCIA,
 } from "./jp";
 import { DATAS_DO_SITEMAP } from "./sitemap-datas";
 
@@ -46,6 +47,7 @@ const FIXAS = [
   "/",
   "/tratamentos",
   "/sobre",
+  "/urgencia-odontologica",
   "/como-chegar",
   "/politica-de-privacidade",
   "/carreiras",
@@ -220,6 +222,11 @@ const FONTES: Record<string, () => string> = {
     assinar(
       [CLINICA, DESAMBIGUACAO, HISTORIA_EM_FRASES, MISSAO, RESPONSAVEL_TECNICA, EQUIPE],
       ["src/routes/sobre.tsx"],
+    ),
+  "/urgencia-odontologica": () =>
+    assinar(
+      [CLINICA, URGENCIA, RESPONSAVEL_TECNICA, ARTIGOS.map((a) => [a.slug, a.pergunta])],
+      ["src/routes/urgencia-odontologica.tsx"],
     ),
 };
 

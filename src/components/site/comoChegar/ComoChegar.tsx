@@ -1,16 +1,25 @@
-import { Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { Bus, Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { useState } from "react";
 
-import { CLINICA, COMO_CHEGAR, HISTORIA, TRATAMENTOS } from "@/lib/jp";
+import fachada from "@/assets/fachada-2026.webp";
+import { CLINICA, COMO_CHEGAR, HISTORIA, TRATAMENTOS, URGENCIA } from "@/lib/jp";
 
-import { LINK_DA_ROTA, textoDasRegioes } from "./dados";
+import {
+  BAIRROS_PROXIMOS,
+  LINK_DA_ROTA,
+  ROTA_DE_TRANSPORTE_PUBLICO,
+  SITE_DA_SPTRANS,
+  textoDasRegioes,
+} from "./dados";
 
 /**
  * O conteúdo de /como-chegar — uma página para UMA unidade real.
  *
  * Só fatos de jp.ts: endereço, referências (COMO_CHEGAR), horário, telefone,
- * WhatsApp e regiões. Não afirma estacionamento, transporte ou acessibilidade
- * que a clínica não tenha confirmado. O mapa não carrega no início: o iframe do
+ * WhatsApp e regiões, mais a foto da fachada e as distâncias medidas no mapa
+ * (dados.ts). Não afirma estacionamento, linha de ônibus ou acessibilidade que
+ * a clínica não tenha confirmado: para transporte público, aponta o trajeto no
+ * Google Maps e a SPTrans. O mapa não carrega no início: o iframe do
  * Google pesa e rastreia, então só entra depois do clique (o link para abrir no
  * Maps e o de rota funcionam sem ele).
  */
@@ -74,6 +83,12 @@ export function ComoChegar() {
             Horário de atendimento
           </h2>
           <p className="text-corpo mt-2">{CLINICA.horario}</p>
+          <p className="text-pequeno mt-2 text-tinta-suave">
+            Urgência: {URGENCIA.horario.toLowerCase()}.{" "}
+            <a href="/urgencia-odontologica" className="link">
+              Como ser atendido na urgência
+            </a>
+          </p>
         </section>
 
         <section className="cartao p-5" aria-labelledby="cc-contato">
@@ -102,6 +117,65 @@ export function ComoChegar() {
             </li>
           </ul>
         </section>
+      </div>
+
+      <div className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
+        <figure className="cartao overflow-hidden">
+          <img
+            src={fachada}
+            alt={`Fachada verde da ${CLINICA.nome}, na Rua Rio Verde`}
+            width={1086}
+            height={814}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/3] w-full object-cover"
+          />
+          <figcaption className="text-pequeno p-4 text-tinta-suave">
+            A fachada da clínica, na {CLINICA.local.logradouro}.
+          </figcaption>
+        </figure>
+
+        <div className="grid content-start gap-4">
+          <section className="cartao p-5" aria-labelledby="cc-bairros">
+            <h2 id="cc-bairros" className="text-frase flex items-center gap-2">
+              <Navigation aria-hidden="true" className="size-5" />
+              Distância dos bairros próximos
+            </h2>
+            <ul className="text-corpo mt-2 grid gap-1">
+              {BAIRROS_PROXIMOS.map(({ nome, km }) => (
+                <li key={nome}>
+                  {nome}: cerca de {km} km
+                </li>
+              ))}
+            </ul>
+            <p className="text-pequeno mt-2 text-tinta-suave">
+              Distância aproximada de carro, medida no mapa (OpenStreetMap), sem contar o trânsito.
+            </p>
+          </section>
+
+          <section className="cartao p-5" aria-labelledby="cc-transporte">
+            <h2 id="cc-transporte" className="text-frase flex items-center gap-2">
+              <Bus aria-hidden="true" className="size-5" />
+              Transporte público
+            </h2>
+            <p className="text-corpo mt-2">
+              Para vir de ônibus, trem ou metrô, veja o trajeto até a clínica no{" "}
+              <a
+                href={ROTA_DE_TRANSPORTE_PUBLICO}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link"
+              >
+                Google Maps
+              </a>{" "}
+              ou consulte as linhas no{" "}
+              <a href={SITE_DA_SPTRANS} target="_blank" rel="noopener noreferrer" className="link">
+                site da SPTrans
+              </a>
+              .
+            </p>
+          </section>
+        </div>
       </div>
 
       <section className="mt-[var(--ritmo-3)]" aria-labelledby="cc-mapa">

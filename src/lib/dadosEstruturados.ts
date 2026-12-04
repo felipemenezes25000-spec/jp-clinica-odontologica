@@ -408,6 +408,36 @@ export function dadosDoComoChegar() {
 }
 
 /**
+ * A página /urgencia-odontologica (04/12/2026): WebPage sobre a clínica, com o
+ * nó mínimo dela no próprio documento. Sem tipo médico nem descrição clínica:
+ * a página só publica horário e contato de urgência, que é fato operacional.
+ */
+export function dadosDaUrgencia() {
+  const url = `${SITE_URL}/urgencia-odontologica`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${url}#pagina`,
+      url,
+      name: `Urgência odontológica na ${CLINICA.nome}`,
+      inLanguage: "pt-BR",
+      isPartOf: { "@id": `${SITE_URL}/#site` },
+      about: { "@id": ID_CLINICA },
+      mainEntity: { "@id": ID_CLINICA },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Urgência odontológica", item: url },
+        ],
+      },
+    },
+    { "@context": "https://schema.org", ...noMinimoDaClinica() },
+  ];
+}
+
+/**
  * A página /sobre (04/12/2026): AboutPage que trata da clínica, e o nó dela no
  * próprio documento com o que a separa da rede de nome parecido — a frase
  * confirmada, fundação, razão social e CNPJ.
@@ -465,3 +495,6 @@ export const dadosEstruturadosDoSobre = () => jsonLdSeguro(dadosDoSobre());
 
 /** O mesmo, para /como-chegar. */
 export const dadosEstruturadosDoComoChegar = () => jsonLdSeguro(dadosDoComoChegar());
+
+/** O mesmo, para /urgencia-odontologica. */
+export const dadosEstruturadosDaUrgencia = () => jsonLdSeguro(dadosDaUrgencia());

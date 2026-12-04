@@ -1,0 +1,182 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+
+import ogImage from "@/assets/fachada-2026-previa.jpg";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+import { SkipLink } from "@/components/site/SkipLink";
+import { LINK_DA_ROTA } from "@/components/site/comoChegar/dados";
+import { Trilha } from "@/components/site/conteudo/Trilha";
+import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { ARTIGOS } from "@/lib/conteudo/artigos";
+import { dadosEstruturadosDaUrgencia } from "@/lib/dadosEstruturados";
+import { CLINICA, HISTORIA, RESPONSAVEL_TECNICA, SITE_URL, URGENCIA } from "@/lib/jp";
+import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
+
+/**
+ * URGÊNCIA ODONTOLÓGICA (04/12/2026).
+ *
+ * Só fato operacional confirmado: o horário de urgência (URGENCIA, jp.ts), o
+ * WhatsApp principal, o fixo e o endereço. O que é ou não urgência e o que
+ * fazer até a consulta é texto clínico: fica em rascunho até a responsável
+ * técnica aprovar. As dúvidas clínicas apontam para os artigos que ela já
+ * aprovou, e só os publicados entram (um artigo despublicado some daqui).
+ */
+const TITULO = tituloLocal("Urgência odontológica");
+const DESCRICAO = descricaoLocal(
+  `Urgência odontológica de ${URGENCIA.horario.toLowerCase()}, na ${CLINICA.local.bairro}, região da ${HISTORIA.regiaoAtual}.`,
+  `WhatsApp ${CLINICA.whatsapp} ou fixo ${CLINICA.telefoneFixo}.`,
+);
+const URL = `${SITE_URL}/urgencia-odontologica`;
+
+/** Dúvidas que costumam vir junto com uma urgência, já aprovadas pela RT. */
+const SLUGS_RELACIONADOS = [
+  "tratamento-de-canal",
+  "siso-precisa-extrair",
+  "gengiva-sangrando",
+  "dor-na-mandibula-dtm",
+];
+const RELACIONADOS = ARTIGOS.filter((a) => SLUGS_RELACIONADOS.includes(a.slug));
+
+export const Route = createFileRoute("/urgencia-odontologica")({
+  head: () => ({
+    meta: [
+      { title: TITULO },
+      { name: "description", content: DESCRICAO },
+      { property: "og:title", content: TITULO },
+      { property: "og:description", content: DESCRICAO },
+      { property: "og:url", content: URL },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      ...metaImagemSocial({
+        url: `${SITE_URL}${ogImage}`,
+        ...DIMENSOES_FACHADA_OG,
+        alt: `Fachada verde da ${CLINICA.nome}`,
+      }),
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITULO },
+      { name: "twitter:description", content: DESCRICAO },
+    ],
+    links: [{ rel: "canonical", href: URL }],
+    scripts: [{ type: "application/ld+json", children: dadosEstruturadosDaUrgencia() }],
+  }),
+  component: Urgencia,
+});
+
+function Urgencia() {
+  const wa = useContatoWhatsApp("urgencia");
+
+  return (
+    <div className="site min-h-dvh">
+      <SkipLink />
+      <Header />
+      <main id="conteudo" className="quadro py-[clamp(2rem,1rem+4vw,5rem)]">
+        <Trilha
+          itens={[{ nome: "Início", href: "/" }, { nome: "Urgência odontológica" }]}
+          className="mb-4"
+        />
+        <h1 className="text-titulo max-w-[40rem]">
+          Urgência odontológica na {CLINICA.local.bairro}, região da {HISTORIA.regiaoAtual}
+        </h1>
+        <p className="text-corpo mt-[var(--ritmo-2)] max-w-[60ch]">
+          <strong>
+            A {CLINICA.nome} atende urgências de {URGENCIA.horario.toLowerCase()}.
+          </strong>{" "}
+          Fale com a recepção antes de vir: ela combina com você o horário do atendimento.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="botao botao-acento">
+            <MessageCircle aria-hidden="true" />
+            WhatsApp {CLINICA.whatsapp} <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a href={CLINICA.telefoneFixoHref} className="botao botao-claro">
+            <Phone aria-hidden="true" />
+            Ligar para o fixo {CLINICA.telefoneFixo}
+          </a>
+        </div>
+
+        <div className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
+          <section className="cartao p-5" aria-labelledby="urg-horario">
+            <h2 id="urg-horario" className="text-frase flex items-center gap-2">
+              <Clock aria-hidden="true" className="size-5" />
+              Horário de urgência
+            </h2>
+            <p className="text-corpo mt-2">{URGENCIA.horario}</p>
+            <p className="text-pequeno mt-2 text-tinta-suave">
+              Fora desse horário a clínica não faz atendimento. Em uma emergência, procure um
+              pronto-socorro.
+            </p>
+          </section>
+
+          <section className="cartao p-5" aria-labelledby="urg-contato">
+            <h2 id="urg-contato" className="text-frase flex items-center gap-2">
+              <Phone aria-hidden="true" className="size-5" />
+              Como falar com a recepção
+            </h2>
+            <ul className="text-corpo mt-2 grid gap-1">
+              <li>
+                WhatsApp e ligações (principal):{" "}
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="link">
+                  {CLINICA.whatsapp}
+                </a>
+              </li>
+              <li>
+                Telefone fixo:{" "}
+                <a href={CLINICA.telefoneFixoHref} className="link">
+                  {CLINICA.telefoneFixo}
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section className="cartao p-5 md:col-span-2" aria-labelledby="urg-endereco">
+            <h2 id="urg-endereco" className="text-frase flex items-center gap-2">
+              <MapPin aria-hidden="true" className="size-5" />
+              Endereço
+            </h2>
+            <address className="text-corpo mt-2 not-italic">{CLINICA.endereco}</address>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a
+                href={LINK_DA_ROTA}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="botao botao-claro"
+              >
+                Traçar rota
+              </a>
+              <a href="/como-chegar" className="botao botao-chao">
+                Como chegar e pontos de referência
+              </a>
+            </div>
+          </section>
+        </div>
+
+        {RELACIONADOS.length > 0 && (
+          <section className="mt-[var(--ritmo-3)]" aria-labelledby="urg-duvidas">
+            <h2 id="urg-duvidas" className="text-frase">
+              Dúvidas revisadas pela responsável técnica
+            </h2>
+            <p className="text-pequeno mt-1 text-tinta-suave">
+              Respostas aprovadas por {RESPONSAVEL_TECNICA.nome}, {RESPONSAVEL_TECNICA.registro}.
+            </p>
+            <ul className="text-corpo mt-2 grid gap-1">
+              {RELACIONADOS.map((a) => (
+                <li key={a.slug}>
+                  <a href={`/conteudo/${a.slug}`} className="link">
+                    {a.pergunta}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <p className="text-pequeno mt-[var(--ritmo-3)] max-w-[60ch] text-tinta-suave">
+          Esta página traz horário e contato. Ela não substitui a avaliação de um
+          cirurgião-dentista.
+        </p>
+      </main>
+      <Footer />
+    </div>
+  );
+}

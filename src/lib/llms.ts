@@ -14,6 +14,7 @@ import {
   RESPONSAVEL_TECNICA,
   SITE_URL,
   TRATAMENTOS,
+  URGENCIA,
 } from "@/lib/jp";
 import { ARTIGOS, type Artigo } from "@/lib/conteudo/artigos";
 
@@ -68,6 +69,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   l.push(`- Telefone e WhatsApp (principal): ${CLINICA.telefone} (${CLINICA.whatsappHref})`);
   l.push(`- Telefone fixo: ${CLINICA.telefoneFixo}`);
   l.push(`- Horário: ${CLINICA.horario}`);
+  l.push(`- Urgência: ${URGENCIA.horario} (${SITE_URL}/urgencia-odontologica)`);
   l.push(`- Como chegar: ${COMO_CHEGAR.map((c) => `${c.prefixo} ${c.referencia}`).join("; ")}`);
   l.push(`- Página de localização: ${SITE_URL}/como-chegar`);
   l.push(`- Ficha no Google (avaliações, fotos e rota): ${PERFIL_GOOGLE.ficha}`);
@@ -119,6 +121,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   l.push(`- Tratamentos (índice): ${SITE_URL}/tratamentos`);
   l.push(`- Política de privacidade: ${SITE_URL}/politica-de-privacidade`);
   l.push(`- Como chegar: ${SITE_URL}/como-chegar`);
+  l.push(`- Urgência odontológica (horário e contato): ${SITE_URL}/urgencia-odontologica`);
   l.push(`- Sobre a clínica (história, equipe, responsável técnica): ${SITE_URL}/sobre`);
   if (artigos.length > 0) l.push(`- Dúvidas de saúde bucal (índice): ${SITE_URL}/conteudo`);
   l.push(`- Vagas: ${SITE_URL}/carreiras`);

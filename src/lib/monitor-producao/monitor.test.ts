@@ -136,6 +136,7 @@ describe("canonical e JSON-LD", () => {
     expect(tiposEsperados("/conteudo")).toEqual(["CollectionPage"]);
     expect(tiposEsperados("/tratamentos")).toEqual(["CollectionPage"]);
     expect(tiposEsperados("/como-chegar")).toEqual([]);
+    expect(tiposEsperados("/urgencia-odontologica")).toEqual(["WebPage"]);
   });
 });
 

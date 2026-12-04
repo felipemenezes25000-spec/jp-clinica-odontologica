@@ -5,7 +5,14 @@ import { describe, expect, it } from "vitest";
 import { CLINICA, COMO_CHEGAR, TRATAMENTOS } from "@/lib/jp";
 
 import { ComoChegar } from "./ComoChegar";
-import { LINK_DA_ROTA, listaNatural, textoDasRegioes } from "./dados";
+import {
+  BAIRROS_PROXIMOS,
+  LINK_DA_ROTA,
+  ROTA_DE_TRANSPORTE_PUBLICO,
+  SITE_DA_SPTRANS,
+  listaNatural,
+  textoDasRegioes,
+} from "./dados";
 
 const html = renderToStaticMarkup(createElement(ComoChegar));
 /** Texto visível, sem marcação e sem o escape de entidades. */
@@ -44,8 +51,28 @@ describe("/como-chegar — conteúdo visível", () => {
     expect(html.match(/<h1[ >]/gu)).toHaveLength(1);
   });
 
+  it("bairros próximos com a distância medida no mapa, sem tempo de viagem", () => {
+    for (const b of BAIRROS_PROXIMOS) expect(texto).toContain(`${b.nome}: cerca de ${b.km} km`);
+    expect(texto).toContain("OpenStreetMap");
+    expect(texto).not.toMatch(/\d+\s?min/iu);
+  });
+
+  it("transporte público: aponta Google Maps e SPTrans, sem afirmar linha", () => {
+    expect(html).toContain(`href="${ROTA_DE_TRANSPORTE_PUBLICO.replace(/&/gu, "&amp;")}"`);
+    expect(ROTA_DE_TRANSPORTE_PUBLICO).toContain("travelmode=transit");
+    expect(html).toContain(`href="${SITE_DA_SPTRANS}"`);
+  });
+
+  it("foto da fachada com dimensões, alt e carga adiada; link para a urgência", () => {
+    expect(html).toMatch(/<img[^>]+width="1086"[^>]+height="814"[^>]+loading="lazy"/u);
+    expect(html).toContain(`alt="Fachada verde da ${CLINICA.nome}, na Rua Rio Verde"`);
+    expect(html).toContain('href="/urgencia-odontologica"');
+  });
+
   it("não afirma o que a clínica não confirmou", () => {
-    expect(texto).not.toMatch(/estacionamento|ônibus|vaga de carro|linha \d|acessibilidade/iu);
+    expect(texto).not.toMatch(
+      /estacionamento|vaga de carro|linha \d|\blinhas? \d|acessibilidade|ponto de ônibus/iu,
+    );
     expect(texto).not.toMatch(/\bmelhor\b|garant|R\$\s?\d/iu);
   });
 });

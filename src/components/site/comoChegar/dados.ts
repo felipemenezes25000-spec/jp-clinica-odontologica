@@ -24,3 +24,26 @@ export function textoDasRegioes(): string {
 
 /** Rota até o endereço no Google Maps, aberta no app de mapas do celular. */
 export const LINK_DA_ROTA = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CLINICA.endereco)}`;
+
+/**
+ * Bairros próximos e a distância de carro até a clínica (04/12/2026). Medida no
+ * OpenStreetMap com o roteador OSRM, de um ponto central de cada bairro até a
+ * R. Rio Verde, 1029. É distância de rota, sem trânsito: o tempo de viagem muda
+ * com o trânsito e por isso não é publicado.
+ */
+export const BAIRROS_PROXIMOS = [
+  { nome: "Vila Penteado", km: "1,9" },
+  { nome: "Freguesia do Ó (Largo da Matriz)", km: "3,0" },
+  { nome: "Pirituba (estação da CPTM)", km: "3,8" },
+  { nome: "Brasilândia", km: "4,0" },
+  { nome: "Limão", km: "6,2" },
+  { nome: "Cachoeirinha", km: "7,8" },
+] as const;
+
+/**
+ * Transporte público: a clínica não confirmou linhas, então a página não
+ * afirma nenhuma. Leva ao trajeto do Google Maps no modo transporte público e
+ * ao site da SPTrans, que é quem mantém as linhas e horários.
+ */
+export const ROTA_DE_TRANSPORTE_PUBLICO = `${LINK_DA_ROTA}&travelmode=transit`;
+export const SITE_DA_SPTRANS = "https://www.sptrans.com.br/";
