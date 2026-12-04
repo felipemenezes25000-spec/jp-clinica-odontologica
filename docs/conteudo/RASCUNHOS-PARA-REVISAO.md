@@ -224,9 +224,9 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0c515
 
 ## Dor de dente à noite: o que pode ser e o que fazer?
 
-`/conteudo/dor-de-dente-a-noite` · versão `03f2dc34be8ad6` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/dor-de-dente-a-noite` · versão `09969b8ebf137b` · **AGUARDANDO REVISÃO — não publicado**
 
-**Resposta direta.** Dor de dente que aparece ou piora à noite costuma ter origem em cárie profunda, restauração quebrada, trinca, infecção na raiz ou na gengiva, siso nascendo ou ranger dos dentes. A hora da dor não indica a causa: só o exame mostra, e dor que persiste por mais de um ou dois dias pede avaliação do dentista.
+**Resposta direta.** Dor de dente que aparece ou piora à noite costuma ter origem em cárie profunda, restauração quebrada, trinca, infecção na raiz ou na gengiva, siso nascendo ou ranger dos dentes. A hora da dor não indica a causa: só o exame mostra, e dor que persiste por mais de 2 dias pede avaliação do dentista.
 
 ### O que costuma estar por trás
 
@@ -242,7 +242,7 @@ Comer alimentos macios, escovar com escova macia e cuidado, evitar mastigar do l
 
 ### Quando procurar avaliação
 
-Procure atendimento sem demora se a dor vier com inchaço no rosto, na mandíbula ou no pescoço, febre, pus, dificuldade para abrir a boca, engolir ou respirar, ou inchaço perto do olho: são sinais de que a infecção pode estar se espalhando e o caso deve ser visto de imediato, em serviço de urgência se necessário. Dor que dura mais de um ou dois dias, que acorda a pessoa ou que piora ao mastigar também deve ser avaliada pelo dentista.
+Procure atendimento sem demora se a dor vier com inchaço no rosto, na mandíbula ou no pescoço, febre, pus, dificuldade para abrir a boca, engolir ou respirar, ou inchaço perto do olho: são sinais de que a infecção pode estar se espalhando e o caso deve ser visto de imediato, em serviço de urgência se necessário. Dor que dura mais de 2 dias, que acorda a pessoa ou que piora ao mastigar também deve ser avaliada pelo dentista.
 
 ### Limitações
 
@@ -262,7 +262,7 @@ Texto informativo, que não substitui o exame e não permite diagnóstico à dis
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 03f2dc34be8ad6
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 09969b8ebf137b
 
 ---
 
@@ -313,7 +313,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 020e6
 
 ## Ranger ou apertar os dentes faz mal?
 
-`/conteudo/ranger-os-dentes-bruxismo` · versão `087e058b9b3a5a` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/ranger-os-dentes-bruxismo` · versão `1314760378713f` · **AGUARDANDO REVISÃO — não publicado**
 
 **Resposta direta.** Pode fazer. O bruxismo é o ato de ranger ou apertar os dentes, acordado ou dormindo. Casos leves às vezes não precisam de tratamento, mas o hábito pode desgastar, trincar ou quebrar dentes e causar dor na mandíbula e dor de cabeça. Como muita gente não percebe que faz isso, o dentista costuma ser quem identifica os sinais.
 
@@ -327,7 +327,7 @@ Dentes desgastados, lascados ou trincados, sensibilidade, músculos da face dolo
 
 ### O que costuma ser feito
 
-O cuidado se concentra em reduzir o dano e os sintomas: tomar consciência do hábito e manter os dentes levemente separados durante o dia, cuidar do estresse e do sono, rever cafeína, álcool e cigarro e, quando indicado, usar uma placa de proteção feita pelo dentista. Dentes danificados podem precisar de reparo. Os métodos que agem diretamente sobre o apertar durante o sono foram pouco estudados, e a placa protege os dentes, mas não faz a pessoa deixar de apertar.
+O cuidado se concentra em reduzir o dano e os sintomas: tomar consciência do hábito e manter os dentes levemente separados durante o dia, cuidar do estresse e do sono, rever cafeína, álcool e cigarro e, quando indicado, usar uma placa de proteção feita pelo dentista. Dentes danificados podem precisar de reparo. A placa separa os dentes, o que protege contra o desgaste, e pode reduzir a atividade dos músculos ligada ao ranger e apertar.
 
 ### Quando procurar avaliação
 
@@ -352,7 +352,7 @@ Texto informativo, que não substitui o exame. O mesmo sintoma pode ter outras c
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 087e058b9b3a5a
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1314760378713f
 
 ---
 
@@ -403,7 +403,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1d5be
 
 ## Gestante pode ir ao dentista?
 
-`/conteudo/gestante-no-dentista` · versão `0ae9689ded8a73` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/gestante-no-dentista` · versão `0ff50f942efe43` · **AGUARDANDO REVISÃO — não publicado**
 
 **Resposta direta.** Pode e deve. O Ministério da Saúde orienta que a consulta odontológica faça parte do pré-natal e que os tratamentos de rotina não sejam limitados a um trimestre específico: o dentista avalia o risco e o benefício de cada procedimento junto com a gestante. Dor, sangramento da gengiva e infecção não devem esperar o parto.
 
@@ -413,7 +413,7 @@ As alterações hormonais da gravidez deixam a gengiva mais sujeita a inflamaç�
 
 ### Procedimentos, radiografia e posição na cadeira
 
-A diretriz brasileira recomenda que os tratamentos odontológicos da atenção primária sejam realizados sem limitação de tipo ou de período da gestação, com avaliação cuidadosa pelo dentista. A Associação Dentária Americana (ADA) considera seguras as radiografias odontológicas em qualquer fase da gravidez quando necessárias. Na reta final, ficar deitada de barriga para cima não é recomendado, por isso o dentista ajusta a posição ou usa apoio. Medicamentos e anestésicos são escolhidos pelo dentista conforme a gestação; avise sempre que estiver grávida e o que estiver tomando.
+A diretriz brasileira recomenda que os tratamentos odontológicos da atenção primária sejam realizados sem limitação de tipo ou de período da gestação, com avaliação cuidadosa pelo dentista. A Associação Dentária Americana (ADA) considera seguras as radiografias odontológicas em qualquer fase da gravidez quando necessárias. Na cadeira, a diretriz do Ministério da Saúde orienta que a gestante fique deitada de lado, sobre o lado esquerdo, ou com uma almofada de apoio nas costas, do lado direito. No terceiro trimestre, a posição deitada de barriga para cima, com o encosto a 90 graus, não é recomendada, principalmente sem esse apoio. Medicamentos e anestésicos são escolhidos pelo dentista conforme a gestação; avise sempre que estiver grávida e o que estiver tomando.
 
 ### Enjoo, vômito e cuidados em casa
 
@@ -441,13 +441,13 @@ Texto informativo, sem indicação de medicamento. Gestação de alto risco ou o
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0ae9689ded8a73
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0ff50f942efe43
 
 ---
 
 ## Dente de leite com cárie precisa tratar?
 
-`/conteudo/carie-no-dente-de-leite` · versão `093d003d5bfa1d` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/carie-no-dente-de-leite` · versão `0f6daa97d07ff8` · **AGUARDANDO REVISÃO — não publicado**
 
 **Resposta direta.** Em geral, sim. Os dentes de leite guardam espaço para os permanentes, e a cárie neles pode avançar, causar dor e infecção. Se houver suspeita de cárie, o recomendado é levar a criança ao dentista logo: ele define o tratamento conforme a idade, o tamanho da lesão e o tempo que falta para o dente cair.
 
@@ -461,7 +461,7 @@ Depende da idade, do tamanho da cárie, de quanto falta para o dente cair e do c
 
 ### Como prevenir em casa
 
-Escovar pelo menos duas vezes ao dia desde o nascimento do primeiro dente, com a ajuda de um adulto, com escova macia e pequena e uma quantidade mínima de creme dental com flúor (menos que um grão de arroz nas crianças pequenas). Evitar alimentos e bebidas açucaradas, principalmente entre as refeições e na mamadeira, e levar a criança ao dentista desde os primeiros dentes.
+Escovar pelo menos duas vezes ao dia desde o nascimento do primeiro dente, com a ajuda de um adulto, com escova macia e pequena e creme dental com flúor em pequena quantidade. O Ministério da Saúde cita menos de um grão de arroz desde o primeiro dente; o NHS (serviço de saúde do Reino Unido) indica uma fina camada, do tamanho de um grão de arroz, até os 3 anos, e uma quantidade do tamanho de uma ervilha dos 3 aos 6 anos. O adulto controla a quantidade e confere que a criança não engula a espuma; o dentista indica a medida adequada para cada criança. Evitar alimentos e bebidas açucaradas, principalmente entre as refeições e na mamadeira, e levar a criança ao dentista desde os primeiros dentes.
 
 ### Quando procurar avaliação
 
@@ -485,6 +485,6 @@ Texto informativo, que não substitui o exame da criança. Nem toda mancha é c�
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 093d003d5bfa1d
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0f6daa97d07ff8
 
 ---

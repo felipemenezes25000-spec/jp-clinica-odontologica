@@ -255,7 +255,7 @@ export const RASCUNHOS: readonly Rascunho[] = [
     slug: "dor-de-dente-a-noite",
     pergunta: "Dor de dente à noite: o que pode ser e o que fazer?",
     respostaDireta:
-      "Dor de dente que aparece ou piora à noite costuma ter origem em cárie profunda, restauração quebrada, trinca, infecção na raiz ou na gengiva, siso nascendo ou ranger dos dentes. A hora da dor não indica a causa: só o exame mostra, e dor que persiste por mais de um ou dois dias pede avaliação do dentista.",
+      "Dor de dente que aparece ou piora à noite costuma ter origem em cárie profunda, restauração quebrada, trinca, infecção na raiz ou na gengiva, siso nascendo ou ranger dos dentes. A hora da dor não indica a causa: só o exame mostra, e dor que persiste por mais de 2 dias pede avaliação do dentista.",
     secoes: [
       {
         titulo: "O que costuma estar por trás",
@@ -274,7 +274,7 @@ export const RASCUNHOS: readonly Rascunho[] = [
       },
     ],
     quandoProcurarAvaliacao:
-      "Procure atendimento sem demora se a dor vier com inchaço no rosto, na mandíbula ou no pescoço, febre, pus, dificuldade para abrir a boca, engolir ou respirar, ou inchaço perto do olho: são sinais de que a infecção pode estar se espalhando e o caso deve ser visto de imediato, em serviço de urgência se necessário. Dor que dura mais de um ou dois dias, que acorda a pessoa ou que piora ao mastigar também deve ser avaliada pelo dentista.",
+      "Procure atendimento sem demora se a dor vier com inchaço no rosto, na mandíbula ou no pescoço, febre, pus, dificuldade para abrir a boca, engolir ou respirar, ou inchaço perto do olho: são sinais de que a infecção pode estar se espalhando e o caso deve ser visto de imediato, em serviço de urgência se necessário. Dor que dura mais de 2 dias, que acorda a pessoa ou que piora ao mastigar também deve ser avaliada pelo dentista.",
     limitacoes:
       "Texto informativo, que não substitui o exame e não permite diagnóstico à distância: a mesma dor pode vir de causas muito diferentes. Não traz indicação de medicamento nem de dose. Dor que some sozinha não quer dizer que o problema passou — infecção na raiz pode ficar silenciosa.",
     perguntasRelacionadas: [
@@ -365,7 +365,7 @@ export const RASCUNHOS: readonly Rascunho[] = [
       {
         titulo: "O que costuma ser feito",
         texto:
-          "O cuidado se concentra em reduzir o dano e os sintomas: tomar consciência do hábito e manter os dentes levemente separados durante o dia, cuidar do estresse e do sono, rever cafeína, álcool e cigarro e, quando indicado, usar uma placa de proteção feita pelo dentista. Dentes danificados podem precisar de reparo. Os métodos que agem diretamente sobre o apertar durante o sono foram pouco estudados, e a placa protege os dentes, mas não faz a pessoa deixar de apertar.",
+          "O cuidado se concentra em reduzir o dano e os sintomas: tomar consciência do hábito e manter os dentes levemente separados durante o dia, cuidar do estresse e do sono, rever cafeína, álcool e cigarro e, quando indicado, usar uma placa de proteção feita pelo dentista. Dentes danificados podem precisar de reparo. A placa separa os dentes, o que protege contra o desgaste, e pode reduzir a atividade dos músculos ligada ao ranger e apertar.",
       },
     ],
     quandoProcurarAvaliacao:
@@ -459,7 +459,7 @@ export const RASCUNHOS: readonly Rascunho[] = [
       {
         titulo: "Procedimentos, radiografia e posição na cadeira",
         texto:
-          "A diretriz brasileira recomenda que os tratamentos odontológicos da atenção primária sejam realizados sem limitação de tipo ou de período da gestação, com avaliação cuidadosa pelo dentista. A Associação Dentária Americana (ADA) considera seguras as radiografias odontológicas em qualquer fase da gravidez quando necessárias. Na reta final, ficar deitada de barriga para cima não é recomendado, por isso o dentista ajusta a posição ou usa apoio. Medicamentos e anestésicos são escolhidos pelo dentista conforme a gestação; avise sempre que estiver grávida e o que estiver tomando.",
+          "A diretriz brasileira recomenda que os tratamentos odontológicos da atenção primária sejam realizados sem limitação de tipo ou de período da gestação, com avaliação cuidadosa pelo dentista. A Associação Dentária Americana (ADA) considera seguras as radiografias odontológicas em qualquer fase da gravidez quando necessárias. Na cadeira, a diretriz do Ministério da Saúde orienta que a gestante fique deitada de lado, sobre o lado esquerdo, ou com uma almofada de apoio nas costas, do lado direito. No terceiro trimestre, a posição deitada de barriga para cima, com o encosto a 90 graus, não é recomendada, principalmente sem esse apoio. Medicamentos e anestésicos são escolhidos pelo dentista conforme a gestação; avise sempre que estiver grávida e o que estiver tomando.",
       },
       {
         titulo: "Enjoo, vômito e cuidados em casa",
@@ -510,7 +510,7 @@ export const RASCUNHOS: readonly Rascunho[] = [
       {
         titulo: "Como prevenir em casa",
         texto:
-          "Escovar pelo menos duas vezes ao dia desde o nascimento do primeiro dente, com a ajuda de um adulto, com escova macia e pequena e uma quantidade mínima de creme dental com flúor (menos que um grão de arroz nas crianças pequenas). Evitar alimentos e bebidas açucaradas, principalmente entre as refeições e na mamadeira, e levar a criança ao dentista desde os primeiros dentes.",
+          "Escovar pelo menos duas vezes ao dia desde o nascimento do primeiro dente, com a ajuda de um adulto, com escova macia e pequena e creme dental com flúor em pequena quantidade. O Ministério da Saúde cita menos de um grão de arroz desde o primeiro dente; o NHS (serviço de saúde do Reino Unido) indica uma fina camada, do tamanho de um grão de arroz, até os 3 anos, e uma quantidade do tamanho de uma ervilha dos 3 aos 6 anos. O adulto controla a quantidade e confere que a criança não engula a espuma; o dentista indica a medida adequada para cada criança. Evitar alimentos e bebidas açucaradas, principalmente entre as refeições e na mamadeira, e levar a criança ao dentista desde os primeiros dentes.",
       },
     ],
     quandoProcurarAvaliacao:
