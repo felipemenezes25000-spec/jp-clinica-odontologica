@@ -1,41 +1,67 @@
 {
-  "_leia": "Páginas PÚBLICAS de concorrentes locais. URL null = ainda não identificada com segurança; preencher só com a página oficial da unidade da região. O monitor respeita robots.txt e só lê HTML público.",
+  "_leia": "Páginas PÚBLICAS de concorrentes locais. URL null = ainda não identificada com segurança (o monitor lista como 'pendente de identificação'); preencher só com a página oficial da unidade da região, coletada por uma pessoa. 'apelidos' são as formas de escrever o nome em resposta de IA (casamento por palavra inteira, nunca pelo primeiro token); 'dominios' casam também subdomínios. O monitor respeita robots.txt e só lê HTML público.",
   "concorrentes": [
     {
       "nome": "OdontoCompany Freguesia do Ó",
-      "url": "https://odontocompany.com/spfreguesiadoo"
+      "url": "https://odontocompany.com/spfreguesiadoo",
+      "apelidos": ["OdontoCompany", "Odonto Company"],
+      "dominios": ["odontocompany.com"]
     },
     {
       "nome": "Sorridents Freguesia do Ó",
-      "url": "https://sorridents.com.br/unidade/freguesia-do-o"
+      "url": "https://sorridents.com.br/unidade/freguesia-do-o",
+      "apelidos": ["Sorridents"],
+      "dominios": ["sorridents.com.br"]
     },
     {
       "nome": "Oral Unic Freguesia do Ó",
-      "url": "https://oralunic.com.br/freguesia-do-o-sp"
+      "url": "https://oralunic.com.br/freguesia-do-o-sp",
+      "apelidos": ["Oral Unic", "OralUnic"],
+      "dominios": ["oralunic.com.br"]
     },
     {
       "nome": "Clínica Passioli",
-      "url": "https://clinicapassioli.com.br/"
+      "url": "https://clinicapassioli.com.br/",
+      "apelidos": ["Clínica Passioli", "Passioli"],
+      "dominios": ["clinicapassioli.com.br"]
     },
     {
       "nome": "OIT Odontologia",
-      "url": null
+      "url": null,
+      "apelidos": ["OIT Odontologia"],
+      "dominios": []
     },
     {
       "nome": "Ridere",
-      "url": null
+      "url": null,
+      "apelidos": ["Ridere"],
+      "dominios": []
     },
     {
       "nome": "Sensitive Odonto",
-      "url": null
+      "url": null,
+      "apelidos": ["Sensitive Odonto"],
+      "dominios": []
     },
     {
       "nome": "Odontomais",
-      "url": null
+      "url": null,
+      "apelidos": ["Odontomais", "Odonto Mais"],
+      "dominios": []
     },
     {
       "nome": "C&P Odontologia",
-      "url": null
+      "url": null,
+      "apelidos": ["C&P Odontologia"],
+      "dominios": []
+    }
+  ],
+  "homonimos": [
+    {
+      "nome": "JP Odonto",
+      "cnpj": "33.241.158/0001-02",
+      "apelidos": ["JP Odonto"],
+      "dominios": ["jpodonto.com.br", "jpodonto.codental.site"]
     }
   ]
 }

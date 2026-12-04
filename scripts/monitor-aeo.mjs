@@ -1,138 +1,153 @@
 #!/usr/bin/env node
 /**
  * MONITOR AEO — perguntas de docs/auditoria/aeo-perguntas.json feitas às APIs
- * OFICIAIS que tiverem chave no ambiente. Nada é simulado: sem chave, a
- * plataforma é pulada e isso fica registrado.
+ * OFICIAIS (com busca) das plataformas que tiverem chave no ambiente. Nada de
+ * interface de consumo; nada simulado.
  *
+ *   node scripts/monitor-aeo.mjs                      # SIMULAÇÃO (padrão): lista e estima o custo
  *   OPENAI_API_KEY=… PERPLEXITY_API_KEY=… GEMINI_API_KEY=… \
- *     node scripts/monitor-aeo.mjs [--limite 20] [--estagio decisão]
+ *     node scripts/monitor-aeo.mjs --executar --limite 20 --teto-usd 1.50
  *
- * Grava uma linha JSON por consulta em docs/monitoramento/aeo/AAAA-MM.jsonl:
- *   data, plataforma, modelo, canal ("api" — NUNCA comparar com o que a
- *   interface de consumo mostra a um usuário logado), pergunta, resposta,
- *   urlsCitadas, marcaMencionada, siteCitado, urlsDaJp, concorrentesMencionados.
+ * Flags: --executar --limite N --teto-usd X [--plataforma openai,gemini]
+ *        [--estagio decisão] [--tipo marca|descoberta] [--concorrencia 1|2]
+ *        [--forcar] [--ajuda]
  *
- * Custo: cada consulta é cobrada pela plataforma. Rode com --limite primeiro.
+ * GASTAR exige as três: --executar E --limite N (total de consultas, todas as
+ * plataformas somadas) E --teto-usd X (gasto máximo ESTIMADO). Sem --forcar o
+ * limite não passa de 150. Chaves só por variável de ambiente; o valor nunca é
+ * impresso nem gravado.
+ *
+ * Saída (nunca sobrescreve):
+ *   docs/monitoramento/aeo/AAAA-MM.jsonl            uma linha por consulta TENTADA (esquema v2)
+ *   docs/monitoramento/aeo/resumo-<runId>.json      resumo imutável da rodada
+ * Métricas: denominador = consultas VÁLIDAS; erro/sem credencial = indisponível,
+ * nunca zero. Veja docs/auditoria/AEO-GEO-MONITORAMENTO.md e docs/monitoramento/README.md.
  */
-import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { analisarResposta } from "../src/lib/aeo/analisar.ts";
+import {
+  ESQUEMA_VERSAO,
+  anexarLinha,
+  arquivoDoMes,
+  gerarRunId,
+  gravarResumo,
+} from "../src/lib/aeo/registro.ts";
+import { formatarTaxa, resumir } from "../src/lib/aeo/metricas.ts";
+import {
+  ErroDeUso,
+  FLAGS_AEO,
+  descreverSimulacao,
+  parsearArgs,
+  planejar,
+} from "../src/lib/aeo/plano.ts";
+import { executarPlano } from "../src/lib/aeo/executor.ts";
+import { PLATAFORMAS, perguntarPlataforma } from "../src/lib/aeo/plataformas.ts";
+import { HOMONIMOS_PADRAO } from "../src/lib/aeo/analisar.ts";
 
 const RAIZ = join(import.meta.dirname, "..");
-const args = process.argv.slice(2);
-const valor = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
-const limite = Number(valor("--limite") ?? 1000);
-const estagio = valor("--estagio");
 
-const perguntas = JSON.parse(readFileSync(join(RAIZ, "docs/auditoria/aeo-perguntas.json"), "utf8"))
-  .filter((p) => !estagio || p.estagio === estagio)
-  .slice(0, limite);
-const concorrentes = JSON.parse(
-  readFileSync(join(RAIZ, "scripts/monitor-concorrentes.json"), "utf8"),
-).concorrentes.map((c) => c.nome);
-const CONTEXTO = "Responda como para uma pessoa em São Paulo, bairro Freguesia do Ó. ";
+let args;
+try {
+  args = parsearArgs(process.argv.slice(2), process.env);
+} catch (e) {
+  if (e instanceof ErroDeUso) {
+    console.error(`Erro: ${e.message}\nFlags aceitas: ${FLAGS_AEO.join(" ")}`);
+    process.exit(2);
+  }
+  throw e;
+}
+if (args.ajuda) {
+  console.log(
+    `Flags aceitas: ${FLAGS_AEO.join(" ")}\nVeja o cabeçalho de scripts/monitor-aeo.mjs.`,
+  );
+  process.exit(0);
+}
 
-const PLATAFORMAS = {
-  openai: {
-    chave: "OPENAI_API_KEY",
-    modelo: "gpt-4.1-mini",
-    async perguntar(p, chave) {
-      const r = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        headers: { authorization: `Bearer ${chave}`, "content-type": "application/json" },
-        body: JSON.stringify({
-          model: this.modelo,
-          tools: [{ type: "web_search_preview" }],
-          input: CONTEXTO + p,
-        }),
-      });
-      if (!r.ok) throw new Error(`HTTP ${String(r.status)}`);
-      const j = await r.json();
-      const msg = (j.output ?? []).find((o) => o.type === "message");
-      const partes = msg?.content ?? [];
-      return {
-        resposta: partes.map((c) => c.text ?? "").join("\n"),
-        urls: partes.flatMap((c) => (c.annotations ?? []).map((a) => a.url).filter(Boolean)),
-      };
-    },
-  },
-  perplexity: {
-    chave: "PERPLEXITY_API_KEY",
-    modelo: "sonar",
-    async perguntar(p, chave) {
-      const r = await fetch("https://api.perplexity.ai/chat/completions", {
-        method: "POST",
-        headers: { authorization: `Bearer ${chave}`, "content-type": "application/json" },
-        body: JSON.stringify({
-          model: this.modelo,
-          messages: [{ role: "user", content: CONTEXTO + p }],
-        }),
-      });
-      if (!r.ok) throw new Error(`HTTP ${String(r.status)}`);
-      const j = await r.json();
-      return { resposta: j.choices?.[0]?.message?.content ?? "", urls: j.citations ?? [] };
-    },
-  },
-  gemini: {
-    chave: "GEMINI_API_KEY",
-    modelo: "gemini-2.5-flash",
-    async perguntar(p, chave) {
-      const r = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${this.modelo}:generateContent`,
-        {
-          method: "POST",
-          headers: { "x-goog-api-key": chave, "content-type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: CONTEXTO + p }] }],
-            tools: [{ google_search: {} }],
-          }),
-        },
-      );
-      if (!r.ok) throw new Error(`HTTP ${String(r.status)}`);
-      const j = await r.json();
-      const c = j.candidates?.[0];
-      return {
-        resposta: (c?.content?.parts ?? []).map((x) => x.text ?? "").join("\n"),
-        urls: (c?.groundingMetadata?.groundingChunks ?? []).map((g) => g.web?.uri).filter(Boolean),
-      };
-    },
-  },
-};
+const perguntas = JSON.parse(
+  readFileSync(join(RAIZ, "docs/auditoria/aeo-perguntas.json"), "utf8"),
+).filter(
+  (p) => (!args.estagio || p.estagio === args.estagio) && (!args.tipo || p.tipo === args.tipo),
+);
+if (perguntas.length === 0) {
+  console.error("Nenhuma pergunta casa com --estagio/--tipo.");
+  process.exit(2);
+}
+const config = JSON.parse(
+  readFileSync(join(import.meta.dirname, "monitor-concorrentes.json"), "utf8"),
+);
+
+if (!args.executar) {
+  console.log(descreverSimulacao(args, perguntas).linhas.join("\n"));
+  process.exit(0);
+}
+
+const comChave = args.plataformas.filter((p) => args.chavesPresentes.includes(p));
+const semChave = args.plataformas.filter((p) => !args.chavesPresentes.includes(p));
+const plano = planejar(perguntas, comChave, { limite: args.limite, tetoUsd: args.tetoUsd });
 
 const agora = new Date();
+const runId = gerarRunId(agora);
 const pasta = join(RAIZ, "docs/monitoramento/aeo");
-mkdirSync(pasta, { recursive: true });
-const arquivo = join(pasta, `${agora.toISOString().slice(0, 7)}.jsonl`);
+const arquivo = arquivoDoMes(pasta, agora);
+const linhas = [];
 
-let feitas = 0;
-for (const [nome, plat] of Object.entries(PLATAFORMAS)) {
-  const chave = process.env[plat.chave];
-  if (!chave) {
-    console.log(`– ${nome}: sem ${plat.chave}, pulado (nada registrado)`);
-    continue;
-  }
-  for (const { pergunta, estagio: e } of perguntas) {
-    try {
-      const { resposta, urls } = await plat.perguntar(pergunta, chave);
-      const linha = {
-        data: new Date().toISOString(),
-        plataforma: nome,
-        modelo: plat.modelo,
-        canal: "api",
-        localizacaoDeclarada: "São Paulo — Freguesia do Ó (no prompt)",
-        estagio: e,
-        pergunta,
-        resposta,
-        ...analisarResposta(resposta, urls, concorrentes),
-      };
-      appendFileSync(arquivo, `${JSON.stringify(linha)}\n`);
-      feitas++;
-    } catch (err) {
-      console.error(`✗ ${nome}: ${pergunta}: ${String(err?.message ?? err)}`);
-    }
-  }
+console.log(
+  `Rodada ${runId}: ${String(plano.itens.length)} consultas planejadas, ~US$ ${plano.custoEstimadoUsd.toFixed(4)} estimados (teto US$ ${String(args.tetoUsd)}).`,
+);
+for (const p of semChave)
+  console.log(
+    `– ${p}: sem ${PLATAFORMAS[p].chaveEnv}; registrada como sem_credencial (indisponível)`,
+  );
+
+const resultado = await executarPlano(plano.itens, {
+  runId,
+  concorrencia: args.concorrencia,
+  tetoUsd: args.tetoUsd,
+  concorrentes: config.concorrentes,
+  homonimos: config.homonimos ?? HOMONIMOS_PADRAO,
+  semChave,
+  aviso: (m) => console.error(`! ${m}`),
+  gravar: (linha) => {
+    linhas.push(linha);
+    anexarLinha(arquivo, linha);
+  },
+  consultar: (item) =>
+    perguntarPlataforma(
+      PLATAFORMAS[item.plataforma],
+      process.env[PLATAFORMAS[item.plataforma].chaveEnv] ?? "",
+      item.pergunta.pergunta,
+      item.pergunta.localizada,
+      { tentativas: 3, baseMs: 2000, maxMs: 30_000, timeoutMs: 60_000 },
+    ),
+});
+
+const resumo = resumir(linhas, runId);
+const arquivoResumo = gravarResumo(pasta, runId, {
+  esquema: ESQUEMA_VERSAO,
+  runId,
+  data: agora.toISOString(),
+  plano: {
+    limite: args.limite,
+    tetoUsd: args.tetoUsd,
+    plataformas: args.plataformas,
+    estagio: args.estagio,
+    tipo: args.tipo,
+    concorrencia: args.concorrencia,
+    forcar: args.forcar,
+    consultasPlanejadas: plano.itens.length,
+    cortadoPor: plano.cortadoPor,
+  },
+  execucao: resultado,
+  metricas: resumo,
+});
+
+for (const [nome, r] of Object.entries(resumo.porPlataforma)) {
+  const d = r.descoberta;
+  console.log(
+    `${nome}: válidas ${String(r.total.validas)}/${String(r.total.tentadas)} | descoberta: menção ${formatarTaxa(d.taxaMencao)}, site ${formatarTaxa(d.taxaSiteCitado)}, recomendada ${formatarTaxa(d.taxaRecomendada)} (n=${String(d.validas)})${r.semCredencial ? " | SEM CREDENCIAL" : ""}${r.credencialInvalida ? " | CREDENCIAL RECUSADA" : ""}`,
+  );
 }
 console.log(
-  feitas ? `${String(feitas)} consultas gravadas em ${arquivo}` : "Nenhuma consulta feita.",
+  `${String(resultado.consultasFeitas)} consultas feitas${resultado.paradaPor ? `, paradas por ${resultado.paradaPor}` : ""}; gasto estimado US$ ${resultado.gastoEstimadoUsd.toFixed(4)}.\nLinhas: ${arquivo}\nResumo: ${arquivoResumo}`,
 );

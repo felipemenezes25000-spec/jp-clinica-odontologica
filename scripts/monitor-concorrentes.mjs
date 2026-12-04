@@ -3,125 +3,186 @@
  * MONITOR DE CONCORRENTES — só o que é público e observável.
  *
  *   node scripts/monitor-concorrentes.mjs            # imprime o retrato e as mudanças
- *   node scripts/monitor-concorrentes.mjs --gravar   # grava docs/monitoramento/concorrentes.json
+ *   node scripts/monitor-concorrentes.mjs --gravar   # grava docs/monitoramento/concorrentes/AAAA-MM-DD.json
+ *   node scripts/monitor-concorrentes.mjs --texto    # também imprime títulos/H1/H2 (SÓ no console)
  *
- * Para cada URL de scripts/monitor-concorrentes.json: confere o robots.txt do
- * domínio, lê o HTML público e guarda title, description, H1, H2, tipos de
- * JSON-LD, nº de URLs do sitemap declarado e um hash do texto. Compara com o
- * retrato anterior e lista o que mudou. Uma requisição por vez, com pausa.
- * Não lê área logada, não envia formulário, não estima tráfego nem receita.
+ * Para cada URL de scripts/monitor-concorrentes.json: confere o robots.txt
+ * (RFC 9309: Allow, curingas, grupo do nosso agente; robots fora do ar = NÃO
+ * coletar), lê o HTML público e guarda SÓ metadados e hashes (título, descrição,
+ * H1, H2, tipos de JSON-LD, nº de URLs do sitemap, hash do corpo normalizado).
+ *
+ * 403, erro de rede, robots negado e corpo vazio viram LACUNA, não retrato:
+ * nunca contornamos bloqueio nem trocamos User-Agent. O diff compara apenas
+ * retratos ok com o último retrato ok do mesmo concorrente. Cada --gravar cria
+ * um snapshot novo (flag "wx"); o histórico nunca é sobrescrito. Uma requisição
+ * por vez, com pausa, retry curto para 429/5xx. Não lê área logada, não envia
+ * formulário, não estima tráfego nem receita.
  */
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import {
+  ErroFatalCredencial,
+  STATUS_TRANSITORIOS,
+  buscarComRetry,
+} from "../src/lib/monitor/http.ts";
+import { pendentes, validarConfig } from "../src/lib/monitor/config.ts";
+import {
+  cobertura,
+  classificarRetrato,
+  compararRetratos,
+  descreverMudanca,
+  extrairTextos,
+  lacunasPersistentes,
+} from "../src/lib/monitor/retrato.ts";
+import { parsearRobots, podeColetar, politicaPorStatus } from "../src/lib/monitor/robots.ts";
+import {
+  gravarSnapshot,
+  lerSnapshots,
+  ultimoOkPorConcorrente,
+} from "../src/lib/monitor/snapshots.ts";
 
 const RAIZ = join(import.meta.dirname, "..");
-const SAIDA = join(RAIZ, "docs/monitoramento/concorrentes.json");
+const PASTA = join(RAIZ, "docs/monitoramento/concorrentes");
 const AGENTE = "JPClinicaMonitor/1.0 (+https://www.jpclinicaodontologica.com.br)";
-const { concorrentes } = JSON.parse(
+const config = JSON.parse(
   readFileSync(join(import.meta.dirname, "monitor-concorrentes.json"), "utf8"),
 );
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
-const pegar = (h, re) =>
-  [...h.matchAll(re)].map((m) =>
-    (m[1] ?? "")
-      .replace(/<[^>]+>/gu, "")
-      .replace(/\s+/gu, " ")
-      .trim(),
-  );
+// 3xx e 4xx chegam como Response, exceto 429: esse precisa do retry com backoff.
+const STATUS_LIDOS = Array.from({ length: 200 }, (_, i) => 300 + i).filter(
+  (s) => !STATUS_TRANSITORIOS.includes(s),
+);
 
-async function texto(url) {
-  const r = await fetch(url, {
-    headers: { "user-agent": AGENTE },
-    signal: AbortSignal.timeout(20_000),
-  });
-  return { status: r.status, corpo: r.ok ? await r.text() : "" };
+const problemas = validarConfig(config);
+if (problemas.length > 0) {
+  console.error(`monitor-concorrentes.json inválido:\n- ${problemas.join("\n- ")}`);
+  process.exit(2);
 }
 
-/** Regras do grupo "*" do robots.txt; suficiente para leitura educada. */
-function permitido(robots, caminho) {
-  let ativo = false;
-  const proibidos = [];
-  const sitemaps = [];
-  for (const linha of robots.split(/\r?\n/u)) {
-    const [chave, ...resto] = linha.split(":");
-    const valor = resto.join(":").trim();
-    const k = (chave ?? "").trim().toLowerCase();
-    if (k === "user-agent") ativo = valor === "*";
-    else if (k === "disallow" && ativo && valor) proibidos.push(valor);
-    else if (k === "sitemap") sitemaps.push(valor);
-  }
-  return { ok: !proibidos.some((p) => caminho.startsWith(p)), sitemaps };
-}
-
-const anterior = existsSync(SAIDA) ? JSON.parse(readFileSync(SAIDA, "utf8")) : { retratos: {} };
-const retratos = {};
-const mudancas = [];
-
-for (const c of concorrentes) {
-  if (!c.url) continue;
-  const u = new URL(c.url);
-  try {
-    const robots = await texto(`${u.origin}/robots.txt`);
-    const regra = permitido(robots.corpo, u.pathname);
-    if (!regra.ok) {
-      retratos[c.nome] = { url: c.url, pulado: "robots.txt não permite" };
+/** GET que só segue redirecionamento para o MESMO host (até 3 saltos). */
+async function ler(url) {
+  let atual = url;
+  for (let salto = 0; salto <= 3; salto++) {
+    let r;
+    try {
+      r = await buscarComRetry(
+        atual,
+        { headers: { "user-agent": AGENTE }, redirect: "manual" },
+        {
+          tentativas: 2,
+          baseMs: 5000,
+          maxMs: 30_000,
+          timeoutMs: 20_000,
+          aceitarStatus: STATUS_LIDOS,
+          statusFatais: [],
+        },
+      );
+    } catch (e) {
+      if (e instanceof ErroFatalCredencial) return { status: e.status, corpo: "" };
+      return {
+        status: typeof e?.status === "number" ? e.status : null,
+        corpo: "",
+        erro: String(e?.message ?? e).slice(0, 80),
+      };
+    }
+    if (r.status >= 300 && r.status < 400) {
+      const destino = r.headers.get("location");
+      if (!destino) return { status: r.status, corpo: "", erro: "redirecionamento sem destino" };
+      const novo = new URL(destino, atual);
+      if (novo.host !== new URL(url).host) {
+        return { status: r.status, corpo: "", erro: "redirecionamento para outro host" };
+      }
+      atual = novo.href;
       continue;
     }
-    await pausa(1000);
-    const pagina = await texto(c.url);
-    const h = pagina.corpo;
-    let urlsNoSitemap = null;
-    if (regra.sitemaps[0]) {
-      await pausa(1000);
-      const sm = await texto(regra.sitemaps[0]);
-      urlsNoSitemap = (sm.corpo.match(/<loc>/gu) ?? []).length;
-    }
-    const tipos = new Set();
-    for (const bloco of pegar(h, /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gu)) {
-      for (const m of bloco.matchAll(/"@type"\s*:\s*"([^"]+)"/gu)) tipos.add(m[1]);
-    }
-    const visivel = h
-      .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gu, "")
-      .replace(/<[^>]+>/gu, " ");
-    retratos[c.nome] = {
-      url: c.url,
-      status: pagina.status,
-      titulo: pegar(h, /<title[^>]*>([\s\S]*?)<\/title>/gu)[0] ?? null,
-      descricao: pegar(h, /<meta name="description" content="([^"]*)"/gu)[0] ?? null,
-      h1: pegar(h, /<h1[^>]*>([\s\S]*?)<\/h1>/gu),
-      h2: pegar(h, /<h2[^>]*>([\s\S]*?)<\/h2>/gu).slice(0, 25),
-      tiposJsonLd: [...tipos].sort(),
-      urlsNoSitemap,
-      hashTexto: createHash("sha256")
-        .update(visivel.replace(/\s+/gu, " "))
-        .digest("hex")
-        .slice(0, 16),
-    };
-  } catch (e) {
-    retratos[c.nome] = { url: c.url, erro: String(e?.message ?? e).slice(0, 120) };
+    return { status: r.status, corpo: r.ok ? await r.text() : "" };
   }
-  const a = anterior.retratos?.[c.nome];
-  const n = retratos[c.nome];
-  if (a) {
-    for (const k of [
-      "titulo",
-      "descricao",
-      "h1",
-      "h2",
-      "tiposJsonLd",
-      "urlsNoSitemap",
-      "hashTexto",
-    ]) {
-      if (JSON.stringify(a[k]) !== JSON.stringify(n[k])) mudancas.push(`${c.nome}: ${k} mudou`);
+  return { status: null, corpo: "", erro: "redirecionamentos demais" };
+}
+
+const historico = lerSnapshots(PASTA);
+const ultimoOk = ultimoOkPorConcorrente(historico);
+const retratos = {};
+const mudancas = [];
+const textos = {};
+
+for (const c of config.concorrentes) {
+  if (!c.url) continue;
+  const u = new URL(c.url);
+  const caminho = `${u.pathname}${u.search}`;
+
+  const robots = await ler(`${u.origin}/robots.txt`);
+  const politica = politicaPorStatus(robots.status);
+  if (politica === "bloqueado") {
+    retratos[c.nome] = classificarRetrato({
+      url: c.url,
+      status: robots.status,
+      lacuna: "robots.txt indisponível; não coletar",
+    });
+    continue;
+  }
+  const regras =
+    politica === "aplicar" ? parsearRobots(robots.corpo) : { grupos: [], sitemaps: [] };
+  if (!podeColetar(regras, caminho).permitido) {
+    retratos[c.nome] = classificarRetrato({
+      url: c.url,
+      status: null,
+      lacuna: "robots.txt não permite",
+    });
+    continue;
+  }
+  await pausa(1000);
+  const pagina = await ler(c.url);
+  let urlsNoSitemap = null;
+  const sm = regras.sitemaps[0];
+  if (pagina.corpo && sm) {
+    const su = new URL(sm, u.origin);
+    if (su.host === u.host && podeColetar(regras, `${su.pathname}${su.search}`).permitido) {
+      await pausa(1000);
+      const lido = await ler(su.href);
+      if (lido.corpo) urlsNoSitemap = (lido.corpo.match(/<loc>/gu) ?? []).length;
     }
+  }
+  const retrato = classificarRetrato({
+    url: c.url,
+    status: pagina.status,
+    ...(pagina.erro ? { lacuna: pagina.erro } : {}),
+    html: pagina.corpo,
+    urlsNoSitemap,
+  });
+  retratos[c.nome] = retrato;
+  if (retrato.estado === "ok" && process.argv.includes("--texto"))
+    textos[c.nome] = extrairTextos(pagina.corpo);
+  for (const m of compararRetratos(ultimoOk[c.nome] ?? null, retrato)) {
+    mudancas.push({ nome: c.nome, ...m });
   }
   await pausa(1000);
 }
 
-const saida = { data: new Date().toISOString(), retratos, mudancas };
-console.log(JSON.stringify(saida, null, 2));
+const snapshot = {
+  esquema: 1,
+  data: new Date().toISOString(),
+  retratos,
+  mudancas,
+  cobertura: cobertura(retratos),
+  pendentesDeIdentificacao: pendentes(config),
+};
+console.log(JSON.stringify(snapshot, null, 2));
+console.log(`\nCobertura: ${snapshot.cobertura.texto} concorrentes lidos.`);
+for (const n of snapshot.pendentesDeIdentificacao)
+  console.log(`Pendente de identificação (sem URL): ${n}`);
+for (const [nome, r] of Object.entries(retratos)) {
+  if (r.estado === "lacuna") console.log(`Sem leitura: ${nome}: ${r.motivoLacuna}`);
+}
+for (const m of mudancas) console.log(descreverMudanca(m.nome, m));
+const persistentes = lacunasPersistentes([...historico.map((h) => h.retratos), retratos]);
+for (const n of persistentes)
+  console.log(
+    `Pendência MANUAL: ${n} sem leitura há 3 rodadas; abrir no navegador e conferir (não contornar bloqueio).`,
+  );
+if (process.argv.includes("--texto")) console.log(JSON.stringify(textos, null, 2));
+
 if (process.argv.includes("--gravar")) {
-  mkdirSync(dirname(SAIDA), { recursive: true });
-  writeFileSync(SAIDA, `${JSON.stringify({ data: saida.data, retratos }, null, 2)}\n`);
+  console.log(`Gravado em ${gravarSnapshot(PASTA, new Date(), snapshot)}`);
 }

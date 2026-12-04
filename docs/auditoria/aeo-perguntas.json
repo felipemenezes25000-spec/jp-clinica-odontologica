@@ -1,507 +1,911 @@
 [
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Quando procurar um dentista?",
-    "pagina": "/ (FAQ)"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "FAQ do check-up; sinais de alerta não estão descritos"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Gengiva sangrando é normal?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/gengiva-sangrando",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Dente sensível ao gelado: o que pode ser?",
-    "pagina": "/tratamentos/restauracoes"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
+    "observacao": "Sensibilidade não é tema próprio da página"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Dor de dente à noite: o que fazer?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Mau hálito pode ser problema na gengiva?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Dente amarelado tem solução?",
-    "pagina": "/tratamentos/clareamento-dental"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "observacao": "Trata clareamento; não discute causas do amarelado"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Perdi um dente, o que fazer?",
-    "pagina": "/tratamentos/implantes-dentarios"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "observacao": "Página de implante; a pergunta é mais ampla (opções de reposição)"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Dor na mandíbula pode ser DTM?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dor-na-mandibula-dtm",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Ranger os dentes à noite faz mal?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dor-na-mandibula-dtm",
+    "observacao": "Bruxismo aparece como pergunta relacionada do artigo de DTM"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Com que idade levar a criança ao dentista?",
-    "pagina": "/tratamentos/odontopediatria"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria",
+    "observacao": "FAQ 'Quando levar a criança ao dentista?'"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Dente de leite com cárie precisa tratar?",
-    "pagina": "/tratamentos/odontopediatria"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria",
+    "observacao": "Página de odontopediatria; cárie em dente de leite não é detalhada"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Siso nascendo dói: precisa tirar?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/siso-precisa-extrair",
+    "observacao": "Artigo cobre indicações de extração; 'dói' é pergunta relacionada"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Boca seca aumenta o risco de cárie?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Tártaro sai com escovação?",
-    "pagina": "/tratamentos/limpeza-profilaxia"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "observacao": "FAQ distingue limpeza e remoção de tártaro; não responde sobre escovação"
   },
   {
     "estagio": "descoberta",
+    "tipo": "descoberta",
     "pergunta": "Dentes tortos em adulto têm tratamento?",
-    "pagina": "/tratamentos/ortodontia"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "observacao": "FAQ 'Adulto pode usar aparelho?'"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Como funciona um implante dentário?",
-    "pagina": "/tratamentos/implantes-dentarios"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "observacao": "Página de implante; etapas não detalhadas como resposta direta"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Implante dói?",
-    "pagina": "/tratamentos/implantes-dentarios"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "observacao": "Dor não é tratada na página; resposta clínica exige revisão da RT"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Quanto tempo leva um implante do início ao fim?",
-    "pagina": "/tratamentos/implantes-dentarios"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "observacao": "FAQ 'Quanto tempo leva o tratamento?'"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "O que é prótese protocolo?",
-    "pagina": "/tratamentos/proteses-dentarias"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Como funciona o tratamento de canal?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal",
+    "observacao": "Artigo trata quando é indicado; 'como funciona' parcialmente"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Tratamento de canal dói?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal",
+    "observacao": "'Tratamento de canal dói?' é pergunta relacionada do artigo"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Como funciona o clareamento de consultório?",
-    "pagina": "/tratamentos/clareamento-dental"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "observacao": "Página de clareamento; técnica de consultório não é detalhada"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Clareamento enfraquece os dentes?",
-    "pagina": "/tratamentos/clareamento-dental"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "observacao": "Não afirmar efeito sobre o esmalte sem revisão da RT"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "De quanto em quanto tempo fazer limpeza?",
-    "pagina": "/tratamentos/limpeza-profilaxia"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "observacao": "FAQ 'Qual é o intervalo ideal?'"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Restauração de resina dura quanto tempo?",
-    "pagina": "/tratamentos/restauracoes"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
+    "observacao": "FAQ diz que restauração pode precisar de troca; sem prazo (e sem prometer duração)"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "O que é harmonização orofacial?",
-    "pagina": "/tratamentos/harmonizacao-orofacial"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/harmonizacao-orofacial",
+    "observacao": "Página de harmonização orofacial"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Quanto tempo dura um tratamento ortodôntico?",
-    "pagina": "/tratamentos/ortodontia"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "observacao": "FAQ 'Quanto tempo dura?'"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "O que é periodontite?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/gengiva-sangrando",
+    "observacao": "Artigo de gengivite; periodontite não é tema próprio"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Retração gengival tem tratamento?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/gengiva-sangrando",
+    "observacao": "Retração gengival é pergunta relacionada do artigo de gengiva"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Como é feita a extração do siso?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/siso-precisa-extrair",
+    "observacao": "'Como é feita a extração' é pergunta relacionada do artigo"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "O que é óxido nitroso na odontopediatria?",
-    "pagina": "/tratamentos/odontopediatria"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria",
+    "observacao": "Sedação com óxido nitroso só no atendimento infantil (jp.ts); sem texto dedicado"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Fisioterapia ajuda na DTM?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dor-na-mandibula-dtm",
+    "observacao": "'Fisioterapia ajuda na DTM?' é pergunta relacionada do artigo"
   },
   {
     "estagio": "informação",
+    "tipo": "descoberta",
     "pergunta": "Faceta dental é a mesma coisa que lente de contato?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Facetas não constam entre os serviços da clínica (jp.ts); só responder se a clínica confirmar que oferece"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Implante ou prótese: qual a diferença?",
-    "pagina": "/tratamentos/proteses-dentarias"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
+    "observacao": "Artigo compara dentadura e protocolo; implante x prótese não é o foco"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Dentadura ou protocolo?",
-    "pagina": "/tratamentos/proteses-dentarias"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Aparelho fixo ou alinhador transparente?",
-    "pagina": "/tratamentos/ortodontia"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "observacao": "Site fala em alinhadores transparentes sem credenciamento citado; sem comparação direta"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Clareamento caseiro ou de consultório?",
-    "pagina": "/tratamentos/clareamento-dental"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "observacao": "Página de clareamento; sem comparação caseiro x consultório"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Restauração ou coroa?",
-    "pagina": "/tratamentos/restauracoes"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
+    "observacao": "Página de restaurações; coroa não tem página própria"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Canal ou extração?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal",
+    "observacao": "'Canal ou extração: qual escolher?' é pergunta relacionada do artigo"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Ponte fixa ou implante?",
-    "pagina": "/tratamentos/proteses-dentarias"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/proteses-dentarias",
+    "observacao": "Página de próteses; comparação com implante não está explícita"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Resina ou faceta de porcelana?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Facetas de porcelana não constam entre os serviços (jp.ts); depende de confirmação da clínica"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Limpeza comum ou raspagem?",
-    "pagina": "/tratamentos/limpeza-profilaxia"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "observacao": "FAQ trata limpeza e tártaro; raspagem não é explicada"
   },
   {
     "estagio": "comparação",
+    "tipo": "descoberta",
     "pergunta": "Plano odontológico ou particular?",
-    "pagina": "/ (Convênios)"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Seção de convênios na home; sem comparação com atendimento particular"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Quanto custa um implante dentário?",
-    "pagina": "/tratamentos/implantes-dentarios"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Decisão registrada de não publicar valores; depende da clínica"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Quanto custa um aparelho ortodôntico?",
-    "pagina": "/tratamentos/ortodontia"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Decisão registrada de não publicar valores; depende da clínica"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Quanto custa clareamento dental?",
-    "pagina": "/tratamentos/clareamento-dental"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Decisão registrada de não publicar valores; depende da clínica"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Quem pode fazer implante?",
-    "pagina": "/tratamentos/implantes-dentarios"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "observacao": "FAQ 'Implante serve para qualquer pessoa?'"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Diabético pode fazer implante?",
-    "pagina": "/tratamentos/implantes-dentarios"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "observacao": "Condição clínica específica; sem texto dedicado, não afirmar sem a RT"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Idoso pode fazer implante?",
-    "pagina": "/tratamentos/implantes-dentarios"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
+    "observacao": "Home atende idosos (FAQ); implante em idoso não tem texto dedicado"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Gestante pode ir ao dentista?",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Adulto pode usar aparelho?",
-    "pagina": "/tratamentos/ortodontia"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "observacao": "FAQ 'Adulto pode usar aparelho?'"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Clareamento serve para quem tem restauração?",
-    "pagina": "/tratamentos/clareamento-dental"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "observacao": "FAQ 'Todo mundo pode fazer clareamento?'; restauração não citada"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Harmonização orofacial é feita por dentista?",
-    "pagina": "/tratamentos/harmonizacao-orofacial"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/harmonizacao-orofacial",
+    "observacao": "Página de harmonização; quem executa o procedimento depende da equipe"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Atendem pacientes com necessidades especiais?",
-    "pagina": "/ (cuidados complementares)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "FAQ 'Vocês atendem pacientes com necessidades especiais?'"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "A clínica tem acessibilidade para cadeirantes?",
-    "pagina": "/ (estrutura) — parte A_CONFIRMAR"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Detalhes (transferência da cadeira, banheiro adaptado, degraus) estão A_CONFIRMAR em jp.ts"
   },
   {
     "estagio": "consideração",
+    "tipo": "marca",
     "pergunta": "Quais convênios a JP aceita?",
-    "pagina": "/ (Convênios)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "FAQ 'Vocês atendem convênio?' e lista de convênios"
   },
   {
     "estagio": "consideração",
+    "tipo": "marca",
     "pergunta": "A JP aceita OdontoPrev?",
-    "pagina": "/ (Convênios)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "OdontoPrev consta na lista de convênios (jp.ts)"
   },
   {
     "estagio": "consideração",
+    "tipo": "marca",
     "pergunta": "A JP aceita SulAmérica?",
-    "pagina": "/ (Convênios)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "SulAmérica consta na lista de convênios (jp.ts)"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Quais as formas de pagamento?",
-    "pagina": "/ (FAQ)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "FAQ 'Quais são as formas de pagamento?'"
   },
   {
     "estagio": "consideração",
+    "tipo": "descoberta",
     "pergunta": "Dá para parcelar o tratamento?",
-    "pagina": "/ (FAQ) — condições não publicadas"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Condições de parcelamento não publicadas por decisão da clínica (PAGAMENTO.publicarCondicoes=false)"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Dentista na Freguesia do Ó",
-    "pagina": "/"
+    "localizada": true,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Home é a página local da clínica"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Clínica odontológica na Vila Bruna",
-    "pagina": "/"
+    "localizada": true,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "SEOL-01 cria /como-chegar"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Implante dentário na Freguesia do Ó",
-    "pagina": "/tratamentos/implantes-dentarios"
+    "localizada": true,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "observacao": "Página de implantes com localização da clínica"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Prótese dentária na Freguesia do Ó",
-    "pagina": "/tratamentos/proteses-dentarias"
+    "localizada": true,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/proteses-dentarias",
+    "observacao": "Página de próteses com localização da clínica"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Ortodontista na Freguesia do Ó",
-    "pagina": "/tratamentos/ortodontia"
+    "localizada": true,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "observacao": "Página de ortodontia com localização da clínica"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Odontopediatra na Freguesia do Ó",
-    "pagina": "/tratamentos/odontopediatria"
+    "localizada": true,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria",
+    "observacao": "Página de odontopediatria com localização da clínica"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Clareamento dental na Freguesia do Ó",
-    "pagina": "/tratamentos/clareamento-dental"
+    "localizada": true,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "observacao": "Página de clareamento com localização da clínica"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Limpeza dental na Freguesia do Ó",
-    "pagina": "/tratamentos/limpeza-profilaxia"
+    "localizada": true,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "observacao": "Página de limpeza com localização da clínica"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Tratamento de canal na Freguesia do Ó",
-    "pagina": "sem página"
+    "localizada": true,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal",
+    "observacao": "Há artigo sobre canal; não há página de serviço de endodontia"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Dentista perto da Av. Edgar Facó",
-    "pagina": "/ (como chegar)"
+    "localizada": true,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "SEOL-01 cria /como-chegar"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Dentista em Pirituba",
-    "pagina": "/ (história)"
+    "localizada": true,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "SEOL-01 cria /como-chegar"
   },
   {
     "estagio": "decisão",
+    "tipo": "descoberta",
     "pergunta": "Dentista na Cachoeirinha",
-    "pagina": "/ (areaServed)"
+    "localizada": true,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "SEOL-01 cria /como-chegar"
   },
   {
     "estagio": "decisão",
+    "tipo": "marca",
     "pergunta": "Quem é a JP Clínica Integrada Odontológica?",
-    "pagina": "/, llms.txt"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Home e llms.txt descrevem a clínica"
   },
   {
     "estagio": "decisão",
+    "tipo": "marca",
     "pergunta": "A JP Clínica é a mesma coisa que a JP Odonto?",
-    "pagina": "— (aguarda posição da clínica)"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "JP Odonto (CNPJ 33.241.158/0001-02) é outra empresa; falta o texto de desambiguação da clínica"
   },
   {
     "estagio": "decisão",
+    "tipo": "marca",
     "pergunta": "JP Clínica Odontológica é boa?",
-    "pagina": "/ (avaliações Google)"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Avaliações do Google na home; sem promessa de resultado"
   },
   {
     "estagio": "decisão",
+    "tipo": "marca",
     "pergunta": "Quantas avaliações a JP tem no Google?",
-    "pagina": "/ (AVALIACOES)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "AVALIACOES em jp.ts; conferir a contagem antes de citá-la"
   },
   {
     "estagio": "decisão",
+    "tipo": "marca",
     "pergunta": "Há quanto tempo a JP existe?",
-    "pagina": "/ (história)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Seção de história; atenção à nota do CNPJ em jp.ts"
   },
   {
     "estagio": "decisão",
+    "tipo": "marca",
     "pergunta": "Quem é a responsável técnica da JP?",
-    "pagina": "/ (história), JSON-LD"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Seção de história e JSON-LD"
   },
   {
     "estagio": "decisão",
+    "tipo": "marca",
     "pergunta": "Quais dentistas atendem na JP?",
-    "pagina": "/ (equipe), JSON-LD"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Seção de equipe e JSON-LD"
   },
   {
     "estagio": "decisão",
+    "tipo": "marca",
     "pergunta": "A JP tem fisioterapeuta para ATM?",
-    "pagina": "/ (equipe)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Equipe inclui fisioterapeuta (CREFITO)"
   },
   {
     "estagio": "decisão",
+    "tipo": "marca",
     "pergunta": "A JP se chamava Sempre Sorrindo?",
-    "pagina": "/ (história)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Seção de história cita o nome anterior"
   },
   {
     "estagio": "agendamento",
+    "tipo": "marca",
     "pergunta": "Como agendar na JP Clínica?",
-    "pagina": "/ (FAQ)"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "FAQ 'Como faço para agendar uma avaliação?'"
   },
   {
     "estagio": "agendamento",
+    "tipo": "marca",
     "pergunta": "Qual o WhatsApp da JP Clínica?",
-    "pagina": "/, llms.txt"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Contato na home e llms.txt"
   },
   {
     "estagio": "agendamento",
+    "tipo": "marca",
     "pergunta": "Qual o telefone da JP Clínica?",
-    "pagina": "/, llms.txt"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Contato na home e llms.txt"
   },
   {
     "estagio": "agendamento",
+    "tipo": "marca",
     "pergunta": "Qual o horário da JP Clínica?",
-    "pagina": "/, llms.txt"
+    "localizada": false,
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "Horário na home e llms.txt"
   },
   {
     "estagio": "agendamento",
+    "tipo": "marca",
     "pergunta": "A JP abre sábado?",
-    "pagina": "/ (horário: seg–sex)"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Site informa só segunda a sexta; sábado ou horário especial depende da clínica"
   },
   {
     "estagio": "agendamento",
+    "tipo": "marca",
     "pergunta": "Onde fica a JP Clínica?",
-    "pagina": "/ (localização)"
+    "localizada": true,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "FAQ 'Onde fica a clínica' na home; SEOL-01 cria /como-chegar para página dedicada"
   },
   {
     "estagio": "agendamento",
+    "tipo": "marca",
     "pergunta": "Como chegar à JP Clínica de transporte público?",
-    "pagina": "/ (como chegar) — lacuna"
+    "localizada": true,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Linhas de ônibus e estação de referência dependem da clínica; SEOL-01 cria /como-chegar"
   },
   {
     "estagio": "agendamento",
+    "tipo": "descoberta",
     "pergunta": "Tem estacionamento?",
-    "pagina": "— lacuna (perguntar à clínica)"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Estacionamento não declarado; perguntar à clínica"
   },
   {
     "estagio": "agendamento",
+    "tipo": "descoberta",
     "pergunta": "Como é a primeira consulta/avaliação?",
-    "pagina": "/ (FAQ), carrossel c04"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "observacao": "FAQ 'Como sei qual tratamento eu preciso?'; avaliação detalhada só na página de implantes"
   },
   {
     "estagio": "agendamento",
+    "tipo": "descoberta",
     "pergunta": "Preciso levar exames na avaliação?",
-    "pagina": "— lacuna"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Regra geral de exames depende da clínica; a página de implantes cobre só esse caso"
   },
   {
     "estagio": "agendamento",
+    "tipo": "descoberta",
     "pergunta": "Atende urgência odontológica?",
-    "pagina": "— não declarado; não afirmar"
+    "localizada": false,
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "paginaAlvo": null,
+    "observacao": "Urgência não declarada; não afirmar"
   },
   {
     "estagio": "pós-atendimento",
+    "tipo": "descoberta",
     "pergunta": "Cuidados depois do implante",
-    "pagina": "/tratamentos/implantes-dentarios — carrossel c05"
+    "localizada": false,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT (orientação pós-operatória)"
   },
   {
     "estagio": "pós-atendimento",
+    "tipo": "descoberta",
     "pergunta": "Posso comer depois do clareamento?",
-    "pagina": "/tratamentos/clareamento-dental"
+    "localizada": false,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT (orientação pós-clareamento)"
   },
   {
     "estagio": "pós-atendimento",
+    "tipo": "descoberta",
     "pergunta": "Sensibilidade depois da restauração é normal?",
-    "pagina": "/tratamentos/restauracoes"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
+    "observacao": "Sensibilidade não é tratada; orientação exige revisão da RT"
   },
   {
     "estagio": "pós-atendimento",
+    "tipo": "descoberta",
     "pergunta": "Como higienizar prótese protocolo?",
-    "pagina": "/tratamentos/proteses-dentarias"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
+    "observacao": "'Como higienizar prótese protocolo?' é pergunta relacionada do artigo"
   },
   {
     "estagio": "pós-atendimento",
+    "tipo": "descoberta",
     "pergunta": "Cuidados depois de extrair o siso",
-    "pagina": "sem página"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/siso-precisa-extrair",
+    "observacao": "'Cuidados depois de extrair o siso' é pergunta relacionada do artigo"
   },
   {
     "estagio": "pós-atendimento",
+    "tipo": "descoberta",
     "pergunta": "Como limpar aparelho fixo?",
-    "pagina": "/tratamentos/ortodontia"
+    "localizada": false,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
   },
   {
     "estagio": "pós-atendimento",
+    "tipo": "descoberta",
     "pergunta": "Contenção depois do aparelho é obrigatória?",
-    "pagina": "/tratamentos/ortodontia"
+    "localizada": false,
+    "cobertura": "LACUNA",
+    "paginaAlvo": null,
+    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
   },
   {
     "estagio": "pós-atendimento",
+    "tipo": "descoberta",
     "pergunta": "Com que frequência voltar para revisão?",
-    "pagina": "/tratamentos/limpeza-profilaxia"
+    "localizada": false,
+    "cobertura": "PARCIAL",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "observacao": "FAQ trata o intervalo ideal de limpeza; revisão geral não é tema próprio"
   },
   {
     "estagio": "pós-atendimento",
+    "tipo": "descoberta",
     "pergunta": "Como pedir segunda via de orçamento?",
-    "pagina": "— CRC"
+    "localizada": false,
+    "cobertura": "NÃO APLICÁVEL",
+    "paginaAlvo": null,
+    "observacao": "Segunda via de orçamento é do CRC (área interna); fora do site público"
   }
 ]
