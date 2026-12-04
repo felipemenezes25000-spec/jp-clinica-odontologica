@@ -10,6 +10,11 @@
     box-shadow: 0 -10px 30px -22px rgb(3 47 1 / 0.45);
     padding-bottom: env(safe-area-inset-bottom);
   }
+  /* Recebe foco por âncora (`#aviso-cookies`): o anel só aparece para quem
+     navega por teclado, e o foco por clique na faixa não desenha contorno. */
+  .aviso-cookies:focus:not(:focus-visible) {
+    outline: none;
+  }
   .aviso-cookies .botao {
     min-height: 2.875rem;
     padding-inline: 1.5rem;
