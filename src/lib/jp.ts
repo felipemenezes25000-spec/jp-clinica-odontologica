@@ -85,12 +85,21 @@ export const CLINICA = {
    */
   inscricaoCro: "CRO-SP 4491",
   assinatura: "Ver seu sorriso é nossa missão.",
-  telefone: "(11) 3975-9902",
-  telefoneHref: "tel:+551139759902",
+  /**
+   * O telefone PRINCIPAL é o do WhatsApp (decisão do Felipe em 04/12/2026), o
+   * mesmo que o Perfil de Empresa no Google mostra. Cabeçalho, rodapé, botões
+   * de ligar, `telephone` do schema e llms.txt saem daqui. O fixo continua
+   * publicado como secundário (`telefoneFixo`, e `contactPoint` no schema).
+   */
+  telefone: "(11) 97616-5117",
+  telefoneHref: "tel:+5511976165117",
+  telefoneFixo: "(11) 3975-9902",
+  telefoneFixoHref: "tel:+551139759902",
   whatsapp: "(11) 97616-5117",
   whatsappHref: "https://wa.me/5511976165117",
   local: ENDERECO,
-  endereco: `${ENDERECO.logradouro} — ${ENDERECO.bairro}, ${ENDERECO.cidade} - ${ENDERECO.uf}, ${ENDERECO.cep}`,
+  /** A forma canônica do endereço, igual em todo lugar (prompt de 04/12/2026, item 2.2). */
+  endereco: `${ENDERECO.logradouro} – ${ENDERECO.bairro}, Freguesia do Ó, ${ENDERECO.cidade} – ${ENDERECO.uf}, ${ENDERECO.cep}`,
   bairro: "Vila Bruna • região da Freguesia do Ó",
   /**
    * As regiões que a clínica quer atender, informadas por ela em 15/09/2026.
@@ -1422,7 +1431,7 @@ export const FAQ = [
      * O horário entra em minúsculas porque no cadastro ele é uma frase solta
      * ("Segunda a sexta…") e aqui vem no meio de outra.
      */
-    a: `Você pode falar com a recepção pelo WhatsApp ${CLINICA.whatsapp}, ligar para ${CLINICA.telefone} ou usar o formulário do site. Atendemos ${CLINICA.horario.toLowerCase()}.`,
+    a: `Você pode falar com a recepção pelo WhatsApp ou por ligação no ${CLINICA.whatsapp} (número principal), ligar para o fixo ${CLINICA.telefoneFixo} ou usar o formulário do site. Atendemos ${CLINICA.horario.toLowerCase()}.`,
   },
   {
     q: "Onde fica a clínica, e como eu chego?",

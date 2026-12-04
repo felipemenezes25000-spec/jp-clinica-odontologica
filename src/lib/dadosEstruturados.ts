@@ -28,8 +28,11 @@ import { jsonLdSeguro } from "@/lib/jsonLd";
  * forma factual e verificável.
  */
 
-/** As coordenadas que o próprio Google resolveu para o endereço. */
-const GEO = { lat: -23.4884235, lng: -46.7046298 };
+/**
+ * As coordenadas do pino do Perfil de Empresa no Google (conferidas em
+ * 04/12/2026; antes eram as da geocodificação do endereço, ~5 m ao lado).
+ */
+const GEO = { lat: -23.4883796, lng: -46.7046443 };
 
 /**
  * A fundação em ISO 8601, derivada da data que o site exibe.
@@ -196,9 +199,12 @@ function consultorio() {
     image: IMAGENS,
     logo: LOGO,
     telephone: telefoneE164,
+    // Principal: o WhatsApp, que também recebe ligações (o mesmo do Perfil no
+    // Google). Secundário: o fixo. Os dois aparecem escritos no site.
     contactPoint: [
       {
         "@type": "ContactPoint",
+        name: "WhatsApp e telefone (principal)",
         contactType: "customer service",
         telephone: telefoneE164,
         availableLanguage: "pt-BR",
@@ -206,9 +212,11 @@ function consultorio() {
       },
       {
         "@type": "ContactPoint",
-        contactType: "WhatsApp",
-        telephone: `+${CLINICA.whatsappHref.replace(/\D+/gu, "")}`,
+        name: "Telefone fixo",
+        contactType: "customer service",
+        telephone: CLINICA.telefoneFixoHref.replace("tel:", ""),
         availableLanguage: "pt-BR",
+        areaServed: "BR",
       },
     ],
     address: endereco,

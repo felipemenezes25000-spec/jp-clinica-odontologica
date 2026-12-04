@@ -65,7 +65,8 @@ const PERMITIDO: Record<string, readonly string[]> = {
     "addressCountry",
   ],
   PropertyValue: ["@type", "propertyID", "value"],
-  ContactPoint: ["@type", "contactType", "telephone", "availableLanguage", "areaServed"],
+  // `name` (de Thing) separa o principal (WhatsApp) do fixo, desde 04/12/2026.
+  ContactPoint: ["@type", "name", "contactType", "telephone", "availableLanguage", "areaServed"],
   GeoCoordinates: ["@type", "latitude", "longitude"],
   OpeningHoursSpecification: ["@type", "dayOfWeek", "opens", "closes"],
   Place: ["@type", "name"],

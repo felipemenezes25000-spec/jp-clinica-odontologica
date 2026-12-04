@@ -15,11 +15,11 @@ const texto = html
   .replace(/\s+/gu, " ");
 
 describe("/como-chegar — conteúdo visível", () => {
-  it("traz endereço, horário, telefone e WhatsApp de jp.ts, com links reais", () => {
-    for (const v of [CLINICA.endereco, CLINICA.horario, CLINICA.telefone, CLINICA.whatsapp]) {
+  it("traz endereço, horário, WhatsApp (principal) e fixo de jp.ts, com links reais", () => {
+    for (const v of [CLINICA.endereco, CLINICA.horario, CLINICA.telefoneFixo, CLINICA.whatsapp]) {
       expect(texto).toContain(v);
     }
-    expect(html).toContain(`href="${CLINICA.telefoneHref}"`);
+    expect(html).toContain(`href="${CLINICA.telefoneFixoHref}"`);
     expect(html).toContain(`href="${CLINICA.whatsappHref}"`);
   });
 

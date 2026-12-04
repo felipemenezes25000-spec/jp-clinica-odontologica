@@ -200,8 +200,9 @@ function PoliticaDePrivacidade() {
               </p>
               <p>
                 Para assuntos de privacidade e proteção de dados, você pode falar com a clínica pelo
-                WhatsApp <strong>{CLINICA.whatsapp}</strong> ou pelo telefone{" "}
-                <strong>{CLINICA.telefone}</strong> e informar que o assunto é “Privacidade/LGPD”.
+                WhatsApp ou telefone <strong>{CLINICA.whatsapp}</strong> ou pelo fixo{" "}
+                <strong>{CLINICA.telefoneFixo}</strong> e informar que o assunto é
+                “Privacidade/LGPD”.
               </p>
             </Secao>
 

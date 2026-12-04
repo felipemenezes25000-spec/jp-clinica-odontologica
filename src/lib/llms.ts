@@ -61,8 +61,8 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   l.push("");
   l.push("## Dados da clínica");
   l.push(`- Endereço: ${CLINICA.endereco}`);
-  l.push(`- Telefone: ${CLINICA.telefone}`);
-  l.push(`- WhatsApp: ${CLINICA.whatsapp} (${CLINICA.whatsappHref})`);
+  l.push(`- Telefone e WhatsApp (principal): ${CLINICA.telefone} (${CLINICA.whatsappHref})`);
+  l.push(`- Telefone fixo: ${CLINICA.telefoneFixo}`);
   l.push(`- Horário: ${CLINICA.horario}`);
   l.push(`- Como chegar: ${COMO_CHEGAR.map((c) => `${c.prefixo} ${c.referencia}`).join("; ")}`);
   l.push(`- Página de localização: ${SITE_URL}/como-chegar`);

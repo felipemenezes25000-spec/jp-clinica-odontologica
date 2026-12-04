@@ -164,8 +164,8 @@ async function informacoesDaClinica(): Promise<ResultadoFerramenta> {
     saida: [
       `Horário de funcionamento: ${CLINICA.horario}`,
       `Endereço: ${CLINICA.endereco}`,
-      `Telefone: ${CLINICA.telefone}`,
-      `WhatsApp: ${CLINICA.whatsapp}`,
+      `WhatsApp e telefone (principal): ${CLINICA.whatsapp}`,
+      `Telefone fixo: ${CLINICA.telefoneFixo}`,
     ].join("\n"),
   };
 }

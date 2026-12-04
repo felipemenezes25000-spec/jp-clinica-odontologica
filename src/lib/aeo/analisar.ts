@@ -61,15 +61,21 @@ export const HEURISTICA_RECOMENDADA =
   "com verbo de indicação (recomend*, indic*, sugir*, 'boa opção', 'opções') sem negação. " +
   "É uma regra simples e determinística; confira amostras à mão antes de decidir algo.";
 
-/** Telefone e CEP vêm de src/lib/jp.ts; o teste confere que não divergiram. */
-export const TELEFONE_JP_DIGITOS = "1139759902";
+/**
+ * Telefones e CEP vêm de src/lib/jp.ts; o teste confere que não divergiram.
+ * Os dois números contam: o principal (WhatsApp, o do Perfil no Google) e o
+ * fixo, que muitas fontes antigas ainda citam.
+ */
+export const TELEFONE_JP_DIGITOS = "11976165117";
+export const TELEFONE_FIXO_JP_DIGITOS = "1139759902";
 export const CEP_JP_DIGITOS = "02934201";
 
 const L = "\\p{L}\\p{N}";
 const comFronteira = (corpo: string) => new RegExp(`(?<![${L}])(?:${corpo})(?![${L}])`, "iu");
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 const MARCA = comFronteira("JP\\s+Cl[ií]nica|jpclinicaodontologica");
-const TELEFONE = /(?<!\d)(?:\+?55[\s.-]*)?\(?11\)?[\s.-]*3975[\s.-]?9902(?!\d)/u;
+const TELEFONE =
+  /(?<!\d)(?:\+?55[\s.-]*)?\(?11\)?[\s.-]*(?:3975[\s.-]?9902|9[\s.-]?7616[\s.-]?5117)(?!\d)/u;
 const CEP = /(?<!\d)02934[\s.-]?201(?!\d)/u;
 
 function hostDe(url: string): string | null {

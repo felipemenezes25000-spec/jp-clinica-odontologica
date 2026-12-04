@@ -41,7 +41,7 @@ test.describe("entidade local", () => {
     const tipos = nos.map((n) => JSON.stringify(n["@type"]));
     expect(tipos).toContain('"WebPage"');
     expect(tipos).toContain('["Dentist","MedicalClinic"]');
-    expect(nos.find((n) => n["@id"] === `${SITE}/#clinica`)?.["telephone"]).toBe("+551139759902");
+    expect(nos.find((n) => n["@id"] === `${SITE}/#clinica`)?.["telephone"]).toBe("+5511976165117");
     // Nunca avaliação autorreferente.
     expect(JSON.stringify(nos)).not.toMatch(/aggregateRating|"review"/u);
   });

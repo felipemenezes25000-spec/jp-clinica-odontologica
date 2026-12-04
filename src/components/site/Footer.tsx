@@ -119,10 +119,6 @@ export function Footer({ chamada = true }: { chamada?: boolean }) {
                 <MapPin aria-hidden="true" />
                 <span>{CLINICA.endereco}</span>
               </a>
-              <a href={CLINICA.telefoneHref} className="rodape-link rodape-link-linha">
-                <Phone aria-hidden="true" />
-                <span>{CLINICA.telefone}</span>
-              </a>
               <a
                 href={waAgendar}
                 target="_blank"
@@ -131,6 +127,10 @@ export function Footer({ chamada = true }: { chamada?: boolean }) {
               >
                 <MessageCircle aria-hidden="true" />
                 <span>WhatsApp {CLINICA.whatsapp}</span>
+              </a>
+              <a href={CLINICA.telefoneFixoHref} className="rodape-link rodape-link-linha">
+                <Phone aria-hidden="true" />
+                <span>Fixo {CLINICA.telefoneFixo}</span>
               </a>
               <p className="rodape-horario">
                 <Clock aria-hidden="true" />

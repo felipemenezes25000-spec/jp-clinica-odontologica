@@ -14,16 +14,16 @@
  * lastmod fixo neste arquivo mentiria no dia em que uma vaga fosse publicada.
  */
 export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assinatura: string }>> = {
-  "/": { lastmod: "2026-12-04", assinatura: "0b76964a1e58a0" },
-  "/tratamentos": { lastmod: "2026-12-04", assinatura: "0f78c478e29cea" },
-  "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-04", assinatura: "0de60fa16e9fb2" },
-  "/tratamentos/clareamento-dental": { lastmod: "2026-12-04", assinatura: "10163a336ff1b0" },
-  "/tratamentos/restauracoes": { lastmod: "2026-12-04", assinatura: "1311773ecd921a" },
-  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-04", assinatura: "062d34067561b4" },
-  "/tratamentos/proteses-dentarias": { lastmod: "2026-12-04", assinatura: "0614ed4f81a81d" },
-  "/tratamentos/ortodontia": { lastmod: "2026-12-04", assinatura: "0399edf25cdae6" },
-  "/tratamentos/odontopediatria": { lastmod: "2026-12-04", assinatura: "193fbeb72c3a5a" },
-  "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-04", assinatura: "07bc4f6308e93b" },
-  "/como-chegar": { lastmod: "2026-12-04", assinatura: "1b6a6dae826d1b" },
-  "/politica-de-privacidade": { lastmod: "2026-12-04", assinatura: "0672963f3afd2e" },
+  "/": { lastmod: "2026-12-04", assinatura: "08c9ad783ac1f1" },
+  "/tratamentos": { lastmod: "2026-12-04", assinatura: "08b0666780b8c2" },
+  "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-04", assinatura: "05fa46a0273b7f" },
+  "/tratamentos/clareamento-dental": { lastmod: "2026-12-04", assinatura: "0fad26846d2459" },
+  "/tratamentos/restauracoes": { lastmod: "2026-12-04", assinatura: "0a9c6a8d1572bd" },
+  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-04", assinatura: "1b75ace8d077e8" },
+  "/tratamentos/proteses-dentarias": { lastmod: "2026-12-04", assinatura: "07262f9cdbc419" },
+  "/tratamentos/ortodontia": { lastmod: "2026-12-04", assinatura: "169c435c731d25" },
+  "/tratamentos/odontopediatria": { lastmod: "2026-12-04", assinatura: "0647899e8f43ee" },
+  "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-04", assinatura: "0e60d1c6b8e362" },
+  "/como-chegar": { lastmod: "2026-12-04", assinatura: "0e65ce7b377b1f" },
+  "/politica-de-privacidade": { lastmod: "2026-12-04", assinatura: "15c79554dc49f7" },
 };

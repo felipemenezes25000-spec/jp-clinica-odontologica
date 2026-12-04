@@ -77,10 +77,10 @@ export function Contato() {
                     <Phone />
                   </span>
                   <div>
-                    <p className="contato-rotulo text-pequeno">Telefone</p>
+                    <p className="contato-rotulo text-pequeno">Telefone fixo</p>
                     <p className="contato-valor text-corpo">
-                      <a href={CLINICA.telefoneHref} className="link contato-acao">
-                        {CLINICA.telefone}
+                      <a href={CLINICA.telefoneFixoHref} className="link contato-acao">
+                        {CLINICA.telefoneFixo}
                       </a>
                     </p>
                   </div>
@@ -90,7 +90,7 @@ export function Contato() {
                     <MessageCircle />
                   </span>
                   <div>
-                    <p className="contato-rotulo text-pequeno">WhatsApp</p>
+                    <p className="contato-rotulo text-pequeno">WhatsApp e ligações (principal)</p>
                     <p className="contato-valor text-corpo">
                       <a
                         href={wa}

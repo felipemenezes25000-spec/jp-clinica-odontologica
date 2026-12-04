@@ -83,14 +83,8 @@ export function ComoChegar() {
           </h2>
           <ul className="text-corpo mt-2 grid gap-1">
             <li>
-              Telefone:{" "}
-              <a href={CLINICA.telefoneHref} className="link">
-                {CLINICA.telefone}
-              </a>
-            </li>
-            <li>
               <MessageCircle aria-hidden="true" className="mr-1 inline size-4" />
-              WhatsApp:{" "}
+              WhatsApp e ligações (principal):{" "}
               <a
                 href={CLINICA.whatsappHref}
                 target="_blank"
@@ -98,6 +92,12 @@ export function ComoChegar() {
                 className="link"
               >
                 {CLINICA.whatsapp}
+              </a>
+            </li>
+            <li>
+              Telefone fixo:{" "}
+              <a href={CLINICA.telefoneFixoHref} className="link">
+                {CLINICA.telefoneFixo}
               </a>
             </li>
           </ul>

@@ -7,6 +7,7 @@ import { CLINICA } from "@/lib/jp";
 
 import {
   CEP_JP_DIGITOS,
+  TELEFONE_FIXO_JP_DIGITOS,
   TELEFONE_JP_DIGITOS,
   analisarResposta,
   detectarRecomendacao,
@@ -101,11 +102,15 @@ describe("análise de resposta de IA", () => {
     expect(a.marcaMencionada).toBe(true);
     expect(a.marcaPorContato).toBe(true);
     expect(analisar("CEP 02934-201, Vila Bruna").marcaPorContato).toBe(true);
+    expect(analisar("WhatsApp (11) 97616-5117").marcaPorContato).toBe(true);
+    expect(analisar("whats 11 976165117").marcaPorContato).toBe(true);
     expect(analisar("ligue 3975-9903").marcaMencionada).toBe(false);
+    expect(analisar("ligue (11) 97616-5118").marcaMencionada).toBe(false);
   });
 
-  it("telefone e CEP embutidos conferem com src/lib/jp.ts", () => {
+  it("telefones e CEP embutidos conferem com src/lib/jp.ts", () => {
     expect(CLINICA.telefone.replace(/\D/gu, "")).toBe(TELEFONE_JP_DIGITOS);
+    expect(CLINICA.telefoneFixo.replace(/\D/gu, "")).toBe(TELEFONE_FIXO_JP_DIGITOS);
     expect(CLINICA.local.cep.replace(/\D/gu, "")).toBe(CEP_JP_DIGITOS);
   });
 
