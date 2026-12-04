@@ -1,6 +1,6 @@
 # Textos clínicos e revisão
 
-> Gerado de `src/lib/conteudo/rascunhos.ts` + `aprovacoes.ts` (`node scripts/exportar-rascunhos.mjs`). Só vai ao site o texto cuja **versão** foi aprovada por escrito. Para aprovar: corrija o que precisar, marque a checklist e devolva nome completo, CRO, data **e a versão** indicada no texto.
+> Gerado de `src/lib/conteudo/rascunhos.ts`, `em-revisao.ts` e `aprovacoes.ts` (`node scripts/exportar-rascunhos.mjs`). Só vai ao site o texto cuja **versão** foi aprovada por escrito. Para aprovar: corrija o que precisar, marque a checklist e devolva nome completo, CRO, data **e a versão** indicada no texto.
 
 ## Quando é preciso fazer tratamento de canal?
 
@@ -447,7 +447,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0ff50
 
 ## Dente de leite com cárie precisa tratar?
 
-`/conteudo/carie-no-dente-de-leite` · versão `0f6daa97d07ff8` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/carie-no-dente-de-leite` · versão `0bf31f8fb76a8c` · **AGUARDANDO REVISÃO — não publicado**
 
 **Resposta direta.** Em geral, sim. Os dentes de leite guardam espaço para os permanentes, e a cárie neles pode avançar, causar dor e infecção. Se houver suspeita de cárie, o recomendado é levar a criança ao dentista logo: ele define o tratamento conforme a idade, o tamanho da lesão e o tempo que falta para o dente cair.
 
@@ -461,7 +461,7 @@ Depende da idade, do tamanho da cárie, de quanto falta para o dente cair e do c
 
 ### Como prevenir em casa
 
-Escovar pelo menos duas vezes ao dia desde o nascimento do primeiro dente, com a ajuda de um adulto, com escova macia e pequena e creme dental com flúor em pequena quantidade. O Ministério da Saúde cita menos de um grão de arroz desde o primeiro dente; o NHS (serviço de saúde do Reino Unido) indica uma fina camada, do tamanho de um grão de arroz, até os 3 anos, e uma quantidade do tamanho de uma ervilha dos 3 aos 6 anos. O adulto controla a quantidade e confere que a criança não engula a espuma; o dentista indica a medida adequada para cada criança. Evitar alimentos e bebidas açucaradas, principalmente entre as refeições e na mamadeira, e levar a criança ao dentista desde os primeiros dentes.
+Escovar pelo menos duas vezes ao dia desde o nascimento do primeiro dente, com a ajuda de um adulto, com escova macia e pequena e creme dental com flúor em pequena quantidade. O Ministério da Saúde cita menos de um grão de arroz desde o primeiro dente; o NHS (serviço de saúde do Reino Unido) indica uma fina camada, do tamanho de um grão de arroz, até os 3 anos, e uma quantidade do tamanho de uma ervilha dos 3 aos 6 anos. O adulto controla a quantidade e incentiva a criança a cuspir o excesso, sem enxaguar com água em seguida. Evitar alimentos e bebidas açucaradas, principalmente entre as refeições e na mamadeira, e levar a criança ao dentista desde os primeiros dentes.
 
 ### Quando procurar avaliação
 
@@ -485,6 +485,6 @@ Texto informativo, que não substitui o exame da criança. Nem toda mancha é c�
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0f6daa97d07ff8
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0bf31f8fb76a8c
 
 ---

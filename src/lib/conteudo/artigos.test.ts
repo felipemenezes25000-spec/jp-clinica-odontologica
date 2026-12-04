@@ -15,6 +15,7 @@ import {
   validarArtigo,
   type Artigo,
 } from "./artigos";
+import { EM_REVISAO } from "./em-revisao";
 import { RASCUNHOS } from "./rascunhos";
 import { versaoDoTexto } from "./versao";
 import { EQUIPE, GESTOR, RESPONSAVEL_TECNICA } from "@/lib/jp";
@@ -137,6 +138,44 @@ describe("aprovação por versão — rascunho não se publica sozinho", () => {
       if (r !== undefined)
         expect(aprovacaoVigente(r), `${slug}: texto mudou depois da aprovação`).toBeDefined();
     }
+  });
+
+  it("texto em revisão não tem aprovação vigente e não repete slug de rascunhos.ts", () => {
+    // Se falhar por aprovação: MOVA o texto de em-revisao.ts para rascunhos.ts
+    // (é o que o site importa). Mover não muda a versão.
+    const publicaveis = new Set(RASCUNHOS.map((r) => r.slug));
+    expect(EM_REVISAO.length).toBeGreaterThan(0);
+    for (const r of EM_REVISAO) {
+      expect(publicaveis.has(r.slug), `${r.slug} está nos dois arquivos`).toBe(false);
+      expect(aprovacaoVigente(r), `${r.slug} foi aprovado: mova para rascunhos.ts`).toBeUndefined();
+    }
+    expect(new Set(EM_REVISAO.map((r) => r.slug)).size).toBe(EM_REVISAO.length);
+  });
+
+  it("texto em revisão passa na validação de artigo quando aprovado (estrutura pronta)", () => {
+    const aprovacoes = EM_REVISAO.map((r) => ({
+      slug: r.slug,
+      versao: versaoDoTexto(r),
+      revisor: RESPONSAVEL_TECNICA.nome,
+      registro: RESPONSAVEL_TECNICA.registro,
+      aprovadoEm: "2026-12-03",
+      publicadoEm: "2026-12-03",
+      origem: "teste",
+    }));
+    const simulados = artigosPublicaveis(EM_REVISAO, aprovacoes);
+    expect(simulados).toHaveLength(EM_REVISAO.length);
+    for (const a of simulados) expect(validarArtigo(a, new Date(2026, 11, 3)), a.slug).toEqual([]);
+  });
+
+  it("o código do site não importa em-revisao.ts (texto não aprovado fica fora do JS público)", () => {
+    const raiz = join(import.meta.dirname, "..", "..");
+    const arquivos = readdirSync(raiz, { recursive: true, encoding: "utf8" }).filter(
+      (p) => /\.(?:ts|tsx)$/u.test(p) && !/\.test\.tsx?$/u.test(p),
+    );
+    const importam = arquivos.filter((p) =>
+      /from\s+["'][^"']*em-revisao(?:\.ts)?["']/u.test(readFileSync(join(raiz, p), "utf8")),
+    );
+    expect(importam).toEqual([]);
   });
 
   it("rascunho novo, sem aprovação, fica fora da lista publicada", () => {

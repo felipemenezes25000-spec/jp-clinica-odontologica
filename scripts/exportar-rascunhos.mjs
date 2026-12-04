@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Gera docs/conteudo/RASCUNHOS-PARA-REVISAO.md a partir de
- * src/lib/conteudo/rascunhos.ts — o documento que vai para a dentista revisar.
+ * src/lib/conteudo/rascunhos.ts (já aprovados) + em-revisao.ts (aguardando) —
+ * o documento que vai para a dentista revisar.
  *
  *   node scripts/exportar-rascunhos.mjs
  */
@@ -9,6 +10,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { APROVACOES } from "../src/lib/conteudo/aprovacoes.ts";
+import { EM_REVISAO } from "../src/lib/conteudo/em-revisao.ts";
 import { RASCUNHOS } from "../src/lib/conteudo/rascunhos.ts";
 import { versaoDoTexto } from "../src/lib/conteudo/versao.ts";
 
@@ -26,10 +28,11 @@ function situacao(r) {
 const l = [
   "# Textos clínicos e revisão",
   "",
-  "> Gerado de `src/lib/conteudo/rascunhos.ts` + `aprovacoes.ts` (`node scripts/exportar-rascunhos.mjs`). Só vai ao site o texto cuja **versão** foi aprovada por escrito. Para aprovar: corrija o que precisar, marque a checklist e devolva nome completo, CRO, data **e a versão** indicada no texto.",
+  "> Gerado de `src/lib/conteudo/rascunhos.ts`, `em-revisao.ts` e `aprovacoes.ts` (`node scripts/exportar-rascunhos.mjs`). Só vai ao site o texto cuja **versão** foi aprovada por escrito. Para aprovar: corrija o que precisar, marque a checklist e devolva nome completo, CRO, data **e a versão** indicada no texto.",
   "",
 ];
-for (const r of RASCUNHOS) {
+const TODOS = [...RASCUNHOS, ...EM_REVISAO];
+for (const r of TODOS) {
   l.push(
     `## ${r.pergunta}`,
     "",
@@ -73,4 +76,4 @@ for (const r of RASCUNHOS) {
 const saida = join(import.meta.dirname, "..", "docs/conteudo/RASCUNHOS-PARA-REVISAO.md");
 mkdirSync(join(saida, ".."), { recursive: true });
 writeFileSync(saida, l.join("\n"));
-console.log(`${String(RASCUNHOS.length)} rascunhos → ${saida}`);
+console.log(`${String(TODOS.length)} textos (${String(EM_REVISAO.length)} em revisão) → ${saida}`);

@@ -1,6 +1,6 @@
 # Pauta editorial — textos clínicos
 
-> Pauta E-05 da auditoria de SEO/AEO. Base: `docs/auditoria/aeo-perguntas.json` (perguntas reais do paciente, por estágio). Os textos estão em `src/lib/conteudo/rascunhos.ts` e o documento de revisão em `docs/conteudo/RASCUNHOS-PARA-REVISAO.md` (gerado por `node scripts/exportar-rascunhos.mjs`).
+> Pauta E-05 da auditoria de SEO/AEO. Base: `docs/auditoria/aeo-perguntas.json` (perguntas reais do paciente, por estágio). Os textos aguardando revisão estão em `src/lib/conteudo/em-revisao.ts` (o site não carrega esse arquivo), os já aprovados em `rascunhos.ts`, e o documento de revisão em `docs/conteudo/RASCUNHOS-PARA-REVISAO.md` (gerado por `node scripts/exportar-rascunhos.mjs`).
 >
 > **Nada aqui está no ar.** Só vai ao site o texto cuja versão exata foi aprovada por escrito pela responsável técnica (Dra. Juliana Pelisser Barbosa, CROSP 75.159) e registrada em `src/lib/conteudo/aprovacoes.ts`. Os seis rascunhos novos estão **AGUARDANDO REVISÃO**.
 
@@ -61,4 +61,5 @@ Estas perguntas só podem ser respondidas com um fato da clínica que não const
 
 1. Rode `node scripts/exportar-rascunhos.mjs` e envie `docs/conteudo/RASCUNHOS-PARA-REVISAO.md` à revisora.
 2. Ela devolve, por escrito, nome completo, CRO, data e a **versão** de cada texto aprovado, com as correções que fizer.
-3. Aplique as correções em `rascunhos.ts` (isso muda a versão), regere o documento e só então acrescente a linha em `aprovacoes.ts` com a versão final. Nunca registre aprovação que não aconteceu.
+3. Aplique as correções em `em-revisao.ts` (isso muda a versão) e regere o documento.
+4. Com a versão final aprovada, **mova** o texto de `em-revisao.ts` para `rascunhos.ts` (mover não muda a versão) e acrescente a linha em `aprovacoes.ts`. Nunca registre aprovação que não aconteceu.
