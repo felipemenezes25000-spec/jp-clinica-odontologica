@@ -1,0 +1,103 @@
+import { expect, test } from "@playwright/test";
+
+/**
+ * A MALHA INTERNA, medida no HTML que o robô recebe do servidor (sem JavaScript).
+ *
+ * A lista de páginas vem do `public/sitemap.xml` servido — a mesma que o Google
+ * lê —, e não de uma lista escrita aqui: uma página nova no sitemap entra no
+ * teste sozinha. O que se exige de cada página orgânica:
+ *
+ *  - nenhum link interno quebrado (toda URL do sitemap e todo href interno
+ *    respondem < 400);
+ *  - links para pelo menos N OUTRAS páginas canônicas do sitemap, para a página
+ *    ser um nó da malha e não um beco sem saída;
+ *  - tratamento leva a outros tratamentos; artigo leva a outros artigos e ao
+ *    índice.
+ */
+const MIN_LINKS_CANONICOS = 5;
+/** Páginas utilitárias (política, carreiras) só têm cabeçalho e rodapé: o piso é menor. */
+const MIN_LINKS_UTILITARIAS = 3;
+const ehConteudo = (pagina: string) =>
+  pagina === "/" || pagina.startsWith("/tratamentos/") || pagina.startsWith("/conteudo");
+
+const pegar = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => m[1] ?? "");
+const normalizar = (href: string) => href.replace(/[?#].*$/u, "").replace(/\/$/u, "") || "/";
+
+test.describe("malha de links internos", () => {
+  test.skip(({ browserName, isMobile }) => isMobile || browserName !== "chromium");
+
+  test("toda página do sitemap linka outras páginas canônicas e nada está quebrado", async ({
+    request,
+  }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    const paginas = pegar(xml, /<loc>([^<]+)<\/loc>/gu).map((u) => normalizar(new URL(u).pathname));
+    expect(paginas.length).toBeGreaterThan(10);
+    const canonicas = new Set(paginas);
+
+    const status = new Map<string, number>();
+    const quebrados: string[] = [];
+
+    for (const pagina of paginas) {
+      const resposta = await request.get(pagina);
+      expect(resposta.status(), pagina).toBe(200);
+      const html = await resposta.text();
+
+      const internos = new Set(
+        pegar(html, /href="(\/[^"]*)"/gu)
+          .filter((h) => !h.startsWith("//") && !h.startsWith("/assets/"))
+          .map(normalizar),
+      );
+
+      // Nenhum href interno devolve erro (cada alvo é pedido uma única vez).
+      for (const alvo of internos) {
+        if (!status.has(alvo)) status.set(alvo, (await request.get(alvo)).status());
+        if ((status.get(alvo) ?? 0) >= 400) quebrados.push(`${alvo} (linkado de ${pagina})`);
+      }
+
+      const paraCanonicas = [...internos].filter((h) => h !== pagina && canonicas.has(h));
+      expect(
+        paraCanonicas.length,
+        `${pagina} só linka ${paraCanonicas.join(", ")}`,
+      ).toBeGreaterThanOrEqual(ehConteudo(pagina) ? MIN_LINKS_CANONICOS : MIN_LINKS_UTILITARIAS);
+
+      if (pagina.startsWith("/tratamentos/")) {
+        const outrosTratamentos = paraCanonicas.filter((h) => h.startsWith("/tratamentos/"));
+        expect(outrosTratamentos.length, `${pagina} → outros tratamentos`).toBeGreaterThanOrEqual(
+          3,
+        );
+        expect(paraCanonicas, `${pagina} → índice de dúvidas`).toContain("/conteudo");
+      }
+      if (pagina.startsWith("/conteudo/")) {
+        const outrosArtigos = paraCanonicas.filter((h) => h.startsWith("/conteudo/"));
+        expect(outrosArtigos.length, `${pagina} → outros artigos`).toBeGreaterThanOrEqual(2);
+        expect(paraCanonicas, `${pagina} → índice de dúvidas`).toContain("/conteudo");
+      }
+    }
+    expect(quebrados).toEqual([]);
+  });
+
+  test("as páginas com artigo relacionado linkam o artigo, e as sem artigo não têm o bloco", async ({
+    request,
+  }) => {
+    const limpeza = await (await request.get("/tratamentos/limpeza-profilaxia")).text();
+    expect(limpeza).toContain('href="/conteudo/gengiva-sangrando"');
+    expect(limpeza).toContain("Dúvidas de saúde bucal sobre");
+
+    const ortodontia = await (await request.get("/tratamentos/ortodontia")).text();
+    expect(ortodontia).not.toContain("Dúvidas de saúde bucal sobre");
+    expect(ortodontia).not.toMatch(/href="\/conteudo\/[a-z-]+"/u);
+
+    // O artigo leva ao tratamento relacionado e ao índice; /conteudo traz um link por card.
+    const artigo = await (await request.get("/conteudo/gengiva-sangrando")).text();
+    expect(artigo).toContain('href="/tratamentos/limpeza-profilaxia"');
+    const indice = await (await request.get("/conteudo")).text();
+    for (const slug of [
+      "tratamento-de-canal",
+      "gengiva-sangrando",
+      "siso-precisa-extrair",
+      "dentadura-ou-protocolo",
+      "dor-na-mandibula-dtm",
+    ])
+      expect(indice).toContain(`href="/conteudo/${slug}"`);
+  });
+});
