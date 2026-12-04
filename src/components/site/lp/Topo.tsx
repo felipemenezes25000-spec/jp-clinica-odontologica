@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { MapPin, Phone, Quote, ShieldCheck } from "lucide-react";
 
 import { BotaoWhatsApp } from "@/components/site/lp/BotaoWhatsApp";
@@ -51,6 +52,7 @@ export function Topo({
   depoimento,
   provaId,
   conveniosId,
+  trilha,
 }: {
   id: string;
   /** As duas linhas do H1: procedimento, depois o bairro. */
@@ -65,6 +67,8 @@ export function Topo({
   provaId: string;
   /** `id` da faixa de convênios, para o "ver quais". */
   conveniosId: string;
+  /** A trilha visível; só o modo orgânico passa (a landing paga não tem saídas). */
+  trilha?: ReactNode;
 }) {
   const situacao = useSituacao();
   const responsavelFoto = AVATAR_POR_NOME[RESPONSAVEL_TECNICA.nome];
@@ -73,6 +77,7 @@ export function Topo({
     <section id={id} className="lp-topo fundo-brilho" aria-labelledby={`${id}-titulo`}>
       <div className="quadro lp-topo-grade">
         <div className="lp-topo-texto">
+          {trilha}
           <a href={`#${provaId}`} className="selo lp-selo">
             <span className="lp-selo-estrelas">
               <Estrelas tamanho="0.95rem" />

@@ -4,14 +4,18 @@ import ogImage from "@/assets/fachada-2026-previa.jpg";
 import { PaginaClareamentoAds } from "@/components/site/PaginaClareamentoAds";
 import { PaginaImplanteAds } from "@/components/site/PaginaImplanteAds";
 import { PaginaDeTratamento } from "@/components/site/PaginaDeTratamento";
-import { SITE_URL, TRATAMENTOS } from "@/lib/jp";
-import { FECHO_LOCAL, descricaoLocal, tituloLocal } from "@/lib/seo";
+import { partesOrganicas } from "@/components/site/tratamento/partes-organicas";
+import { CLINICA, SITE_URL, TRATAMENTOS } from "@/lib/jp";
+import { descricaoDoTratamento, metaImagemSocial, tituloLocal } from "@/lib/seo";
 import { dadosEstruturadosDoTratamento } from "@/lib/dadosEstruturados";
 
 const DESCRIPTION_CLAREAMENTO =
   "Clareamento dental na Freguesia do Ó, Vila Bruna. Fale com a JP no WhatsApp para saber valores, horários e como funciona a avaliação individual.";
 const DESCRIPTION_IMPLANTE =
   "Implantes dentários na Freguesia do Ó, Vila Bruna. Entenda avaliação, exames, etapas e possibilidades de reabilitação com planejamento individual.";
+
+/** Dimensões REAIS de fachada-2026-previa.jpg (conferidas no arquivo, não herdadas da marca 1200x630). */
+const OG_FACHADA = { largura: 1086, altura: 570 } as const;
 
 export const Route = createFileRoute("/tratamentos/$slug")({
   component: TreatmentPage,
@@ -30,7 +34,7 @@ export const Route = createFileRoute("/tratamentos/$slug")({
         ? DESCRIPTION_CLAREAMENTO
         : t.slug === "implantes-dentarios"
           ? DESCRIPTION_IMPLANTE
-          : descricaoLocal(t.desc, FECHO_LOCAL);
+          : descricaoDoTratamento(t.desc);
     const url = `${SITE_URL}/tratamentos/${t.slug}`;
     return {
       meta: [
@@ -39,13 +43,17 @@ export const Route = createFileRoute("/tratamentos/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
-        { property: "og:type", content: "article" },
+        // Página de tratamento é uma página do site, não um artigo (article exige data e autor).
+        { property: "og:type", content: "website" },
         { property: "og:locale", content: "pt_BR" },
-        { property: "og:image", content: `${SITE_URL}${ogImage}` },
+        ...metaImagemSocial({
+          url: `${SITE_URL}${ogImage}`,
+          ...OG_FACHADA,
+          alt: `Fachada verde da ${CLINICA.nome}`,
+        }),
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
-        { name: "twitter:image", content: `${SITE_URL}${ogImage}` },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [{ type: "application/ld+json", children: dadosEstruturadosDoTratamento(t) }],
@@ -56,8 +64,13 @@ export const Route = createFileRoute("/tratamentos/$slug")({
 function TreatmentPage() {
   const { slug } = Route.useParams();
 
-  if (slug === "clareamento-dental") return <PaginaClareamentoAds />;
-  if (slug === "implantes-dentarios") return <PaginaImplanteAds />;
+  // A URL canônica que o Google indexa serve o corpo premium em modo ORGÂNICO
+  // (cabeçalho completo, trilha, outros tratamentos, dúvidas e rodapé). As
+  // landings pagas /implante-dentario e /clareamento-dental seguem no padrão
+  // "anuncio" e não mudam.
+  if (slug === "clareamento-dental")
+    return <PaginaClareamentoAds organico={partesOrganicas(slug)} />;
+  if (slug === "implantes-dentarios") return <PaginaImplanteAds organico={partesOrganicas(slug)} />;
 
   return <PaginaDeTratamento slug={slug} />;
 }
