@@ -82,7 +82,7 @@ export function ehRotaPaga(pathname: string): boolean {
  * Fonte única: o teste, `ehPaginaSensivel` e o script inline do Pixel
  * (`scripts.ts`) leem daqui, para as três decisões não divergirem.
  */
-export const PREFIXOS_SENSIVEIS = ["conteudo", "tratamentos"] as const;
+export const PREFIXOS_SENSIVEIS = ["conteudo", "tratamentos", "urgencia-odontologica"] as const;
 
 /**
  * PÁGINA QUE, SÓ POR ESTAR NA URL, REVELA UM INTERESSE DE SAÚDE.

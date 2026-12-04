@@ -588,16 +588,14 @@ export const EQUIPE: MembroEquipe[] = [
      * O estado do CRO não veio escrito; ficou CROSP porque a clínica é em São
      * Paulo, onde a inscrição é obrigatória para atender, e todos os registros
      * desta lista são do CROSP. Sem carteira do CRO para conferir o número.
-     * O tratamento (Dr./Dra.) não foi informado, por isso o nome vai sem ele.
+     * O tratamento (Dr./Dra.) e a categoria do registro não foram informados,
+     * por isso o nome vai sem título e o papel diz só a área. "Atua em" pelo
+     * mesmo motivo do Dr. Hugo: a especialidade não foi conferida no CRO
+     * (prompt de 04/12/2026, item 2.5).
      */
-    /**
-     * "Dra." desde 04/12/2026: tem inscrição no CRO-SP como as demais
-     * cirurgiãs-dentistas da lista, que já usavam o título. "Atua em" pelo
-     * mesmo motivo do Dr. Hugo (especialidade não conferida no CRO).
-     */
-    nome: "Dra. Daniela Morello Braga",
+    nome: "Daniela Morello Braga",
     registro: "CROSP 97.740",
-    papel: "Cirurgiã-dentista · atua em cirurgia e implante",
+    papel: "Atua em cirurgia e implante",
     foto: fotoDanielaMorelloBraga,
   },
   {

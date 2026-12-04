@@ -5,7 +5,11 @@ import { CLINICA, FAQ_SITE, SITE_URL, TRATAMENTOS, URGENCIA } from "@/lib/jp";
 import { gerarLlmsTxt } from "@/lib/llms";
 import { Route as RotaArtigo } from "@/routes/conteudo/$slug";
 import { Route as RotaIndice } from "@/routes/conteudo/index";
+import { Route as RotaComoChegar } from "@/routes/como-chegar";
 import { Route as RotaHome } from "@/routes/index";
+import { Route as RotaPolitica } from "@/routes/politica-de-privacidade";
+import { Route as RotaSobre } from "@/routes/sobre";
+import { Route as RotaHubTratamentos } from "@/routes/tratamentos/index";
 import { Route as RotaUrgencia } from "@/routes/urgencia-odontologica";
 import { Route as RotaTratamento } from "@/routes/tratamentos/$slug";
 
@@ -14,6 +18,7 @@ import {
   DESCRICAO_MIN,
   cortarNaPalavra,
   descricaoEntre,
+  descricaoLocal,
   metaImagemSocial,
   tituloDeArtigo,
   tituloLocal,
@@ -122,6 +127,34 @@ describe("descrições", () => {
     expect(faq?.a).toContain(URGENCIA.horario.toLowerCase());
     expect(faq?.a).toContain(CLINICA.telefoneFixo);
     expect(gerarLlmsTxt()).toContain(`${SITE_URL}/urgencia-odontologica`);
+  });
+
+  it("descricaoLocal nunca devolve vazio: frase única longa é cortada numa palavra", () => {
+    const longa = `${"palavra ".repeat(30)}fim.`;
+    const d = descricaoLocal(longa, "Vila Bruna.");
+    expect(d.length).toBeGreaterThan(100);
+    expect(d.length).toBeLessThanOrEqual(DESCRICAO_MAX);
+    expect(d.endsWith("…")).toBe(true);
+  });
+
+  it("toda rota fixa sai com title e description não vazios, dentro dos limites", () => {
+    const rotas: [string, unknown][] = [
+      ["/", RotaHome],
+      ["/tratamentos", RotaHubTratamentos],
+      ["/sobre", RotaSobre],
+      ["/como-chegar", RotaComoChegar],
+      ["/urgencia-odontologica", RotaUrgencia],
+      ["/politica-de-privacidade", RotaPolitica],
+      ["/conteudo", RotaIndice],
+    ];
+    for (const [caminho, rota] of rotas) {
+      const m = cabecalho(rota, {});
+      const d = meta(m, "description") ?? "";
+      expect(d.length, `${caminho}: ${d}`).toBeGreaterThan(0);
+      expect(d.length, `${caminho}: ${d}`).toBeLessThanOrEqual(DESCRICAO_MAX);
+      expect(titulo(m)?.length ?? 0, caminho).toBeGreaterThan(0);
+      expect(titulo(m)?.length ?? 99, caminho).toBeLessThanOrEqual(60);
+    }
   });
 
   it("os títulos das rotas de tratamento e de artigo respeitam 60 caracteres", () => {

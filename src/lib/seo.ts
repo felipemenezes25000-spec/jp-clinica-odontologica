@@ -50,6 +50,10 @@ export function tituloLocal(assunto: string, comRegiao = true): string {
  * Corta por frase e nunca no meio de uma: descrição que termina em "atendimento
  * odontoló…" lê pior do que uma frase a menos. Por isso recebe uma lista, e não
  * um texto único já concatenado.
+ *
+ * Se nem a primeira frase cabe, ela é cortada numa palavra, com reticências:
+ * antes a função devolvia "" e a página ia ao ar sem description (aconteceu
+ * com o índice /tratamentos em 04/12/2026, pego pelo E2E antes do deploy).
  */
 export function descricaoLocal(...frases: string[]): string {
   let saida = "";
@@ -60,7 +64,9 @@ export function descricaoLocal(...frases: string[]): string {
     if (proxima.length > LIMITE_DESCRICAO) break;
     saida = proxima;
   }
-  return saida;
+  if (saida) return saida;
+  const primeira = frases.map((f) => f.trim()).find(Boolean);
+  return primeira ? cortarNaPalavra(primeira, LIMITE_DESCRICAO) : "";
 }
 
 /**

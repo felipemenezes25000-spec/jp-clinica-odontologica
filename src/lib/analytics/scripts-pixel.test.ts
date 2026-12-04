@@ -51,6 +51,8 @@ const URLS: [string, string][] = [
   ["/conteudo/dor-na-mandibula-dtm/", ""],
   ["/tratamentos/implantes-dentarios", ""],
   ["/tratamentos/qualquer-coisa-que-nao-existe", ""],
+  ["/urgencia-odontologica", ""],
+  ["/tratamentos", ""],
   ["/implante-dentario", "?gclid=abc"],
   ["/harmonizacao-facial/", ""],
   ["/ortodontia", ""],
@@ -69,6 +71,9 @@ describe("decisão de carregar o Pixel", () => {
     expect(decidirCargaDoPixel("/tratamentos/implantes-dentarios").carregar).toBe(false);
     // 404 dentro do prefixo também não pode vazar o que foi digitado.
     expect(decidirCargaDoPixel("/tratamentos/xyz").carregar).toBe(false);
+    // A URL de urgência revela interesse de saúde como as de tratamento (04/12/2026).
+    expect(decidirCargaDoPixel("/urgencia-odontologica").carregar).toBe(false);
+    expect(decidirCargaDoPixel("/tratamentos").carregar).toBe(false);
   });
 
   it("fica de fora de qualquer URL com utm_term, mesmo na home", () => {

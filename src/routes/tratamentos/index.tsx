@@ -9,7 +9,7 @@ import { Trilha } from "@/components/site/conteudo/Trilha";
 import { RESUMOS } from "@/components/site/tratamento/resumos";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { NOME_DO_HUB, dadosEstruturadosDoHubDeTratamentos } from "@/lib/dadosEstruturados";
-import { CLINICA, CUIDADOS_COMPLEMENTARES, SITE_URL, TRATAMENTOS } from "@/lib/jp";
+import { CLINICA, CUIDADOS_COMPLEMENTARES, HISTORIA, SITE_URL, TRATAMENTOS } from "@/lib/jp";
 import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
 
 /**
@@ -25,8 +25,8 @@ import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } f
  */
 const TITULO = tituloLocal("Tratamentos odontológicos");
 const DESCRICAO = descricaoLocal(
-  `Os ${String(TRATAMENTOS.length)} tratamentos da ${CLINICA.nome}, cada um com página própria: limpeza, clareamento, restaurações, implantes, próteses, ortodontia e mais.`,
-  `${CLINICA.local.logradouro}, ${CLINICA.local.bairro}, região da Freguesia do Ó.`,
+  `Os ${String(TRATAMENTOS.length)} tratamentos da JP Clínica, com página própria: limpeza, clareamento, restaurações, implantes, próteses, ortodontia e mais.`,
+  `${CLINICA.local.bairro}, ${HISTORIA.regiaoAtual}.`,
 );
 const URL = `${SITE_URL}/tratamentos`;
 

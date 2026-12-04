@@ -18,7 +18,7 @@ export const AVATAR_POR_NOME: Record<string, string> = {
   "Dra. Ana Beatriz": anaBeatriz,
   "Dr. Hugo Leonardo": hugo,
   "Dr. Leonardo Aversa": leonardoAversa,
-  "Dra. Daniela Morello Braga": danielaMorelloBraga,
+  "Daniela Morello Braga": danielaMorelloBraga,
   "Dra. Natália Lopes": nataliaLopes,
 };
 

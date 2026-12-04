@@ -14,8 +14,8 @@
  * lastmod fixo neste arquivo mentiria no dia em que uma vaga fosse publicada.
  */
 export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assinatura: string }>> = {
-  "/": { lastmod: "2026-12-04", assinatura: "029f49d36ab4f2" },
-  "/tratamentos": { lastmod: "2026-12-04", assinatura: "0f373fec4eea94" },
+  "/": { lastmod: "2026-12-04", assinatura: "154ae52329138f" },
+  "/tratamentos": { lastmod: "2026-12-04", assinatura: "06546a37888755" },
   "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-04", assinatura: "070928cf1377ba" },
   "/tratamentos/clareamento-dental": { lastmod: "2026-12-04", assinatura: "16eb67125d2588" },
   "/tratamentos/restauracoes": { lastmod: "2026-12-04", assinatura: "07dad5e8703116" },
@@ -24,8 +24,8 @@ export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assina
   "/tratamentos/ortodontia": { lastmod: "2026-12-04", assinatura: "047acdd719cee0" },
   "/tratamentos/odontopediatria": { lastmod: "2026-12-04", assinatura: "012af5c5032a6a" },
   "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-04", assinatura: "04f965dda9901e" },
-  "/sobre": { lastmod: "2026-12-04", assinatura: "0f437e58d242dc" },
+  "/sobre": { lastmod: "2026-12-04", assinatura: "10332b5202e1bc" },
   "/como-chegar": { lastmod: "2026-12-04", assinatura: "0130a58965d313" },
-  "/urgencia-odontologica": { lastmod: "2026-12-04", assinatura: "0cdbe103b881d3" },
+  "/urgencia-odontologica": { lastmod: "2026-12-04", assinatura: "042daac5520c50" },
   "/politica-de-privacidade": { lastmod: "2026-12-04", assinatura: "15c79554dc49f7" },
 };

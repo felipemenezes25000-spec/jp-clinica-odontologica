@@ -82,7 +82,7 @@ function Urgencia() {
           <strong>
             A {CLINICA.nome} atende urgências de {URGENCIA.horario.toLowerCase()}.
           </strong>{" "}
-          Fale com a recepção antes de vir: ela combina com você o horário do atendimento.
+          Fale com a recepção pelo WhatsApp ou pelo telefone antes de vir.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a href={wa} target="_blank" rel="noopener noreferrer" className="botao botao-acento">
@@ -103,8 +103,7 @@ function Urgencia() {
             </h2>
             <p className="text-corpo mt-2">{URGENCIA.horario}</p>
             <p className="text-pequeno mt-2 text-tinta-suave">
-              Fora desse horário a clínica não faz atendimento. Em uma emergência, procure um
-              pronto-socorro.
+              Em uma emergência fora desse horário, procure um pronto-socorro.
             </p>
           </section>
 
