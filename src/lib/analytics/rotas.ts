@@ -77,6 +77,34 @@ export function ehRotaPaga(pathname: string): boolean {
   return ROTAS_PAGAS[normalizar(pathname)] !== undefined;
 }
 
+/**
+ * Prefixos cujo caminho, por si só, revela interesse de saúde.
+ * Fonte única: o teste, `ehPaginaSensivel` e o script inline do Pixel
+ * (`scripts.ts`) leem daqui, para as três decisões não divergirem.
+ */
+export const PREFIXOS_SENSIVEIS = ["conteudo", "tratamentos"] as const;
+
+/**
+ * PÁGINA QUE, SÓ POR ESTAR NA URL, REVELA UM INTERESSE DE SAÚDE.
+ *
+ * `/conteudo/gengiva-sangrando` e `/tratamentos/implantes-dentarios` dizem o
+ * que a pessoa está procurando — e o Pixel da Meta, por padrão, manda a URL
+ * inteira (`dl`) e o referrer a cada evento, independentemente de qualquer
+ * filtro que a gente faça na carga. Terceiro de publicidade nenhum recebe
+ * isso: nem URL, nem evento, nem `PageView`.
+ *
+ * Cobre o índice e os artigos de `/conteudo`, as páginas orgânicas de
+ * tratamento (inclusive um slug que não existe: uma 404 em /tratamentos/ não
+ * pode vazar o que foi digitado) e as oito URLs de anúncio. Errar para o lado
+ * seguro é o ponto: uma página a mais fora do Pixel custa nada; uma a menos é
+ * inferência de saúde enviada a terceiro.
+ */
+export function ehPaginaSensivel(pathname: string): boolean {
+  const rota = normalizar(pathname);
+  if (ehRotaPaga(rota)) return true;
+  return PREFIXOS_SENSIVEIS.some((p) => rota === `/${p}` || rota.startsWith(`/${p}/`));
+}
+
 /** O título do tratamento desta URL — o que entra na mensagem do WhatsApp. */
 export function tituloDaRota(pathname: string): string | null {
   const slug = tratamentoDaRota(pathname);
