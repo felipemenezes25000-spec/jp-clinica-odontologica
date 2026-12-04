@@ -3,8 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
-import { ARTIGOS, resumoDoArtigo } from "@/lib/conteudo/artigos";
+import { ARTIGOS, NOME_DO_INDICE, dadosDoIndice, resumoDoArtigo } from "@/lib/conteudo/artigos";
+import { tratamentoDoArtigo } from "@/lib/conteudo/relacionados";
 import { RESPONSAVEL_TECNICA, SITE_URL } from "@/lib/jp";
+import { metaImagemSocial } from "@/lib/seo";
 
 const TITULO = "Dúvidas de saúde bucal, respondidas | JP Clínica";
 const DESCRICAO =
@@ -18,9 +20,15 @@ export const Route = createFileRoute("/conteudo/")({
       { property: "og:title", content: TITULO },
       { property: "og:description", content: DESCRICAO },
       { property: "og:url", content: `${SITE_URL}/conteudo` },
-      { property: "og:image", content: `${SITE_URL}/og.png` },
+      ...metaImagemSocial({
+        url: `${SITE_URL}/og.png`,
+        largura: 1200,
+        altura: 630,
+        alt: "Marca da JP Clínica Odontológica",
+      }),
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/conteudo` }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(dadosDoIndice()) }],
   }),
   component: Indice,
 });
@@ -31,22 +39,33 @@ function Indice() {
       <SkipLink />
       <Header />
       <main id="conteudo" className="quadro py-[clamp(2rem,1rem+4vw,5rem)]">
-        <h1 className="text-titulo max-w-[40rem]">Dúvidas de saúde bucal</h1>
+        <h1 className="text-titulo max-w-[40rem]">{NOME_DO_INDICE}</h1>
         <p className="text-corpo mt-[var(--ritmo-2)] max-w-[46ch] text-tinta-suave">
           Respostas curtas e diretas, revisadas por {RESPONSAVEL_TECNICA.nome} (
           {RESPONSAVEL_TECNICA.registro}). Não substituem a avaliação no consultório.
         </p>
         <ul className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
-          {ARTIGOS.map((a) => (
-            <li key={a.slug} className="cartao p-5">
-              <h2 className="text-frase">
-                <a href={`/conteudo/${a.slug}`} className="link">
-                  {a.pergunta}
-                </a>
-              </h2>
-              <p className="text-pequeno mt-2 text-tinta-suave">{resumoDoArtigo(a)}</p>
-            </li>
-          ))}
+          {ARTIGOS.map((a) => {
+            const tratamento = tratamentoDoArtigo(a.slug);
+            return (
+              <li key={a.slug} className="cartao p-5">
+                <h2 className="text-frase">
+                  <a href={`/conteudo/${a.slug}`} className="link">
+                    {a.pergunta}
+                  </a>
+                </h2>
+                <p className="text-pequeno mt-2 text-tinta-suave">{resumoDoArtigo(a)}</p>
+                {tratamento && (
+                  <p className="text-pequeno mt-2">
+                    Tratamento relacionado:{" "}
+                    <a href={`/tratamentos/${tratamento.slug}`} className="link">
+                      {tratamento.titulo}
+                    </a>
+                  </p>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </main>
       <Footer />

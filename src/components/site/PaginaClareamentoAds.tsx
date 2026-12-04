@@ -105,7 +105,22 @@ const DEPOIMENTO_PRINCIPAL = DEPOIMENTOS[4];
 /** A foto do clareamento, a mesma do cartão da home, no "Como funciona". */
 const FOTO_CLAREAMENTO = fotoDoTratamento("clareamento-dental");
 
-export function PaginaClareamentoAds() {
+/*
+ * MODO ORGÂNICO (SEO-01). A URL canônica /tratamentos/clareamento-dental serve este mesmo
+ * corpo, mas quem chega pela busca precisa de cabeçalho completo, trilha, outros
+ * tratamentos, dúvidas relacionadas e rodapé do site — senão a página recebe link
+ * e não repassa nenhum. `organico` traz essas peças já montadas pela rota
+ * (`partesOrganicas`); sem ele, é a landing paga de sempre, idêntica.
+ *
+ * Elas chegam PRONTAS, e não importadas aqui, de propósito: importar o rodapé e
+ * as seções do site neste arquivo faria a landing paga carregar +4 KB gzip de CSS
+ * que ela nunca mostra, e estouraria o orçamento de bundle de /clareamento-dental.
+ */
+export function PaginaClareamentoAds({
+  organico,
+}: {
+  organico?: { trilha: React.ReactNode; extras: React.ReactNode; rodape: React.ReactNode };
+} = {}) {
   const wa = useContatoWhatsApp("informacoes", ASSUNTO);
 
   if (!DEPOIMENTO_PRINCIPAL) {
@@ -115,7 +130,7 @@ export function PaginaClareamentoAds() {
   return (
     <div className="site min-h-dvh overflow-x-clip">
       <SkipLink />
-      <Header enxuto />
+      <Header enxuto={organico === undefined} />
 
       <main id="conteudo">
         <Topo
@@ -134,6 +149,7 @@ export function PaginaClareamentoAds() {
           depoimento={DEPOIMENTO_PRINCIPAL}
           provaId="prova-social"
           conveniosId="convenios"
+          trilha={organico?.trilha}
         />
 
         <Convenios id="convenios" rotulo="Perguntar pelo meu convênio" href={wa} />
@@ -228,9 +244,15 @@ export function PaginaClareamentoAds() {
           rotulo="Chamar no WhatsApp"
           href={wa}
         />
+
+        {organico?.extras}
       </main>
 
-      <Rodape aviso="Conteúdo informativo. Indicações, técnica e resultados dependem de avaliação profissional individual." />
+      {organico ? (
+        organico.rodape
+      ) : (
+        <Rodape aviso="Conteúdo informativo. Indicações, técnica e resultados dependem de avaliação profissional individual." />
+      )}
 
       <FloatingCTA
         assunto={ASSUNTO}

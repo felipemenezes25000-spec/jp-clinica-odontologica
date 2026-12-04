@@ -14,8 +14,8 @@
  * Desde o redesenho de 11/2026 ("Clínica luminosa") este arquivo só monta a
  * página: cada seção mora em `tratamento/` (Topo.tsx e Secoes.tsx) e as mídias
  * em `tratamento/midia.ts`. Ordem: topo, entenda, para quem, etapas (com CTA),
- * responsável técnica, avaliações, perguntas, outros caminhos (só orgânica) e o
- * fecho em verde.
+ * responsável técnica, avaliações, perguntas, dúvidas de saúde bucal e outros
+ * caminhos (só orgânica) e o fecho em verde.
  */
 import { ArrowLeft } from "lucide-react";
 
@@ -30,12 +30,12 @@ import {
   ChamadaFinal,
   Entenda,
   Etapas,
-  OutrosCaminhos,
   ParaQuem,
   Perguntas,
   ResponsavelTecnica,
 } from "./tratamento/Secoes";
-import { ANIMACOES, RELACIONADOS, fotosDaPagina } from "./tratamento/midia";
+import { ANIMACOES, fotosDaPagina } from "./tratamento/midia";
+import { BlocosOrganicos } from "./tratamento/Organico";
 import { Topo } from "./tratamento/Topo";
 import "./tratamento/tratamento.css";
 
@@ -92,13 +92,6 @@ export function PaginaDeTratamento({
     );
   }
 
-  // No modo anúncio a lista sai vazia, e a seção inteira deixa de ser montada.
-  const outros = anuncio
-    ? []
-    : (RELACIONADOS[tratamento.slug] ?? [])
-        .map((relacionado) => TRATAMENTOS.find((item) => item.slug === relacionado))
-        .filter((item): item is (typeof TRATAMENTOS)[number] => Boolean(item))
-        .slice(0, 3);
   const fotos = fotosDaPagina(tratamento.slug);
 
   return (
@@ -123,9 +116,10 @@ export function PaginaDeTratamento({
         <ResponsavelTecnica />
         <Avaliacoes />
         <Perguntas tratamento={tratamento} />
-        {/* Na orgânica os outros caminhos vêm antes do fecho: o verde profundo
-            é o último bloco da página, logo acima do rodapé. */}
-        {outros.length > 0 && <OutrosCaminhos outros={outros} />}
+        {/* Na orgânica as dúvidas relacionadas e os outros caminhos vêm antes do
+            fecho: o verde profundo é o último bloco da página, logo acima do
+            rodapé. No anúncio nenhum dos dois existe (sem caminhos de fuga). */}
+        {!anuncio && <BlocosOrganicos slug={tratamento.slug} />}
         <ChamadaFinal wa={wa} />
       </main>
 

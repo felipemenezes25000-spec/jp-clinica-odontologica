@@ -15,6 +15,7 @@ import {
   type Tratamento,
 } from "@/lib/jp";
 import { fotoDoTopo, type Animacao } from "./midia";
+import { TrilhaDoTratamento } from "./Organico";
 import "./tratamento.css";
 
 /** "R. Rio Verde, 1029" é como o cadastro escreve; na frase, a rua por extenso. */
@@ -69,6 +70,7 @@ export function Topo({
               pela busca pode estar comparando procedimentos. Na paga ela não
               existe: seria a primeira saída de uma página que a clínica pagou
               para a pessoa abrir. */}
+          {!anuncio && <TrilhaDoTratamento slug={tratamento.slug} className="mb-2" />}
           {!anuncio && (
             <a href="/#tratamentos" className="tt-voltar link">
               <ArrowLeft aria-hidden="true" /> Todos os tratamentos
