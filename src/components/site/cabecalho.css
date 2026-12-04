@@ -159,7 +159,10 @@
   }
 
   /* O painel móvel ocupa a tela abaixo da barra. Fica SEMPRE no DOM (o E2E conta
-     a `nav` de navegação móvel), escondido com `visibility` quando fechado. */
+     a `nav` de navegação móvel), escondido com `visibility` quando fechado.
+     É IRMÃO do <header>, não filho: dentro dele o `backdrop-filter` acima vira o
+     bloco de contenção do `position: fixed` e o painel encolhe para a altura da
+     barra (o menu "abria" sem mostrar nada no celular). E2E: menu-movel.spec.ts. */
   .cabecalho-painel {
     position: fixed;
     inset: var(--altura-cabecalho) 0 0 0;

@@ -143,120 +143,133 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
   };
 
   return (
-    <header
-      ref={headerRef}
-      data-escondido={escondido && !aberto ? "" : undefined}
-      data-rolou={rolou ? "" : undefined}
-      className="cabecalho sticky top-0 z-[100] w-full"
-    >
-      <Movimento />
-      <div className="quadro flex h-[var(--altura-cabecalho)] items-center justify-between gap-4 xl:gap-8">
-        <a
-          href={conversaoDireta ? "#conteudo" : "/#inicio"}
-          className="cabecalho-marca flex shrink-0 items-center"
-          aria-label={
-            conversaoDireta
-              ? `${CLINICA.nome} — ${assunto?.toLowerCase() ?? "tratamento"}`
-              : `${CLINICA.nome} — início`
-          }
-        >
-          <Logo
-            variante="lockup"
-            fundo="claro"
-            altura={52}
-            className="h-[40px] w-auto sm:h-[44px] lg:h-[50px]"
-          />
-        </a>
-
-        {!enxuto && (
-          <nav
-            className="hidden min-w-0 flex-1 justify-center xl:flex"
-            aria-label="Navegação principal"
+    <>
+      <header
+        ref={headerRef}
+        data-escondido={escondido && !aberto ? "" : undefined}
+        data-rolou={rolou ? "" : undefined}
+        className="cabecalho sticky top-0 z-[100] w-full"
+      >
+        <Movimento />
+        <div className="quadro flex h-[var(--altura-cabecalho)] items-center justify-between gap-4 xl:gap-8">
+          <a
+            href={conversaoDireta ? "#conteudo" : "/#inicio"}
+            className="cabecalho-marca flex shrink-0 items-center"
+            aria-label={
+              conversaoDireta
+                ? `${CLINICA.nome} — ${assunto?.toLowerCase() ?? "tratamento"}`
+                : `${CLINICA.nome} — início`
+            }
           >
-            <ul className="flex items-center gap-1">
-              {NAV.map((item) => {
-                const ativo = itemAtivo(item.href);
-                return (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      aria-current={
-                        ativo ? (item.href.includes("#") ? "location" : "page") : undefined
-                      }
-                      className="cabecalho-link"
-                    >
-                      {ativo && <MarcaCoroa className="text-acento" />}
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        )}
+            <Logo
+              variante="lockup"
+              fundo="claro"
+              altura={52}
+              className="h-[40px] w-auto sm:h-[44px] lg:h-[50px]"
+            />
+          </a>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          {/* O horário só existe depois de montar (o servidor não sabe a hora de
+          {!enxuto && (
+            <nav
+              className="hidden min-w-0 flex-1 justify-center xl:flex"
+              aria-label="Navegação principal"
+            >
+              <ul className="flex items-center gap-1">
+                {NAV.map((item) => {
+                  const ativo = itemAtivo(item.href);
+                  return (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        aria-current={
+                          ativo ? (item.href.includes("#") ? "location" : "page") : undefined
+                        }
+                        className="cabecalho-link"
+                      >
+                        {ativo && <MarcaCoroa className="text-acento" />}
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          )}
+
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            {/* O horário só existe depois de montar (o servidor não sabe a hora de
               quem visita), mas a caixa existe desde o HTML, com largura fixa:
               assim o menu centralizado não desliza quando o texto chega. */}
-          {!conversaoDireta && (
-            <span className="cabecalho-situacao hidden min-[105rem]:inline-flex" aria-live="polite">
-              {situacao !== null && (
-                <>
-                  <span data-aberto={situacao.aberto ? "" : undefined} aria-hidden="true" />
-                  {situacao.texto}
-                </>
-              )}
-            </span>
-          )}
+            {!conversaoDireta && (
+              <span
+                className="cabecalho-situacao hidden min-[105rem]:inline-flex"
+                aria-live="polite"
+              >
+                {situacao !== null && (
+                  <>
+                    <span data-aberto={situacao.aberto ? "" : undefined} aria-hidden="true" />
+                    {situacao.texto}
+                  </>
+                )}
+              </span>
+            )}
 
-          <a
-            href={CLINICA.telefoneHref}
-            className="cabecalho-telefone"
-            aria-label={`Ligar para a clínica: ${CLINICA.telefone}`}
-          >
-            <Phone className="h-[1.05em] w-[1.05em]" aria-hidden="true" />
-            <span className="hidden 2xl:inline">{CLINICA.telefone}</span>
-          </a>
+            <a
+              href={CLINICA.telefoneHref}
+              className="cabecalho-telefone"
+              aria-label={`Ligar para a clínica: ${CLINICA.telefone}`}
+            >
+              <Phone className="h-[1.05em] w-[1.05em]" aria-hidden="true" />
+              <span className="hidden 2xl:inline">{CLINICA.telefone}</span>
+            </a>
 
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-ima
-            className={`botao botao-acento cabecalho-acao ${conversaoDireta ? "" : "hidden md:inline-flex"}`}
-            data-icone-celular={conversaoDireta ? "" : undefined}
-          >
-            {/* Na landing paga do celular a barra fixa e o botão do topo já
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ima
+              className={`botao botao-acento cabecalho-acao ${conversaoDireta ? "" : "hidden md:inline-flex"}`}
+              data-icone-celular={conversaoDireta ? "" : undefined}
+            >
+              {/* Na landing paga do celular a barra fixa e o botão do topo já
                 dizem "WhatsApp" por extenso; aqui fica só o ícone, par do
                 telefone, para a primeira tela não ter três botões iguais. */}
-            {conversaoDireta && (
-              <>
-                <MessageCircle className="sm:hidden" aria-hidden="true" />
-                <span className="sr-only sm:hidden">WhatsApp</span>
-              </>
+              {conversaoDireta && (
+                <>
+                  <MessageCircle className="sm:hidden" aria-hidden="true" />
+                  <span className="sr-only sm:hidden">WhatsApp</span>
+                </>
+              )}
+              <span className={conversaoDireta ? "hidden sm:inline" : ""}>{rotuloContato}</span>
+              <ArrowUpRight
+                className={conversaoDireta ? "hidden sm:block" : ""}
+                aria-hidden="true"
+              />
+            </a>
+
+            {!conversaoDireta && (
+              <button
+                ref={botaoRef}
+                type="button"
+                onClick={() => setAberto((v) => !v)}
+                aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+                aria-expanded={aberto}
+                aria-controls="menu-mobile"
+                className="cabecalho-menu xl:hidden"
+              >
+                <span className="cabecalho-menu-traco" data-aberto={aberto ? "" : undefined} />
+                <span className="hidden sm:inline">{aberto ? "Fechar" : "Menu"}</span>
+              </button>
             )}
-            <span className={conversaoDireta ? "hidden sm:inline" : ""}>{rotuloContato}</span>
-            <ArrowUpRight className={conversaoDireta ? "hidden sm:block" : ""} aria-hidden="true" />
-          </a>
-
-          {!conversaoDireta && (
-            <button
-              ref={botaoRef}
-              type="button"
-              onClick={() => setAberto((v) => !v)}
-              aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-              aria-expanded={aberto}
-              aria-controls="menu-mobile"
-              className="cabecalho-menu xl:hidden"
-            >
-              <span className="cabecalho-menu-traco" data-aberto={aberto ? "" : undefined} />
-              <span className="hidden sm:inline">{aberto ? "Fechar" : "Menu"}</span>
-            </button>
-          )}
+          </div>
         </div>
-      </div>
+      </header>
 
+      {/* O painel fica FORA do <header>: o `backdrop-filter` do vidro faz do
+          cabeçalho o bloco de contenção dos filhos `position: fixed`, e lá
+          dentro o painel ficava com a altura da barra (24 px, invisível) em vez
+          da tela. Mover o desfoque para um ::before não serve: o cabeçalho
+          isola o fundo e o vidro deixa de desfocar o conteúdo. */}
       {!conversaoDireta && (
         <div
           ref={menuRef}
@@ -317,6 +330,6 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
