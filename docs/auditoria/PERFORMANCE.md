@@ -14,6 +14,8 @@ A variação grande da home indica disputa de thread principal (JS próprio ~1,4
 
 ## Rodada 7 — missão final (04/12/2026)
 
+**PageSpeed mobile em produção, depois do deploy (pagespeed.web.dev, 04/12 ~02h20):** home 76 e 81 em duas rodadas (LCP 5,1 s e 4,1 s; TBT 110–140 ms; CLS 0); `/tratamentos/implantes-dentarios` 98 (LCP 1,1 s); `/tratamentos/ortodontia` 96 (LCP 1,1 s). Na home o LCP é a foto do consultório: TTFB 10 ms, atraso de carga 400 ms, carga 320 ms, **atraso de renderização 1.830 ms**. Os 7 CSS bloqueantes (economia estimada de 860 ms) são a alavanca; depois, srcset menor que 900w para 380 px de largura exibida e `width` nos logos de convênio. CrUX: sem dados de campo.
+
 Base `0919c38` (produção em 03/12) × final (`claude/missao-final`), os dois em build de produção local atrás de proxy Brotli, medidos **intercalados** na mesma máquina (base, final, base, final…) para o ruído cair nos dois lados. Terceiros (GTM/GA/Meta) bloqueados.
 
 Peso que cada página pede no carregamento (`node scripts/medir-bundle.mjs`, KB gzip):
