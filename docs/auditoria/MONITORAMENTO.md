@@ -2,12 +2,50 @@
 
 > Rodada de 03/12/2026 · base `main` em `ef465ee` (PR #15, em produção) · branch `claude/engenharia-performance`.
 
-| Rotina                                           | Como                                                                                        | Onde                                     | Estado                                                                                              |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Disponibilidade, cabeçalhos, 404                 | workflow diário                                                                             | `.github/workflows/monitor-producao.yml` | implementado (roda após merge)                                                                      |
-| SEO de produção                                  | `node scripts/auditar-seo.mjs <base>`                                                       | idem                                     | implementado; prod: 12 páginas, 0 problemas                                                         |
-| Orçamento de carregamento                        | `node scripts/medir-bundle.mjs <base> --limites`                                            | idem + E2E                               | implementado; prod dentro do teto                                                                   |
-| Concorrentes (HTML público, respeita robots.txt) | `node scripts/monitor-concorrentes.mjs --gravar`                                            | `docs/monitoramento/concorrentes.json`   | 1º retrato gravado (4 URLs; Sorridents responde 403 a robôs; Passioli falhou; 5 sem URL confirmada) |
-| AEO via APIs oficiais                            | `OPENAI_API_KEY/PERPLEXITY_API_KEY/GEMINI_API_KEY node scripts/monitor-aeo.mjs --limite 20` | `docs/monitoramento/aeo/AAAA-MM.jsonl`   | implementado; **nunca executado** (sem chaves)                                                      |
-| IndexNow                                         | `node scripts/indexnow.mjs` após deploy                                                     | —                                        | executado em 03/12 (HTTP 202)                                                                       |
-| Indexação Google                                 | Search Console API                                                                          | —                                        | bloqueado por acesso                                                                                |
+| Rotina                                                                 | Como                                                                                        | Onde                                     | Estado                                                                                              |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Disponibilidade, cabeçalhos, 404, robots, llms.txt, JSON-LD, canonical | `node scripts/verificar-producao.mjs <base>` (lógica em `src/lib/monitor-producao/`)        | `.github/workflows/monitor-producao.yml` | diário; falha abre/atualiza UMA issue e ela fecha sozinha ao normalizar                             |
+| SEO de produção                                                        | `node scripts/auditar-seo.mjs <base>`                                                       | idem                                     | implementado; prod: 12 páginas, 0 problemas                                                         |
+| Orçamento de carregamento                                              | `node scripts/medir-bundle.mjs <base> --limites`                                            | idem + E2E                               | implementado; prod dentro do teto                                                                   |
+| Concorrentes (HTML público, respeita robots.txt)                       | `node scripts/monitor-concorrentes.mjs --gravar`                                            | `docs/monitoramento/concorrentes.json`   | 1º retrato gravado (4 URLs; Sorridents responde 403 a robôs; Passioli falhou; 5 sem URL confirmada) |
+| AEO via APIs oficiais                                                  | `OPENAI_API_KEY/PERPLEXITY_API_KEY/GEMINI_API_KEY node scripts/monitor-aeo.mjs --limite 20` | `docs/monitoramento/aeo/AAAA-MM.jsonl`   | implementado; **nunca executado** (sem chaves)                                                      |
+| IndexNow                                                               | `node scripts/indexnow.mjs` após deploy                                                     | —                                        | executado em 03/12 (HTTP 202)                                                                       |
+| Indexação Google                                                       | Search Console API                                                                          | —                                        | bloqueado por acesso                                                                                |
+
+## Monitor diário de produção (OP-01)
+
+O workflow `Monitor de produção` roda todo dia às 07:17 (Brasília) e por `workflow_dispatch`. Ele é só leitura contra o site; a única escrita é a issue do repositório.
+
+**O que confere** (`scripts/verificar-producao.mjs`, lógica pura e testada em `src/lib/monitor-producao/`):
+
+- Todas as URLs do `sitemap.xml` publicado (home, tratamentos, `/conteudo` e cada artigo) respondem 200, com canonical igual à própria URL do sitemap e JSON-LD parseável do tipo esperado (`Dentist` na home, `MedicalWebPage` em tratamentos e artigos).
+- O sitemap tem a home, `/conteudo`, ao menos um artigo e um tratamento, sem URL repetida nem domínio misturado.
+- Slug inexistente devolve 404 de verdade em `/conteudo/…`, `/tratamentos/…` e na raiz (sem soft-404).
+- `robots.txt` tem `Sitemap:` e nenhum `Disallow: /` global; `llms.txt` lista todo tratamento e artigo do sitemap.
+- Cabeçalhos da home e de um artigo: `nosniff`, HSTS, `X-Frame-Options`, CSP em modo relatório com `report-uri /api/csp-relatorio` e nenhum `Set-Cookie`.
+- `http://` redireciona para `https://`.
+- Em seguida rodam `auditar-seo.mjs` (rastreia o sitemap, os links internos e o 404 de slug inexistente) e `medir-bundle.mjs --limites` (orçamento).
+
+**Como alerta.** Falha em qualquer passo abre uma issue com o título fixo `Monitor de produção: o site apresentou falhas` e o rótulo `monitor-producao`. Se já houver uma aberta, o corpo é atualizado e entra um comentário; a issue nunca duplica. Quando o job volta a passar, a issue é fechada com comentário. O corpo só leva caminhos públicos e mensagens técnicas (nada de dado pessoal ou de saúde).
+
+**Limite de requisições.** Pedidos sequenciais com pausa de 150 ms, até 3 tentativas por pedido em erro de rede ou 5xx e teto de 60 URLs do sitemap. Se o sitemap passar do teto, o monitor reprova de propósito: suba `maxUrls` em `src/lib/monitor-producao/executar.ts`.
+
+**Artigo novo não exige editar o monitor.** A lista vem do sitemap, e `src/lib/monitor-producao/monitor.test.ts` (contrato) prova que o monitor aprova exatamente o que `public/sitemap.xml`, `ARTIGOS`, `TRATAMENTOS` e `gerarLlmsTxt()` publicam, e reprova quando um deles diverge.
+
+**Provar o alerta.** `workflow_dispatch` com `site = http://127.0.0.1:1` deve abrir a issue; uma nova execução com o campo vazio (produção) deve fechá-la. Ainda não foi executado no GitHub (o workflow só roda depois do merge).
+
+## Incidente e rollback (runbook curto)
+
+1. **Ler a issue** `monitor-producao` e o log da execução citada nela. Reproduzir com `node scripts/verificar-producao.mjs https://www.jpclinicaodontologica.com.br`.
+2. **Classificar**: falha de rede ou da Vercel (status page da Vercel; costuma sumir sozinha em minutos), regressão de código (comparar com o último deploy bom) ou dado/conteúdo (sitemap, `llms.txt`, artigo).
+3. **Conter**: se o problema veio do último deploy, voltar para o deploy anterior. O deploy deste projeto é **local e manual**, pela Vercel CLI, e **só com autorização do dono**: o merge no GitHub não publica. O rollback também é um ato dele (`vercel rollback` ou `vercel promote` do deploy anterior, ou novo `vercel deploy --prod` a partir da `main` corrigida, trazendo antes `origin/main`).
+4. **Corrigir** no código com teste que reproduza a falha; commit direto na `main`.
+5. **Confirmar**: `workflow_dispatch` do monitor (ou o comando do passo 1) verde; a issue fecha sozinha na execução seguinte.
+6. **Pós-deploy**: `node scripts/indexnow.mjs`.
+
+## Limitações conhecidas
+
+- **Cache de borda e `gclid`/`fbclid`/`utm_*`.** `/conteudo` e os artigos já entram no cache de CDN (commit `e92908b`). A chave de cache da Vercel inclui a query string, então `/?gclid=…` é sempre MISS e o tráfego de anúncio não ganha o HIT da home. O HTML não depende desses parâmetros (o rastreio é no navegador), mas ignorar a query na chave exigiria configuração de roteamento na Vercel que só se valida com deploy autorizado pelo dono. Fica registrado como experimento, sem promessa de HIT para anúncio.
+- O cache de borda (`comCacheDePaginaPublica`) não reescreve `Cache-Control` `private`/`no-store`/`no-cache`, nem resposta com `Vary: Cookie`/`Authorization`, nem pedido com `Authorization`.
+- O monitor não verifica o redirecionamento do domínio sem `www`, porque a configuração de DNS/domínio é da Vercel e não está no repositório.
+- Os workflows `crc-*.yml` ainda não declaram `permissions:` no topo (ver PLANO-DE-MANUTENCAO.md).

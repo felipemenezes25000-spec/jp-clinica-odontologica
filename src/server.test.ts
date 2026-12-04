@@ -96,4 +96,28 @@ describe("cache de CDN das páginas públicas", () => {
     const json = new Response("{}", { headers: { "content-type": "application/json" } });
     expect(comCacheDePaginaPublica(pedir("/"), json).headers.get("Cache-Control")).toBeNull();
   });
+
+  it("não sobrescreve Cache-Control privado nem resposta que varia por cookie/credencial", () => {
+    const privado = comCacheDePaginaPublica(
+      pedir("/"),
+      html({ "cache-control": "private, no-store" }),
+    );
+    expect(privado.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(
+      comCacheDePaginaPublica(pedir("/"), html({ "cache-control": "no-cache" })).headers.get(
+        "Cache-Control",
+      ),
+    ).toBe("no-cache");
+    expect(
+      comCacheDePaginaPublica(pedir("/"), html({ vary: "Cookie" })).headers.get("Cache-Control"),
+    ).toBeNull();
+    const comAuth = new Request("https://x.test/", { headers: { authorization: "Bearer x" } });
+    expect(comCacheDePaginaPublica(comAuth, html()).headers.get("Cache-Control")).toBeNull();
+  });
+
+  it("mantém o Vary que a rota já definiu (ex.: Accept-Encoding)", () => {
+    const r = comCacheDePaginaPublica(pedir("/"), html({ vary: "Accept-Encoding" }));
+    expect(r.headers.get("Cache-Control")).toBe(CACHE_DE_PAGINA_PUBLICA);
+    expect(r.headers.get("Vary")).toBe("Accept-Encoding");
+  });
 });

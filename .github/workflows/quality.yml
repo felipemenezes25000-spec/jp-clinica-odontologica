@@ -6,6 +6,13 @@ on:
   pull_request:
     branches: [main]
 
+# Sem este bloco o GITHUB_TOKEN herda o padrão do repositório/organização, que
+# pode ser leitura E escrita: um passo comprometido de PR teria mais poder do
+# que lint e testes precisam. Nada aqui escreve no repositório (o
+# upload-artifact usa o serviço de artefatos, não o token de contents).
+permissions:
+  contents: read
+
 concurrency:
   group: quality-${{ github.ref }}
   cancel-in-progress: true
@@ -104,7 +111,7 @@ jobs:
       # execucao verde e lixo de artefato.
       - name: Relatorio do E2E que falhou
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: playwright-publico
           path: |

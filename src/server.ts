@@ -181,10 +181,25 @@ const ROTAS_CACHEAVEIS = [
 export const CACHE_DE_PAGINA_PUBLICA =
   "public, max-age=0, s-maxage=600, stale-while-revalidate=86400";
 
+/**
+ * A lista de permitidos protege contra ROTA nova, não contra mudança de
+ * comportamento de uma rota já listada: se amanhã a home ganhar um banner
+ * personalizado e declarar `private`/`no-store`, a borda não pode reescrever
+ * isso como público com s-maxage (serviria a página de um visitante a outro).
+ * Quem já decidiu o cache, ou varia por cookie/credencial, fica como está.
+ */
+function jaEPrivada(request: Request, response: Response): boolean {
+  if (request.headers.has("authorization")) return true;
+  if (/\b(private|no-store|no-cache)\b/iu.test(response.headers.get("cache-control") ?? ""))
+    return true;
+  return /\b(cookie|authorization)\b/iu.test(response.headers.get("vary") ?? "");
+}
+
 export function comCacheDePaginaPublica(request: Request, response: Response): Response {
   if (request.method !== "GET" || response.status !== 200) return response;
   if (!(response.headers.get("content-type") ?? "").includes("text/html")) return response;
   if (response.headers.has("set-cookie")) return response;
+  if (jaEPrivada(request, response)) return response;
   const { pathname } = new URL(request.url);
   if (!ROTAS_CACHEAVEIS.some((r) => r.test(pathname))) return response;
   try {

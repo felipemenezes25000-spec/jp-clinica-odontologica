@@ -1,5 +1,5 @@
 {
-  "_leia": "Teto em KB gzip do que cada página pede no carregamento (HTML + scripts/modulepreload + CSS). Linha de base 03/12/2026 + ~8%. Subir o teto exige justificar no PR.",
+  "_leia": "Teto em KB gzip do que cada página pede no carregamento (HTML + scripts/modulepreload + CSS). Linha de base 03/12/2026 + ~8%. /conteudo e um artigo: medidos em 04/12/2026 no build local (+~8%). Rota nova entra aqui com teto = medição + ~8%; rota daqui que não responde 200 ou não tem teto reprova. Subir o teto exige justificar no PR.",
   "/": {
     "jsKbGz": 208,
     "cssKbGz": 33,
@@ -14,6 +14,16 @@
     "jsKbGz": 163,
     "cssKbGz": 33,
     "htmlKbGz": 26
+  },
+  "/conteudo": {
+    "jsKbGz": 155,
+    "cssKbGz": 24,
+    "htmlKbGz": 7
+  },
+  "/conteudo/tratamento-de-canal": {
+    "jsKbGz": 156,
+    "cssKbGz": 24,
+    "htmlKbGz": 8
   },
   "/implante-dentario": {
     "jsKbGz": 152,
