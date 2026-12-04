@@ -1,30 +1,41 @@
 # Pendências externas
 
-| Pendência                                                                          | Depende de           | Tipo                   |
-| ---------------------------------------------------------------------------------- | -------------------- | ---------------------- |
-| Revogar o token GitHub colado no chat                                              | Dono da conta GitHub | Segurança — urgente    |
-| Merge da branch claude/finalizacao-360 e deploy                                    | Responsável          | Autorização            |
-| Aplicar supabase/47 no Supabase de produção (aditivo)                              | Dono do banco        | Autorização            |
-| Rodar scripts/indexnow.mjs após deploy                                             | Responsável          | Autorização            |
-| Comparar sessões GA4 antes/depois do GTM adiado                                    | Acesso GA4           | Acesso                 |
-| Search Console + Bing Webmaster: indexação das páginas de tratamento, CWV de campo | Acesso               | Acesso                 |
-| GBP: 25→24 anos, categorias, serviços, UTM, fotos                                  | Acesso GBP           | Acesso                 |
-| Lista oficial de convênios (site 8 × CRC 6)                                        | Clínica              | Informação             |
-| Posição sobre JP Odonto; verificar jpodonto.codental.site                          | Clínica              | Informação             |
-| Estacionamento, transporte, exames, urgência, sábado                               | Clínica              | Informação             |
-| Revisão clínica dos artigos prioritários                                           | Dentista + RT        | Aprovação profissional |
-| Consultas em ChatGPT/Gemini/Perplexity/Copilot                                     | Operador com contas  | Acesso                 |
-| Ads/Meta: auditoria de campanhas e conversões offline                              | Contas + jurídico    | Acesso + autorização   |
-| Decisão: Pixel nas páginas de tratamento (hoje Pixel não está ativo)               | Jurídico             | Autorização            |
-| Leitor de tela real (NVDA/VoiceOver)                                               | Pessoa               | Validação              |
-| Dependency graph no GitHub                                                         | Admin do repositório | Configuração           |
-| Reivindicar perfis no dentmap                                                      | Clínica              | Autorização            |
+> Atualizado em 04/12/2026 (missão final). O que depende de alguém fora do repositório: acesso, autorização, informação da clínica ou aprovação profissional.
 
-## Rodada 6
+## Resolvido em 04/12/2026 (navegador liberado pelo Felipe)
 
-- Merge desta branch e deploy (autorização).
-- Conferir em produção após deploy: `x-vercel-cache: HIT` na 2ª visita à home.
-- Chaves de API (OpenAI/Perplexity/Gemini) para o monitor AEO — custo por consulta.
-- URLs oficiais de OIT Odontologia, Ridere, Sensitive Odonto, Odontomais e C&P Odontologia (unidades da região).
-- Conferir migração 47 no Supabase com a consulta de SEGURANCA-LGPD.md (não verificável daqui).
-- Fonte de dados para o dashboard (GA4 Data API, Ads, export agregado do CRC).
+| Item                    | Resultado                                                                                                                                                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Search Console          | Propriedade de prefixo `https://www.jpclinicaodontologica.com.br/` criada e **verificada pelo GTM** (se o GTM sair do site, a verificação cai). Sitemap enviado (17 URLs na hora do envio). Indexação pedida para `/conteudo` e os 5 artigos; a home já estava indexada. |
+| GA4 ↔ Search Console    | Vinculados (fluxo web da propriedade GA4).                                                                                                                                                                                                                               |
+| Perfil da Empresa (GBP) | Conferido ao vivo, sem alterar nada. IDs registrados em `PERFIL_GOOGLE` (jp.ts) e ligados ao JSON-LD. Detalhes e divergências em `GOOGLE-BUSINESS-PROFILE.md`.                                                                                                           |
+| GTM                     | Contêiner auditado: 7 tags (Google tag do Ads AW-18460943154, Google tag do GA4 G-523WBTJLEP, vinculador e 3 conversões do Ads). As duas Google tags carregam dois gtag.js separados.                                                                                    |
+
+## Pendências
+
+| Pendência                                                                                                                                                                                           | Depende de                    | Tipo                   |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------- |
+| Revogar o token GitHub colado no chat                                                                                                                                                               | Dono da conta GitHub          | Segurança — urgente    |
+| Deploy na Vercel do que está na `main` (deploy é local: ver memória do projeto)                                                                                                                     | Responsável                   | Autorização            |
+| Depois do deploy: IndexNow (`node scripts/indexnow.mjs --enviar`) e pedido de indexação de `/como-chegar` e das páginas orgânicas de implante e clareamento                                         | Responsável                   | Autorização            |
+| Migração 47: execução informada pelo responsável; verificação independente pendente. Rodar só a consulta **somente leitura** de `SEGURANCA-LGPD.md`. **Nunca reaplicar.**                           | Dono do banco                 | Verificação            |
+| `LIMITE_DE_TAXA_SEGREDO` no painel da Vercel (sem ele o limite de taxa usa SHA-256 sem segredo e loga aviso)                                                                                        | Dono do projeto Vercel        | Configuração           |
+| Bing Webmaster Tools: o Chrome está logado numa conta Microsoft de **outro cliente**. Entrar com uma conta da JP e importar a propriedade do Search Console                                         | Felipe                        | Acesso                 |
+| Chaves de API (OpenAI/Perplexity/Gemini) em variáveis de ambiente para o monitor AEO — nunca no chat; 1ª rodada só com teto de gasto autorizado                                                     | Felipe                        | Acesso + custo         |
+| GTM: decidir se as duas Google tags viram uma (um gtag.js a menos no celular). A conta do Google Ads 347-173-2217 segue **suspensa** (verificação do anunciante)                                    | Felipe                        | Decisão                |
+| Perfil da Empresa: telefone principal (fixo × WhatsApp), "25 → 24 anos" na descrição, UTM no link do site, fotos de quem saiu                                                                       | Clínica + quem edita o perfil | Decisão + edição       |
+| Revisão dos 6 novos rascunhos (dor de dente à noite, mau hálito, boca seca, bruxismo, gestante, cárie no dente de leite)                                                                            | RT (Dra. Juliana)             | Aprovação profissional |
+| Confirmar se o artigo de canal fica ligado a "Restaurações" (não há página de endodontia)                                                                                                           | RT                            | Aprovação profissional |
+| Referência "obras da futura estação Penteado do metrô": a estação Itaberaba–Hospital Vila Penteado tem entrega prevista para o fim de 2026; trocar o texto quando abrir (teste vence em 01/02/2027) | Clínica                       | Informação             |
+| Lista oficial de convênios (site 8 × CRC 6)                                                                                                                                                         | Clínica                       | Informação             |
+| Estacionamento, ônibus/estação de referência, urgência, sábado (perguntas do mapa AEO marcadas "BLOQUEADA PELA CLÍNICA")                                                                            | Clínica                       | Informação             |
+| Posição sobre JP Odonto; verificar jpodonto.codental.site                                                                                                                                           | Clínica                       | Informação             |
+| Pixel da Meta: com ele ligado, Lead de landing paga não vai à Meta (URLs de saúde). Se a Meta virar canal pago, usar Conversions API no servidor                                                    | Jurídico + Felipe             | Decisão                |
+| CSP: ler os relatórios de violação de produção antes de trocar Report-Only por enforcing                                                                                                            | Responsável                   | Verificação            |
+| Ads/Meta: auditoria de campanhas e conversões offline                                                                                                                                               | Contas + jurídico             | Acesso + autorização   |
+| URLs oficiais de OIT Odontologia, Ridere, Sensitive Odonto, Odontomais e C&P Odontologia (monitor de concorrentes)                                                                                  | Clínica/marketing             | Informação             |
+| Leitor de tela real (NVDA/VoiceOver)                                                                                                                                                                | Pessoa                        | Validação              |
+| Dependency graph no GitHub                                                                                                                                                                          | Admin do repositório          | Configuração           |
+| Reivindicar perfis no dentmap                                                                                                                                                                       | Clínica                       | Autorização            |
+| Fonte de dados para o dashboard (GA4 Data API, Ads, export agregado do CRC)                                                                                                                         | Felipe                        | Acesso                 |
+| `test:integracao` (Postgres/PostgREST) antes do deploy                                                                                                                                              | Responsável                   | Verificação            |
