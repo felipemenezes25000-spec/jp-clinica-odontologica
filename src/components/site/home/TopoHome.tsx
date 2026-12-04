@@ -1,6 +1,13 @@
 import { ArrowUpRight, Phone, Quote, ShieldCheck } from "lucide-react";
 
-import { AVALIACOES, CLINICA, DEPOIMENTOS, HISTORIA, RESPONSAVEL_TECNICA, notaBR } from "@/lib/jp";
+import {
+  AVALIACOES,
+  CLINICA,
+  DEPOIMENTOS_NO_SITE,
+  HISTORIA,
+  RESPONSAVEL_TECNICA,
+  notaBR,
+} from "@/lib/jp";
 import { CONVENIOS_SITE } from "@/components/site/convenios-do-site";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
@@ -31,7 +38,8 @@ import "./topo-home.css";
 
 const RUA = CLINICA.local.logradouro.replace(/^R\.\s/, "Rua ");
 /** O depoimento curto da Valéria cabe no cartão sem cortar frase. */
-const DEPOIMENTO = DEPOIMENTOS.find((d) => d.autor === "Valéria C.") ?? DEPOIMENTOS[0];
+const DEPOIMENTO =
+  DEPOIMENTOS_NO_SITE.find((d) => d.autor === "Valéria C.") ?? DEPOIMENTOS_NO_SITE[0];
 
 export function TopoHome() {
   const wa = useContatoWhatsApp("agendar");

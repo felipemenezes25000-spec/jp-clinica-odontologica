@@ -365,6 +365,20 @@ export const DEPOIMENTOS: Depoimento[] = [
 ];
 
 /**
+ * A FLAG DOS DEPOIMENTOS (prompt de 04/12/2026, item 2.6 — decisão do Felipe).
+ *
+ * Texto de paciente republicado no site é zona cinzenta para o CFO. Com
+ * `false`, nenhum depoimento vai ao ar: carrosséis e cartões de depoimento
+ * somem, e as seções ficam só com a nota, o total e o link da ficha do Google.
+ * Hoje é `true`: nada muda até a decisão. O teste de ReviewsSection exercita
+ * os dois estados.
+ */
+export const PUBLICAR_DEPOIMENTOS: boolean = true;
+
+/** O que o site mostra: os depoimentos, ou nenhum com a flag desligada. */
+export const DEPOIMENTOS_NO_SITE: readonly Depoimento[] = PUBLICAR_DEPOIMENTOS ? DEPOIMENTOS : [];
+
+/**
  * Equipe clínica.
  *
  * Só entra aqui quem tiver registro confirmado — CRO é dado regulado pelo CFO e

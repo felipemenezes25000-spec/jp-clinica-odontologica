@@ -22,7 +22,7 @@ import { Topo } from "@/components/site/lp/Topo";
 import { SkipLink } from "@/components/site/SkipLink";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { fotoDoTratamento } from "@/components/site/tratamento/fotos-dos-tratamentos";
-import { DEPOIMENTOS, TRATAMENTOS } from "@/lib/jp";
+import { DEPOIMENTOS_NO_SITE, PUBLICAR_DEPOIMENTOS, TRATAMENTOS } from "@/lib/jp";
 
 /**
  * LANDING PAGE DE ANÚNCIO — implantes dentários.
@@ -89,7 +89,7 @@ const DUVIDAS_CHAVE = [
 ] as const;
 
 /** Depoimento real da ficha do Google, curto e sobre o cuidado, para o cartão do topo. */
-const DEPOIMENTO_PRINCIPAL = DEPOIMENTOS[1];
+const DEPOIMENTO_PRINCIPAL = DEPOIMENTOS_NO_SITE[1];
 
 /** A foto do implante, a mesma do cartão da home, no "Como funciona". */
 const FOTO_IMPLANTE = fotoDoTratamento("implantes-dentarios");
@@ -112,7 +112,7 @@ export function PaginaImplanteAds({
 } = {}) {
   const wa = useContatoWhatsApp("informacoes", ASSUNTO);
 
-  if (!DEPOIMENTO_PRINCIPAL) {
+  if (PUBLICAR_DEPOIMENTOS && !DEPOIMENTO_PRINCIPAL) {
     throw new Error("Depoimento esperado não encontrado em DEPOIMENTOS.");
   }
 

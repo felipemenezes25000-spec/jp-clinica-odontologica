@@ -22,7 +22,7 @@ import { Topo } from "@/components/site/lp/Topo";
 import { SkipLink } from "@/components/site/SkipLink";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { fotoDoTratamento } from "@/components/site/tratamento/fotos-dos-tratamentos";
-import { DEPOIMENTOS } from "@/lib/jp";
+import { DEPOIMENTOS_NO_SITE, PUBLICAR_DEPOIMENTOS } from "@/lib/jp";
 
 /**
  * LANDING PAGE DE ANÚNCIO — clareamento dental.
@@ -100,7 +100,7 @@ const FAQ = [
 ] as const;
 
 /** Depoimento real da ficha do Google, curto e sobre o atendimento, para o cartão do topo. */
-const DEPOIMENTO_PRINCIPAL = DEPOIMENTOS[4];
+const DEPOIMENTO_PRINCIPAL = DEPOIMENTOS_NO_SITE[4];
 
 /** A foto do clareamento, a mesma do cartão da home, no "Como funciona". */
 const FOTO_CLAREAMENTO = fotoDoTratamento("clareamento-dental");
@@ -123,7 +123,7 @@ export function PaginaClareamentoAds({
 } = {}) {
   const wa = useContatoWhatsApp("informacoes", ASSUNTO);
 
-  if (!DEPOIMENTO_PRINCIPAL) {
+  if (PUBLICAR_DEPOIMENTOS && !DEPOIMENTO_PRINCIPAL) {
     throw new Error("Depoimento esperado não encontrado em DEPOIMENTOS.");
   }
 

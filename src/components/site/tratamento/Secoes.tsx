@@ -8,7 +8,7 @@ import { Estrelas } from "@/components/site/ui/Estrelas";
 import {
   AVALIACOES,
   CLINICA,
-  DEPOIMENTOS,
+  DEPOIMENTOS_NO_SITE,
   HISTORIA,
   PERFIL_GOOGLE,
   RESPONSAVEL_TECNICA,
@@ -342,7 +342,9 @@ export function Avaliacoes() {
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
-        <CarrosselAvaliacoes itens={DEPOIMENTOS} className="tt-carrossel" />
+        {DEPOIMENTOS_NO_SITE.length > 0 && (
+          <CarrosselAvaliacoes itens={DEPOIMENTOS_NO_SITE} className="tt-carrossel" />
+        )}
       </div>
     </section>
   );

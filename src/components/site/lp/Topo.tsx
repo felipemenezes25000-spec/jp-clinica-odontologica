@@ -61,8 +61,8 @@ export function Topo({
   rotulo: string;
   href: string;
   foto: Foto;
-  /** Um depoimento real da ficha do Google, curto o bastante para o cartão. */
-  depoimento: Depoimento;
+  /** Um depoimento real da ficha do Google, curto o bastante para o cartão. Sem ele (PUBLICAR_DEPOIMENTOS desligada), o cartão some. */
+  depoimento?: Depoimento | undefined;
   /** `id` da seção de avaliações, para o selo da nota levar até ela. */
   provaId: string;
   /** `id` da faixa de convênios, para o "ver quais". */
@@ -164,13 +164,15 @@ export function Topo({
             />
           </MolduraCoroa>
 
-          <figure className="vidro flutua lp-vidro-depoimento">
-            <Quote aria-hidden="true" />
-            <blockquote>“{depoimento.texto}”</blockquote>
-            <figcaption>
-              {depoimento.autor} · <span>avaliação no Google</span>
-            </figcaption>
-          </figure>
+          {depoimento && (
+            <figure className="vidro flutua lp-vidro-depoimento">
+              <Quote aria-hidden="true" />
+              <blockquote>“{depoimento.texto}”</blockquote>
+              <figcaption>
+                {depoimento.autor} · <span>avaliação no Google</span>
+              </figcaption>
+            </figure>
+          )}
 
           <div className="vidro flutua-2 lp-vidro-rt">
             {responsavelFoto && (

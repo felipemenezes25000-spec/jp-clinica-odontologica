@@ -1,6 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { AVALIACOES, DEPOIMENTOS, PERFIL_GOOGLE, avaliacoesConferidasEm, notaBR } from "@/lib/jp";
+import {
+  AVALIACOES,
+  DEPOIMENTOS_NO_SITE,
+  PERFIL_GOOGLE,
+  avaliacoesConferidasEm,
+  notaBR,
+} from "@/lib/jp";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { CarrosselAvaliacoes } from "@/components/site/ui/CarrosselAvaliacoes";
 import { Contador } from "@/components/site/ui/Contador";
@@ -39,7 +45,9 @@ export function ReviewsSection() {
               O que dizem da JP no Google
             </h2>
             <p className="text-corpo max-w-[34ch] text-tinta-suave">
-              Palavras de quem já foi atendido, como foram publicadas na ficha da clínica.
+              {DEPOIMENTOS_NO_SITE.length > 0
+                ? "Palavras de quem já foi atendido, como foram publicadas na ficha da clínica."
+                : "A nota e as avaliações completas, com o texto de cada paciente, estão na ficha da clínica no Google."}
             </p>
           </div>
 
@@ -73,7 +81,9 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        <CarrosselAvaliacoes itens={DEPOIMENTOS} className="avaliacoes-carrossel" />
+        {DEPOIMENTOS_NO_SITE.length > 0 && (
+          <CarrosselAvaliacoes itens={DEPOIMENTOS_NO_SITE} className="avaliacoes-carrossel" />
+        )}
 
         <div className="avaliacoes-fecho">
           <a

@@ -15,7 +15,7 @@ import { FaixaRolante } from "@/components/site/ui/FaixaRolante";
 import {
   AVALIACOES,
   CLINICA,
-  DEPOIMENTOS,
+  DEPOIMENTOS_NO_SITE,
   HISTORIA,
   RESPONSAVEL_TECNICA,
   avaliacoesConferidasEm,
@@ -482,7 +482,11 @@ export function Avaliacoes({
             id={id}
             sobre="Avaliações no Google"
             titulo={titulo}
-            intro="Estes são relatos reais de pacientes na ficha da JP no Google, do jeito que foram escritos."
+            intro={
+              DEPOIMENTOS_NO_SITE.length > 0
+                ? "Estes são relatos reais de pacientes na ficha da JP no Google, do jeito que foram escritos."
+                : "A nota e as avaliações completas estão na ficha da JP no Google."
+            }
           />
 
           <dl className="lp-numeros">
@@ -508,7 +512,9 @@ export function Avaliacoes({
           </dl>
         </div>
 
-        <CarrosselAvaliacoes itens={DEPOIMENTOS} className="lp-carrossel" />
+        {DEPOIMENTOS_NO_SITE.length > 0 && (
+          <CarrosselAvaliacoes itens={DEPOIMENTOS_NO_SITE} className="lp-carrossel" />
+        )}
 
         <div data-entra>
           <Chamada
