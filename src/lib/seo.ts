@@ -69,3 +69,105 @@ export function descricaoLocal(...frases: string[]): string {
  * completo da clínica, que já está no título ao lado.
  */
 export const FECHO_LOCAL = `${CLINICA.local.bairro}, região da ${HISTORIA.regiaoAtual}, ${CLINICA.local.cidade}.`;
+
+/**
+ * Corta no último espaço que cabe e fecha com reticências. Nunca no meio de uma
+ * palavra: um resultado de busca que termina em "odontoló…" parece erro de
+ * digitação, e é o que o corte seco do Google faz com texto que passa do limite.
+ */
+export function cortarNaPalavra(texto: string, limite: number): string {
+  const limpo = texto.trim();
+  if (limpo.length <= limite) return limpo;
+  const corte = limpo.lastIndexOf(" ", limite - 1);
+  const base = corte > 0 ? limpo.slice(0, corte) : limpo.slice(0, limite - 1);
+  return `${base.replace(/[\s,;:.-]+$/u, "")}…`;
+}
+
+/**
+ * Título de um artigo: a pergunta inteira na frente e a marca no fim, só
+ * enquanto couber.
+ *
+ * Antes era sempre `pergunta | JP Clínica`, e "Qual a diferença entre dentadura
+ * e prótese protocolo?" chegava a 66 caracteres: o Google cortava justo a
+ * marca. A região entra quando sobra espaço (é o que quem busca digita), e a
+ * marca encolhe antes de a pergunta ser mexida. A pergunta nunca é reescrita —
+ * só se ela sozinha passar do limite é que se corta, e então numa palavra.
+ */
+export function tituloDeArtigo(pergunta: string): string {
+  const base = pergunta.trim();
+  for (const fecho of [`JP Clínica, ${HISTORIA.regiaoAtual}`, "JP Clínica", "JP"]) {
+    const t = `${base} | ${fecho}`;
+    if (t.length <= LIMITE_TITULO) return t;
+  }
+  return cortarNaPalavra(base, LIMITE_TITULO);
+}
+
+/** Faixa que o Google costuma exibir inteira: abaixo disso desperdiça espaço, acima corta. */
+export const DESCRICAO_MIN = 120;
+export const DESCRICAO_MAX = 160;
+
+/**
+ * Descrição de até 160 caracteres, montada por frases inteiras.
+ *
+ * Soma as frases na ordem enquanto couberem em `max`. Se nem a primeira cabe,
+ * corta NELA, numa palavra, com reticências — melhor que devolver vazio e deixar
+ * a página sem descrição. A função não inventa preenchimento para chegar a 120:
+ * quem monta a lista decide a frase de apoio, e o teste da rota confere a faixa.
+ */
+export function descricaoEntre(frases: readonly string[], max = DESCRICAO_MAX): string {
+  let saida = "";
+  for (const f of frases) {
+    const bruta = f.trim();
+    if (!bruta) continue;
+    const proxima = saida ? `${saida} ${bruta}` : bruta;
+    if (proxima.length > max) break;
+    saida = proxima;
+  }
+  if (saida) return saida;
+  const primeira = frases.find((f) => f.trim().length > 0);
+  return primeira ? cortarNaPalavra(primeira, max) : "";
+}
+
+/** O fecho de localização em versão curta, para quando o completo estoura os 160. */
+const FECHO_CURTO = `${CLINICA.local.bairro}, ${HISTORIA.regiaoAtual}.`;
+
+/**
+ * Descrição de uma página de tratamento: o texto aprovado do tratamento e o
+ * fecho de localização. Com o fecho completo três tratamentos passavam de 160
+ * (e o corte do Google caía no meio do endereço); sem fecho, outros ficavam
+ * abaixo de 120. Tenta o fecho completo, depois o curto, e só então fica sem.
+ */
+export function descricaoDoTratamento(desc: string): string {
+  for (const fecho of [FECHO_LOCAL, FECHO_CURTO]) {
+    const junto = `${desc.trim()} ${fecho}`;
+    if (junto.length <= DESCRICAO_MAX) return junto;
+  }
+  return descricaoEntre([desc]);
+}
+
+type MetaSocial = { property: string; content: string } | { name: string; content: string };
+
+/**
+ * A imagem de compartilhamento COMPLETA: arquivo, dimensões e texto alternativo
+ * andam juntos.
+ *
+ * A raiz declara `og:image:width/height/alt` da marca (1200x630). Quem trocava só
+ * `og:image` mantinha dimensões e alt de OUTRA imagem — o WhatsApp e o LinkedIn
+ * recortam pelo tamanho declarado, e o alt errado descrevia a marca numa foto da
+ * fachada. Uma função única impede o par de se separar de novo.
+ */
+export function metaImagemSocial(imagem: {
+  url: string;
+  largura: number;
+  altura: number;
+  alt: string;
+}): MetaSocial[] {
+  return [
+    { property: "og:image", content: imagem.url },
+    { property: "og:image:width", content: String(imagem.largura) },
+    { property: "og:image:height", content: String(imagem.altura) },
+    { property: "og:image:alt", content: imagem.alt },
+    { name: "twitter:image", content: imagem.url },
+    { name: "twitter:image:alt", content: imagem.alt },
+  ];
+}
