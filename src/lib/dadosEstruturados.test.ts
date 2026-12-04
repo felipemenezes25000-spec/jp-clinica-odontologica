@@ -1,10 +1,19 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
-import { DADOS_ESTRUTURADOS, dadosDoTratamento } from "./dadosEstruturados";
+import {
+  DADOS_ESTRUTURADOS,
+  dadosDoComoChegar,
+  dadosDoTratamento,
+  noMinimoDaClinica,
+} from "./dadosEstruturados";
 import { idPessoa, slugPessoa } from "./dadosEstruturados";
 import {
   CLINICA,
   EQUIPE,
+  HORARIO_ESTRUTURADO,
   FAQ_SITE,
   GESTOR,
   RESPONSAVEL_TECNICA,
@@ -97,10 +106,82 @@ describe("JSON-LD de tratamento", () => {
       const p = dadosDoTratamento(t) as unknown as No;
       expect(p["@type"]).toBe("MedicalWebPage");
       expect(p["url"]).toBe(`${SITE_URL}/tratamentos/${slug}`);
-      expect(p["provider"]).toEqual({ "@id": `${SITE_URL}/#clinica` });
+      // O provider agora define o nó mínimo da clínica (SEOL-03), com o mesmo @id.
+      expect((p["provider"] as No)["@id"]).toBe(`${SITE_URL}/#clinica`);
       expect(p["isPartOf"]).toEqual({ "@id": `${SITE_URL}/#site` });
       const trilha = (p["breadcrumb"] as { itemListElement: No[] }).itemListElement;
       expect(trilha.at(-1)?.["item"]).toBe(p["url"]);
     },
   );
+});
+
+describe("nó mínimo da clínica (SEOL-03)", () => {
+  const E164 = CLINICA.telefoneHref.replace("tel:", "");
+
+  it("tem @id idêntico ao da home, nome, url, telefone e endereço de jp.ts", () => {
+    const no = noMinimoDaClinica() as unknown as No;
+    expect(no["@id"]).toBe(`${SITE_URL}/#clinica`);
+    expect(no["name"]).toBe(CLINICA.nome);
+    expect(no["url"]).toBe(SITE_URL);
+    expect(no["telephone"]).toBe(E164);
+    const end = no["address"] as No;
+    expect(end["postalCode"]).toBe(CLINICA.local.cep);
+    expect(end["streetAddress"]).toBe(CLINICA.local.logradouro);
+  });
+
+  it("cada tratamento define a clínica no próprio documento, e não só por @id", () => {
+    for (const t of TRATAMENTOS) {
+      const provider = dadosDoTratamento(t).provider as unknown as No;
+      expect(provider["@id"]).toBe(`${SITE_URL}/#clinica`);
+      expect(provider["telephone"]).toBe(E164);
+      expect((provider["address"] as No)["postalCode"]).toBe(CLINICA.local.cep);
+    }
+  });
+
+  it("/como-chegar define a clínica e referencia o mesmo @id na página", () => {
+    const [pagina, clinica] = dadosDoComoChegar() as unknown as No[];
+    expect(pagina?.["@type"]).toBe("WebPage");
+    expect(pagina?.["mainEntity"]).toEqual({ "@id": `${SITE_URL}/#clinica` });
+    expect(clinica?.["@id"]).toBe(`${SITE_URL}/#clinica`);
+    expect(clinica?.["telephone"]).toBe(E164);
+    const trilha = (pagina?.["breadcrumb"] as No)["itemListElement"] as No[];
+    expect(trilha.map((i) => i["item"])).toEqual([`${SITE_URL}/`, `${SITE_URL}/como-chegar`]);
+  });
+});
+
+describe("horário estruturado (SEOL-04)", () => {
+  it("o JSON-LD da clínica usa HORARIO_ESTRUTURADO, sem literal próprio", () => {
+    const [spec] = porId(`${SITE_URL}/#clinica`)?.["openingHoursSpecification"] as No[];
+    expect(spec?.["dayOfWeek"]).toEqual([...HORARIO_ESTRUTURADO.dias]);
+    expect(spec?.["opens"]).toBe(HORARIO_ESTRUTURADO.abre);
+    expect(spec?.["closes"]).toBe(HORARIO_ESTRUTURADO.fecha);
+  });
+
+  it("é igual ao texto exibido em CLINICA.horario", () => {
+    const dias = HORARIO_ESTRUTURADO.dias;
+    expect(CLINICA.horario).toBe(
+      `Segunda a sexta, ${HORARIO_ESTRUTURADO.abre} às ${HORARIO_ESTRUTURADO.fecha}`,
+    );
+    // Segunda a sexta == cinco dias úteis consecutivos, de Monday a Friday.
+    expect([dias[0], dias[dias.length - 1], dias.length]).toEqual(["Monday", "Friday", 5]);
+  });
+});
+
+describe("logo e imagem (SEOL-05)", () => {
+  const clinica = () => porId(`${SITE_URL}/#clinica`) as No;
+
+  it("o logo é o ícone quadrado existente em public/, e não o og.png", () => {
+    const logo = clinica()["logo"] as No;
+    expect(logo["url"]).toBe(`${SITE_URL}/icon-512.png`);
+    expect(logo["width"]).toBe(logo["height"]);
+    expect(existsSync(join(process.cwd(), "public/icon-512.png"))).toBe(true);
+  });
+
+  it("image traz a fachada real e deixa o og.png só como cartão social", () => {
+    const imagens = clinica()["image"] as string[];
+    expect(imagens).toHaveLength(2);
+    expect(imagens[0]).toMatch(new RegExp(`^${SITE_URL}/.*fachada-2026-previa`, "u"));
+    expect(imagens).toContain(`${SITE_URL}/og.png`);
+    expect(clinica()["logo"]).not.toContain("og.png");
+  });
 });

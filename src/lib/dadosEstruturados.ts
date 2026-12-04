@@ -1,3 +1,4 @@
+import fachada from "@/assets/fachada-2026-previa.jpg";
 import {
   CLINICA,
   CUIDADOS_COMPLEMENTARES,
@@ -6,12 +7,14 @@ import {
   FUNDADORA,
   GESTOR,
   HISTORIA,
+  HORARIO_ESTRUTURADO,
   PAGAMENTO,
   RESPONSAVEL_TECNICA,
   SITE_URL,
   TRATAMENTOS,
   type Tratamento,
 } from "@/lib/jp";
+import { jsonLdSeguro } from "@/lib/jsonLd";
 
 /**
  * Dados estruturados da clínica.
@@ -42,6 +45,53 @@ const endereco = {
 };
 
 const telefoneE164 = CLINICA.telefoneHref.replace("tel:", "");
+
+/** O @id da clínica: o mesmo em todo documento, para o grafo se fundir. */
+export const ID_CLINICA = `${SITE_URL}/#clinica`;
+
+/**
+ * O nó mínimo da clínica, para páginas que não são a home.
+ *
+ * Quem lê JSON-LD (Google, Bing, extratores de LLM) trata cada documento
+ * isoladamente: um `provider: { "@id": ... }` solto aponta para o vazio. Este nó
+ * carrega o suficiente para a página se explicar sozinha (quem, onde, como
+ * contatar) e, com o mesmo @id, se funde ao nó completo da home. Equipe,
+ * serviços e áreas atendidas ficam só na home, de propósito.
+ */
+export function noMinimoDaClinica() {
+  return {
+    "@type": ["Dentist", "MedicalClinic"],
+    "@id": ID_CLINICA,
+    name: CLINICA.nome,
+    url: SITE_URL,
+    telephone: telefoneE164,
+    address: { ...endereco },
+  };
+}
+
+/**
+ * Logo: o ícone quadrado da marca (public/icon-512.png), e não o cartão social
+ * 1200x630, que painéis de conhecimento cortariam ou deformariam.
+ */
+const LOGO = {
+  "@type": "ImageObject",
+  url: `${SITE_URL}/icon-512.png`,
+  width: 512,
+  height: 512,
+};
+
+/** Fachada real (a mesma foto do og das landings; o caminho com hash vem do bundler) e o cartão social. */
+const IMAGENS = [`${SITE_URL}${fachada}`, `${SITE_URL}/og.png`];
+
+/** O horário estruturado, de HORARIO_ESTRUTURADO (jp.ts), amarrado ao texto exibido por teste. */
+const horarioDeFuncionamento = () => [
+  {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [...HORARIO_ESTRUTURADO.dias],
+    opens: HORARIO_ESTRUTURADO.abre,
+    closes: HORARIO_ESTRUTURADO.fecha,
+  },
+];
 
 /** Fragmento estável para o @id de uma pessoa: "Dra. Ana Beatriz" → "ana-beatriz". */
 export function slugPessoa(nome: string): string {
@@ -142,8 +192,8 @@ function consultorio() {
       value: CLINICA.inscricaoCro.replace(/^CRO-SP\s*/u, ""),
     },
     url: SITE_URL,
-    image: `${SITE_URL}/og.png`,
-    logo: `${SITE_URL}/og.png`,
+    image: IMAGENS,
+    logo: LOGO,
     telephone: telefoneE164,
     contactPoint: [
       {
@@ -169,14 +219,7 @@ function consultorio() {
     paymentAccepted: PAGAMENTO.formas.join(", "),
     sameAs: [CLINICA.instagram, CLINICA.facebook],
 
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "18:00",
-      },
-    ],
+    openingHoursSpecification: horarioDeFuncionamento(),
 
     founder: [{ "@id": idPessoa(RESPONSAVEL_TECNICA.nome) }, { "@id": idPessoa(GESTOR.nome) }],
     employee: [RESPONSAVEL_TECNICA, GESTOR, ...EQUIPE].map((p) => ({ "@id": idPessoa(p.nome) })),
@@ -259,7 +302,7 @@ export function dadosDoTratamento(t: Tratamento) {
     inLanguage: "pt-BR",
     isPartOf: { "@id": `${SITE_URL}/#site` },
     about: { "@type": "MedicalProcedure", name: t.titulo, description: t.desc },
-    provider: { "@id": `${SITE_URL}/#clinica` },
+    provider: noMinimoDaClinica(),
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
@@ -283,8 +326,37 @@ export function dadosDoTratamento(t: Tratamento) {
   };
 }
 
+/**
+ * A página /como-chegar: WebPage + BreadcrumbList, e o nó mínimo da clínica
+ * definido no próprio documento (a página trata dela e do endereço dela).
+ */
+export function dadosDoComoChegar() {
+  const url = `${SITE_URL}/como-chegar`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${url}#pagina`,
+      url,
+      name: `Como chegar à ${CLINICA.nome}`,
+      inLanguage: "pt-BR",
+      isPartOf: { "@id": `${SITE_URL}/#site` },
+      about: { "@id": ID_CLINICA },
+      mainEntity: { "@id": ID_CLINICA },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Como chegar", item: url },
+        ],
+      },
+    },
+    { "@context": "https://schema.org", ...noMinimoDaClinica() },
+  ];
+}
+
 /** Tudo o que vai no `<head>` da home, já serializado. */
-export const DADOS_ESTRUTURADOS = JSON.stringify([
+export const DADOS_ESTRUTURADOS = jsonLdSeguro([
   consultorio(),
   site(),
   paginaInicial(),
@@ -293,5 +365,7 @@ export const DADOS_ESTRUTURADOS = JSON.stringify([
 ]);
 
 /** O mesmo, para uma página de tratamento. */
-export const dadosEstruturadosDoTratamento = (t: Tratamento) =>
-  JSON.stringify(dadosDoTratamento(t));
+export const dadosEstruturadosDoTratamento = (t: Tratamento) => jsonLdSeguro(dadosDoTratamento(t));
+
+/** O mesmo, para /como-chegar. */
+export const dadosEstruturadosDoComoChegar = () => jsonLdSeguro(dadosDoComoChegar());

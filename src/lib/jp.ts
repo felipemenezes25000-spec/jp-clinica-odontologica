@@ -626,6 +626,8 @@ export const NAV_RODAPE = [
   { label: "Estrutura", href: "/#estrutura" },
   { label: "FAQ", href: "/#faq" },
   { label: "Dúvidas de saúde bucal", href: "/conteudo" },
+  /* Página própria de localização (SEOL-01): endereço, referências e rota. */
+  { label: "Como chegar", href: "/como-chegar" },
   { label: "Contato", href: "/#fale" },
   { label: "Carreiras", href: "/carreiras" },
 ];
@@ -1498,3 +1500,23 @@ export const FAQ_SITE = FAQ.map((item) =>
     ? { ...item, a: item.a.replace(CONVENIOS_POR_EXTENSO, CONVENIOS_SITE_POR_EXTENSO) }
     : item,
 );
+
+/**
+ * O expediente em forma estruturada, para o JSON-LD (`openingHoursSpecification`).
+ *
+ * Fica ao lado de `CLINICA.horario`, que é o texto exibido, e os testes de
+ * dadosEstruturados e entidade-local amarram os dois: mudar um sem o outro
+ * reprova. Nomes de dia em inglês porque é o que o vocabulário Schema.org define.
+ */
+export const HORARIO_ESTRUTURADO = {
+  dias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  abre: "08:00",
+  fecha: "18:00",
+} as const;
+
+/**
+ * A descrição curta da região, numa fonte só: __root.tsx (rotas sem head
+ * próprio) a usa, e public/site.webmanifest, que é estático, repete o mesmo
+ * texto sob teste de igualdade.
+ */
+export const DESCRICAO_REGIAO = `Clínica odontológica na região da ${HISTORIA.regiaoAtual} (${ENDERECO.bairro}, SP) para crianças, adultos e idosos.`;
