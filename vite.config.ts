@@ -15,16 +15,9 @@ export default defineConfig({
     // alias above makes the most common path independent from tsconfig lookup,
     // while tsconfigPaths covers any future aliases without another plugin.
     tsconfigPaths: true,
-    // React and TanStack must resolve to a single copy. A duplicated React
-    // breaks hooks at runtime; a duplicated query-core breaks the cache identity.
-    dedupe: [
-      "react",
-      "react-dom",
-      "react/jsx-runtime",
-      "react/jsx-dev-runtime",
-      "@tanstack/react-query",
-      "@tanstack/query-core",
-    ],
+    // React must resolve to a single copy: a duplicated React breaks hooks at
+    // runtime. (O react-query saiu em 12/2026: nenhuma rota usava.)
+    dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
   },
 
   server: {
@@ -46,6 +39,19 @@ export default defineConfig({
   // NO CLIENTE CUSTARIA CARO, e por isso a regra fica aqui e não em `build`:
   // aplicada globalmente, ela juntou o site inteiro num único JS de 993 KB, e
   // quem abrisse a home baixaria junto o painel de RH inteiro.
+  build: {
+    /*
+     * FOTO NUNCA VIRA BASE64 DENTRO DO JS. Medido em 03/12/2026: as seis
+     * miniaturas de 112 px da equipe (~2 KB cada, abaixo do limite padrão de
+     * 4 KB) entravam como data: no pedaço AvataresEquipe — 14,5 KB gz de JS no
+     * carregamento da home, baixados com prioridade de script e avaliados na
+     * hidratação, para 13 KB de imagem que o navegador buscaria sozinho, em
+     * paralelo e com prioridade de imagem. SVG pequeno continua inline.
+     */
+    assetsInlineLimit: (arquivo) =>
+      /\.(webp|png|jpe?g|avif|gif)$/iu.test(arquivo) ? false : undefined,
+  },
+
   environments: {
     ssr: {
       build: {

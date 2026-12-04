@@ -1,16 +1,17 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
 /** Telas de trabalho (portal de RH e CRC): trocar de aba não é trocar de página. */
 const TELA_DE_TRABALHO = /^\/(rh|crc)(\/|$)/;
 
+/**
+ * Sem react-query desde 12/2026: nenhuma rota (site, CRC ou RH) usava
+ * useQuery/useMutation, e o QueryClient + Provider iam no pedaço de entrada de
+ * todas as páginas. Se o CRC precisar, ele entra no layout do CRC, não aqui.
+ */
 export const getRouter = () => {
-  const queryClient = new QueryClient();
-
   const router = createRouter({
     routeTree,
-    context: { queryClient },
     scrollRestoration: true,
     // Troca de rota com View Transition: a página velha sai, a nova sobe, e o
     // cabeçalho (view-transition-name: cabecalho) fica parado entre as duas.

@@ -1,8 +1,7 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   HeadContent,
   Scripts,
@@ -147,7 +146,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -264,10 +263,8 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       {/* Um ouvinte só, na raiz, para os cliques de conversão de TODAS as rotas
           — WhatsApp, telefone, mapa e avaliações. Fica aqui e não em cada botão
           porque link novo nasceria sem rastreio até alguém lembrar. Não desenha
@@ -279,6 +276,6 @@ function RootComponent() {
           ordem de leitura de quem usa leitor de tela. Ela não bloqueia nada —
           o WhatsApp funciona com ela na tela, aceita ou recusada. */}
       <AvisoDeCookies />
-    </QueryClientProvider>
+    </>
   );
 }
