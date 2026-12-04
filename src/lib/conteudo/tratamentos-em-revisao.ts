@@ -6,12 +6,14 @@
  * Nada do site importa este arquivo: o texto não vai ao JavaScript público.
  * Em 04/12/2026 a RT aprovou os rascunhos (informado pelo Felipe no chat) e
  * foram para o ar, VERBATIM, só as perguntas sem dependência de resposta da
- * clínica (jp.ts, `faq` de cada tratamento e `FAQ`). Ficam de fora, e não vão
- * ao site: `respostaDireta`, `quantoCusta` e `referencias` de todos os
- * tratamentos; tudo de clareamento-dental (técnicas que a JP faz não
- * confirmadas) e de harmonizacao-orofacial (sem profissional nomeado, com
- * nome e CRO); em odontopediatria, as perguntas de escovar o bebê e de
- * acompanhar a consulta; na FAQ, a do SUS.
+ * clínica (jp.ts, `faq` de cada tratamento e `FAQ`). No mesmo dia, depois que
+ * o Felipe informou no chat que as respostas da clínica foram aprovadas, foram
+ * também, VERBATIM: 3 perguntas de clareamento-dental, a de escovar o bebê
+ * (odontopediatria), as 4 de harmonizacao-orofacial e a do SUS na FAQ.
+ * Ficam de fora, e não vão ao site: `respostaDireta`, `quantoCusta` e
+ * `referencias` de todos os tratamentos, e as duas perguntas com campo
+ * `{{PREENCHER}}` (técnicas de clareamento que a JP faz; regra de
+ * acompanhante no consultório infantil), que só a clínica pode preencher.
  *
  * O texto da página de urgência foi publicado e mora em urgencia.ts.
  *

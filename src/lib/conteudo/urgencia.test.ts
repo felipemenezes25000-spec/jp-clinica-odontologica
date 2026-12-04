@@ -69,20 +69,43 @@ describe("sem marcador de preenchimento nos textos publicados", () => {
 
 describe("aprovações de blocos (APROVACOES_DE_BLOCOS)", () => {
   it("a contagem de perguntas de cada bloco bate com o que o site publica", () => {
-    for (const b of APROVACOES_DE_BLOCOS) {
+    // O registro só acrescenta: vale a linha mais recente de cada bloco.
+    const vigentes = new Map(APROVACOES_DE_BLOCOS.map((b) => [b.bloco, b]));
+    for (const b of vigentes.values()) {
       if (b.perguntas === undefined) continue;
       if (b.bloco === "faq-site") {
-        const publicadas = FAQ.map((f) => f.q);
-        const doRascunho = FAQ_EM_REVISAO.filter((f) => publicadas.includes(f.q));
-        // A do SUS fica retida: nenhuma pergunta do rascunho restante está no site.
-        expect(doRascunho, b.bloco).toEqual([]);
+        // As 3 de 04/12 entraram no fim da FAQ, antes da do SUS (publicada
+        // depois que a clínica respondeu). A única pergunta do rascunho que
+        // sobrou em FAQ_EM_REVISAO é a do SUS, e ela está no site, verbatim.
+        const publicadas = FAQ.map(
+          (f) => `${f.q}
+${f.a}`,
+        );
+        const doRascunho = FAQ_EM_REVISAO.filter((f) =>
+          publicadas.includes(`${f.q}
+${f.a}`),
+        );
+        expect(doRascunho.length, b.bloco).toBe(FAQ_EM_REVISAO.length);
+        expect(b.perguntas, b.bloco).toBe(3 + doRascunho.length);
         continue;
       }
       const slug = b.bloco.replace("tratamento:", "");
-      const site = TRATAMENTOS.find((t) => t.slug === slug)?.faq.map((f) => f.q) ?? [];
+      // Pergunta E resposta iguais às do rascunho aprovado (verbatim).
+      const site =
+        TRATAMENTOS.find((t) => t.slug === slug)?.faq.map(
+          (f) => `${f.q}
+${f.a}`,
+        ) ?? [];
       const rascunho = TRATAMENTOS_EM_REVISAO.find((t) => t.slug === slug)?.perguntas ?? [];
-      const publicadas = rascunho.filter((p) => site.includes(p.q));
+      const publicadas = rascunho.filter((p) =>
+        site.includes(`${p.q}
+${p.a}`),
+      );
       expect(publicadas.length, b.bloco).toBe(b.perguntas);
+      // Pergunta do rascunho com o mesmo título e outra resposta seria texto
+      // alterado depois da aprovação.
+      const titulos = TRATAMENTOS.find((t) => t.slug === slug)?.faq.map((f) => f.q) ?? [];
+      expect(rascunho.filter((p) => titulos.includes(p.q)).length, b.bloco).toBe(b.perguntas);
     }
   });
 

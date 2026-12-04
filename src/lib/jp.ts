@@ -852,6 +852,18 @@ export const TRATAMENTOS: Tratamento[] = [
         q: "O clareamento funciona igual para todas as pessoas?",
         a: "Não. A resposta ao clareamento varia, por isso o planejamento é individualizado.",
       },
+      {
+        q: "O clareamento causa sensibilidade?",
+        a: "Pode causar. Fontes de saúde citam sensibilidade a alimentos frios e doces e irritação na gengiva por um período curto. Por isso o dentista avalia dentes e gengiva antes e orienta como proteger a região. Se o incômodo continuar, fale com a equipe. Cada pessoa reage de um jeito.",
+      },
+      {
+        q: "Clareamento funciona em coroa, faceta ou restauração?",
+        a: "Não. O clareamento só muda a cor do dente natural. Restaurações, coroas e facetas não clareiam, então podem ficar com tom diferente do resto. Por isso o dentista examina a boca antes e explica se o clareamento faz sentido para o seu caso.",
+      },
+      {
+        q: "O clareamento dura para sempre?",
+        a: "Não. Fontes de saúde explicam que o efeito não é permanente e que hábitos como café, chá, vinho tinto e cigarro podem escurecer os dentes de novo. O dentista orienta os cuidados de manutenção e diz quando faz sentido reavaliar o caso.",
+      },
     ],
     destaque: "Mais luz. Sem perder naturalidade.",
   },
@@ -1231,6 +1243,10 @@ export const TRATAMENTOS: Tratamento[] = [
         a: "Sim. Os dentes de leite ajudam a mastigar, a falar e a guardar espaço para os dentes permanentes. Cárie neles pode causar dor e afetar os dentes que vêm depois. Por isso a higiene e as consultas de rotina importam desde cedo.",
       },
       {
+        q: "Quando começar a escovar os dentes do bebê?",
+        a: "Assim que o primeiro dente aparecer, em geral por volta dos 6 meses. Os responsáveis escovam com escova macia e uma quantidade muito pequena de pasta com flúor, do tamanho de um grão de arroz. A equipe mostra como fazer na consulta.",
+      },
+      {
         q: "Chupeta e chupar o dedo prejudicam os dentes?",
         a: "Podem afetar a posição dos dentes quando o hábito é intenso ou continua por muito tempo. Muitas crianças abandonam por volta de 2 a 4 anos. Se notar mudanças nos dentes ou tiver dúvida, converse com o dentista, que orienta como ajudar a criança.",
       },
@@ -1287,6 +1303,22 @@ export const TRATAMENTOS: Tratamento[] = [
       {
         q: "Posso escolher um procedimento pela internet?",
         a: "O site ajuda a entender possibilidades, mas a indicação só pode ser definida após avaliação profissional.",
+      },
+      {
+        q: "Quem pode fazer harmonização orofacial?",
+        a: "Deve ser um profissional habilitado, com registro ativo no conselho da categoria. A Resolução CFO 198/2019 reconhece a harmonização orofacial como especialidade odontológica e trata da formação. Pergunte sobre a formação do profissional e confira o registro dele no CROSP antes de decidir.",
+      },
+      {
+        q: "Harmonização orofacial tem riscos?",
+        a: "Sim. Todo procedimento estético tem riscos, inclusive os injetáveis, e pode causar complicações se não for bem indicado ou bem feito. O resultado também pode não ser o esperado. Por isso é importante perguntar sobre os produtos usados e o que pode dar errado.",
+      },
+      {
+        q: "O que perguntar antes de fazer um procedimento facial?",
+        a: "Pergunte por que está indicado, quais produtos serão usados, quais os riscos e como é o acompanhamento depois. Pesquise o profissional e tenha cuidado com propaganda em redes sociais, pois influenciadores costumam ser pagos para divulgar. Anote as dúvidas e leve para a consulta.",
+      },
+      {
+        q: "Preciso decidir na primeira consulta?",
+        a: "Não. A primeira conversa serve para avaliação, esclarecer dúvidas e entender se há indicação. Fontes de saúde recomendam tomar tempo para decidir e pensar com calma antes de fazer qualquer procedimento estético. Não há obrigação de fechar nada no mesmo dia.",
       },
     ],
     destaque: "Sutileza é parte do plano.",
@@ -1684,6 +1716,10 @@ export const FAQ = [
   {
     q: "Quanto custa colocar um dente?",
     a: "Depende do caso. Pode ser um implante, uma prótese ou outro tipo de reposição, e há fatores como a quantidade de dentes, a condição do osso e da gengiva, a necessidade de enxerto e os materiais usados. Só o exame mostra o caminho indicado. Na JP Clínica, a avaliação define o plano de tratamento.",
+  },
+  {
+    q: "Onde encontro dentista pelo SUS?",
+    a: "A porta de entrada é a Unidade Básica de Saúde (UBS) do seu bairro, que costuma ter equipe de saúde bucal. Se for preciso, a UBS encaminha para um Centro de Especialidades Odontológicas (CEO), dentro do programa Brasil Sorridente. A JP Clínica é uma clínica privada e não faz parte da rede pública de saúde.",
   },
 ];
 

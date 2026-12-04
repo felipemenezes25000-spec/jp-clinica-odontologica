@@ -45,7 +45,7 @@ describe("relações reais entre tratamento e artigo", () => {
 
   it("tratamento sem artigo devolve lista vazia — sem relação inventada por palavra-chave", () => {
     expect(artigosDoTratamento("ortodontia")).toEqual([]);
-    expect(artigosDoTratamento("clareamento-dental")).toEqual([]);
+    expect(artigosDoTratamento("harmonizacao-orofacial")).toEqual([]);
     expect(artigosDoTratamento("inexistente")).toEqual([]);
   });
 

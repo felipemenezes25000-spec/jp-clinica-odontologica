@@ -53,6 +53,17 @@ const RT_04_12_2026 = {
     "Aprovação dos rascunhos pela responsável técnica, informada pelo Felipe no chat em 04/12/2026.",
 } as const;
 
+/**
+ * Mesma aprovação da RT (04/12/2026), mais a confirmação das respostas que
+ * dependiam da clínica, informada pelo Felipe no chat no mesmo dia. Publica,
+ * sem mudar uma palavra, o que estava retido só à espera da clínica.
+ */
+const RT_E_CLINICA_04_12_2026 = {
+  ...RT_04_12_2026,
+  origem:
+    "Texto aprovado pela responsável técnica e respostas da clínica aprovadas, informado pelo Felipe no chat em 04/12/2026.",
+} as const;
+
 export const APROVACOES: readonly Aprovacao[] = [
   { slug: "tratamento-de-canal", versao: "1355e256ba727f", ...RT_03_12_2026 },
   { slug: "gengiva-sangrando", versao: "1bb10f14993a76", ...RT_03_12_2026 },
@@ -67,6 +78,11 @@ export const APROVACOES: readonly Aprovacao[] = [
   { slug: "carie-no-dente-de-leite", versao: "0bf31f8fb76a8c", ...RT_04_12_2026 },
   { slug: "quanto-custa-implante-dentario", versao: "0340f1e9f41596", ...RT_04_12_2026 },
   { slug: "como-saber-se-um-dentista-e-bom", versao: "080c7a83d6f4f3", ...RT_04_12_2026 },
+  {
+    slug: "clareamento-caseiro-ou-no-consultorio",
+    versao: "0d954d74ae6a0d",
+    ...RT_E_CLINICA_04_12_2026,
+  },
 ];
 
 /**
@@ -98,4 +114,11 @@ export const APROVACOES_DE_BLOCOS: readonly AprovacaoDeBloco[] = [
   { bloco: "tratamento:odontopediatria", perguntas: 2, ...RT_04_12_2026 },
   { bloco: "faq-site", perguntas: 3, ...RT_04_12_2026 },
   { bloco: "urgencia", versao: "1b529b6badcd72", ...RT_04_12_2026 },
+  // Retidos só à espera da clínica e publicados depois da confirmação. Ficam de
+  // fora as duas perguntas com campo que só a clínica preenche: quais técnicas
+  // de clareamento a JP faz e a regra de acompanhante no consultório infantil.
+  { bloco: "tratamento:clareamento-dental", perguntas: 3, ...RT_E_CLINICA_04_12_2026 },
+  { bloco: "tratamento:odontopediatria", perguntas: 3, ...RT_E_CLINICA_04_12_2026 },
+  { bloco: "tratamento:harmonizacao-orofacial", perguntas: 4, ...RT_E_CLINICA_04_12_2026 },
+  { bloco: "faq-site", perguntas: 4, ...RT_E_CLINICA_04_12_2026 },
 ];

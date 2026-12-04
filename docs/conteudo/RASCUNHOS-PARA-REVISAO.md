@@ -589,7 +589,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 080c7
 
 ## Clareamento caseiro ou no consultório: qual a diferença?
 
-`/conteudo/clareamento-caseiro-ou-no-consultorio` · versão `0d954d74ae6a0d` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/clareamento-caseiro-ou-no-consultorio` · versão `0d954d74ae6a0d` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-04**
 
 **Resposta direta.** No clareamento caseiro supervisionado, o dentista prepara moldeiras e orienta o uso do gel em casa por um período combinado. No de consultório, o gel é aplicado na clínica, com proteção da gengiva. Os dois exigem avaliação antes, e a sensibilidade pode aparecer em ambos.
 
@@ -637,7 +637,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0d954
 
 # Tratamentos, FAQ e urgência
 
-> De `src/lib/conteudo/tratamentos-em-revisao.ts` e `urgencia.ts`. Em 04/12/2026 a RT aprovou (informado pelo Felipe no chat) e foram ao site, sem alteração, as perguntas de limpeza, restaurações, próteses, ortodontia, implantes e odontopediatria (só 2), 3 perguntas da FAQ e o texto da urgência. Seguem fora do site, sem resposta da clínica: clareamento, harmonização orofacial, as perguntas de escovação do bebê e de acompanhante na odontopediatria, a pergunta do SUS, e a resposta direta, o texto de custo e as referências de cada tratamento (não há lugar no site para eles).
+> De `src/lib/conteudo/tratamentos-em-revisao.ts` e `urgencia.ts`. Em 04/12/2026 a RT aprovou (informado pelo Felipe no chat) e foram ao site, sem alteração, as perguntas de limpeza, restaurações, próteses, ortodontia, implantes e odontopediatria (só 2), 3 perguntas da FAQ e o texto da urgência. No mesmo dia, depois que o Felipe informou no chat que as respostas da clínica foram aprovadas, foram ao site, também sem alteração, 3 perguntas de clareamento, a de escovação do bebê, as 4 de harmonização orofacial e a do SUS. Seguem fora do site as duas perguntas com campo que só a clínica preenche (quais técnicas de clareamento a JP faz; a regra de acompanhante no consultório infantil) e a resposta direta, o texto de custo e as referências de cada tratamento (não há lugar no site para eles).
 
 ## Tratamento: `/tratamentos/limpeza-profilaxia`
 

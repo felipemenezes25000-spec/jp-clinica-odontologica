@@ -109,7 +109,7 @@ describe("revisora externa e rascunhos", () => {
     expect(e).toMatch(/registro/u);
   });
 
-  it("os treze textos aprovados pela RT (5 em 03/12/2026 e 8 em 04/12/2026) estão publicados com a RT como revisora e data real", () => {
+  it("os catorze textos aprovados pela RT (5 em 03/12/2026 e 9 em 04/12/2026) estão publicados com a RT como revisora e data real", () => {
     const antigos = [
       "dentadura-ou-protocolo",
       "dor-na-mandibula-dtm",
@@ -126,6 +126,8 @@ describe("revisora externa e rascunhos", () => {
       "carie-no-dente-de-leite",
       "quanto-custa-implante-dentario",
       "como-saber-se-um-dentista-e-bom",
+      // Retido até a clínica responder; publicado depois, no mesmo dia.
+      "clareamento-caseiro-ou-no-consultorio",
     ];
     expect(ARTIGOS.map((a) => a.slug).sort()).toEqual([...antigos, ...novos].sort());
     for (const a of ARTIGOS) {
@@ -160,8 +162,8 @@ describe("aprovação por versão — rascunho não se publica sozinho", () => {
   it("texto em revisão não tem aprovação vigente e não repete slug de rascunhos.ts", () => {
     // Se falhar por aprovação: MOVA o texto de em-revisao.ts para rascunhos.ts
     // (é o que o site importa). Mover não muda a versão.
+    // Pode ficar vazio (desde 04/12/2026 está): a trava vale para o próximo.
     const publicaveis = new Set(RASCUNHOS.map((r) => r.slug));
-    expect(EM_REVISAO.length).toBeGreaterThan(0);
     for (const r of EM_REVISAO) {
       expect(publicaveis.has(r.slug), `${r.slug} está nos dois arquivos`).toBe(false);
       expect(aprovacaoVigente(r), `${r.slug} foi aprovado: mova para rascunhos.ts`).toBeUndefined();

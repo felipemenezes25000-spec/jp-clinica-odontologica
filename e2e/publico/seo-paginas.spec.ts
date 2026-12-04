@@ -29,6 +29,7 @@ const ARTIGOS = [
   "carie-no-dente-de-leite",
   "quanto-custa-implante-dentario",
   "como-saber-se-um-dentista-e-bom",
+  "clareamento-caseiro-ou-no-consultorio",
 ];
 
 const pegar = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => m[1] ?? "");

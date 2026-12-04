@@ -108,7 +108,7 @@ const fontes = (refs) => [
 l.push(
   "# Tratamentos, FAQ e urgência",
   "",
-  "> De `src/lib/conteudo/tratamentos-em-revisao.ts` e `urgencia.ts`. Em 04/12/2026 a RT aprovou (informado pelo Felipe no chat) e foram ao site, sem alteração, as perguntas de limpeza, restaurações, próteses, ortodontia, implantes e odontopediatria (só 2), 3 perguntas da FAQ e o texto da urgência. Seguem fora do site, sem resposta da clínica: clareamento, harmonização orofacial, as perguntas de escovação do bebê e de acompanhante na odontopediatria, a pergunta do SUS, e a resposta direta, o texto de custo e as referências de cada tratamento (não há lugar no site para eles).",
+  "> De `src/lib/conteudo/tratamentos-em-revisao.ts` e `urgencia.ts`. Em 04/12/2026 a RT aprovou (informado pelo Felipe no chat) e foram ao site, sem alteração, as perguntas de limpeza, restaurações, próteses, ortodontia, implantes e odontopediatria (só 2), 3 perguntas da FAQ e o texto da urgência. No mesmo dia, depois que o Felipe informou no chat que as respostas da clínica foram aprovadas, foram ao site, também sem alteração, 3 perguntas de clareamento, a de escovação do bebê, as 4 de harmonização orofacial e a do SUS. Seguem fora do site as duas perguntas com campo que só a clínica preenche (quais técnicas de clareamento a JP faz; a regra de acompanhante no consultório infantil) e a resposta direta, o texto de custo e as referências de cada tratamento (não há lugar no site para eles).",
   "",
 );
 for (const t of TRATAMENTOS_EM_REVISAO) {

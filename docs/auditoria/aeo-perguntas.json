@@ -193,9 +193,9 @@
     "tipo": "descoberta",
     "pergunta": "Como funciona o clareamento de consultório?",
     "localizada": false,
-    "cobertura": "PARCIAL",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
-    "observacao": "Página de clareamento; técnica de consultório não é detalhada"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/clareamento-caseiro-ou-no-consultorio",
+    "observacao": "Seção 'Clareamento no consultório' do artigo aprovado (04/12/2026)"
   },
   {
     "estagio": "informação",
@@ -328,9 +328,9 @@
     "tipo": "descoberta",
     "pergunta": "Clareamento caseiro ou de consultório?",
     "localizada": false,
-    "cobertura": "PARCIAL",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
-    "observacao": "Página de clareamento; sem comparação caseiro x consultório"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/clareamento-caseiro-ou-no-consultorio",
+    "observacao": "Artigo aprovado pela RT (04/12/2026) compara caseiro supervisionado e consultório"
   },
   {
     "estagio": "comparação",
@@ -463,9 +463,9 @@
     "tipo": "descoberta",
     "pergunta": "Clareamento serve para quem tem restauração?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
-    "observacao": "FAQ 'Todo mundo pode fazer clareamento?'; restauração não citada"
+    "observacao": "FAQ 'Clareamento funciona em coroa, faceta ou restauração?' (RT, 04/12/2026)"
   },
   {
     "estagio": "consideração",
@@ -474,7 +474,7 @@
     "localizada": false,
     "cobertura": "PARCIAL",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/harmonizacao-orofacial",
-    "observacao": "Página de harmonização; quem executa o procedimento depende da equipe"
+    "observacao": "FAQ 'Quem pode fazer harmonização orofacial?' cita a Res. CFO 198/2019; quem atende na JP não é nomeado"
   },
   {
     "estagio": "consideração",
