@@ -27,9 +27,47 @@
       animation: faixa-rolante var(--duracao, 40s) linear infinite;
     }
     .faixa-rolante:hover .faixa-rolante-trilho,
-    .faixa-rolante:focus-within .faixa-rolante-trilho {
+    .faixa-rolante:focus-within .faixa-rolante-trilho,
+    .faixa-rolante-caixa[data-pausada] .faixa-rolante-trilho {
       animation-play-state: paused;
     }
+  }
+  /* O botão de pausa (WCAG 2.2.2) fica sobre a ponta direita, onde a máscara
+     já esmaece os cartões; fora do `.faixa-rolante` para não herdar a máscara. */
+  .faixa-rolante-caixa {
+    position: relative;
+  }
+  .faixa-rolante-pausa {
+    position: absolute;
+    top: 50%;
+    right: clamp(0.5rem, 2vw, 1.5rem);
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: var(--branco);
+    color: var(--tinta);
+    box-shadow:
+      inset 0 0 0 1px var(--borda-forte),
+      var(--sombra-1);
+  }
+  .faixa-rolante-pausa svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  /* Parada por preferência do sistema: não há o que pausar. */
+  @media (prefers-reduced-motion: reduce) {
+    .faixa-rolante-pausa,
+    .carrossel-pausa {
+      display: none;
+    }
+  }
+  /* Sem o Embla (ainda não baixado, ou sem JS) a pausa não faria nada; some
+     sem sair do fluxo, para a linha de controles não pular quando ele chegar. */
+  .carrossel:not([data-pronto]) .carrossel-pausa {
+    visibility: hidden;
   }
   /* Parada: sem cópia, os itens quebram linha e ficam todos à vista. */
   @media (prefers-reduced-motion: reduce) {
