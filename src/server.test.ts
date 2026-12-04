@@ -5,6 +5,8 @@ import {
   CACHE_DE_PAGINA_PUBLICA,
   comCabecalhosDeSeguranca,
   comCacheDePaginaPublica,
+  comNoindexEmVercelApp,
+  ehHostDeVercelApp,
 } from "./server";
 
 describe("cabeçalhos de segurança", () => {
@@ -95,5 +97,48 @@ describe("cache de CDN das páginas públicas", () => {
     ).toBeNull();
     const json = new Response("{}", { headers: { "content-type": "application/json" } });
     expect(comCacheDePaginaPublica(pedir("/"), json).headers.get("Cache-Control")).toBeNull();
+  });
+});
+
+describe("noindex em hosts *.vercel.app (GAP-01)", () => {
+  const pedido = (url: string, headers: Record<string, string> = {}) =>
+    new Request(url, { headers });
+
+  it("acrescenta X-Robots-Tag no domínio .vercel.app, inclusive em preview", () => {
+    for (const url of [
+      "https://jp-clinica.vercel.app/",
+      "https://jp-clinica-git-minha-branch-time.vercel.app/tratamentos/ortodontia",
+    ]) {
+      const r = comNoindexEmVercelApp(pedido(url), new Response("ok"));
+      expect(r.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+    }
+  });
+
+  it("reconhece o host pelo cabeçalho Host/x-forwarded-host", () => {
+    expect(
+      ehHostDeVercelApp(
+        pedido("http://127.0.0.1/", { "x-forwarded-host": "abc.vercel.app:443, outro.com" }),
+      ),
+    ).toBe(true);
+  });
+
+  it("não toca o host canônico nem um host que só contém vercel.app no nome", () => {
+    for (const url of [
+      "https://www.jpclinicaodontologica.com.br/",
+      "https://vercel.app.exemplo.com/",
+      "https://notvercel.app/",
+    ]) {
+      const r = comNoindexEmVercelApp(pedido(url), new Response("ok"));
+      expect(r.headers.has("X-Robots-Tag")).toBe(false);
+    }
+  });
+
+  it("funciona com headers imutáveis e preserva status", () => {
+    const r = comNoindexEmVercelApp(
+      pedido("https://x.vercel.app/"),
+      Response.redirect("https://example.com/", 302),
+    );
+    expect(r.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+    expect(r.status).toBe(302);
   });
 });

@@ -201,24 +201,80 @@ export function comCacheDePaginaPublica(request: Request, response: Response): R
   }
 }
 
+/**
+ * Previews e o domínio *.vercel.app de produção não podem competir com o
+ * canônico (www.jpclinicaodontologica.com.br): o mesmo conteúdo em outro host é
+ * conteúdo duplicado e, pior, pode ser indexado no lugar do site oficial.
+ * Servidas a esse host, TODAS as respostas levam `X-Robots-Tag: noindex,
+ * nofollow` (cabeçalho, e não só meta tag, porque vale também para texto,
+ * sitemap e imagens). O host canônico não é tocado.
+ *
+ * Confere o Host que a Vercel repassa e o `x-forwarded-host`, além da URL.
+ */
+const NOINDEX_VERCEL_APP = "noindex, nofollow";
+
+export function ehHostDeVercelApp(request: Request): boolean {
+  const candidatos = [request.headers.get("host"), request.headers.get("x-forwarded-host")];
+  try {
+    candidatos.push(new URL(request.url).host);
+  } catch {
+    /* URL inválida: fica só com os cabeçalhos. */
+  }
+  return candidatos.some((h) => {
+    if (!h) return false;
+    // `x-forwarded-host` pode listar vários hosts; porta não conta.
+    return h.split(",").some((parte) => {
+      const host = parte.trim().toLowerCase().replace(/:\d+$/u, "");
+      return host === "vercel.app" || host.endsWith(".vercel.app");
+    });
+  });
+}
+
+export function comNoindexEmVercelApp(request: Request, response: Response): Response {
+  if (!ehHostDeVercelApp(request)) return response;
+  try {
+    response.headers.set("X-Robots-Tag", NOINDEX_VERCEL_APP);
+    return response;
+  } catch {
+    const headers = new Headers(response.headers);
+    headers.set("X-Robots-Tag", NOINDEX_VERCEL_APP);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       // Antes de qualquer coisa: recusar o corpo grande demais sem lê-lo.
-      if (corpoGrandeDemais(request)) return comCabecalhosDeSeguranca(respostaCorpoGrandeDemais());
+      if (corpoGrandeDemais(request)) {
+        return comNoindexEmVercelApp(
+          request,
+          comCabecalhosDeSeguranca(respostaCorpoGrandeDemais()),
+        );
+      }
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return comCabecalhosDeSeguranca(
-        comCacheDePaginaPublica(request, await normalizeCatastrophicSsrResponse(response)),
+      return comNoindexEmVercelApp(
+        request,
+        comCabecalhosDeSeguranca(
+          comCacheDePaginaPublica(request, await normalizeCatastrophicSsrResponse(response)),
+        ),
       );
     } catch (error) {
       console.error(error);
-      return comCabecalhosDeSeguranca(
-        new Response(renderErrorPage(), {
-          status: 500,
-          headers: { "content-type": "text/html; charset=utf-8" },
-        }),
+      return comNoindexEmVercelApp(
+        request,
+        comCabecalhosDeSeguranca(
+          new Response(renderErrorPage(), {
+            status: 500,
+            headers: { "content-type": "text/html; charset=utf-8" },
+          }),
+        ),
       );
     }
   },
