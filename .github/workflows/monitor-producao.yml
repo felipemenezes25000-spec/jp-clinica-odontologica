@@ -61,6 +61,8 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          # Sem checkout o gh nao acha o repositorio pela pasta: dizer qual e.
+          GH_REPO: ${{ github.repository }}
           RESULTADOS: ${{ steps.verificar.outcome }} ${{ steps.seo.outcome }} ${{ steps.orcamento.outcome }}
           EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -68,7 +70,10 @@ jobs:
           aberta=$(gh issue list --label "$ROTULO_ISSUE" --state open --limit 20 \
             --json number,title --jq '[.[] | select(.title == $ENV.TITULO_ISSUE)][0].number // empty')
 
-          if echo "$RESULTADOS" | grep -q failure; then
+          # So fecha com os tres passos em "success". Um passo "skipped" (checkout
+          # ou setup-node caiu) quer dizer que o monitor nem rodou: isso nao e
+          # "voltou ao normal", e a issue fica aberta (ou abre).
+          if [ "$RESULTADOS" != "success success success" ]; then
             corpo="$RUNNER_TEMP/corpo-final.md"
             if [ -s "$RUNNER_TEMP/corpo-issue.md" ]; then
               cat "$RUNNER_TEMP/corpo-issue.md" > "$corpo"

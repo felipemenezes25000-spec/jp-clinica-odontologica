@@ -34,6 +34,15 @@ describe("conferirSitemap", () => {
     expect(conferirSitemap(sitemapReal).problemas).toEqual([]);
   });
 
+  it("todo artigo e todo tratamento do código está no sitemap publicado", () => {
+    const caminhos = new Set(conferirSitemap(sitemapReal).locs.map(caminhoDe));
+    const faltando = [
+      ...ARTIGOS.map((a) => `/conteudo/${a.slug}`),
+      ...TRATAMENTOS.map((t) => `/tratamentos/${t.slug}`),
+    ].filter((c) => !caminhos.has(c));
+    expect(faltando).toEqual([]);
+  });
+
   it("reprova quando /conteudo e os artigos somem", () => {
     const sem = sitemapReal.replace(/<url><loc>[^<]*\/conteudo[^<]*<\/loc>.*<\/url>\r?\n/gu, "");
     const p = conferirSitemap(sem).problemas;

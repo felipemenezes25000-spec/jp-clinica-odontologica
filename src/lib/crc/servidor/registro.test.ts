@@ -9,6 +9,19 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { mascarar, mascararParaLog, mascararTexto, registrar } from "./registro";
 
 describe("mascararTexto", () => {
+  it("texto enorme sem @ não trava e corta antes de mascarar", () => {
+    const inicio = performance.now();
+    const saida = mascararTexto("a".repeat(50_000));
+    expect(performance.now() - inicio).toBeLessThan(500);
+    expect(saida).toContain("(50000 caracteres)");
+    expect(saida.length).toBeLessThan(2100);
+  });
+
+  it("telefone partido no corte não sobra pela metade", () => {
+    const saida = mascararTexto(`${"x".repeat(1995)}11976165117${"y".repeat(100)}`);
+    expect(saida).not.toMatch(/d{4,}/u);
+  });
+
   it.each([
     ["Key (telefone)=(11976165117) already exists", "11976165117"],
     ["ligar +55 (11) 97616-5117 hoje", "97616-5117"],

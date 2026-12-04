@@ -122,3 +122,31 @@ for (const rota of ROTAS) {
     ).toEqual([]);
   });
 }
+
+test.describe("atalho para o aviso de cookies (CA-10)", () => {
+  test("com a pergunta aberta, o segundo Tab leva à faixa; depois da escolha, o atalho some", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Navegação por Tab é cenário de teclado (desktop).");
+    await page.goto("/");
+    await expect(page.locator("#aviso-cookies")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-aviso", "");
+
+    await page.keyboard.press("Tab");
+    await expect(page.locator(":focus")).toHaveText("Pular para o conteúdo");
+    await page.keyboard.press("Tab");
+    await expect(page.locator(":focus")).toHaveText("Ir para o aviso de cookies");
+    await page.keyboard.press("Enter");
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement?.id ?? ""))
+      .toBe("aviso-cookies");
+
+    await page.getByRole("button", { name: "Aceitar" }).click();
+    await expect(page.locator("#aviso-cookies")).toHaveCount(0);
+    await expect(page.locator(".atalho-aviso-cookies")).toBeHidden();
+    expect(
+      await page.locator(".atalho-aviso-cookies").evaluate((el) => getComputedStyle(el).display),
+    ).toBe("none");
+  });
+});

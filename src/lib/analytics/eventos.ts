@@ -56,7 +56,7 @@ export type DadosDeEvento = Record<string, string>;
  * (`docs/auditoria/ANALYTICS-CONVERSOES.md`) espelha.
  *
  * Existe para que um evento ou parâmetro novo NÃO entre sem revisão de
- * privacidade: `eventos.test.ts` exige uma entrada por valor de `Evento`, exige
+ * privacidade: `eventos-contrato.test.ts` exige uma entrada por valor de `Evento`, exige
  * que cada parâmetro realmente emitido esteja em `parametros`, e exige que o
  * documento cite cada evento e cada parâmetro. Quem configura GTM/GA4 lê o
  * documento; quem mexe no código esbarra no teste.

@@ -120,6 +120,9 @@ export function mascararParaLog(valor: unknown): unknown {
   return mascarar(valor, 0, true);
 }
 
+/** Acima disto o texto é cortado antes de mascarar (ver `mascararTexto`). */
+const TETO_PARA_MASCARAR = 2000;
+
 /**
  * Troca, dentro de uma string, o que parece dado pessoal:
  *   - e-mail                         → `[email oculto]`
@@ -130,7 +133,17 @@ export function mascararParaLog(valor: unknown): unknown {
  * lado seguro é esconder.
  */
 export function mascararTexto(texto: string): string {
-  return texto
+  /*
+   * TETO ANTES DA REGEX. A de e-mail é quadrática numa sequência longa sem "@"
+   * (medido: 20 mil caracteres = 3 s, 50 mil = 16 s), e um log não pode travar
+   * a função. O corte tira a cauda de dígitos e separadores, para um telefone
+   * partido no limite não sobrar com 9 dígitos e escapar da máscara.
+   */
+  const cortado =
+    texto.length > TETO_PARA_MASCARAR
+      ? `${texto.slice(0, TETO_PARA_MASCARAR).replace(/[\d\s().-]+$/u, "")}… (${String(texto.length)} caracteres)`
+      : texto;
+  return cortado
     .replace(/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/gu, "[email oculto]")
     .replace(/\d(?:[\s().-]{0,3}\d){9,}/gu, "[número oculto]");
 }

@@ -15,6 +15,10 @@
   .aviso-cookies:focus:not(:focus-visible) {
     outline: none;
   }
+  /* Atalho do SkipLink: só na ordem do Tab enquanto a pergunta está aberta. */
+  :root:not([data-aviso]) .atalho-aviso-cookies {
+    display: none;
+  }
   .aviso-cookies .botao {
     min-height: 2.875rem;
     padding-inline: 1.5rem;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type RefObject } from "react";
 import type { EmblaCarouselType } from "embla-carousel";
 import type { AutoplayType } from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight, Pause, Play, Quote } from "lucide-react";
@@ -197,6 +197,10 @@ export function CarrosselAvaliacoes({
   /** A pessoa pediu para parar (botão ou arrasto): hover e foco não religam. */
   const pausaManual = useRef(false);
   const [pausado, setPausado] = useState(false);
+  /** Mouse sobre o carrossel: perder o foco aí dentro não religa a rotação. */
+  const mouseDentro = useRef(false);
+  /** Onde o dedo/mouse apertou a fileira; `null` fora de um toque. */
+  const inicioDoToque = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (!api || !autoplay) return;
@@ -215,7 +219,8 @@ export function CarrosselAvaliacoes({
     api.on("slidesInView", aoMudarVisiveis);
     api.on("autoplay:play", aoTocar);
     api.on("autoplay:stop", aoParar);
-    if (!querMenosMovimento()) autoplay.play();
+    // Quem já arrastou a fileira nativa antes de o Embla chegar pediu parada.
+    if (!querMenosMovimento() && !pausaManual.current) autoplay.play();
     return () => {
       api.off("select", aoSelecionar);
       api.off("reInit", aoReiniciar);
@@ -255,6 +260,26 @@ export function CarrosselAvaliacoes({
     if (raizRef.current?.contains(document.activeElement)) return;
     autoplay.play();
   }, [autoplay]);
+  const aoEntrarMouse = useCallback(() => {
+    mouseDentro.current = true;
+    segurar();
+  }, [segurar]);
+  const aoSairMouse = useCallback(() => {
+    mouseDentro.current = false;
+    soltar();
+  }, [soltar]);
+  /* No blur, `document.activeElement` ainda é o body: quem diz para onde o
+     foco vai é `relatedTarget`. Tab entre botões do próprio carrossel e foco
+     perdido com o mouse em cima não religam a rotação. */
+  const aoPerderFoco = useCallback(
+    (e: FocusEvent<HTMLDivElement>) => {
+      const destino = e.relatedTarget;
+      if (destino instanceof Node && raizRef.current?.contains(destino)) return;
+      if (mouseDentro.current) return;
+      soltar();
+    },
+    [soltar],
+  );
 
   return (
     <div
@@ -264,17 +289,35 @@ export function CarrosselAvaliacoes({
       role="region"
       aria-roledescription="carrossel"
       aria-label="Avaliações de pacientes no Google"
-      onMouseEnter={segurar}
-      onMouseLeave={soltar}
+      onMouseEnter={aoEntrarMouse}
+      onMouseLeave={aoSairMouse}
       onFocus={segurar}
-      onBlur={soltar}
+      onBlur={aoPerderFoco}
     >
       <div
         ref={janelaRef}
         className="carrossel-janela"
-        onPointerDown={() => {
-          // Mexer na fileira com o dedo ou o mouse encerra a rotação sozinha.
-          definirPausaManual(true);
+        /* ARRASTAR a fileira encerra a rotação; TOCAR não. Um toque em "Ler
+           mais" ou o começo de uma rolagem vertical da página sobre o
+           carrossel não são pedido de parada: só um movimento horizontal de
+           mais de 10 px, maior que o vertical, conta como arrasto. */
+        onPointerDown={(e) => {
+          inicioDoToque.current = { x: e.clientX, y: e.clientY };
+        }}
+        onPointerMove={(e) => {
+          const inicio = inicioDoToque.current;
+          if (!inicio) return;
+          const dx = Math.abs(e.clientX - inicio.x);
+          if (dx > 10 && dx > Math.abs(e.clientY - inicio.y)) {
+            inicioDoToque.current = null;
+            definirPausaManual(true);
+          }
+        }}
+        onPointerUp={() => {
+          inicioDoToque.current = null;
+        }}
+        onPointerCancel={() => {
+          inicioDoToque.current = null;
         }}
       >
         {/* Passando sozinho, o leitor de tela não deve narrar cada troca;
