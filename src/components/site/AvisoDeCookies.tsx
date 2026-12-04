@@ -101,9 +101,14 @@ export function AvisoDeCookies() {
     publicar();
     const ro = new ResizeObserver(publicar);
     ro.observe(el);
+    /* `data-aviso` na raiz diz "há pergunta pendente": é o gancho para um
+       atalho "Ir para o aviso de cookies" no SkipLink (a faixa é o último
+       filho do body, e quem usa teclado só chegaria nela no fim da página). */
+    raiz.dataset["aviso"] = "";
     return () => {
       ro.disconnect();
       raiz.style.removeProperty("--altura-aviso");
+      delete raiz.dataset["aviso"];
     };
   }, [visivel]);
 
@@ -119,6 +124,10 @@ export function AvisoDeCookies() {
   return (
     <div
       ref={faixa}
+      // Alvo do atalho do SkipLink (`#aviso-cookies`): `tabIndex={-1}` deixa
+      // receber foco por script/âncora sem entrar na ordem do Tab.
+      id="aviso-cookies"
+      tabIndex={-1}
       role="dialog"
       aria-modal="false"
       aria-labelledby="aviso-cookies-titulo"

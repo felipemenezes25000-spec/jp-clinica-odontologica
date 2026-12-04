@@ -1,0 +1,124 @@
+/**
+ * Acessibilidade do SITE PÚBLICO — o caminho busca → contato, medido.
+ *
+ * ============================================================================
+ *  POR QUE ESTE ARQUIVO EXISTE.
+ *
+ *  `e2e/acessibilidade.spec.ts` varre só telas do CRC, e roda numa config com
+ *  Postgres. O site público — onde está o dinheiro da campanha — não tinha
+ *  nenhuma proteção contra regressão de contraste, rótulo, landmark, alvo de
+ *  toque ou nome de botão. Páginas novas (artigos, /conteudo) entraram sem
+ *  verificação alguma.
+ *
+ *  O corte é "critical" e "serious" (as tags são WCAG 2.0, 2.1 e 2.2 A/AA).
+ *  `moderate` e `minor` são IMPRESSAS, não derrubam: reprovar por elas
+ *  ensinaria a desligar o teste. Nenhuma regra é desligada globalmente.
+ *
+ *  Roda nos dois projetos (desktop e Pixel 7): o celular é o tráfego majoritário
+ *  e tem layout, menu e CTA próprios.
+ * ============================================================================
+ */
+import AxeBuilder from "@axe-core/playwright";
+import type { Result } from "axe-core";
+import { expect, test, type Page } from "@playwright/test";
+
+/** As formas distintas de página pública: home, tratamento, LP, hub e artigo, legal. */
+const ROTAS = [
+  "/",
+  "/tratamentos/ortodontia",
+  "/tratamentos/implantes-dentarios",
+  "/implante-dentario",
+  "/conteudo",
+  "/conteudo/tratamento-de-canal",
+  "/politica-de-privacidade",
+] as const;
+
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+/** O relato de uma violação, com os números que o axe mediu (contraste, alvo). */
+function relatar(violacoes: readonly Result[]): string {
+  return violacoes
+    .map((v) => {
+      const onde = v.nodes
+        .slice(0, 4)
+        .map((n) => {
+          const medido = n.any
+            .map((c) => c.data)
+            .filter((d) => d !== null && d !== undefined)
+            .map((d) => JSON.stringify(d))
+            .join(" ");
+          return `      ${n.target.join(" ")}${medido.length > 0 ? `\n        ${medido}` : ""}`;
+        })
+        .join("\n");
+      return `  [${String(v.impact)}] ${v.id}: ${v.help}\n${onde}\n      ${v.helpUrl}`;
+    })
+    .join("\n\n");
+}
+
+/**
+ * Percorre a página inteira e espera tudo parar de se mexer antes de medir.
+ *
+ * Os blocos `data-entra` começam transparentes e só entram quando aparecem na
+ * tela; o axe lê a cor COMPUTADA, então medir no meio de `opacity 0 → 1` devolve
+ * números de contraste que não existem em tela parada. Rolar até o fim também
+ * aciona o que carrega sob demanda (o carrossel de avaliações, por exemplo).
+ */
+async function prepararParaMedir(page: Page, rota: string): Promise<void> {
+  await page.goto(rota);
+  await page.locator("main, [role='main']").first().waitFor({ state: "visible" });
+  // Hidratação feita: o botão do formulário (quando existe) já liga.
+  await page.waitForLoadState("networkidle");
+
+  await page.evaluate(async () => {
+    const passo = Math.max(200, Math.floor(window.innerHeight * 0.8));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += passo) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
+
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // Só as animações que TERMINAM (a faixa de convênios roda para sempre).
+    const terminaveis = (): Animation[] =>
+      document.getAnimations().filter((a) => {
+        if (a.playState !== "running") return false;
+        const t = a.effect?.getComputedTiming();
+        return t !== undefined && Number.isFinite(t.iterations ?? 1);
+      });
+    const limite = Date.now() + 3000;
+    for (let lote = terminaveis(); lote.length > 0; lote = terminaveis()) {
+      const restante = limite - Date.now();
+      if (restante <= 0) break;
+      const teto = new Promise((r) => setTimeout(r, restante));
+      await Promise.race([Promise.all(lote.map((a) => a.finished.catch(() => undefined))), teto]);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }
+  });
+}
+
+for (const rota of ROTAS) {
+  test(`axe sem violação critical/serious em ${rota}`, async ({ page }, info) => {
+    await prepararParaMedir(page, rota);
+
+    const resultado = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+
+    const graves = resultado.violations.filter(
+      (v) => v.impact === "critical" || v.impact === "serious",
+    );
+    const leves = resultado.violations.filter(
+      (v) => v.impact !== "critical" && v.impact !== "serious",
+    );
+    if (leves.length > 0) {
+      // Informativo: aparece no relatório, não derruba.
+      console.log(`[${info.project.name}] ${rota} — achados leves:\n${relatar(leves)}`);
+    }
+
+    expect(
+      graves,
+      `${rota} (${info.project.name}) tem ${String(graves.length)} violação(ões) critical/serious:\n${relatar(graves)}`,
+    ).toEqual([]);
+  });
+}

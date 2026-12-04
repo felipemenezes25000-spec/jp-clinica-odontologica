@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import type { EmblaCarouselType } from "embla-carousel";
+import type { AutoplayType } from "embla-carousel-autoplay";
+import { ChevronLeft, ChevronRight, Pause, Play, Quote } from "lucide-react";
 
 import { EQUIPE, RESPONSAVEL_TECNICA, type Depoimento } from "@/lib/jp";
 import { querMenosMovimento } from "@/components/site/sistema/ambiente";
@@ -11,13 +11,16 @@ import "./ui.css";
 /**
  * Os depoimentos reais do Google num carrossel (Embla).
  *
- * Arrasta com o dedo no celular, anda sozinho a cada 6s no desktop (para no
- * hover e quando a pessoa interage), setas e pontos para quem usa mouse ou
- * teclado. Sem estrelas por depoimento: o site não sabe quantas cada pessoa
- * deu (ver Estrelas). Com "reduzir movimento", não anda sozinho.
+ * Arrasta com o dedo no celular, anda sozinho a cada 6s (para no hover, com o
+ * foco dentro e quando a pessoa interage), setas, pontos e um botão de pausa
+ * (WCAG 2.2.2: movimento automático precisa de controle). Sem estrelas por
+ * depoimento: o site não sabe quantas cada pessoa deu (ver Estrelas). Com
+ * "reduzir movimento", não anda sozinho e o botão de pausa nem aparece.
  *
  * O HTML do servidor já traz todos os cartões em fileira: sem JavaScript, a
- * fileira rola na horizontal como uma lista comum.
+ * fileira rola na horizontal como uma lista comum. O Embla (e o autoplay) só
+ * são baixados quando o carrossel chega perto da tela: ele fica abaixo da
+ * dobra, então não entra no carregamento inicial da página.
  */
 /** Acima disso o cartão mostra o começo e um botão para ler o resto. */
 const LIMITE_DE_CARACTERES = 220;
@@ -82,6 +85,97 @@ function CartaoDepoimento({ depoimento: d }: { depoimento: Depoimento }) {
   );
 }
 
+/** Distância da tela a partir da qual o Embla começa a ser baixado. */
+const MARGEM_DE_CARGA = "400px 0px";
+
+/**
+ * Carrega o Embla sob demanda, quando o carrossel se aproxima da viewport.
+ *
+ * POR QUE NÃO `useEmblaCarousel`: o wrapper React importa o Embla de forma
+ * estática, e isso o põe no JS inicial de toda página com depoimentos para um
+ * componente que só aparece depois de rolar. Aqui o markup do servidor não
+ * muda em nada (sem CLS, sem divergência de hidratação) e, antes de o Embla
+ * chegar, a fileira nativa rola na mão (`data-pronto` ausente).
+ *
+ * Se o `import()` falhar (rede ruim), a fileira nativa continua sendo o
+ * carrossel: nada quebra, só não há setas nem autoplay.
+ */
+function useEmblaSobDemanda(
+  raizRef: RefObject<HTMLDivElement | null>,
+  janelaRef: RefObject<HTMLDivElement | null>,
+) {
+  const [motor, setMotor] = useState<{ api: EmblaCarouselType; autoplay: AutoplayType } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    const raiz = raizRef.current;
+    const janela = janelaRef.current;
+    if (!raiz || !janela) return;
+
+    let cancelado = false;
+    let instancia: EmblaCarouselType | undefined;
+
+    const carregar = async () => {
+      try {
+        const [{ default: Embla }, { default: Autoplay }] = await Promise.all([
+          import("embla-carousel"),
+          import("embla-carousel-autoplay"),
+        ]);
+        if (cancelado) return;
+        // Quem arrastou a fileira nativa antes de o Embla chegar deixou um
+        // scrollLeft: o Embla move por transform, então zera para não somar.
+        janela.scrollLeft = 0;
+        const autoplay = Autoplay({
+          delay: 6000,
+          // Arrastar encerra o autoplay até a pessoa pedir "Retomar"; hover e
+          // foco são tratados no componente (o plugin sozinho religaria no
+          // mouseleave mesmo depois de a pessoa ter pausado de propósito).
+          stopOnInteraction: true,
+          stopOnMouseEnter: false,
+          stopOnFocusIn: false,
+          playOnInit: false,
+        });
+        instancia = Embla(
+          janela,
+          { loop: true, align: "start", containScroll: false, duration: 32 },
+          [autoplay],
+        );
+        setMotor({ api: instancia, autoplay });
+      } catch {
+        // A fileira nativa segue funcionando.
+      }
+    };
+
+    let observador: IntersectionObserver | undefined;
+    let ocioso: number | undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      // Navegador sem IntersectionObserver: carrega depois de um respiro.
+      ocioso = window.setTimeout(() => void carregar(), 2500);
+    } else {
+      observador = new IntersectionObserver(
+        (entradas) => {
+          if (!entradas.some((e) => e.isIntersecting)) return;
+          observador?.disconnect();
+          void carregar();
+        },
+        { rootMargin: MARGEM_DE_CARGA },
+      );
+      observador.observe(raiz);
+    }
+
+    return () => {
+      cancelado = true;
+      observador?.disconnect();
+      if (ocioso !== undefined) window.clearTimeout(ocioso);
+      instancia?.destroy();
+      setMotor(null);
+    };
+  }, [raizRef, janelaRef]);
+
+  return motor;
+}
+
 export function CarrosselAvaliacoes({
   itens,
   className = "",
@@ -89,65 +183,121 @@ export function CarrosselAvaliacoes({
   itens: readonly Depoimento[];
   className?: string;
 }) {
-  const autoplay = useMemo(
-    () =>
-      Autoplay({
-        delay: 6000,
-        stopOnInteraction: false,
-        stopOnMouseEnter: true,
-        stopOnFocusIn: true,
-        playOnInit: false,
-      }),
-    [],
-  );
-  const [viewportRef, api] = useEmblaCarousel(
-    { loop: true, align: "start", containScroll: false, duration: 32 },
-    [autoplay],
-  );
+  const raizRef = useRef<HTMLDivElement>(null);
+  const janelaRef = useRef<HTMLDivElement>(null);
+  const motor = useEmblaSobDemanda(raizRef, janelaRef);
+  const api = motor?.api ?? null;
+  const autoplay = motor?.autoplay ?? null;
+
   const [selecionado, setSelecionado] = useState(0);
   const [pontos, setPontos] = useState<number[]>([]);
+  const [tocando, setTocando] = useState(false);
+  /** Slides à vista. `null` = todos (estado do servidor e da hidratação). */
+  const [visiveis, setVisiveis] = useState<ReadonlySet<number> | null>(null);
+  /** A pessoa pediu para parar (botão ou arrasto): hover e foco não religam. */
+  const pausaManual = useRef(false);
+  const [pausado, setPausado] = useState(false);
 
   useEffect(() => {
-    if (!api) return;
+    if (!api || !autoplay) return;
     const aoSelecionar = () => setSelecionado(api.selectedScrollSnap());
+    const aoMudarVisiveis = () => setVisiveis(new Set(api.slidesInView()));
     const aoReiniciar = () => {
       setPontos(api.scrollSnapList());
       aoSelecionar();
+      aoMudarVisiveis();
     };
+    const aoTocar = () => setTocando(true);
+    const aoParar = () => setTocando(false);
     aoReiniciar();
     api.on("select", aoSelecionar);
     api.on("reInit", aoReiniciar);
+    api.on("slidesInView", aoMudarVisiveis);
+    api.on("autoplay:play", aoTocar);
+    api.on("autoplay:stop", aoParar);
     if (!querMenosMovimento()) autoplay.play();
     return () => {
       api.off("select", aoSelecionar);
       api.off("reInit", aoReiniciar);
+      api.off("slidesInView", aoMudarVisiveis);
+      api.off("autoplay:play", aoTocar);
+      api.off("autoplay:stop", aoParar);
     };
   }, [api, autoplay]);
 
   const anterior = useCallback(() => api?.scrollPrev(), [api]);
   const proximo = useCallback(() => api?.scrollNext(), [api]);
 
+  const definirPausaManual = useCallback((valor: boolean) => {
+    pausaManual.current = valor;
+    setPausado(valor);
+  }, []);
+
+  /* A decisão sai da intenção da pessoa (`pausaManual`), não de
+     `isPlaying()`: ao apertar o botão com o mouse, o foco/hover já parou o
+     autoplay um instante antes do clique. */
+  const alternarRotacao = useCallback(() => {
+    if (!autoplay) return;
+    if (pausaManual.current) {
+      definirPausaManual(false);
+      autoplay.play();
+    } else {
+      definirPausaManual(true);
+      autoplay.stop();
+    }
+  }, [autoplay, definirPausaManual]);
+
+  /* Hover e foco dentro do carrossel seguram a rotação enquanto durarem, e só
+     religam se a pessoa não tiver pausado de propósito. */
+  const segurar = useCallback(() => autoplay?.stop(), [autoplay]);
+  const soltar = useCallback(() => {
+    if (!autoplay || pausaManual.current || querMenosMovimento()) return;
+    if (raizRef.current?.contains(document.activeElement)) return;
+    autoplay.play();
+  }, [autoplay]);
+
   return (
     <div
+      ref={raizRef}
       className={`carrossel ${className}`}
       data-pronto={api ? "" : undefined}
       role="region"
       aria-roledescription="carrossel"
       aria-label="Avaliações de pacientes no Google"
+      onMouseEnter={segurar}
+      onMouseLeave={soltar}
+      onFocus={segurar}
+      onBlur={soltar}
     >
-      <div ref={viewportRef} className="carrossel-janela">
-        <div className="carrossel-trilho">
-          {itens.map((d, i) => (
-            <div
-              key={d.autor}
-              className="carrossel-slide"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${String(i + 1)} de ${String(itens.length)}`}
-            >
-              <CartaoDepoimento depoimento={d} />
-            </div>
-          ))}
+      <div
+        ref={janelaRef}
+        className="carrossel-janela"
+        onPointerDown={() => {
+          // Mexer na fileira com o dedo ou o mouse encerra a rotação sozinha.
+          definirPausaManual(true);
+        }}
+      >
+        {/* Passando sozinho, o leitor de tela não deve narrar cada troca;
+            parado, as trocas feitas pela pessoa são anunciadas. */}
+        <div className="carrossel-trilho" aria-live={tocando ? "off" : "polite"}>
+          {itens.map((d, i) => {
+            const foraDaVista = visiveis !== null && !visiveis.has(i);
+            return (
+              <div
+                key={d.autor}
+                className="carrossel-slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${String(i + 1)} de ${String(itens.length)}`}
+                // Cartão fora da janela não recebe Tab nem é lido: sem isso o
+                // foco "viajava" para avaliações que ninguém estava vendo.
+                aria-hidden={foraDaVista ? true : undefined}
+                inert={foraDaVista}
+              >
+                <CartaoDepoimento depoimento={d} />
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -169,6 +319,16 @@ export function CarrosselAvaliacoes({
             aria-label="Avaliação anterior"
           >
             <ChevronLeft aria-hidden="true" />
+          </button>
+          {/* Sempre no HTML (servidor igual ao cliente); o CSS o esconde até o
+              Embla estar pronto e com "reduzir movimento". */}
+          <button
+            type="button"
+            onClick={alternarRotacao}
+            className="carrossel-seta carrossel-pausa"
+            aria-label={pausado ? "Retomar rotação automática" : "Pausar rotação automática"}
+          >
+            {pausado ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
           </button>
           <button
             type="button"
