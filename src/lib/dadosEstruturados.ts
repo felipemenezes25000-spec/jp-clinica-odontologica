@@ -1,6 +1,7 @@
 import fachada from "@/assets/fachada-2026-previa.jpg";
 import {
   CLINICA,
+  DESAMBIGUACAO,
   CUIDADOS_COMPLEMENTARES,
   EQUIPE,
   FAQ_SITE,
@@ -186,7 +187,7 @@ function consultorio() {
     /* Fato verificável, sem afirmar relação ou não com outras marcas "JP":
        a busca pelo nome da clínica devolve também uma rede de mesmo prefixo
        (03/12/2026). Endereço único + CNPJ é o que separa as entidades. */
-    disambiguatingDescription: `Clínica odontológica de endereço único na ${CLINICA.local.logradouro}, ${CLINICA.local.bairro}, ${CLINICA.local.cidade}-${CLINICA.local.uf}; CNPJ ${CLINICA.cnpj}; ${CLINICA.inscricaoCro}.`,
+    disambiguatingDescription: `${DESAMBIGUACAO} Endereço único: ${CLINICA.endereco}; CNPJ ${CLINICA.cnpj}; ${CLINICA.inscricaoCro}.`,
     slogan: CLINICA.assinatura,
     medicalSpecialty: "https://schema.org/Dentistry",
     taxID: CLINICA.cnpj,

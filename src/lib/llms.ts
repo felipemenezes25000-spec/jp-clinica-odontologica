@@ -3,10 +3,12 @@ import {
   COMO_CHEGAR,
   CONVENIOS_SITE,
   CUIDADOS_COMPLEMENTARES,
+  DESAMBIGUACAO,
   EQUIPE,
   FAQ_SITE,
   GESTOR,
   HISTORIA,
+  HISTORIA_EM_FRASES,
   PAGAMENTO,
   PERFIL_GOOGLE,
   RESPONSAVEL_TECNICA,
@@ -51,12 +53,14 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   l.push("");
   l.push(
     `> Clínica odontológica na ${CLINICA.local.bairro}, região da ${HISTORIA.regiaoAtual}, ${CLINICA.local.cidade}-${CLINICA.local.uf}. ` +
-      `Atende crianças, adultos e idosos desde ${String(HISTORIA.fundacao)} (${String(HISTORIA.anos)} anos). ` +
-      `Até ${String(HISTORIA.mudanca)} ficava em ${HISTORIA.regiaoAnterior}; até ${String(HISTORIA.renomeacao)} se chamava "${HISTORIA.nomeAnterior}".`,
+      `Atende crianças, adultos e idosos.`,
   );
   l.push("");
+  l.push("## História");
+  for (const frase of HISTORIA_EM_FRASES) l.push(`- ${frase}`);
+  l.push("");
   l.push(
-    `Para não confundir com marcas de nome parecido: esta é a clínica de endereço único na ${CLINICA.local.logradouro}, CNPJ ${CLINICA.cnpj}, domínio ${SITE_URL}.`,
+    `${DESAMBIGUACAO} Endereço único na ${CLINICA.endereco}; CNPJ ${CLINICA.cnpj}; ${CLINICA.inscricaoCro}; domínio ${SITE_URL}.`,
   );
   l.push("");
   l.push("## Dados da clínica");

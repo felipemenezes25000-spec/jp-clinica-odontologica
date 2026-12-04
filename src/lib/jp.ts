@@ -202,6 +202,26 @@ export const HISTORIA = {
 };
 
 /**
+ * A história em frases que não se leem errado (prompt de 04/12/2026, item 2.3).
+ * Uma IA leu "na Freguesia do Ó desde 2024" como data de fundação; aqui cada
+ * frase diz uma coisa só, com mês e ano. Usada em /sobre e no llms.txt.
+ */
+export const HISTORIA_EM_FRASES = [
+  `Fundada em 17 de agosto de ${String(HISTORIA.fundacao)}, em ${HISTORIA.regiaoAnterior} (${HISTORIA.bairroAnterior}), onde ficou até dezembro de ${String(HISTORIA.mudanca - 1)}.`,
+  `Desde ${HISTORIA.mudancaMes} de ${String(HISTORIA.mudanca)} está na Vila Bruna, região da ${HISTORIA.regiaoAtual}.`,
+  `Até junho de ${String(HISTORIA.renomeacao)} se chamava ${HISTORIA.nomeAnterior}; desde ${HISTORIA.renomeacaoMes} de ${String(HISTORIA.renomeacao)} se chama JP. A clínica é a mesma, com ${String(HISTORIA.anos)} anos.`,
+] as const;
+
+/**
+ * A frase de desambiguação, CONFIRMADA pelo Felipe em 04/12/2026. A busca
+ * pelo nome da clínica devolve também uma rede de nome parecido; esta frase é
+ * a resposta oficial. Fonte única: /sobre, FAQ, llms.txt e
+ * `disambiguatingDescription` do schema. Não reescrever sem nova confirmação.
+ */
+export const DESAMBIGUACAO =
+  "A JP Clínica Integrada Odontológica é uma clínica independente da Freguesia do Ó e não tem relação com a rede JP Odonto.";
+
+/**
  * Missão oficial da clínica, transcrita do quadro afixado na parede da JP.
  * Texto da própria clínica — não reescrever sem confirmar com eles.
  */
@@ -522,7 +542,13 @@ export const EQUIPE: MembroEquipe[] = [
      */
     nome: "Dr. Hugo Leonardo",
     registro: "CROSP 75.157",
-    papel: "Ortodontia",
+    /**
+     * "Atua em", e não "especialista": a especialidade registrada no CRO não
+     * foi conferida (a consulta pública do CFO/CROSP pede CAPTCHA). Só trocar
+     * por "especialista em ortodontia" com o registro de especialidade em mãos
+     * (Resolução CFO 196/2019; prompt de 04/12/2026, item 2.5).
+     */
+    papel: "Cirurgião-dentista · atua em ortodontia",
     foto: fotoHugo,
   },
   {
@@ -550,9 +576,14 @@ export const EQUIPE: MembroEquipe[] = [
      * desta lista são do CROSP. Sem carteira do CRO para conferir o número.
      * O tratamento (Dr./Dra.) não foi informado, por isso o nome vai sem ele.
      */
-    nome: "Daniela Morello Braga",
+    /**
+     * "Dra." desde 04/12/2026: tem inscrição no CRO-SP como as demais
+     * cirurgiãs-dentistas da lista, que já usavam o título. "Atua em" pelo
+     * mesmo motivo do Dr. Hugo (especialidade não conferida no CRO).
+     */
+    nome: "Dra. Daniela Morello Braga",
     registro: "CROSP 97.740",
-    papel: "Cirurgia e implante",
+    papel: "Cirurgiã-dentista · atua em cirurgia e implante",
     foto: fotoDanielaMorelloBraga,
   },
   {
@@ -571,8 +602,9 @@ export const EQUIPE: MembroEquipe[] = [
     nome: "Dra. Natália Lopes",
     registro: "CREFITO-3 259428-F",
     conselho: "CREFITO",
-    papel: "Fisioterapeuta",
-    especialidade: "Distúrbios de ATM, ortopedia esportiva e osteopatia",
+    /** Fisioterapeuta (CREFITO), não dentista: o papel diz isso por extenso. */
+    papel: "Fisioterapeuta (não é cirurgiã-dentista)",
+    especialidade: "Atua em distúrbios de ATM, ortopedia esportiva e osteopatia",
     foto: fotoNataliaLopes,
   },
 ];
@@ -1442,7 +1474,12 @@ export const FAQ = [
      * resposta que vai para o FAQPage do JSON-LD, então "esquina do
      * supermercado Violeta" passa a ser texto que o buscador lê.
      */
-    a: `A ${CLINICA.nome} fica na ${ENDERECO.logradouro} — ${ENDERECO.bairro}, região da Freguesia do Ó, em ${ENDERECO.cidade} (CEP ${ENDERECO.cep}). ${COMO_CHEGAR.map((r) => `${r.prefixo} ${r.referencia}`).join(", ")}.`,
+    a: `A ${CLINICA.nome} fica na ${CLINICA.endereco}. ${COMO_CHEGAR.map((r) => `${r.prefixo} ${r.referencia}`).join(", ")}.`,
+  },
+  {
+    q: "A JP Clínica é a mesma coisa que a JP Odonto?",
+    /** A frase é a de `DESAMBIGUACAO`, confirmada; o resto são dados de CLINICA. */
+    a: `Não. ${DESAMBIGUACAO} O endereço é único: ${CLINICA.endereco}. CNPJ ${CLINICA.cnpj}, inscrição ${CLINICA.inscricaoCro}. O site oficial é ${SITE_URL}.`,
   },
   {
     q: "Vocês atendem crianças e idosos?",
