@@ -20,6 +20,13 @@ import { RASCUNHOS } from "./rascunhos";
 import { versaoDoTexto } from "./versao";
 import { EQUIPE, GESTOR, RESPONSAVEL_TECNICA } from "@/lib/jp";
 
+/**
+ * Meio-dia de 03/12/2026 em São Paulo, como instante fixo. `new Date(2026, 11, 3)`
+ * dependia do fuso da máquina: no CI (UTC) caía às 21h de 02/12 em Brasília e a
+ * data de 03/12 virava "publicação no futuro".
+ */
+const DIA_03_12 = new Date("2026-12-03T15:00:00Z");
+
 const exemplo = (parcial: Partial<Artigo> = {}): Artigo => ({
   slug: "exemplo",
   pergunta: "Como funciona a avaliação?",
@@ -49,7 +56,7 @@ describe("biblioteca editorial", () => {
   });
 
   it("um artigo completo passa", () => {
-    expect(validarArtigo(exemplo(), new Date(2026, 11, 3))).toEqual([]);
+    expect(validarArtigo(exemplo(), DIA_03_12)).toEqual([]);
   });
 
   it("revisor precisa ser dentista da equipe — não o gestor, não a fisioterapeuta, não um nome inventado", () => {
@@ -85,7 +92,7 @@ describe("revisora externa e rascunhos", () => {
       revisor: "Dra. Fulana Exemplo",
       revisorExterno: { nome: "Dra. Fulana Exemplo", registro: "CRO-SP 123456" },
     });
-    expect(validarArtigo(a, new Date(2026, 11, 3))).toEqual([]);
+    expect(validarArtigo(a, DIA_03_12)).toEqual([]);
     const j = dadosDoArtigo(a);
     expect(j.reviewedBy).toMatchObject({
       "@type": "Person",
@@ -114,7 +121,7 @@ describe("revisora externa e rascunhos", () => {
     for (const a of ARTIGOS) {
       expect(a.revisor).toBe(RESPONSAVEL_TECNICA.nome);
       expect(a.autor).toBeUndefined();
-      expect(validarArtigo(a, new Date(2026, 11, 3))).toEqual([]);
+      expect(validarArtigo(a, DIA_03_12)).toEqual([]);
       expect(dadosDoArtigo(a).author).toMatchObject({
         "@id": "https://www.jpclinicaodontologica.com.br/#clinica",
         name: expect.any(String),
@@ -164,7 +171,7 @@ describe("aprovação por versão — rascunho não se publica sozinho", () => {
     }));
     const simulados = artigosPublicaveis(EM_REVISAO, aprovacoes);
     expect(simulados).toHaveLength(EM_REVISAO.length);
-    for (const a of simulados) expect(validarArtigo(a, new Date(2026, 11, 3)), a.slug).toEqual([]);
+    for (const a of simulados) expect(validarArtigo(a, DIA_03_12), a.slug).toEqual([]);
   });
 
   it("o código do site não importa em-revisao.ts (texto não aprovado fica fora do JS público)", () => {
@@ -235,7 +242,7 @@ describe("aprovação por versão — rascunho não se publica sozinho", () => {
       ],
     );
     expect(a?.revisorExterno).toEqual({ nome: "Dra. Fulana Exemplo", registro: "CRO-SP 123456" });
-    if (a !== undefined) expect(validarArtigo(a, new Date(2026, 11, 3))).toEqual([]);
+    if (a !== undefined) expect(validarArtigo(a, DIA_03_12)).toEqual([]);
   });
 
   it("nenhuma superfície pública lê os rascunhos diretamente — só ARTIGOS", () => {
@@ -279,7 +286,7 @@ describe("JSON-LD do artigo (E-06) e validação de datas", () => {
   it("barra publicação no futuro", () => {
     const e = validarArtigo(
       exemplo({ publicadoEm: "2099-01-01", revisadoEm: "2099-01-01" }),
-      new Date(2026, 11, 3),
+      DIA_03_12,
     ).join();
     expect(e).toContain("futuro");
     expect(e).toContain("publicação no futuro");
@@ -288,7 +295,7 @@ describe("JSON-LD do artigo (E-06) e validação de datas", () => {
   it("barra revisão anterior à publicação", () => {
     const e = validarArtigo(
       exemplo({ publicadoEm: "2026-11-10", revisadoEm: "2026-11-02" }),
-      new Date(2026, 11, 3),
+      DIA_03_12,
     ).join();
     expect(e).toContain("revisão antes da publicação");
   });
@@ -308,7 +315,7 @@ describe("JSON-LD do artigo (E-06) e validação de datas", () => {
   });
 
   it("tratamentoRelacionado inválido reprova; válido passa", () => {
-    const hoje = new Date(2026, 11, 3);
+    const hoje = DIA_03_12;
     expect(validarArtigo(exemplo({ tratamentoRelacionado: "inexistente" }), hoje).join()).toContain(
       "tratamento",
     );
