@@ -156,6 +156,14 @@ type MetaSocial = { property: string; content: string } | { name: string; conten
  * recortam pelo tamanho declarado, e o alt errado descrevia a marca numa foto da
  * fachada. Uma função única impede o par de se separar de novo.
  */
+/**
+ * Dimensões REAIS de src/assets/fachada-2026-previa.jpg (medidas no arquivo:
+ * 1086 x 570), a imagem social das páginas de tratamento e das landings.
+ * Declarar largura e altura deixa WhatsApp e Facebook montarem o cartão na
+ * primeira vez, sem baixar a imagem antes. Trocou a foto? Meça e atualize.
+ */
+export const DIMENSOES_FACHADA_OG = { largura: 1086, altura: 570 } as const;
+
 export function metaImagemSocial(imagem: {
   url: string;
   largura: number;

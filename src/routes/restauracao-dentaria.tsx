@@ -2,8 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import ogImage from "@/assets/fachada-2026-previa.jpg";
 import { PaginaDeTratamento } from "@/components/site/PaginaDeTratamento";
-import { SITE_URL, TRATAMENTOS } from "@/lib/jp";
-import { FECHO_LOCAL, descricaoLocal, tituloLocal } from "@/lib/seo";
+import { CLINICA, SITE_URL, TRATAMENTOS } from "@/lib/jp";
+import {
+  FECHO_LOCAL,
+  descricaoLocal,
+  tituloLocal,
+  DIMENSOES_FACHADA_OG,
+  metaImagemSocial,
+} from "@/lib/seo";
 import { dadosEstruturadosDoTratamento } from "@/lib/dadosEstruturados";
 
 /**
@@ -47,7 +53,11 @@ export const Route = createFileRoute("/restauracao-dentaria")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
-        { property: "og:image", content: `${SITE_URL}${ogImage}` },
+        ...metaImagemSocial({
+          url: `${SITE_URL}${ogImage}`,
+          ...DIMENSOES_FACHADA_OG,
+          alt: `Fachada verde da ${CLINICA.nome}`,
+        }),
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
       ],

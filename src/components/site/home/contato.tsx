@@ -5,6 +5,7 @@ import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
 import { useSituacao } from "@/components/site/sistema/horario";
 import { Estrelas } from "@/components/site/ui/Estrelas";
+import { textoDasRegioes } from "@/components/site/comoChegar/dados";
 import { AVALIACOES, CLINICA, COMO_CHEGAR, notaBR } from "@/lib/jp";
 import "./contato.css";
 
@@ -116,6 +117,16 @@ export function Contato() {
                         </li>
                       ))}
                     </ul>
+                    {/* As regiões saem de CLINICA.regioes, a mesma fonte do
+                        areaServed do JSON-LD (SEOL-02); o link dá à página de
+                        localização um caminho a partir do corpo da home, e
+                        não só do rodapé. */}
+                    <p className="text-pequeno contato-regioes">
+                      {textoDasRegioes()}{" "}
+                      <a href="/como-chegar" className="link">
+                        Ver rota e referências
+                      </a>
+                    </p>
                   </div>
                 </li>
               </ul>

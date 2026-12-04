@@ -1520,3 +1520,22 @@ export const HORARIO_ESTRUTURADO = {
  * texto sob teste de igualdade.
  */
 export const DESCRICAO_REGIAO = `Clínica odontológica na região da ${HISTORIA.regiaoAtual} (${ENDERECO.bairro}, SP) para crianças, adultos e idosos.`;
+
+/**
+ * O PERFIL DA EMPRESA NO GOOGLE, como identidade da entidade.
+ *
+ * Conferido no painel do proprietário em 04/12/2026: perfil verificado, CID
+ * 6648580948861687252, Place ID ChIJf3Vtyg_5zpQR1JVUtSWBRFw. A URL por CID é a
+ * forma estável de apontar para a FICHA (e não para uma busca por endereço):
+ * no JSON-LD, `hasMap` e `sameAs` com ela dizem ao Google e às IAs que este
+ * site e aquela ficha são a mesma clínica.
+ *
+ * A nota e o total de avaliações da ficha NUNCA viram `aggregateRating` aqui:
+ * avaliação de terceiros republicada em marcação própria é "autosservida" para
+ * a política de dados estruturados do Google.
+ */
+export const PERFIL_GOOGLE = {
+  ficha: "https://maps.google.com/?cid=6648580948861687252",
+  /** Formulário de avaliação da ficha (com "L" minúsculo; a variante com "I" cai na home do Google). */
+  avaliar: "https://g.page/r/CdSVVLUlgURcEBM/review",
+} as const;

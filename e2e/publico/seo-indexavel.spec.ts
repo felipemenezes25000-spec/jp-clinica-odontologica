@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { expect, test } from "@playwright/test";
 
 /**
@@ -5,25 +8,23 @@ import { expect, test } from "@playwright/test";
  * description, H1, canonical, JSON-LD e links internos. Roda só no projeto
  * desktop — o HTML do servidor é o mesmo nos dois.
  */
+/*
+ * A LISTA VEM DO SITEMAP PUBLICADO, e não de uma cópia: artigo ou página nova
+ * entra no sitemap e passa a ser conferida aqui sem ninguém lembrar de editar
+ * este arquivo (OP-10/E-02). O piso de 18 URLs pega o sitemap esvaziado.
+ */
 const INDEXAVEIS = [
-  "/",
-  "/tratamentos/limpeza-profilaxia",
-  "/tratamentos/clareamento-dental",
-  "/tratamentos/restauracoes",
-  "/tratamentos/implantes-dentarios",
-  "/tratamentos/proteses-dentarias",
-  "/tratamentos/ortodontia",
-  "/tratamentos/odontopediatria",
-  "/tratamentos/harmonizacao-orofacial",
-  "/politica-de-privacidade",
-  "/carreiras",
-  "/conteudo",
-  "/conteudo/tratamento-de-canal",
-  "/conteudo/gengiva-sangrando",
-  "/conteudo/siso-precisa-extrair",
-  "/conteudo/dentadura-ou-protocolo",
-  "/conteudo/dor-na-mandibula-dtm",
-];
+  ...readFileSync(join(process.cwd(), "public", "sitemap.xml"), "utf8").matchAll(
+    /<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/gu,
+  ),
+].map((m) => m[1] || "/");
+
+test("o sitemap tem as páginas que o site publica", () => {
+  expect(INDEXAVEIS.length).toBeGreaterThanOrEqual(18);
+  expect(INDEXAVEIS).toContain("/");
+  expect(INDEXAVEIS).toContain("/como-chegar");
+  expect(INDEXAVEIS.filter((r) => r.startsWith("/conteudo/")).length).toBeGreaterThanOrEqual(5);
+});
 
 const pegar = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => m[1] ?? "");
 

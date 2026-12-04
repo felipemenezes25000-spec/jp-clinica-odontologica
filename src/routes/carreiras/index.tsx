@@ -38,7 +38,7 @@ import { DENTISTAS } from "@/components/site/ui/avatares";
 import { Estrelas } from "@/components/site/ui/Estrelas";
 
 import { AVALIACOES, CLINICA, HISTORIA, MISSAO, SITE_URL, notaBR, whatsappLink } from "@/lib/jp";
-import { FECHO_LOCAL, descricaoLocal, tituloLocal } from "@/lib/seo";
+import { FECHO_LOCAL, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
 import { listarVagasPublicas } from "@/lib/rh/api-portal";
 import { apenasDigitos } from "@/lib/rh/formatar";
 import { AREAS, TURNOS, VINCULOS } from "@/lib/rh/opcoes";
@@ -80,11 +80,16 @@ export const Route = createFileRoute("/carreiras/")({
       { property: "og:url", content: URL_PAGINA },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
-      { property: "og:image", content: `${SITE_URL}${consultorioImg}` },
+      // Dimensões reais de consultorio-1.webp (1400 x 1045, medidas no arquivo).
+      ...metaImagemSocial({
+        url: `${SITE_URL}${consultorioImg}`,
+        largura: 1400,
+        altura: 1045,
+        alt: "Consultório da JP Clínica Integrada Odontológica",
+      }),
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITULO },
       { name: "twitter:description", content: DESCRICAO },
-      { name: "twitter:image", content: `${SITE_URL}${consultorioImg}` },
     ],
     links: [{ rel: "canonical", href: URL_PAGINA }],
   }),

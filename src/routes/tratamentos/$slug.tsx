@@ -6,7 +6,12 @@ import { PaginaImplanteAds } from "@/components/site/PaginaImplanteAds";
 import { PaginaDeTratamento } from "@/components/site/PaginaDeTratamento";
 import { partesOrganicas } from "@/components/site/tratamento/partes-organicas";
 import { CLINICA, SITE_URL, TRATAMENTOS } from "@/lib/jp";
-import { descricaoDoTratamento, metaImagemSocial, tituloLocal } from "@/lib/seo";
+import {
+  DIMENSOES_FACHADA_OG,
+  descricaoDoTratamento,
+  metaImagemSocial,
+  tituloLocal,
+} from "@/lib/seo";
 import { dadosEstruturadosDoTratamento } from "@/lib/dadosEstruturados";
 
 const DESCRIPTION_CLAREAMENTO =
@@ -15,7 +20,6 @@ const DESCRIPTION_IMPLANTE =
   "Implantes dentários na Freguesia do Ó, Vila Bruna. Entenda avaliação, exames, etapas e possibilidades de reabilitação com planejamento individual.";
 
 /** Dimensões REAIS de fachada-2026-previa.jpg (conferidas no arquivo, não herdadas da marca 1200x630). */
-const OG_FACHADA = { largura: 1086, altura: 570 } as const;
 
 export const Route = createFileRoute("/tratamentos/$slug")({
   component: TreatmentPage,
@@ -48,7 +52,7 @@ export const Route = createFileRoute("/tratamentos/$slug")({
         { property: "og:locale", content: "pt_BR" },
         ...metaImagemSocial({
           url: `${SITE_URL}${ogImage}`,
-          ...OG_FACHADA,
+          ...DIMENSOES_FACHADA_OG,
           alt: `Fachada verde da ${CLINICA.nome}`,
         }),
         { name: "twitter:card", content: "summary_large_image" },

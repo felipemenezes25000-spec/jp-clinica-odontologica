@@ -9,6 +9,7 @@ import {
   HISTORIA,
   HORARIO_ESTRUTURADO,
   PAGAMENTO,
+  PERFIL_GOOGLE,
   RESPONSAVEL_TECNICA,
   SITE_URL,
   TRATAMENTOS,
@@ -212,12 +213,13 @@ function consultorio() {
     ],
     address: endereco,
     geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng },
-    hasMap: CLINICA.mapsHref,
+    // A ficha do Perfil da Empresa (por CID), e não uma busca por endereço.
+    hasMap: PERFIL_GOOGLE.ficha,
     foundingDate: fundacaoISO,
     currenciesAccepted: "BRL",
     /* As formas, sem os múltiplos — mesma regra do site. Ver `PAGAMENTO`. */
     paymentAccepted: PAGAMENTO.formas.join(", "),
-    sameAs: [CLINICA.instagram, CLINICA.facebook],
+    sameAs: [CLINICA.instagram, CLINICA.facebook, PERFIL_GOOGLE.ficha],
 
     openingHoursSpecification: horarioDeFuncionamento(),
 

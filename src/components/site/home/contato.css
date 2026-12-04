@@ -269,6 +269,11 @@
   .contato-refs strong {
     color: var(--tinta);
   }
+  .contato-regioes {
+    margin-top: 0.75rem;
+    max-width: 44ch;
+    color: var(--tinta-suave);
+  }
 
   /* O mapa. O iframe é 60px mais alto que a moldura e sobe 60px: isso corta o
      painel que o Google desenha no canto de cima, e o pino (nosso, o embed não

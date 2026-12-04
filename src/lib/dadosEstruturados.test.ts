@@ -16,6 +16,7 @@ import {
   HORARIO_ESTRUTURADO,
   FAQ_SITE,
   GESTOR,
+  PERFIL_GOOGLE,
   RESPONSAVEL_TECNICA,
   SITE_URL,
   TRATAMENTOS,
@@ -43,11 +44,15 @@ describe("JSON-LD da home", () => {
     expect(DADOS_ESTRUTURADOS).not.toMatch(/aggregateRating|"review"|reviewedBy|lastReviewed/u);
   });
 
-  it("sameAs só com os perfis oficiais de jp.ts", () => {
+  it("sameAs só com os perfis oficiais de jp.ts, incluindo a ficha do Google por CID", () => {
     expect(porId(`${SITE_URL}/#clinica`)?.["sameAs"]).toEqual([
       CLINICA.instagram,
       CLINICA.facebook,
+      PERFIL_GOOGLE.ficha,
     ]);
+    expect(porId(`${SITE_URL}/#clinica`)?.["hasMap"]).toBe(
+      "https://maps.google.com/?cid=6648580948861687252",
+    );
   });
 
   it("WebSite publicado pela clínica", () => {
