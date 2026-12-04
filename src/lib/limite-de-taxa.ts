@@ -31,7 +31,14 @@ export function criarLimite(opcoes: { maximo: number; janelaMs: number; agora?: 
 
 /**
  * Limite COMPARTILHADO entre instâncias, via `crc_consumir_limite`
- * (supabase/47). A chave vai como hash SHA-256 — o IP cru nunca chega ao banco.
+ * (supabase/47). A chave vai como HMAC-SHA256 com segredo de servidor
+ * (`LIMITE_DE_TAXA_SEGREDO`) — o IP cru nunca chega ao banco e, com o segredo,
+ * a tabela não pode ser revertida por força bruta.
+ *
+ * SEM O SEGREDO o comportamento é o anterior: SHA-256 simples de
+ * `nome:chave`. Isso é só pseudonimização fraca (o espaço IPv4 tem 2^32
+ * valores e o `nome` é público), por isso um aviso sai UMA vez por instância.
+ * Trocar o segredo zera os contadores — aceitável, a janela é de minutos.
  *
  * Se o banco não estiver configurado, a função não existir ainda (migração não
  * aplicada) ou a chamada falhar, cai no limite em memória: um formulário de
@@ -42,18 +49,57 @@ export function criarLimiteCompartilhado(opcoes: {
   maximo: number;
   janelaMs: number;
   consumir?: (chave: string, maximo: number, janelaSegundos: number) => Promise<boolean>;
+  /** Para teste; por padrão lê `LIMITE_DE_TAXA_SEGREDO` do ambiente do servidor. */
+  segredo?: string | undefined;
 }) {
   const local = criarLimite({ maximo: opcoes.maximo, janelaMs: opcoes.janelaMs });
   const consumir = opcoes.consumir ?? consumirNoBanco;
 
   return async function permitir(chave: string): Promise<boolean> {
     try {
-      const hash = await sha256(`${opcoes.nome}:${chave}`);
+      const segredo = (
+        "segredo" in opcoes ? opcoes.segredo : process.env["LIMITE_DE_TAXA_SEGREDO"]
+      )?.trim();
+      if (!segredo) avisarSemSegredoUmaVez();
+      const texto = `${opcoes.nome}:${chave}`;
+      const hash = segredo ? await hmacSha256(segredo, texto) : await sha256(texto);
       return await consumir(hash, opcoes.maximo, Math.max(1, Math.round(opcoes.janelaMs / 1000)));
     } catch {
       return local(chave);
     }
   };
+}
+
+let avisouSemSegredo = false;
+
+/** Uma linha só, sem dado pessoal, para quem opera saber que falta configurar. */
+function avisarSemSegredoUmaVez(): void {
+  if (avisouSemSegredo) return;
+  avisouSemSegredo = true;
+  console.warn(
+    JSON.stringify({
+      nivel: "aviso",
+      escopo: "limite-de-taxa",
+      msg: "LIMITE_DE_TAXA_SEGREDO ausente: a chave do limite de taxa usa SHA-256 sem segredo (pseudonimização fraca do IP).",
+    }),
+  );
+}
+
+/** Só para teste: permite verificar o aviso único em mais de um caso. */
+export function reiniciarAvisoDeSegredoParaTeste(): void {
+  avisouSemSegredo = false;
+}
+
+async function hmacSha256(segredo: string, texto: string): Promise<string> {
+  const chave = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(segredo),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const bytes = await crypto.subtle.sign("HMAC", chave, new TextEncoder().encode(texto));
+  return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 async function sha256(texto: string): Promise<string> {
@@ -74,8 +120,24 @@ async function consumirNoBanco(chave: string, maximo: number, janelaSegundos: nu
   return v;
 }
 
-/** O IP do visitante como a Vercel o entrega; "desconhecido" agrupa o resto. */
+/**
+ * O IP do visitante, pela fonte mais confiável que a plataforma oferece.
+ *
+ * ORDEM, da mais para a menos confiável:
+ *   1. `x-vercel-forwarded-for` — escrito pelo proxy da Vercel; o cliente não
+ *      consegue forjá-lo.
+ *   2. `x-real-ip` — também definido pelo proxy.
+ *   3. a 1ª entrada de `x-forwarded-for` — quando não há nenhum dos dois (dev,
+ *      outro host). Atrás de um proxy que apenas ACRESCENTA ao cabeçalho, essa
+ *      posição é escrita pelo cliente e é falsificável; por isso é o último
+ *      recurso, e não o primeiro como era.
+ * "desconhecido" agrupa o resto.
+ */
 export function ipDoPedido(request: Request): string {
-  const xff = request.headers.get("x-forwarded-for") ?? "";
-  return xff.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "desconhecido";
+  const h = request.headers;
+  const vercel = h.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+  if (vercel) return vercel;
+  const real = h.get("x-real-ip")?.trim();
+  if (real) return real;
+  return (h.get("x-forwarded-for") ?? "").split(",")[0]?.trim() || "desconhecido";
 }

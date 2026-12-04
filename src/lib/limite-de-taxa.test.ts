@@ -1,6 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { criarLimite, criarLimiteCompartilhado, ipDoPedido } from "./limite-de-taxa";
+import {
+  criarLimite,
+  criarLimiteCompartilhado,
+  ipDoPedido,
+  reiniciarAvisoDeSegredoParaTeste,
+} from "./limite-de-taxa";
 
 describe("limite de taxa", () => {
   it("deixa passar até o máximo e bloqueia o seguinte, por chave", () => {
@@ -14,7 +19,21 @@ describe("limite de taxa", () => {
     expect(permitir("a")).toBe(true);
   });
 
-  it("lê o primeiro IP do x-forwarded-for", () => {
+  it("prefere o cabeçalho da Vercel a um x-forwarded-for forjado pelo cliente", () => {
+    const forjado = { "x-forwarded-for": "6.6.6.6, 1.2.3.4" };
+    expect(
+      ipDoPedido(new Request("https://x/", { headers: { ...forjado, "x-real-ip": "1.2.3.4" } })),
+    ).toBe("1.2.3.4");
+    expect(
+      ipDoPedido(
+        new Request("https://x/", {
+          headers: { ...forjado, "x-real-ip": "9.9.9.9", "x-vercel-forwarded-for": "1.2.3.4" },
+        }),
+      ),
+    ).toBe("1.2.3.4");
+  });
+
+  it("sem cabeçalho confiável, usa o primeiro IP do x-forwarded-for", () => {
     const r = new Request("https://x/", { headers: { "x-forwarded-for": "1.2.3.4, 10.0.0.1" } });
     expect(ipDoPedido(r)).toBe("1.2.3.4");
     expect(ipDoPedido(new Request("https://x/"))).toBe("desconhecido");
