@@ -674,6 +674,8 @@ export const NAV_RODAPE = [
   { label: "Dúvidas de saúde bucal", href: "/conteudo" },
   /* Página própria de localização (SEOL-01): endereço, referências e rota. */
   { label: "Como chegar", href: "/como-chegar" },
+  /* História, equipe, RT e a frase da JP Odonto (04/12/2026). */
+  { label: "Sobre a clínica", href: "/sobre" },
   { label: "Contato", href: "/#fale" },
   { label: "Carreiras", href: "/carreiras" },
 ];

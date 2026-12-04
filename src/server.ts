@@ -177,7 +177,7 @@ const ROTAS_CACHEAVEIS = [
   // Biblioteca editorial (PR #18): só artigo aprovado vira rota; slug
   // desconhecido é 404, e 404 nunca vai para a borda (status !== 200).
   /^\/conteudo(\/[a-z0-9-]+)?$/u,
-  /^\/(implante-dentario|clareamento-dental|limpeza-dental|ortodontia|odontopediatria|protese-dentaria|restauracao-dentaria|harmonizacao-facial|politica-de-privacidade|como-chegar)$/u,
+  /^\/(implante-dentario|clareamento-dental|limpeza-dental|ortodontia|odontopediatria|protese-dentaria|restauracao-dentaria|harmonizacao-facial|politica-de-privacidade|como-chegar|sobre)$/u,
 ];
 export const CACHE_DE_PAGINA_PUBLICA =
   "public, max-age=0, s-maxage=600, stale-while-revalidate=86400";

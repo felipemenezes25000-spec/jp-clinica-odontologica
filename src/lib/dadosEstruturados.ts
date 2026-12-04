@@ -51,6 +51,9 @@ const endereco = {
 
 const telefoneE164 = CLINICA.telefoneHref.replace("tel:", "");
 
+/** A frase confirmada da JP Odonto mais o que identifica a clínica sem erro. */
+const DESAMBIGUACAO_COMPLETA = `${DESAMBIGUACAO} Endereço único: ${CLINICA.endereco}; CNPJ ${CLINICA.cnpj}; ${CLINICA.inscricaoCro}.`;
+
 /** O @id da clínica: o mesmo em todo documento, para o grafo se fundir. */
 export const ID_CLINICA = `${SITE_URL}/#clinica`;
 
@@ -187,7 +190,7 @@ function consultorio() {
     /* Fato verificável, sem afirmar relação ou não com outras marcas "JP":
        a busca pelo nome da clínica devolve também uma rede de mesmo prefixo
        (03/12/2026). Endereço único + CNPJ é o que separa as entidades. */
-    disambiguatingDescription: `${DESAMBIGUACAO} Endereço único: ${CLINICA.endereco}; CNPJ ${CLINICA.cnpj}; ${CLINICA.inscricaoCro}.`,
+    disambiguatingDescription: DESAMBIGUACAO_COMPLETA,
     slogan: CLINICA.assinatura,
     medicalSpecialty: "https://schema.org/Dentistry",
     taxID: CLINICA.cnpj,
@@ -406,6 +409,44 @@ export function dadosDoComoChegar() {
   ];
 }
 
+/**
+ * A página /sobre (04/12/2026): AboutPage que trata da clínica, e o nó dela no
+ * próprio documento com o que a separa da rede de nome parecido — a frase
+ * confirmada, fundação, razão social e CNPJ.
+ */
+export function dadosDoSobre() {
+  const url = `${SITE_URL}/sobre`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "@id": `${url}#pagina`,
+      url,
+      name: `Sobre a ${CLINICA.nome}`,
+      inLanguage: "pt-BR",
+      isPartOf: { "@id": `${SITE_URL}/#site` },
+      about: { "@id": ID_CLINICA },
+      mainEntity: { "@id": ID_CLINICA },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Sobre a clínica", item: url },
+        ],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      ...noMinimoDaClinica(),
+      legalName: CLINICA.razaoSocial,
+      taxID: CLINICA.cnpj,
+      foundingDate: fundacaoISO,
+      disambiguatingDescription: DESAMBIGUACAO_COMPLETA,
+      sameAs: [CLINICA.instagram, CLINICA.facebook, PERFIL_GOOGLE.ficha],
+    },
+  ];
+}
+
 /** Tudo o que vai no `<head>` da home, já serializado. */
 export const DADOS_ESTRUTURADOS = jsonLdSeguro([
   consultorio(),
@@ -420,6 +461,9 @@ export const dadosEstruturadosDoTratamento = (t: Tratamento) => jsonLdSeguro(dad
 
 /** O mesmo, para o índice /tratamentos. */
 export const dadosEstruturadosDoHubDeTratamentos = () => jsonLdSeguro(dadosDoHubDeTratamentos());
+
+/** O mesmo, para /sobre. */
+export const dadosEstruturadosDoSobre = () => jsonLdSeguro(dadosDoSobre());
 
 /** O mesmo, para /como-chegar. */
 export const dadosEstruturadosDoComoChegar = () => jsonLdSeguro(dadosDoComoChegar());

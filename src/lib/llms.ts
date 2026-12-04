@@ -119,6 +119,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   l.push(`- Tratamentos (índice): ${SITE_URL}/tratamentos`);
   l.push(`- Política de privacidade: ${SITE_URL}/politica-de-privacidade`);
   l.push(`- Como chegar: ${SITE_URL}/como-chegar`);
+  l.push(`- Sobre a clínica (história, equipe, responsável técnica): ${SITE_URL}/sobre`);
   if (artigos.length > 0) l.push(`- Dúvidas de saúde bucal (índice): ${SITE_URL}/conteudo`);
   l.push(`- Vagas: ${SITE_URL}/carreiras`);
   l.push(`- Sitemap: ${SITE_URL}/sitemap.xml`);

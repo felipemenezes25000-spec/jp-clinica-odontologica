@@ -16,11 +16,13 @@ import {
   CONVENIOS_SITE,
   CUIDADOS_COMPLEMENTARES,
   DEPOIMENTOS,
+  DESAMBIGUACAO,
   EQUIPE,
   FAQ_SITE,
   FUNDADORA,
   GESTOR,
   HISTORIA,
+  HISTORIA_EM_FRASES,
   MISSAO,
   PAGAMENTO,
   PERFIL_GOOGLE,
@@ -40,7 +42,14 @@ const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((m) => m[1] ?? "");
 const caminhos = locs.map((l) => l.slice(SITE_URL.length) || "/");
 
 /** Rotas com página própria indexável fora de /tratamentos/$slug. */
-const FIXAS = ["/", "/tratamentos", "/como-chegar", "/politica-de-privacidade", "/carreiras"];
+const FIXAS = [
+  "/",
+  "/tratamentos",
+  "/sobre",
+  "/como-chegar",
+  "/politica-de-privacidade",
+  "/carreiras",
+];
 
 /** `<url>` por loc, para ler o lastmod de cada uma. */
 const lastmodDe = (loc: string): string | undefined => {
@@ -207,6 +216,11 @@ const FONTES: Record<string, () => string> = {
       ],
     ),
   "/politica-de-privacidade": () => assinar([CLINICA], ["src/routes/politica-de-privacidade.tsx"]),
+  "/sobre": () =>
+    assinar(
+      [CLINICA, DESAMBIGUACAO, HISTORIA_EM_FRASES, MISSAO, RESPONSAVEL_TECNICA, EQUIPE],
+      ["src/routes/sobre.tsx"],
+    ),
 };
 
 describe("lastmod das páginas fixas: trava por assinatura (sitemap-datas.ts)", () => {

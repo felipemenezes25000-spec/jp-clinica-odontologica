@@ -5,6 +5,7 @@ import {
   DADOS_ESTRUTURADOS,
   dadosDoComoChegar,
   dadosDoHubDeTratamentos,
+  dadosDoSobre,
   dadosDoTratamento,
   noMinimoDaClinica,
 } from "./dadosEstruturados";
@@ -76,6 +77,19 @@ const PERMITIDO: Record<string, readonly string[]> = {
   ImageObject: ["@type", "url", "width", "height"],
   WebSite: ["@context", "@type", "@id", "url", "name", "inLanguage", "publisher"],
   WebPage: [
+    "@context",
+    "@type",
+    "@id",
+    "url",
+    "name",
+    "inLanguage",
+    "isPartOf",
+    "about",
+    "mainEntity",
+    "breadcrumb",
+  ],
+  // /sobre (04/12/2026): mesmas propriedades da WebPage.
+  AboutPage: [
     "@context",
     "@type",
     "@id",
@@ -200,6 +214,10 @@ describe("JSON-LD contra a lista permitida do Schema.org (SEOL-11)", () => {
 
   it("/tratamentos (índice)", () => {
     expect(validar(dadosDoHubDeTratamentos())).toEqual([]);
+  });
+
+  it("/sobre", () => {
+    expect(validar(dadosDoSobre())).toEqual([]);
   });
 
   it("o validador recusa propriedade desconhecida, tipo fora da lista e valor vazio", () => {
