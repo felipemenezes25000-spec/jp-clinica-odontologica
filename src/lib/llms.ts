@@ -12,7 +12,7 @@ import {
   SITE_URL,
   TRATAMENTOS,
 } from "@/lib/jp";
-import { ARTIGOS } from "@/lib/conteudo/artigos";
+import { ARTIGOS, type Artigo } from "@/lib/conteudo/artigos";
 
 /**
  * /llms.txt — um resumo em Markdown dos FATOS que o site já publica.
@@ -25,7 +25,26 @@ import { ARTIGOS } from "@/lib/conteudo/artigos";
  * agentes que o leem. Sem preço, sem promessa clínica, sem nota de avaliação
  * (o número muda toda semana e a fonte é a ficha do Google).
  */
-export function gerarLlmsTxt(): string {
+/**
+ * As áreas atendidas sem página de tratamento que já têm uma resposta
+ * publicada. Só vale se o artigo estiver em `ARTIGOS` (aprovado): rascunho não
+ * vira link. O mapa mora aqui, e não em jp.ts, para não mexer no tipo de
+ * CUIDADOS_COMPLEMENTARES, que o CRC e o JSON-LD também leem.
+ */
+const ARTIGO_DA_AREA: readonly { prefixo: string; slug: string }[] = [
+  { prefixo: "Endodontia", slug: "tratamento-de-canal" },
+  { prefixo: "Periodontia", slug: "gengiva-sangrando" },
+  { prefixo: "DTM", slug: "dor-na-mandibula-dtm" },
+];
+
+/** O texto de uma área, com o link da resposta quando existe artigo publicado. */
+export function linhaDaArea(area: string, artigos: readonly Artigo[] = ARTIGOS): string {
+  const mapa = ARTIGO_DA_AREA.find((m) => area.startsWith(m.prefixo));
+  const artigo = mapa ? artigos.find((a) => a.slug === mapa.slug) : undefined;
+  return artigo ? `${area} — resposta: ${SITE_URL}/conteudo/${artigo.slug}` : area;
+}
+
+export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   const l: string[] = [];
   l.push(`# ${CLINICA.nome}`);
   l.push("");
@@ -45,6 +64,7 @@ export function gerarLlmsTxt(): string {
   l.push(`- WhatsApp: ${CLINICA.whatsapp} (${CLINICA.whatsappHref})`);
   l.push(`- Horário: ${CLINICA.horario}`);
   l.push(`- Como chegar: ${COMO_CHEGAR.map((c) => `${c.prefixo} ${c.referencia}`).join("; ")}`);
+  l.push(`- Página de localização: ${SITE_URL}/como-chegar`);
   l.push(`- Mapa: ${CLINICA.mapsHref}`);
   l.push(`- Regiões atendidas: ${CLINICA.regioes.join(", ")}`);
   l.push(`- Razão social: ${CLINICA.razaoSocial} — CNPJ ${CLINICA.cnpj} — ${CLINICA.inscricaoCro}`);
@@ -63,8 +83,8 @@ export function gerarLlmsTxt(): string {
   for (const t of TRATAMENTOS)
     l.push(`- [${t.titulo}](${SITE_URL}/tratamentos/${t.slug}): ${t.desc}`);
   l.push("");
-  l.push("## Outras áreas atendidas (sem página própria)");
-  for (const c of CUIDADOS_COMPLEMENTARES) l.push(`- ${c}`);
+  l.push("## Outras áreas atendidas (sem página de tratamento)");
+  for (const c of CUIDADOS_COMPLEMENTARES) l.push(`- ${linhaDaArea(c, artigos)}`);
   l.push("");
   l.push("## Equipe");
   l.push(
@@ -75,11 +95,11 @@ export function gerarLlmsTxt(): string {
     l.push(`- ${p.nome}${p.papel ? ` — ${p.papel}` : ""}${p.registro ? ` — ${p.registro}` : ""}`);
   }
   l.push("");
-  if (ARTIGOS.length > 0) {
+  if (artigos.length > 0) {
     l.push(
       `## Dúvidas de saúde bucal (revisadas por ${RESPONSAVEL_TECNICA.nome}, ${RESPONSAVEL_TECNICA.registro})`,
     );
-    for (const a of ARTIGOS)
+    for (const a of artigos)
       l.push(`- [${a.pergunta}](${SITE_URL}/conteudo/${a.slug}): ${a.respostaDireta}`);
     l.push("");
   }
@@ -92,9 +112,78 @@ export function gerarLlmsTxt(): string {
   l.push("## Páginas");
   l.push(`- Início: ${SITE_URL}/`);
   l.push(`- Política de privacidade: ${SITE_URL}/politica-de-privacidade`);
+  l.push(`- Como chegar: ${SITE_URL}/como-chegar`);
+  if (artigos.length > 0) l.push(`- Dúvidas de saúde bucal (índice): ${SITE_URL}/conteudo`);
   l.push(`- Vagas: ${SITE_URL}/carreiras`);
   l.push(`- Sitemap: ${SITE_URL}/sitemap.xml`);
+  l.push(`- Texto integral dos artigos e dos tratamentos: ${SITE_URL}/llms-full.txt`);
   l.push("");
+  l.push(
+    "_Informação institucional. Não substitui avaliação clínica individual. Fonte: o próprio site da clínica._",
+  );
+  return `${l.join("\n")}\n`;
+}
+
+/**
+ * /llms-full.txt — o texto integral do que o site já publica: as respostas
+ * APROVADAS (nunca rascunho) e o resumo e as perguntas de cada tratamento.
+ *
+ * É a mesma informação das páginas HTML, em Markdown contínuo, para agentes que
+ * preferem um arquivo só. A rota o serve com `X-Robots-Tag: noindex` para o
+ * Google não indexar uma cópia do conteúdo ao lado do original. Sem instrução
+ * dirigida a IA, sem texto que o visitante não veja, sem preço.
+ */
+export function gerarLlmsFullTxt(artigos: readonly Artigo[] = ARTIGOS): string {
+  const l: string[] = [];
+  l.push(`# ${CLINICA.nome} — texto integral`);
+  l.push("");
+  l.push(
+    `Mesmo conteúdo das páginas de ${SITE_URL}, reunido em um arquivo. Resumo e contatos em ${SITE_URL}/llms.txt. Endereço: ${CLINICA.endereco}. Telefone: ${CLINICA.telefone}. Horário: ${CLINICA.horario}.`,
+  );
+  l.push("");
+  l.push("## Tratamentos");
+  for (const t of TRATAMENTOS) {
+    l.push(`### ${t.titulo}`);
+    l.push(`URL: ${SITE_URL}/tratamentos/${t.slug}`);
+    l.push("");
+    l.push(t.desc);
+    l.push("");
+    for (const f of t.faq) {
+      l.push(`**${f.q}**`);
+      l.push(f.a);
+      l.push("");
+    }
+  }
+  if (artigos.length > 0) {
+    l.push(
+      `## Dúvidas de saúde bucal (revisadas por ${RESPONSAVEL_TECNICA.nome}, ${RESPONSAVEL_TECNICA.registro})`,
+    );
+    l.push("");
+    for (const a of artigos) {
+      l.push(`### ${a.pergunta}`);
+      l.push(`URL: ${SITE_URL}/conteudo/${a.slug}`);
+      l.push(`Revisado em ${a.revisadoEm} por ${a.revisor}.`);
+      l.push("");
+      l.push(a.respostaDireta);
+      l.push("");
+      for (const sec of a.secoes) {
+        l.push(`#### ${sec.titulo}`);
+        l.push(sec.texto);
+        l.push("");
+      }
+      l.push("#### Quando procurar avaliação");
+      l.push(a.quandoProcurarAvaliacao);
+      l.push("");
+      l.push("#### Limitações");
+      l.push(a.limitacoes);
+      l.push("");
+      if (a.referencias.length > 0) {
+        l.push("#### Referências");
+        for (const r of a.referencias) l.push(`- ${r.titulo} (${r.fonte}): ${r.url}`);
+        l.push("");
+      }
+    }
+  }
   l.push(
     "_Informação institucional. Não substitui avaliação clínica individual. Fonte: o próprio site da clínica._",
   );
