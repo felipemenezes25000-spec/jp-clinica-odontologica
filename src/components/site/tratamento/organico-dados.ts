@@ -1,14 +1,19 @@
 import type { ItemDaTrilha } from "@/components/site/conteudo/Trilha";
+import { NOME_DO_HUB } from "@/lib/dadosEstruturados";
 import { TRATAMENTOS, type Tratamento } from "@/lib/jp";
 import { RELACIONADOS } from "./midia";
 
 /**
  * Os itens da trilha de um tratamento. Os NOMES são os do BreadcrumbList que
- * `dadosEstruturadosDoTratamento` emite ("Início" e o título do tratamento):
- * marcação e tela dizem a mesma coisa.
+ * `dadosEstruturadosDoTratamento` emite ("Início", "Tratamentos" e o título do
+ * tratamento): marcação e tela dizem a mesma coisa.
  */
 export function itensDaTrilhaDoTratamento(tratamento: Tratamento): ItemDaTrilha[] {
-  return [{ nome: "Início", href: "/" }, { nome: tratamento.titulo }];
+  return [
+    { nome: "Início", href: "/" },
+    { nome: NOME_DO_HUB, href: "/tratamentos" },
+    { nome: tratamento.titulo },
+  ];
 }
 
 /** Até três outros tratamentos, na ordem curada de `RELACIONADOS`. */

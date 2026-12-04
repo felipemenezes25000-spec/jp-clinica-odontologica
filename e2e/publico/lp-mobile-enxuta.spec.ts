@@ -12,7 +12,15 @@ import { expect, test } from "@playwright/test";
  * A comparação orgânica usa ortodontia porque, desde 7f7b09a,
  * `/tratamentos/implantes-dentarios` também serve a landing de implante.
  */
-const SAIDAS = ["/#clinica", "/#tratamentos", "/#equipe", "/#depoimentos", "/#fale", "/carreiras"];
+const SAIDAS = [
+  "/#clinica",
+  "/tratamentos",
+  "/#tratamentos",
+  "/#equipe",
+  "/#depoimentos",
+  "/#fale",
+  "/carreiras",
+];
 
 test.describe("menu móvel da landing paga", () => {
   test("não oferece caminhos de fuga e preserva telefone + WhatsApp", async ({ page }) => {
@@ -50,7 +58,7 @@ test.describe("menu móvel da landing paga", () => {
     await page.goto("/tratamentos/ortodontia");
 
     const menuMovel = page.locator('nav[aria-label="Navegação móvel"]');
-    await expect(menuMovel.locator('a[href="/#tratamentos"]')).toHaveCount(1);
+    await expect(menuMovel.locator('a[href="/tratamentos"]')).toHaveCount(1);
     await expect(menuMovel.locator('a[href="/carreiras"]')).toHaveCount(1);
     await expect(menuMovel.locator('a[href^="tel:"]')).toHaveCount(1);
     await expect(menuMovel.locator('a[href*="wa.me"]')).toHaveCount(1);

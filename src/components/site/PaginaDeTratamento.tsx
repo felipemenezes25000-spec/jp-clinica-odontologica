@@ -84,7 +84,7 @@ export function PaginaDeTratamento({
         <Header enxuto={anuncio} />
         <main id="conteudo" className="quadro tt-vazia">
           <h1 className="text-titulo">Esse caminho não existe.</h1>
-          <a href="/#tratamentos" className="botao botao-acento">
+          <a href="/tratamentos" className="botao botao-acento">
             <ArrowLeft aria-hidden="true" /> Voltar aos tratamentos
           </a>
         </main>

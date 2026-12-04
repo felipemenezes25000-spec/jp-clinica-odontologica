@@ -26,7 +26,7 @@ const COLUNAS_DE_LINKS = [
   { titulo: "A clínica", destinos: ["/#inicio", "/#clinica", "/#historia", "/#equipe"] },
   {
     titulo: "Cuidado",
-    destinos: ["/#tratamentos", "/#convenios", "/#atendimento", "/#estrutura"],
+    destinos: ["/tratamentos", "/#convenios", "/#atendimento", "/#estrutura"],
   },
   { titulo: "Para você", destinos: ["/#depoimentos", "/#faq", "/#fale"] },
 ] as const;

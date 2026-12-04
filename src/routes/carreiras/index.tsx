@@ -39,7 +39,7 @@ import { Estrelas } from "@/components/site/ui/Estrelas";
 
 import { AVALIACOES, CLINICA, HISTORIA, MISSAO, SITE_URL, notaBR, whatsappLink } from "@/lib/jp";
 import { FECHO_LOCAL, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
-import { listarVagasPublicas } from "@/lib/rh/api-portal";
+import { listarVagasPublicas, type RespostaPortal } from "@/lib/rh/api-portal";
 import { apenasDigitos } from "@/lib/rh/formatar";
 import { AREAS, TURNOS, VINCULOS } from "@/lib/rh/opcoes";
 import type { AreaVaga, Vinculo } from "@/lib/rh/tipos";
@@ -138,7 +138,10 @@ function linkWhatsAppRh(numero: string, mensagem: string): string {
 }
 
 function PaginaCarreiras() {
-  const { vagas, config, agoraIso } = Route.useLoaderData();
+  // Tipo explícito, como em carreiras/$slug e rh: inferido, ele atravessa a
+  // árvore de rotas inteira, e com a rota /tratamentos (04/12/2026) o
+  // TypeScript passou a devolver `any` para `vagas` sem avisar.
+  const { vagas, config, agoraIso }: RespostaPortal = Route.useLoaderData();
 
   /**
    * REGRA DAS DATAS: um `agora` só para a página inteira, congelado no primeiro

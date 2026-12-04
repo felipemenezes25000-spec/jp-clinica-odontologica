@@ -133,7 +133,9 @@ describe("canonical e JSON-LD", () => {
   it("define o tipo esperado por rota", () => {
     expect(tiposEsperados("/")).toContain("Dentist");
     expect(tiposEsperados("/conteudo/x")).toContain("MedicalWebPage");
-    expect(tiposEsperados("/conteudo")).toEqual([]);
+    expect(tiposEsperados("/conteudo")).toEqual(["CollectionPage"]);
+    expect(tiposEsperados("/tratamentos")).toEqual(["CollectionPage"]);
+    expect(tiposEsperados("/como-chegar")).toEqual([]);
   });
 });
 

@@ -216,7 +216,7 @@ test.describe("modo orgânico x modo anúncio (SEO-01)", () => {
       // o logotipo volta para a home
       await expect(page.locator('header a.cabecalho-marca[href^="/"]')).toHaveCount(1);
       // links para o resto do site
-      for (const href of ["/#tratamentos", "/conteudo"])
+      for (const href of ["/tratamentos", "/conteudo"])
         expect(await page.locator(`a[href="${href}"]`).count(), href).toBeGreaterThan(0);
       expect(await page.locator('a[href^="/tratamentos/"]').count()).toBeGreaterThanOrEqual(2);
       // o corpo premium continua: um H1 e o CTA de WhatsApp

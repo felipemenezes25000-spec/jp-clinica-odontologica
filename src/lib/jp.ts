@@ -592,7 +592,9 @@ export const whatsappLink = (mensagem: string) =>
  */
 export const NAV = [
   { label: "A Clínica", href: "/#clinica" },
-  { label: "Tratamentos", href: "/#tratamentos" },
+  /* Desde 04/12/2026 leva ao índice /tratamentos (página indexável com os oito
+     tratamentos), e não mais à âncora da home. */
+  { label: "Tratamentos", href: "/tratamentos" },
   { label: "Equipe", href: "/#equipe" },
   { label: "Avaliações", href: "/#depoimentos" },
   { label: "Contato", href: "/#fale" },
@@ -616,7 +618,7 @@ export const NAV_RODAPE = [
   { label: "A Clínica", href: "/#clinica" },
   { label: "Nossa História", href: "/#historia" },
   { label: "Equipe", href: "/#equipe" },
-  { label: "Tratamentos", href: "/#tratamentos" },
+  { label: "Tratamentos", href: "/tratamentos" },
   /* As duas seções novas de 15/09/2026. Entram aqui e não no topo: o menu está
      em seis itens por decisão registrada acima, e o rodapé é justamente o que
      impede esse corte de virar seção sem link. */

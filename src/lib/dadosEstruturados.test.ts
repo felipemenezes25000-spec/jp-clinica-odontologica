@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   DADOS_ESTRUTURADOS,
   dadosDoComoChegar,
+  dadosDoHubDeTratamentos,
   dadosDoTratamento,
   noMinimoDaClinica,
 } from "./dadosEstruturados";
@@ -151,6 +152,29 @@ describe("nó mínimo da clínica (SEOL-03)", () => {
     expect(clinica?.["telephone"]).toBe(E164);
     const trilha = (pagina?.["breadcrumb"] as No)["itemListElement"] as No[];
     expect(trilha.map((i) => i["item"])).toEqual([`${SITE_URL}/`, `${SITE_URL}/como-chegar`]);
+  });
+});
+
+describe("índice /tratamentos (item 1.1, 04/12/2026)", () => {
+  it("CollectionPage com um ListItem por tratamento, na ordem de TRATAMENTOS", () => {
+    const hub = dadosDoHubDeTratamentos() as unknown as No;
+    expect(hub["@type"]).toBe("CollectionPage");
+    expect(hub["url"]).toBe(`${SITE_URL}/tratamentos`);
+    const lista = (hub["mainEntity"] as No)["itemListElement"] as No[];
+    expect(lista.map((i) => i["url"])).toEqual(
+      TRATAMENTOS.map((t) => `${SITE_URL}/tratamentos/${t.slug}`),
+    );
+  });
+
+  it("a trilha de cada tratamento passa pelo índice", () => {
+    for (const t of TRATAMENTOS) {
+      const trilha = (dadosDoTratamento(t).breadcrumb as No)["itemListElement"] as No[];
+      expect(trilha.map((i) => i["item"])).toEqual([
+        `${SITE_URL}/`,
+        `${SITE_URL}/tratamentos`,
+        `${SITE_URL}/tratamentos/${t.slug}`,
+      ]);
+    }
   });
 });
 

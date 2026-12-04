@@ -309,9 +309,10 @@ export function dadosDoTratamento(t: Tratamento) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: NOME_DO_HUB, item: `${SITE_URL}/tratamentos` },
         {
           "@type": "ListItem",
-          position: 2,
+          position: 3,
           name: t.titulo,
           item: `${SITE_URL}/tratamentos/${t.slug}`,
         },
@@ -323,6 +324,45 @@ export function dadosDoTratamento(t: Tratamento) {
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  };
+}
+
+/** O nome do índice de tratamentos: o mesmo na trilha visível e no BreadcrumbList. */
+export const NOME_DO_HUB = "Tratamentos";
+
+/**
+ * O índice /tratamentos: CollectionPage com a lista dos tratamentos que têm
+ * página própria, na mesma ordem da grade da home.
+ */
+export function dadosDoHubDeTratamentos() {
+  const url = `${SITE_URL}/tratamentos`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#pagina`,
+    url,
+    name: `Tratamentos odontológicos da ${CLINICA.nome}`,
+    inLanguage: "pt-BR",
+    isPartOf: { "@id": `${SITE_URL}/#site` },
+    about: { "@id": ID_CLINICA },
+    publisher: noMinimoDaClinica(),
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: NOME_DO_HUB, item: url },
+      ],
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: TRATAMENTOS.length,
+      itemListElement: TRATAMENTOS.map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: t.titulo,
+        url: `${SITE_URL}/tratamentos/${t.slug}`,
       })),
     },
   };
@@ -368,6 +408,9 @@ export const DADOS_ESTRUTURADOS = jsonLdSeguro([
 
 /** O mesmo, para uma página de tratamento. */
 export const dadosEstruturadosDoTratamento = (t: Tratamento) => jsonLdSeguro(dadosDoTratamento(t));
+
+/** O mesmo, para o índice /tratamentos. */
+export const dadosEstruturadosDoHubDeTratamentos = () => jsonLdSeguro(dadosDoHubDeTratamentos());
 
 /** O mesmo, para /como-chegar. */
 export const dadosEstruturadosDoComoChegar = () => jsonLdSeguro(dadosDoComoChegar());

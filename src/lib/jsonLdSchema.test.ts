@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { ARTIGOS, dadosDoArtigo } from "./conteudo/artigos";
+import { ARTIGOS, dadosDoArtigo, dadosDoIndice } from "./conteudo/artigos";
 import {
   DADOS_ESTRUTURADOS,
   dadosDoComoChegar,
+  dadosDoHubDeTratamentos,
   dadosDoTratamento,
   noMinimoDaClinica,
 } from "./dadosEstruturados";
@@ -121,7 +122,24 @@ const PERMITIDO: Record<string, readonly string[]> = {
   Question: ["@type", "name", "acceptedAnswer"],
   Answer: ["@type", "text"],
   BreadcrumbList: ["@type", "itemListElement"],
-  ListItem: ["@type", "position", "name", "item"],
+  // `url` em ListItem: herdada de Thing; é como o ItemList dos índices aponta
+  // para cada página (schema.org/ListItem, Google "Carrossel"/ItemList).
+  ListItem: ["@type", "position", "name", "item", "url"],
+  // Índices /tratamentos e /conteudo (schema.org/CollectionPage e ItemList).
+  CollectionPage: [
+    "@context",
+    "@type",
+    "@id",
+    "url",
+    "name",
+    "inLanguage",
+    "isPartOf",
+    "about",
+    "publisher",
+    "breadcrumb",
+    "mainEntity",
+  ],
+  ItemList: ["@type", "numberOfItems", "itemListElement"],
   CreativeWork: ["@type", "name", "url"],
 };
 
@@ -173,6 +191,14 @@ describe("JSON-LD contra a lista permitida do Schema.org (SEOL-11)", () => {
 
   it("/como-chegar", () => {
     expect(validar(dadosDoComoChegar())).toEqual([]);
+  });
+
+  it("/conteudo (índice)", () => {
+    expect(validar(dadosDoIndice())).toEqual([]);
+  });
+
+  it("/tratamentos (índice)", () => {
+    expect(validar(dadosDoHubDeTratamentos())).toEqual([]);
   });
 
   it("o validador recusa propriedade desconhecida, tipo fora da lista e valor vazio", () => {

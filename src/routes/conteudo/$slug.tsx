@@ -50,7 +50,8 @@ export const Route = createFileRoute("/conteudo/$slug")({
 });
 
 function Artigo() {
-  const { slug } = Route.useLoaderData();
+  // Tipo explícito pelo mesmo motivo de carreiras/index: a inferência pela árvore de rotas pode virar `any`.
+  const { slug }: { slug: string } = Route.useLoaderData();
   const artigo = artigoPorSlug(slug);
   return artigo ? <PaginaDeArtigo artigo={artigo} /> : null;
 }

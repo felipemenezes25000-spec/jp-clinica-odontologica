@@ -151,6 +151,7 @@ export function tiposEsperados(caminho: string): readonly string[] {
   if (caminho === "/") return ["Dentist", "MedicalClinic"];
   if (/^\/conteudo\/[^/]+$/u.test(caminho)) return ["MedicalWebPage", "Article", "BlogPosting"];
   if (/^\/tratamentos\/[^/]+$/u.test(caminho)) return ["MedicalWebPage"];
+  if (caminho === "/tratamentos" || caminho === "/conteudo") return ["CollectionPage"];
   return [];
 }
 

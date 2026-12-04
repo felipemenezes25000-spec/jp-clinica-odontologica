@@ -16,7 +16,7 @@ const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((m) => m[1] ?? "");
 const caminhos = locs.map((l) => l.slice(SITE_URL.length) || "/");
 
 /** Rotas com página própria indexável fora de /tratamentos/$slug. */
-const FIXAS = ["/", "/como-chegar", "/politica-de-privacidade", "/carreiras"];
+const FIXAS = ["/", "/tratamentos", "/como-chegar", "/politica-de-privacidade", "/carreiras"];
 
 /** `<url>` por loc, para ler o lastmod de cada uma. */
 const lastmodDe = (loc: string): string | undefined => {

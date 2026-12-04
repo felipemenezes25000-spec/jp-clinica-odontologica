@@ -34,6 +34,7 @@ import { Route as ConteudoIndexRouteImport } from './routes/conteudo/index'
 import { Route as ConteudoSlugRouteImport } from './routes/conteudo/$slug'
 import { Route as CrcIndexRouteImport } from './routes/crc/index'
 import { Route as CrcTelaRouteImport } from './routes/crc/$tela'
+import { Route as TratamentosIndexRouteImport } from './routes/tratamentos/index'
 import { Route as TratamentosSlugRouteImport } from './routes/tratamentos/$slug'
 import { Route as ApiCrcInstalarRouteImport } from './routes/api/crc/instalar'
 import { Route as ApiCrcLeadRouteImport } from './routes/api/crc/lead'
@@ -172,6 +173,11 @@ const CrcTelaRoute = CrcTelaRouteImport.update({
   path: '/$tela',
   getParentRoute: () => CrcRoute,
 } as any)
+const TratamentosIndexRoute = TratamentosIndexRouteImport.update({
+  id: '/tratamentos/',
+  path: '/tratamentos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TratamentosSlugRoute = TratamentosSlugRouteImport.update({
   id: '/tratamentos/$slug',
   path: '/tratamentos/$slug',
@@ -260,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/carreiras/': typeof CarreirasIndexRoute
   '/conteudo/': typeof ConteudoIndexRoute
   '/crc/': typeof CrcIndexRoute
+  '/tratamentos/': typeof TratamentosIndexRoute
   '/api/crc/instalar': typeof ApiCrcInstalarRoute
   '/api/crc/lead': typeof ApiCrcLeadRoute
   '/api/crc/mcp': typeof ApiCrcMcpRoute
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/carreiras': typeof CarreirasIndexRoute
   '/conteudo': typeof ConteudoIndexRoute
   '/crc': typeof CrcIndexRoute
+  '/tratamentos': typeof TratamentosIndexRoute
   '/api/crc/instalar': typeof ApiCrcInstalarRoute
   '/api/crc/lead': typeof ApiCrcLeadRoute
   '/api/crc/mcp': typeof ApiCrcMcpRoute
@@ -338,6 +346,7 @@ export interface FileRoutesById {
   '/carreiras/': typeof CarreirasIndexRoute
   '/conteudo/': typeof ConteudoIndexRoute
   '/crc/': typeof CrcIndexRoute
+  '/tratamentos/': typeof TratamentosIndexRoute
   '/api/crc/instalar': typeof ApiCrcInstalarRoute
   '/api/crc/lead': typeof ApiCrcLeadRoute
   '/api/crc/mcp': typeof ApiCrcMcpRoute
@@ -379,6 +388,7 @@ export interface FileRouteTypes {
     | '/carreiras/'
     | '/conteudo/'
     | '/crc/'
+    | '/tratamentos/'
     | '/api/crc/instalar'
     | '/api/crc/lead'
     | '/api/crc/mcp'
@@ -417,6 +427,7 @@ export interface FileRouteTypes {
     | '/carreiras'
     | '/conteudo'
     | '/crc'
+    | '/tratamentos'
     | '/api/crc/instalar'
     | '/api/crc/lead'
     | '/api/crc/mcp'
@@ -456,6 +467,7 @@ export interface FileRouteTypes {
     | '/carreiras/'
     | '/conteudo/'
     | '/crc/'
+    | '/tratamentos/'
     | '/api/crc/instalar'
     | '/api/crc/lead'
     | '/api/crc/mcp'
@@ -494,6 +506,7 @@ export interface RootRouteChildren {
   TratamentosSlugRoute: typeof TratamentosSlugRoute
   CarreirasIndexRoute: typeof CarreirasIndexRoute
   ConteudoIndexRoute: typeof ConteudoIndexRoute
+  TratamentosIndexRoute: typeof TratamentosIndexRoute
   ApiCrcInstalarRoute: typeof ApiCrcInstalarRoute
   ApiCrcLeadRoute: typeof ApiCrcLeadRoute
   ApiCrcMcpRoute: typeof ApiCrcMcpRoute
@@ -683,6 +696,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CrcTelaRouteImport
       parentRoute: typeof CrcRoute
     }
+    '/tratamentos/': {
+      id: '/tratamentos/'
+      path: '/tratamentos'
+      fullPath: '/tratamentos/'
+      preLoaderRoute: typeof TratamentosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tratamentos/$slug': {
       id: '/tratamentos/$slug'
       path: '/tratamentos/$slug'
@@ -819,6 +839,7 @@ const rootRouteChildren: RootRouteChildren = {
   TratamentosSlugRoute: TratamentosSlugRoute,
   CarreirasIndexRoute: CarreirasIndexRoute,
   ConteudoIndexRoute: ConteudoIndexRoute,
+  TratamentosIndexRoute: TratamentosIndexRoute,
   ApiCrcInstalarRoute: ApiCrcInstalarRoute,
   ApiCrcLeadRoute: ApiCrcLeadRoute,
   ApiCrcMcpRoute: ApiCrcMcpRoute,
@@ -833,13 +854,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

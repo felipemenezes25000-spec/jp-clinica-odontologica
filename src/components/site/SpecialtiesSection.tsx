@@ -4,29 +4,8 @@ import { CUIDADOS_COMPLEMENTARES, TRATAMENTOS } from "@/lib/jp";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
 import { FOTO_DO_TRATAMENTO } from "@/components/site/tratamento/fotos-dos-tratamentos";
+import { RESUMOS } from "@/components/site/tratamento/resumos";
 import "./home/tratamentos.css";
-
-/**
- * Resumo curto de cada item — o `desc` de jp.ts é longo demais para o cartão.
- *
- * Três saem do texto de referência: clareamento, implantes e harmonização
- * prometiam resultado ("seguro e eficaz", "duráveis e seguras", "valorizam
- * sua beleza"). A Resolução CFO 196/2019 veda garantia de resultado na
- * publicidade odontológica.
- */
-const RESUMOS: Record<string, string> = {
-  "limpeza-profilaxia":
-    "Remoção de placa bacteriana e tártaro para prevenir cáries e doenças gengivais.",
-  "clareamento-dental":
-    "Clareamento com protocolo definido em avaliação, respeitando a sua sensibilidade.",
-  restauracoes: "Tratamentos estéticos e funcionais para recuperar a saúde do seu dente.",
-  "implantes-dentarios":
-    "Reposição de dentes perdidos com planejamento individual e acompanhamento.",
-  "proteses-dentarias": "Devolvemos função e estética com próteses confortáveis e personalizadas.",
-  ortodontia: "Alinhamento dos dentes e da mordida com opções discretas e eficientes.",
-  odontopediatria: "Cuidado especializado para a saúde bucal de crianças e adolescentes.",
-  "harmonizacao-orofacial": "Procedimentos estéticos faciais realizados mediante avaliação.",
-};
 
 /** Os cartões largos da grade de quatro colunas; os demais ocupam uma. */
 const LARGOS = new Set([
@@ -82,9 +61,10 @@ export function SpecialtiesSection() {
               Cuidado completo, em todas as fases da vida
             </h2>
           </div>
-          <p data-item className="trat-contagem selo">
+          <a data-item href="/tratamentos" className="trat-contagem selo">
             <strong>{TRATAMENTOS.length}</strong> tratamentos com página própria
-          </p>
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </a>
         </div>
 
         <ul className="trat-grade" data-entra>

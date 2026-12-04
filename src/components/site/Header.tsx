@@ -137,7 +137,8 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
         location.pathname.startsWith("/carreiras") || location.pathname === "/trabalhe-conosco"
       );
     }
-    if (href === "/#tratamentos" && location.pathname.startsWith("/tratamentos/")) return true;
+    if (href === "/tratamentos")
+      return location.pathname === "/tratamentos" || location.pathname.startsWith("/tratamentos/");
     if (location.pathname !== "/" || !href.startsWith("/#")) return false;
     return location.hash === href.slice(1);
   };

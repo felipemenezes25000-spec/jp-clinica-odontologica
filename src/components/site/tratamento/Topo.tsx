@@ -72,7 +72,7 @@ export function Topo({
               para a pessoa abrir. */}
           {!anuncio && <TrilhaDoTratamento slug={tratamento.slug} className="mb-2" />}
           {!anuncio && (
-            <a href="/#tratamentos" className="tt-voltar link">
+            <a href="/tratamentos" className="tt-voltar link">
               <ArrowLeft aria-hidden="true" /> Todos os tratamentos
             </a>
           )}

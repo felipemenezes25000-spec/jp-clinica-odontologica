@@ -415,7 +415,7 @@ export function OutrosCaminhos({ outros }: { outros: readonly Tratamento[] }) {
           <h2 id="tt-outros" className="text-titulo" data-item>
             Outros caminhos de cuidado.
           </h2>
-          <a href="/#tratamentos" className="botao botao-chao" data-item style={passo(1)}>
+          <a href="/tratamentos" className="botao botao-chao" data-item style={passo(1)}>
             Ver todos <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
