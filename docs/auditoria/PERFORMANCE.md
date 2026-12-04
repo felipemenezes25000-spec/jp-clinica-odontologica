@@ -14,7 +14,17 @@ A variação grande da home indica disputa de thread principal (JS próprio ~1,4
 
 ## Rodada 8 — home acima de 90 no modo do PageSpeed (04/12/2026, manhã)
 
-Lighthouse 12, mobile, `--throttling-method=simulate` (o modo do PageSpeed), build de produção local atrás de proxy Brotli, terceiros fora:
+**PageSpeed Insights de produção, mobile (pagespeed.web.dev, Lighthouse 13.6, Moto G Power emulado), 04/12 ~07h, deploy `dpl_GBxtfsKF3KZszSzcjbkPEdJZmn5S` (main `0536ec9`):**
+
+| Página                           | Notas        | FCP   | LCP   | TBT     | CLS | SI        |
+| -------------------------------- | ------------ | ----- | ----- | ------- | --- | --------- |
+| / (3 execuções)                  | **99/99/97** | 1,1 s | 1,7 s | 0–20 ms | 0   | 2,9–4,3 s |
+| /tratamentos/implantes-dentarios | 100          | 1,1 s | 1,1 s | 0 ms    | 0   | 2,4 s     |
+| /tratamentos/ortodontia          | 100          | 1,1 s | 1,1 s | 10 ms   | 0   | 1,1 s     |
+
+Meta P0 do item 1.4 (≥ 90 no celular) **atingida no laboratório do PageSpeed**. Antes desta rodada, a home dava 76 e 81 no mesmo PageSpeed (LCP de 4,1–5,1 s). Ainda falta o dado de campo: CrUX e o relatório de Core Web Vitals do Search Console dependem de tráfego.
+
+Medição local, Lighthouse 12, mobile, `--throttling-method=simulate` (o modo do PageSpeed), build de produção local atrás de proxy Brotli, terceiros fora:
 
 | Home                                                            | Notas              | FCP        | LCP        | TBT        | SI         |
 | --------------------------------------------------------------- | ------------------ | ---------- | ---------- | ---------- | ---------- |
