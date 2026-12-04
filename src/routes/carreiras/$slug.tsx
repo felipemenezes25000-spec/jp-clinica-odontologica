@@ -18,6 +18,7 @@ import { LinhaDeVaga } from "@/components/site/carreiras/LinhaDeVaga";
 import { capaDaArea, segundaCapaDaArea } from "@/components/site/carreiras/capas";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
 import { CLINICA, SITE_URL } from "@/lib/jp";
+import { jsonLdSeguro } from "@/lib/jsonLd";
 import { obterVagaPublica } from "@/lib/rh/api-portal";
 import { formatarData } from "@/lib/rh/formatar";
 import { MODELOS_TRABALHO, VINCULOS, resumirDisponibilidade } from "@/lib/rh/opcoes";
@@ -215,7 +216,7 @@ function jsonLdVaga(vaga: Vaga, config: ConfiguracoesRh, url: string): string {
   const beneficios = beneficiosDaVaga(vaga, config);
   if (beneficios.length > 0) dados["jobBenefits"] = beneficios.join(", ");
 
-  return JSON.stringify(dados);
+  return jsonLdSeguro(dados);
 }
 
 /* -------------------------------------------------------------------------- */
