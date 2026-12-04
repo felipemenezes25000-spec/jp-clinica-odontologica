@@ -54,14 +54,18 @@ describe("cache de CDN das páginas públicas", () => {
     });
   const pedir = (p: string, method = "GET") => new Request(`https://x${p}`, { method });
 
-  it.each(["/", "/tratamentos/ortodontia", "/implante-dentario", "/politica-de-privacidade"])(
-    "%s vai para a borda",
-    (p) => {
-      expect(comCacheDePaginaPublica(pedir(p), html()).headers.get("Cache-Control")).toBe(
-        CACHE_DE_PAGINA_PUBLICA,
-      );
-    },
-  );
+  it.each([
+    "/",
+    "/tratamentos/ortodontia",
+    "/implante-dentario",
+    "/politica-de-privacidade",
+    "/conteudo",
+    "/conteudo/tratamento-de-canal",
+  ])("%s vai para a borda", (p) => {
+    expect(comCacheDePaginaPublica(pedir(p), html()).headers.get("Cache-Control")).toBe(
+      CACHE_DE_PAGINA_PUBLICA,
+    );
+  });
 
   it.each([
     "/crc",
@@ -71,6 +75,8 @@ describe("cache de CDN das páginas públicas", () => {
     "/trabalhe-conosco",
     "/api/crc/lead",
     "/crc-vitrine",
+    "/conteudo/../crc",
+    "/conteudo/a/b",
   ])("%s nunca", (p) => {
     expect(comCacheDePaginaPublica(pedir(p), html()).headers.get("Cache-Control")).toBeNull();
   });

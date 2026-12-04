@@ -173,6 +173,9 @@ export function comCabecalhosDeSeguranca(response: Response): Response {
 const ROTAS_CACHEAVEIS = [
   /^\/$/u,
   /^\/tratamentos\/[a-z0-9-]+$/u,
+  // Biblioteca editorial (PR #18): só artigo aprovado vira rota; slug
+  // desconhecido é 404, e 404 nunca vai para a borda (status !== 200).
+  /^\/conteudo(\/[a-z0-9-]+)?$/u,
   /^\/(implante-dentario|clareamento-dental|limpeza-dental|ortodontia|odontopediatria|protese-dentaria|restauracao-dentaria|harmonizacao-facial|politica-de-privacidade)$/u,
 ];
 export const CACHE_DE_PAGINA_PUBLICA =
