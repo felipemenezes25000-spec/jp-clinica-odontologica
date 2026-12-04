@@ -6,11 +6,16 @@
 #
 # Robôs de IA (decisão de 02/12/2026, registrada em docs/auditoria/AEO-GEO-ESTRATEGIA.md):
 # os de BUSCA e de acesso a pedido do usuário (OAI-SearchBot, ChatGPT-User,
-# PerplexityBot, Claude-SearchBot, Claude-User) estão liberados — são eles que
-# fazem a clínica aparecer como fonte numa resposta. Os de TREINAMENTO (GPTBot,
-# ClaudeBot, Google-Extended, CCBot) também estão liberados, porque o site só
-# publica informação institucional pública; bloqueá-los é decisão da clínica e
-# basta trocar "Allow: /" por "Disallow: /" no bloco correspondente.
+# PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, Applebot,
+# DuckAssistBot, MistralAI-User) estão liberados — são eles que fazem a clínica
+# aparecer como fonte numa resposta. Os de TREINAMENTO (GPTBot, ClaudeBot,
+# Google-Extended, Applebot-Extended, CCBot) também estão liberados, porque o
+# site só publica informação institucional pública; bloqueá-los é decisão da
+# clínica e basta trocar "Allow: /" por "Disallow: /" no bloco correspondente.
+# Google-Extended e Applebot-Extended são só tokens de controle de uso, não
+# rastreadores: bloqueá-los não tira o site da busca do Google nem da Apple.
+# Cada grupo repete /rh e /api/ de propósito: um robô que casa com um grupo
+# específico ignora o grupo "*".
 
 User-agent: Googlebot
 Allow: /
@@ -28,6 +33,9 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Claude-SearchBot
 User-agent: Claude-User
+User-agent: Applebot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
 Allow: /
 Disallow: /rh
 Disallow: /api/
@@ -35,6 +43,7 @@ Disallow: /api/
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
+User-agent: Applebot-Extended
 User-agent: CCBot
 Allow: /
 Disallow: /rh

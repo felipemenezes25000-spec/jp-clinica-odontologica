@@ -9,7 +9,8 @@ import {
 import { type ReactNode } from "react";
 
 import { Logo } from "@/components/site/Logo";
-import { CLINICA, SITE_URL } from "@/lib/jp";
+import { CLINICA, DESCRICAO_REGIAO, SITE_URL } from "@/lib/jp";
+import { descricaoLocal, tituloLocal } from "@/lib/seo";
 import appCss from "../styles.css?url";
 import fonteLatin from "@/assets/fontes/bricolage-latin.woff2?url";
 import { RastreioDeContato } from "@/components/site/RastreioDeContato";
@@ -151,11 +152,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "JP Clínica Integrada Odontológica — Dentista na Freguesia do Ó, SP" },
+      // Título e descrição de reserva (404 e rotas sem head próprio), montados
+      // de jp.ts/seo.ts: a região escrita à mão aqui seria uma terceira cópia.
+      // O título antigo tinha 66 caracteres, acima dos ~60 que o Google exibe.
+      { title: tituloLocal("Dentista") },
       {
         name: "description",
-        content:
-          "Clínica odontológica na região da Freguesia do Ó (Vila Bruna, SP) para crianças, adultos e idosos. Agende sua avaliação pelo WhatsApp.",
+        content: descricaoLocal(DESCRICAO_REGIAO, "Agende sua avaliação pelo WhatsApp."),
       },
       { name: "author", content: "JP Clínica Integrada Odontológica" },
       { name: "theme-color", content: "#032F01" },

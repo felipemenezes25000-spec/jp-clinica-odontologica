@@ -3,8 +3,9 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { gerarLlmsTxt } from "./llms";
+import { ARTIGOS } from "./conteudo/artigos";
 import { AVALIACOES, CLINICA, EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS } from "./jp";
+import { gerarLlmsFullTxt, gerarLlmsTxt } from "./llms";
 
 const txt = gerarLlmsTxt();
 
@@ -24,9 +25,86 @@ describe("/llms.txt", () => {
     for (const p of EQUIPE) expect(txt).toContain(p.nome);
   });
 
+  it("diz o que a clínica é, onde fica e como contatar, em texto factual", () => {
+    expect(txt).toContain("Clínica odontológica na");
+    expect(txt).toContain(CLINICA.local.bairro);
+    expect(txt).toContain(CLINICA.telefone);
+    expect(txt).toContain(CLINICA.whatsappHref);
+    expect(txt).toContain(`${SITE_URL}/como-chegar`);
+    expect(txt).toContain(`${SITE_URL}/conteudo`);
+  });
+
+  it("lista cada artigo publicado com URL e resposta direta (SEOL-06)", () => {
+    expect(ARTIGOS.length).toBeGreaterThan(0);
+    for (const a of ARTIGOS) {
+      expect(txt).toContain(`${SITE_URL}/conteudo/${a.slug}`);
+      expect(txt).toContain(a.respostaDireta);
+    }
+  });
+
+  it("liga endodontia, periodontia e DTM aos artigos que as respondem (E-04)", () => {
+    for (const [area, slug] of [
+      ["Endodontia", "tratamento-de-canal"],
+      ["Periodontia", "gengiva-sangrando"],
+      ["DTM", "dor-na-mandibula-dtm"],
+    ] as const) {
+      const linha = txt.split("\n").find((l) => l.startsWith(`- ${area}`));
+      expect(linha, area).toContain(`${SITE_URL}/conteudo/${slug}`);
+    }
+  });
+
   it("não publica preço nem nota de avaliação", () => {
     expect(txt).not.toMatch(/R\$\s?\d/u);
     expect(txt).not.toContain(String(AVALIACOES.total));
+  });
+});
+
+/** Todo link do próprio domínio no texto, sem pontuação final. */
+const urlsDoTexto = (t: string) =>
+  [...t.matchAll(new RegExp(`${SITE_URL.replace(/[.]/gu, "\\.")}[^\\s)>\\]]*`, "gu"))].map((m) =>
+    (m[0] ?? "").replace(/[.,;]+$/u, ""),
+  );
+
+describe("paridade /llms.txt x sitemap (SEO-08)", () => {
+  const xml = readFileSync(join(process.cwd(), "public/sitemap.xml"), "utf8");
+  const noSitemap = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((m) => m[1] ?? "");
+  /** URLs do llms.txt que não são página indexável, com o motivo. */
+  const JUSTIFICADAS = new Set([
+    `${SITE_URL}/sitemap.xml`, // o próprio índice
+    `${SITE_URL}/llms-full.txt`, // arquivo para agentes, noindex
+    `${SITE_URL}/politica-de-privacidade`, // está no sitemap, listada por clareza
+  ]);
+
+  it("toda URL do site citada no llms.txt está no sitemap ou é justificada", () => {
+    // A home aparece como `${SITE_URL}/` e também sem barra (domínio solto).
+    const normaliza = (u: string) => (u === SITE_URL ? `${SITE_URL}/` : u);
+    for (const u of urlsDoTexto(txt).map(normaliza)) {
+      expect(noSitemap.includes(u) || JUSTIFICADAS.has(u), u).toBe(true);
+    }
+  });
+
+  it("todo tratamento e artigo do sitemap aparece no llms.txt", () => {
+    for (const u of noSitemap) {
+      if (!/\/(tratamentos|conteudo)\/|\/como-chegar$|\/conteudo$/u.test(u)) continue;
+      expect(txt, u).toContain(u);
+    }
+  });
+});
+
+describe("/llms-full.txt", () => {
+  const completo = gerarLlmsFullTxt();
+
+  it("traz o texto integral dos artigos aprovados e o resumo de cada tratamento", () => {
+    for (const a of ARTIGOS) {
+      expect(completo).toContain(a.respostaDireta);
+      expect(completo).toContain(a.quandoProcurarAvaliacao);
+      expect(completo).toContain(`${SITE_URL}/conteudo/${a.slug}`);
+    }
+    for (const t of TRATAMENTOS) expect(completo).toContain(`${SITE_URL}/tratamentos/${t.slug}`);
+  });
+
+  it("não publica preço", () => {
+    expect(completo).not.toMatch(/R\$\s?\d/u);
   });
 });
 
@@ -42,9 +120,37 @@ describe("robots.txt", () => {
     }
   });
 
-  it("buscadores de IA têm regra explícita", () => {
-    for (const bot of ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot"]) {
-      expect(robots).toContain(`User-agent: ${bot}`);
+  const blocos = robots.split(/\n\s*\n/u).filter((b) => /User-agent:/iu.test(b));
+  const blocoDe = (bot: string) =>
+    blocos.find((b) => new RegExp(`^User-agent:\\s*${bot}\\s*$`, "imu").test(b));
+
+  it("buscadores e acessos a pedido de IA têm grupo explícito, com /rh e /api/ fechados (SEOL-13)", () => {
+    for (const bot of [
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Applebot",
+      "DuckAssistBot",
+      "MistralAI-User",
+      "Bingbot",
+      "Googlebot",
+    ]) {
+      const b = blocoDe(bot);
+      expect(b, bot).toBeDefined();
+      expect(b, bot).toMatch(/^Allow: \/$/mu);
+      expect(b, bot).toMatch(/Disallow: \/rh/u);
+      expect(b, bot).toMatch(/Disallow: \/api\//u);
+    }
+  });
+
+  it("os de treinamento seguem com grupo explícito (decisão da clínica: liberados)", () => {
+    for (const bot of ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot"]) {
+      const b = blocoDe(bot);
+      expect(b, bot).toBeDefined();
+      expect(b, bot).toMatch(/^Allow: \/$/mu);
     }
   });
 

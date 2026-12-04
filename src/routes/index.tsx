@@ -63,10 +63,13 @@ export const Route = createFileRoute("/")({
       // Os dados estruturados vivem em @/lib/dadosEstruturados, montados a
       // partir de CLINICA, AVALIACOES, HISTORIA, TRATAMENTOS e FAQ.
       //
-      // O que estava aqui tinha endereço, horário e as perguntas, mas faltava o
-      // que mais rende em busca local: `aggregateRating` -- é ele que permite o
-      // Google desenhar as estrelas no resultado -- além de `geo`, da data de
-      // fundação, da responsável técnica com o CRO e da lista de tratamentos.
+      // `aggregateRating` NÃO entra aqui, de propósito: a nota da ficha do
+      // Google é exibida na página, mas como avaliação autorreferente (a
+      // clínica agregando as próprias estrelas) o Google não a aceita para
+      // rich result de estrelas e pode aplicar ação manual. A explicação e o
+      // teste que o proíbe estão em dadosEstruturados.ts/.test.ts. O JSON-LD
+      // traz o que a clínica declara de forma verificável: endereço, geo,
+      // horário, fundação, responsável técnica com o CRO e tratamentos.
       { type: "application/ld+json", children: DADOS_ESTRUTURADOS },
     ],
   }),
