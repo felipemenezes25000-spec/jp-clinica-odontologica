@@ -8,7 +8,10 @@ import {
   ARTIGOS,
   aprovacaoVigente,
   artigosPublicaveis,
+  NOME_DO_INDICE,
   dadosDoArtigo,
+  dadosDoIndice,
+  hojeEmSaoPaulo,
   validarArtigo,
   type Artigo,
 } from "./artigos";
@@ -209,5 +212,83 @@ describe("aprovação por versão — rascunho não se publica sozinho", () => {
       .filter((f) => !permitidos.test(f))
       .filter((f) => /from\s+["'][^"']*conteudo\/rascunhos["']/u.test(readFileSync(f, "utf8")));
     expect(culpados).toEqual([]);
+  });
+});
+
+describe("JSON-LD do artigo (E-06) e validação de datas", () => {
+  it("dateModified é a data da revisão; datePublished, idioma, página principal e site vêm junto", () => {
+    const j = dadosDoArtigo(exemplo());
+    expect(j.dateModified).toBe("2026-11-02");
+    expect(j.dateModified).toBe(j.lastReviewed);
+    expect(j.datePublished).toBe("2026-11-01");
+    expect(j.inLanguage).toBe("pt-BR");
+    expect(j.isPartOf["@id"]).toMatch(/\/#site$/u);
+    expect(j.mainEntityOfPage["@id"]).toBe(
+      "https://www.jpclinicaodontologica.com.br/conteudo/exemplo",
+    );
+  });
+
+  it("o nome do 2º nível do breadcrumb é o mesmo do texto visível do índice", () => {
+    const j = dadosDoArtigo(exemplo());
+    expect(j.breadcrumb.itemListElement[1]?.name).toBe(NOME_DO_INDICE);
+    expect(j.breadcrumb.itemListElement[2]?.name).toBe("Como funciona a avaliação?");
+  });
+
+  it("barra publicação no futuro", () => {
+    const e = validarArtigo(
+      exemplo({ publicadoEm: "2099-01-01", revisadoEm: "2099-01-01" }),
+      new Date(2026, 11, 3),
+    ).join();
+    expect(e).toContain("futuro");
+    expect(e).toContain("publicação no futuro");
+  });
+
+  it("barra revisão anterior à publicação", () => {
+    const e = validarArtigo(
+      exemplo({ publicadoEm: "2026-11-10", revisadoEm: "2026-11-02" }),
+      new Date(2026, 11, 3),
+    ).join();
+    expect(e).toContain("revisão antes da publicação");
+  });
+
+  it("compara no fuso de São Paulo: 22h de 02/12 em Brasília ainda não é 03/12", () => {
+    // 2026-12-03T01:00Z = 22h de 02/12 em São Paulo (UTC-3).
+    const noite = new Date("2026-12-03T01:00:00Z");
+    expect(hojeEmSaoPaulo(noite)).toBe("2026-12-02");
+    expect(
+      validarArtigo(exemplo({ publicadoEm: "2026-12-03", revisadoEm: "2026-12-03" }), noite).join(),
+    ).toContain("futuro");
+    // e de madrugada em UTC o dia 02 de Brasília não vira falso "futuro"
+    const cedo = new Date("2026-12-03T02:30:00Z");
+    expect(
+      validarArtigo(exemplo({ publicadoEm: "2026-12-02", revisadoEm: "2026-12-02" }), cedo),
+    ).toEqual([]);
+  });
+
+  it("tratamentoRelacionado inválido reprova; válido passa", () => {
+    const hoje = new Date(2026, 11, 3);
+    expect(validarArtigo(exemplo({ tratamentoRelacionado: "inexistente" }), hoje).join()).toContain(
+      "tratamento",
+    );
+    expect(validarArtigo(exemplo({ tratamentoRelacionado: "ortodontia" }), hoje)).toEqual([]);
+  });
+});
+
+describe("JSON-LD do índice /conteudo (SEO-07)", () => {
+  it("CollectionPage com ItemList dos artigos publicados e BreadcrumbList", () => {
+    const j = JSON.parse(JSON.stringify(dadosDoIndice())) as ReturnType<typeof dadosDoIndice>;
+    expect(j["@type"]).toBe("CollectionPage");
+    expect(j.mainEntity.numberOfItems).toBe(ARTIGOS.length);
+    expect(j.mainEntity.itemListElement.map((i) => i.url)).toEqual(
+      ARTIGOS.map((a) => `https://www.jpclinicaodontologica.com.br/conteudo/${a.slug}`),
+    );
+    expect(j.breadcrumb.itemListElement.map((i) => i.name)).toEqual(["Início", NOME_DO_INDICE]);
+    expect(j.publisher["@id"]).toMatch(/#clinica$/u);
+  });
+
+  it("as URLs do ItemList são as do sitemap", () => {
+    const sitemap = readFileSync(join(process.cwd(), "public", "sitemap.xml"), "utf8");
+    for (const i of dadosDoIndice().mainEntity.itemListElement)
+      expect(sitemap, i.url).toContain(`<loc>${i.url}</loc>`);
   });
 });

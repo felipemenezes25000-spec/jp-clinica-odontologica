@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+
+import { ARTIGOS, type Artigo } from "./artigos";
+import { artigosDoTratamento, outrosArtigos, tratamentoDoArtigo } from "./relacionados";
+import { TRATAMENTOS } from "@/lib/jp";
+
+const falso = (slug: string, tratamentoRelacionado?: string): Artigo => ({
+  ...(ARTIGOS[0] as Artigo),
+  slug,
+  ...(tratamentoRelacionado === undefined ? {} : { tratamentoRelacionado }),
+});
+
+describe("relações reais entre tratamento e artigo", () => {
+  it("todo tratamentoRelacionado dos artigos publicados é um tratamento de TRATAMENTOS", () => {
+    for (const a of ARTIGOS) {
+      if (a.tratamentoRelacionado === undefined) continue;
+      expect(
+        TRATAMENTOS.some((t) => t.slug === a.tratamentoRelacionado),
+        `${a.slug} aponta para ${a.tratamentoRelacionado}`,
+      ).toBe(true);
+    }
+  });
+
+  it("artigosDoTratamento devolve só o que a RT ligou ao tratamento", () => {
+    expect(artigosDoTratamento("limpeza-profilaxia").map((a) => a.slug)).toEqual([
+      "gengiva-sangrando",
+    ]);
+    expect(artigosDoTratamento("proteses-dentarias").map((a) => a.slug)).toEqual([
+      "dentadura-ou-protocolo",
+    ]);
+    expect(artigosDoTratamento("restauracoes").map((a) => a.slug)).toEqual(["tratamento-de-canal"]);
+  });
+
+  it("tratamento sem artigo devolve lista vazia — sem relação inventada por palavra-chave", () => {
+    expect(artigosDoTratamento("ortodontia")).toEqual([]);
+    expect(artigosDoTratamento("implantes-dentarios")).toEqual([]);
+    expect(artigosDoTratamento("inexistente")).toEqual([]);
+  });
+
+  it("tratamentoDoArtigo devolve o tratamento com página, ou undefined", () => {
+    expect(tratamentoDoArtigo("gengiva-sangrando")?.slug).toBe("limpeza-profilaxia");
+    expect(tratamentoDoArtigo("siso-precisa-extrair")).toBeUndefined();
+    expect(tratamentoDoArtigo("dor-na-mandibula-dtm")).toBeUndefined();
+    expect(tratamentoDoArtigo("nao-existe")).toBeUndefined();
+  });
+
+  it("slug de tratamento inválido não vira link: tratamentoDoArtigo devolve undefined", () => {
+    expect(tratamentoDoArtigo("x", [falso("x", "inexistente")])).toBeUndefined();
+  });
+
+  it("um tratamento pode ter mais de um artigo, na ordem de publicação", () => {
+    const lista = [falso("a", "ortodontia"), falso("b"), falso("c", "ortodontia")];
+    expect(artigosDoTratamento("ortodontia", lista).map((a) => a.slug)).toEqual(["a", "c"]);
+  });
+});
+
+describe("outros artigos (leia também)", () => {
+  it("devolve de 2 a 3 outros, nunca o próprio, sem repetir", () => {
+    for (const a of ARTIGOS) {
+      const outros = outrosArtigos(a.slug);
+      expect(outros.length).toBeGreaterThanOrEqual(2);
+      expect(outros.length).toBeLessThanOrEqual(3);
+      expect(outros.map((o) => o.slug)).not.toContain(a.slug);
+      expect(new Set(outros.map((o) => o.slug)).size).toBe(outros.length);
+    }
+  });
+
+  it("todo artigo recebe link de pelo menos um outro: nenhuma folha órfã", () => {
+    for (const a of ARTIGOS) {
+      const recebe = ARTIGOS.some((o) => outrosArtigos(o.slug).some((x) => x.slug === a.slug));
+      expect(recebe, a.slug).toBe(true);
+    }
+  });
+
+  it("ordem circular: o último volta ao primeiro", () => {
+    const lista = ["a", "b", "c", "d"].map((s) => falso(s));
+    expect(outrosArtigos("c", 3, lista).map((a) => a.slug)).toEqual(["d", "a", "b"]);
+  });
+});

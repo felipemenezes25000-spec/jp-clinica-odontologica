@@ -1,5 +1,5 @@
 import { idPessoa } from "@/lib/dadosEstruturados";
-import { EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, ehDentista } from "@/lib/jp";
+import { EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS, ehDentista } from "@/lib/jp";
 
 import { APROVACOES, type Aprovacao } from "./aprovacoes";
 import { RASCUNHOS, type Rascunho } from "./rascunhos";
@@ -109,11 +109,37 @@ export function resumoDoArtigo(a: Artigo): string {
   return r.length <= 150 ? r : `${r.slice(0, r.lastIndexOf(" ", 147))}…`;
 }
 
+/**
+ * O nome do índice, UM só: o H1 de /conteudo, a trilha visível, o breadcrumb do
+ * artigo e o do índice leem esta constante. Antes o JSON-LD dizia "Dúvidas sobre
+ * saúde bucal" e a tela "Dúvidas de saúde bucal" — marcação que não bate com o
+ * que o leitor vê.
+ */
+export const NOME_DO_INDICE = "Dúvidas de saúde bucal";
+
 export const artigoPorSlug = (slug: string) => ARTIGOS.find((a) => a.slug === slug);
 
 const PESSOAS = [RESPONSAVEL_TECNICA, ...EQUIPE];
 const DATA = /^\d{4}-\d{2}-\d{2}$/u;
 const PROIBIDO = /garant|sem dor|indolor|100\s?%|definitiv|o melhor|a melhor|resultado imediato/iu;
+
+/**
+ * A data de HOJE como a clínica a vive (São Paulo), no formato AAAA-MM-DD.
+ *
+ * Comparar `new Date("2026-12-03")` (meia-noite UTC) com `new Date()` erra por
+ * até três horas: às 22h de 02/12 em São Paulo já são 01h de 03/12 em UTC, e uma
+ * revisão datada de 03/12 pareceria "do passado" quando ainda é futura (e o
+ * inverso, em servidor com outro fuso). Como as datas do artigo são só o dia,
+ * compara-se texto AAAA-MM-DD no mesmo fuso e a conversão some.
+ */
+export function hojeEmSaoPaulo(agora = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(agora);
+}
 
 /** Devolve a lista de problemas; vazia quando o artigo pode ir ao ar. */
 export function validarArtigo(a: Artigo, hoje = new Date()): string[] {
@@ -146,10 +172,18 @@ export function validarArtigo(a: Artigo, hoje = new Date()): string[] {
   )
     erros.push("autor precisa ser da equipe ou a própria revisora");
 
+  if (
+    a.tratamentoRelacionado !== undefined &&
+    !TRATAMENTOS.some((t) => t.slug === a.tratamentoRelacionado)
+  )
+    erros.push(`tratamentoRelacionado não é um tratamento do site: ${a.tratamentoRelacionado}`);
+
   if (!DATA.test(a.publicadoEm) || !DATA.test(a.revisadoEm)) erros.push("datas em AAAA-MM-DD");
   else {
+    const hojeSp = hojeEmSaoPaulo(hoje);
     if (a.revisadoEm < a.publicadoEm) erros.push("revisão antes da publicação");
-    if (new Date(a.revisadoEm) > hoje) erros.push("revisão no futuro");
+    if (a.publicadoEm > hojeSp) erros.push("publicação no futuro");
+    if (a.revisadoEm > hojeSp) erros.push("revisão no futuro");
   }
 
   const corpo = [a.respostaDireta, ...a.secoes.map((s) => s.texto)].join(" ");
@@ -188,7 +222,13 @@ export function dadosDoArtigo(a: Artigo) {
     publisher: { "@id": `${SITE_URL}/#clinica` },
     author: a.autor !== undefined ? pessoaDoArtigo(a, a.autor) : { "@id": `${SITE_URL}/#clinica` },
     reviewedBy: pessoaDoArtigo(a, a.revisor),
+    // A página ESTÁ em /conteudo/<slug>: o nó diz de si mesmo que é a página
+    // principal daquela URL, que é o que o buscador usa para juntar variantes.
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     datePublished: a.publicadoEm,
+    // dateModified é o campo de frescor que buscadores e IAs mais leem; aqui
+    // ele é a data da última revisão aprovada pela RT, nunca "hoje".
+    dateModified: a.revisadoEm,
     lastReviewed: a.revisadoEm,
     breadcrumb: {
       "@type": "BreadcrumbList",
@@ -197,12 +237,47 @@ export function dadosDoArtigo(a: Artigo) {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Dúvidas sobre saúde bucal",
+          name: NOME_DO_INDICE,
           item: `${SITE_URL}/conteudo`,
         },
         { "@type": "ListItem", position: 3, name: a.pergunta, item: url },
       ],
     },
     citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, url: r.url })),
+  };
+}
+
+/**
+ * JSON-LD do índice /conteudo: CollectionPage com a lista dos artigos
+ * PUBLICADOS (a mesma `ARTIGOS` do sitemap) e o breadcrumb.
+ */
+export function dadosDoIndice(artigos: readonly Artigo[] = ARTIGOS) {
+  const url = `${SITE_URL}/conteudo`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#pagina`,
+    url,
+    name: NOME_DO_INDICE,
+    inLanguage: "pt-BR",
+    isPartOf: { "@id": `${SITE_URL}/#site` },
+    publisher: { "@id": `${SITE_URL}/#clinica` },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: NOME_DO_INDICE, item: url },
+      ],
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: artigos.length,
+      itemListElement: artigos.map((a, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: a.pergunta,
+        url: `${SITE_URL}/conteudo/${a.slug}`,
+      })),
+    },
   };
 }
