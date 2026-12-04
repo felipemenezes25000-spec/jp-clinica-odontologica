@@ -55,11 +55,17 @@ export function hashCampo(valor: string): string {
 
 export const hashCorpo = (texto: string) => sha16(normalizarCorpo(texto));
 
-const limpar = (s: string) =>
-  s
-    .replace(/<[^>]+>/gu, "")
-    .replace(/\s+/gu, " ")
-    .trim();
+/** Tira as tags até não sobrar nenhuma: uma passada só pode deixar uma tag remontada. */
+function semTags(s: string): string {
+  let atual = s;
+  for (let antes = ""; antes !== atual;) {
+    antes = atual;
+    atual = atual.replace(/<[^>]*>/gu, "");
+  }
+  return atual;
+}
+
+const limpar = (s: string) => semTags(s).replace(/\s+/gu, " ").trim();
 
 function pegar(html: string, re: RegExp): string[] {
   return [...html.matchAll(re)].map((m) => limpar(m[1] ?? ""));
@@ -101,13 +107,13 @@ export function classificarRetrato(e: EntradaRetrato): Retrato {
   const tipos = new Set<string>();
   for (const bloco of pegar(
     html,
-    /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gu,
+    /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script\s*>/giu,
   )) {
     for (const m of bloco.matchAll(/"@type"\s*:\s*"([^"]+)"/gu)) tipos.add(m[1] ?? "");
   }
   const visivel = html
     .replace(
-      /<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>|<title[\s\S]*?<\/title>|<h[12][\s\S]*?<\/h[12]>/gu,
+      /<script[\s\S]*?<\/script\s*>|<style[\s\S]*?<\/style\s*>|<noscript[\s\S]*?<\/noscript\s*>|<title[\s\S]*?<\/title\s*>|<h[12][\s\S]*?<\/h[12]\s*>/giu,
       " ",
     )
     .replace(/<[^>]+>/gu, " ");

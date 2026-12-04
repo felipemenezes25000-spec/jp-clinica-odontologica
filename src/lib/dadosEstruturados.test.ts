@@ -209,7 +209,8 @@ describe("logo e imagem (SEOL-05)", () => {
   it("image traz a fachada real e deixa o og.png só como cartão social", () => {
     const imagens = clinica()["image"] as string[];
     expect(imagens).toHaveLength(2);
-    expect(imagens[0]).toMatch(new RegExp(`^${SITE_URL}/.*fachada-2026-previa`, "u"));
+    expect(imagens[0]?.startsWith(`${SITE_URL}/`)).toBe(true);
+    expect(imagens[0]).toContain("fachada-2026-previa");
     expect(imagens).toContain(`${SITE_URL}/og.png`);
     expect(clinica()["logo"]).not.toContain("og.png");
   });

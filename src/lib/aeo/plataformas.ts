@@ -262,7 +262,12 @@ export function lerResposta(p: PlataformaConfig, json: unknown): RespostaBruta {
     // fica null (sem HEAD nem rede extra) e o resumo conta essas citações.
     const dominio =
       titulo !== undefined && /^[a-z0-9.-]+\.[a-z]{2,}$/iu.test(titulo) ? titulo : undefined;
-    const ehRedirecionamento = hostDe(url)?.endsWith("vertexaisearch.cloud.google.com") ?? true;
+    // Host exato ou subdomínio: `endsWith` puro aceitaria "malvertexaisearch.cloud.google.com".
+    const host = hostDe(url);
+    const ehRedirecionamento =
+      host === null ||
+      host === "vertexaisearch.cloud.google.com" ||
+      host.endsWith(".vertexaisearch.cloud.google.com");
     citacoes.push({
       url,
       ...(titulo === undefined ? {} : { titulo }),

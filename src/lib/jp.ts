@@ -1518,7 +1518,7 @@ export const HORARIO_ESTRUTURADO = {
 
 /**
  * A descrição curta da região, numa fonte só: __root.tsx (rotas sem head
- * próprio) a usa, e public/site.webmanifest, que é estático, repete o mesmo
+ * próprio) a usa, e public/manifest.webmanifest, que é estático, repete o mesmo
  * texto sob teste de igualdade.
  */
 export const DESCRICAO_REGIAO = `Clínica odontológica na região da ${HISTORIA.regiaoAtual} (${ENDERECO.bairro}, SP) para crianças, adultos e idosos.`;

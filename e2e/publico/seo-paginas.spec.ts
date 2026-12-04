@@ -26,9 +26,10 @@ const ARTIGOS = [
 const pegar = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => m[1] ?? "");
 const decodificar = (t: string) =>
   t
-    .replace(/&amp;/gu, "&")
     .replace(/&quot;/gu, '"')
-    .replace(/&#x27;|&#39;/gu, "'");
+    .replace(/&#x27;|&#39;/gu, "'")
+    // Por último: decodificar &amp; antes faria "&amp;quot;" virar aspas.
+    .replace(/&amp;/gu, "&");
 const meta = (html: string, chave: string) =>
   decodificar(
     pegar(html, new RegExp(`<meta (?:property|name)="${chave}" content="([^"]*)"`, "gu"))[0] ?? "",

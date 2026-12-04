@@ -61,9 +61,11 @@ describe("/llms.txt", () => {
 
 /** Todo link do próprio domínio no texto, sem pontuação final. */
 const urlsDoTexto = (t: string) =>
-  [...t.matchAll(new RegExp(`${SITE_URL.replace(/[.]/gu, "\\.")}[^\\s)>\\]]*`, "gu"))].map((m) =>
-    (m[0] ?? "").replace(/[.,;]+$/u, ""),
-  );
+  [
+    ...t.matchAll(
+      new RegExp(`${SITE_URL.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}[^\\s)>\\]]*`, "gu"),
+    ),
+  ].map((m) => (m[0] ?? "").replace(/[.,;]+$/u, ""));
 
 describe("paridade /llms.txt x sitemap (SEO-08)", () => {
   const xml = readFileSync(join(process.cwd(), "public/sitemap.xml"), "utf8");

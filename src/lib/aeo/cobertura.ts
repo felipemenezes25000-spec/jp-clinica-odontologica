@@ -52,7 +52,8 @@ export function resumirCobertura(perguntas: readonly PerguntaAeo[]): Record<Cobe
 
 const SITE = "https://www.jpclinicaodontologica.com.br";
 const curto = (u: string | null) => (u === null ? "—" : u.replace(SITE, "") || "/");
-const celula = (s: string) => s.replace(/\|/gu, "\\|");
+// A barra invertida primeiro: senão uma "\" do texto antes de "|" anularia o escape da barra.
+const celula = (s: string) => s.replace(/\\/gu, "\\\\").replace(/\|/gu, "\\|");
 
 /** Tabela Markdown para docs/auditoria/AEO-GEO-MONITORAMENTO.md. */
 export function tabelaCobertura(perguntas: readonly PerguntaAeo[]): string {

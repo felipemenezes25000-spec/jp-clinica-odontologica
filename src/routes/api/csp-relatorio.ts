@@ -51,8 +51,9 @@ export async function lerAte(request: Request, max: number): Promise<string> {
 function resumirUm(r: Record<string, unknown>): { diretiva: string; bloqueado: string } {
   const diretiva = String(r["effective-directive"] ?? r["violated-directive"] ?? "").slice(0, 60);
   const cru = String(r["blocked-uri"] ?? "").slice(0, 300);
-  let bloqueado = cru;
+  let bloqueado: string;
   try {
+    // Só a origem: o caminho e a query do recurso bloqueado podem trazer dados.
     bloqueado = /^https?:/u.test(cru) ? new URL(cru).origin : cru.slice(0, 40);
   } catch {
     bloqueado = cru.slice(0, 40);

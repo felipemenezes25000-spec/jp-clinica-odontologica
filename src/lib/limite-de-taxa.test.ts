@@ -1,11 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {
-  criarLimite,
-  criarLimiteCompartilhado,
-  ipDoPedido,
-  reiniciarAvisoDeSegredoParaTeste,
-} from "./limite-de-taxa";
+import { criarLimite, criarLimiteCompartilhado, ipDoPedido } from "./limite-de-taxa";
 
 describe("limite de taxa", () => {
   it("deixa passar até o máximo e bloqueia o seguinte, por chave", () => {
