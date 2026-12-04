@@ -29,8 +29,8 @@ describe("horário estruturado x expediente exibido (SEOL-04)", () => {
 });
 
 describe("texto de região numa fonte só (SEOL-10)", () => {
-  it("site.webmanifest repete a descrição de jp.ts, e cita bairro e região", () => {
-    const manifesto = JSON.parse(ler("public/site.webmanifest")) as { description: string };
+  it("manifest.webmanifest repete a descrição de jp.ts, e cita bairro e região", () => {
+    const manifesto = JSON.parse(ler("public/manifest.webmanifest")) as { description: string };
     expect(manifesto.description).toBe(DESCRICAO_REGIAO);
     expect(manifesto.description).toContain(HISTORIA.regiaoAtual);
     expect(manifesto.description).toContain(CLINICA.local.bairro);
