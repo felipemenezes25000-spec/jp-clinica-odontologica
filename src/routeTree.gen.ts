@@ -11,12 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ClareamentoDentalRouteImport } from './routes/clareamento-dental'
+import { Route as ComoChegarRouteImport } from './routes/como-chegar'
 import { Route as CrcRouteImport } from './routes/crc'
 import { Route as CrcInstitucionalRouteImport } from './routes/crc-institucional'
 import { Route as CrcVitrineRouteImport } from './routes/crc-vitrine'
 import { Route as HarmonizacaoFacialRouteImport } from './routes/harmonizacao-facial'
 import { Route as ImplanteDentarioRouteImport } from './routes/implante-dentario'
 import { Route as LimpezaDentalRouteImport } from './routes/limpeza-dental'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as OdontopediatriaRouteImport } from './routes/odontopediatria'
 import { Route as OrtodontiaRouteImport } from './routes/ortodontia'
@@ -55,6 +57,11 @@ const ClareamentoDentalRoute = ClareamentoDentalRouteImport.update({
   path: '/clareamento-dental',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComoChegarRoute = ComoChegarRouteImport.update({
+  id: '/como-chegar',
+  path: '/como-chegar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CrcRoute = CrcRouteImport.update({
   id: '/crc',
   path: '/crc',
@@ -83,6 +90,11 @@ const ImplanteDentarioRoute = ImplanteDentarioRouteImport.update({
 const LimpezaDentalRoute = LimpezaDentalRouteImport.update({
   id: '/limpeza-dental',
   path: '/limpeza-dental',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -224,12 +236,14 @@ const ApiRhCurriculoIdRoute = ApiRhCurriculoIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/clareamento-dental': typeof ClareamentoDentalRoute
+  '/como-chegar': typeof ComoChegarRoute
   '/crc': typeof CrcRouteWithChildren
   '/crc-institucional': typeof CrcInstitucionalRoute
   '/crc-vitrine': typeof CrcVitrineRoute
   '/harmonizacao-facial': typeof HarmonizacaoFacialRoute
   '/implante-dentario': typeof ImplanteDentarioRoute
   '/limpeza-dental': typeof LimpezaDentalRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/odontopediatria': typeof OdontopediatriaRoute
   '/ortodontia': typeof OrtodontiaRoute
@@ -261,11 +275,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/clareamento-dental': typeof ClareamentoDentalRoute
+  '/como-chegar': typeof ComoChegarRoute
   '/crc-institucional': typeof CrcInstitucionalRoute
   '/crc-vitrine': typeof CrcVitrineRoute
   '/harmonizacao-facial': typeof HarmonizacaoFacialRoute
   '/implante-dentario': typeof ImplanteDentarioRoute
   '/limpeza-dental': typeof LimpezaDentalRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/odontopediatria': typeof OdontopediatriaRoute
   '/ortodontia': typeof OrtodontiaRoute
@@ -298,12 +314,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/clareamento-dental': typeof ClareamentoDentalRoute
+  '/como-chegar': typeof ComoChegarRoute
   '/crc': typeof CrcRouteWithChildren
   '/crc-institucional': typeof CrcInstitucionalRoute
   '/crc-vitrine': typeof CrcVitrineRoute
   '/harmonizacao-facial': typeof HarmonizacaoFacialRoute
   '/implante-dentario': typeof ImplanteDentarioRoute
   '/limpeza-dental': typeof LimpezaDentalRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/odontopediatria': typeof OdontopediatriaRoute
   '/ortodontia': typeof OrtodontiaRoute
@@ -337,12 +355,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/clareamento-dental'
+    | '/como-chegar'
     | '/crc'
     | '/crc-institucional'
     | '/crc-vitrine'
     | '/harmonizacao-facial'
     | '/implante-dentario'
     | '/limpeza-dental'
+    | '/llms-full.txt'
     | '/llms.txt'
     | '/odontopediatria'
     | '/ortodontia'
@@ -374,11 +394,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/clareamento-dental'
+    | '/como-chegar'
     | '/crc-institucional'
     | '/crc-vitrine'
     | '/harmonizacao-facial'
     | '/implante-dentario'
     | '/limpeza-dental'
+    | '/llms-full.txt'
     | '/llms.txt'
     | '/odontopediatria'
     | '/ortodontia'
@@ -410,12 +432,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/clareamento-dental'
+    | '/como-chegar'
     | '/crc'
     | '/crc-institucional'
     | '/crc-vitrine'
     | '/harmonizacao-facial'
     | '/implante-dentario'
     | '/limpeza-dental'
+    | '/llms-full.txt'
     | '/llms.txt'
     | '/odontopediatria'
     | '/ortodontia'
@@ -448,12 +472,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ClareamentoDentalRoute: typeof ClareamentoDentalRoute
+  ComoChegarRoute: typeof ComoChegarRoute
   CrcRoute: typeof CrcRouteWithChildren
   CrcInstitucionalRoute: typeof CrcInstitucionalRoute
   CrcVitrineRoute: typeof CrcVitrineRoute
   HarmonizacaoFacialRoute: typeof HarmonizacaoFacialRoute
   ImplanteDentarioRoute: typeof ImplanteDentarioRoute
   LimpezaDentalRoute: typeof LimpezaDentalRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   OdontopediatriaRoute: typeof OdontopediatriaRoute
   OrtodontiaRoute: typeof OrtodontiaRoute
@@ -496,6 +522,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClareamentoDentalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/como-chegar': {
+      id: '/como-chegar'
+      path: '/como-chegar'
+      fullPath: '/como-chegar'
+      preLoaderRoute: typeof ComoChegarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/crc': {
       id: '/crc'
       path: '/crc'
@@ -536,6 +569,13 @@ declare module '@tanstack/react-router' {
       path: '/limpeza-dental'
       fullPath: '/limpeza-dental'
       preLoaderRoute: typeof LimpezaDentalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -757,12 +797,14 @@ const ApiCrcWhatsappRouteWithChildren = ApiCrcWhatsappRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ClareamentoDentalRoute: ClareamentoDentalRoute,
+  ComoChegarRoute: ComoChegarRoute,
   CrcRoute: CrcRouteWithChildren,
   CrcInstitucionalRoute: CrcInstitucionalRoute,
   CrcVitrineRoute: CrcVitrineRoute,
   HarmonizacaoFacialRoute: HarmonizacaoFacialRoute,
   ImplanteDentarioRoute: ImplanteDentarioRoute,
   LimpezaDentalRoute: LimpezaDentalRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   OdontopediatriaRoute: OdontopediatriaRoute,
   OrtodontiaRoute: OrtodontiaRoute,
