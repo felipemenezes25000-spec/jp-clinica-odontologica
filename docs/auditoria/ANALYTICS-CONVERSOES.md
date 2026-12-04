@@ -9,7 +9,11 @@
 
 ## Mudança desta rodada
 
-GTM adiado: `gtm.start` gravado na hora; `gtm.js` pedido após `load` (ociosidade, teto 1,5 s) ou na 1ª interação. Eventos ficam na fila do `dataLayer`. Risco: visitas que saem em <1,5 s sem tocar em nada podem não ser contadas. **Comparar sessões GA4 das duas semanas antes e depois.**
+GTM adiado: `gtm.start` gravado na hora; `gtm.js` pedido 8 s depois do `load` (e na ociosidade seguinte, teto 2 s), ou na hora em que a pessoa toca/aperta tecla num link; rolar ou tocar fora de link agenda para a ociosidade. Eventos ficam na fila do `dataLayer`. Risco: o `page_view` de quem sai em menos de ~8 s sem interagir pode não ser contado. **Comparar sessões GA4 das duas semanas antes e depois.**
+
+Atualizado em 04/12/2026: o custo do GTM no celular (~250 ms de script, boa parte da tag do Google Ads da conta suspensa) pesava na nota de performance, daí os 8 s.
+
+Conversões por clique não se perdem: os gatilhos do Ads no contêiner (`__awct`) são de **clique em link nativo** (`gtm.linkClick` com `tel:` ou `wa.me|whatsapp`), que só existem depois que o `gtm.js` roda. Por isso o snippet, enquanto o GTM ainda não carregou, escuta `click` em captura e empurra ao `dataLayer` o mesmo `gtm.linkClick` (elemento, classes, id, target, URL) que o ouvinte nativo empurraria. O predicado `gtm.triggers` do contêiner aceita vazio (`^$`), então o evento sintético casa. Depois que o GTM roda, o ouvinte nativo assume e o sintético se cala (sem contagem dupla). Testes: `src/lib/analytics/gtm-adiado.test.ts`. Os eventos personalizados do GA4 (`generate_lead`, `contact_click`…) já entravam na fila normalmente.
 
 ## Funil
 

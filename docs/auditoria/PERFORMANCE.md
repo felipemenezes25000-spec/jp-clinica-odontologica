@@ -1,6 +1,6 @@
 # Performance
 
-> Atualizado em 04/12/2026 (missão final, branch `claude/missao-final`). A tabela abaixo é a de 03/12 em produção; a rodada 7 traz a medição mais recente. Versões anteriores: `historico/`.
+> Atualizado em 04/12/2026 (missão final, branch `claude/missao-final`). A tabela abaixo é a de 03/12 em produção; a rodada 8 traz a medição mais recente. Versões anteriores: `historico/`.
 
 Lighthouse 12, mobile, produção, 03/12/2026 (laboratório, não dado de campo):
 
@@ -11,6 +11,50 @@ Lighthouse 12, mobile, produção, 03/12/2026 (laboratório, não dado de campo)
 | /implante-dentario               | 76                                      | 3,0 s | 640 ms | 0   | GTM 698 ms                               |
 
 A variação grande da home indica disputa de thread principal (JS próprio ~1,4–1,8 s de bootup + GTM). Ação desta rodada: GTM adiado. Próximas alavancas (não feitas, exigem teste visual): JS não usado ~280 KiB (Lenis/Embla/animações carregados sob demanda). Dado de campo (CrUX/PSI/Search Console): indisponível — API do PSI sem cota.
+
+## Rodada 8 — home acima de 90 no modo do PageSpeed (04/12/2026, manhã)
+
+Lighthouse 12, mobile, `--throttling-method=simulate` (o modo do PageSpeed), build de produção local atrás de proxy Brotli, terceiros fora:
+
+| Home                                                            | Notas              | FCP        | LCP        | TBT        | SI         |
+| --------------------------------------------------------------- | ------------------ | ---------- | ---------- | ---------- | ---------- |
+| Antes (esta branch, antes da rodada 8)                          | 71/76/77           | 3,20 s     | 4,70 s     | 60 ms      | 3,60 s     |
+| Só `content-visibility` nas seções (descartado)                 | 78/77/77           | 3,17 s     | 4,65 s     | 19 ms      | 3,17 s     |
+| Sem os 40 `modulepreload` + `content-visibility`                | 80/79/80           | 2,54 s     | 4,58 s     | 36 ms      | 2,93 s     |
+| JS depois da pintura + `content-visibility` (descartado)        | 96/97/97           | 1,06 s     | 2,63 s     | 52 ms      | 1,92 s     |
+| **No ar: JS depois da primeira pintura, 5 execuções (mediana)** | **91/90/89/96/89** | **1,06 s** | **2,63 s** | **296 ms** | **2,28 s** |
+
+**A causa.** O modo simulado parte do carregamento observado e soma ao FCP e ao LCP tudo o que terminou antes da primeira pintura observada. Na home, o JS (o `index` e os 40 `modulepreload`, ~175 KB gzip) chegava e rodava a hidratação antes de a página pintar. Com isso entravam na conta a rede do JS e o tempo de CPU dele multiplicado por 4. Foram descartados com medição: blur de vidro (`backdrop-filter`), sombras e filtros, animações infinitas, `font-display: optional`. Nenhum deles adiantou a pintura.
+
+**O que mudou:**
+
+1. `src/lib/js-depois-da-pintura.ts`, aplicado em `src/server.ts`, **só na home**.
+   - Tira os `modulepreload` de `/assets/` do `<head>`.
+   - Troca o `<script type="module">` de entrada por um carregador inline.
+   - O carregador devolve os mesmos preloads e o mesmo script no primeiro destes eventos: a primeira pintura com conteúdo (`PerformanceObserver` de `paint`), o primeiro toque ou tecla, ou 3 s.
+   - O HTML do SSR já é a página inteira. WhatsApp, telefone e mapa são links e funcionam sem JS.
+   - Os cliques anteriores à hidratação continuam medidos (`SCRIPT_CLIQUES_ANTES` e o `gtm.linkClick` sintético).
+   - A reescrita é feita em streaming. Os testes cobrem HTML cortado em qualquer ponto, pedaços de bytes que partem caracteres UTF-8 e emoji (par UTF-16) na fronteira.
+2. `src/router.tsx`: a restauração de rolagem do TanStack pula a primeira renderização (a hidratação).
+   - Sem posição salva, ela rolava para o topo e puxava de volta quem já tinha descido na página do SSR. O defeito já existia em produção; com o JS mais tarde, ficaria mais frequente.
+   - Medido com Playwright, 412 e 1280 px, com e sem movimento reduzido: quem rola até 4000 px antes da hidratação continua em 4000. Antes da correção, voltava a 0.
+   - Navegação entre páginas continua indo ao topo. "Voltar" e recarga continuam restaurando a posição.
+
+**`content-visibility` testado e descartado.** Ele dava 96–97, mas as alturas estimadas faziam os links de âncora da home pousarem fora do alvo, tanto pelo Lenis quanto pelo navegador. Também atrapalhava a medição de contraste do axe e a captura de página inteira.
+
+**O que ainda segura a nota (medido, não corrigido):**
+
+- **TBT bimodal (73 a 355 ms).** O layout inicial (~2.090 objetos) e o re-layout de quando a Bricolage chega vêm antes da pintura, mas o modelo os põe depois do FCP simulado.
+  - Quando a fonte chega antes do primeiro layout, não há re-layout e a nota vai a 96.
+  - `text-wrap: pretty/balance` não pesa: sem eles, o layout cai de 121 para 99 ms observados e a nota não muda.
+- **LCP simulado de 2,63 s.** Quem segura é a fonte de 75 KB (Bricolage variável com eixos `opsz` e `wght`), pré-carregada junto com a foto do LCP.
+  - Bloqueando a fonte no experimento, o LCP cai para 1,96 s.
+  - Bloqueando as fotos `lazy` perto da dobra, nada muda.
+  - Alavanca futura: subconjunto menor da fonte. Fixar o `opsz` mudaria o desenho das letras, então não entra.
+
+**Custo aceito:** em rede lenta a hidratação começa depois da primeira pintura, e não em paralelo a ela. O toque em link funciona sem JS, e o primeiro toque em qualquer lugar dispara a carga na hora.
+
+**Outras páginas:** implantes e ortodontia não mudam nesta rodada. Local (simulado) elas dão 77–78 e 82–83; no PageSpeed de produção de 04/12, ~02h20, deram 98 e 96. O local é pessimista porque, neste ambiente, a primeira pintura observada sai 600–700 ms mais tarde. A confirmação da home vem do PageSpeed de produção depois do deploy.
 
 ## Rodada 7 — missão final (04/12/2026)
 

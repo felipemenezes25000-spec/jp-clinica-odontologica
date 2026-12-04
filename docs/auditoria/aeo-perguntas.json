@@ -31,18 +31,18 @@
     "tipo": "descoberta",
     "pergunta": "Dor de dente à noite: o que fazer?",
     "localizada": false,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dor-de-dente-a-noite",
+    "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
     "estagio": "descoberta",
     "tipo": "descoberta",
     "pergunta": "Mau hálito pode ser problema na gengiva?",
     "localizada": false,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/mau-halito-gengiva",
+    "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
     "estagio": "descoberta",
@@ -76,9 +76,9 @@
     "tipo": "descoberta",
     "pergunta": "Ranger os dentes à noite faz mal?",
     "localizada": false,
-    "cobertura": "PARCIAL",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dor-na-mandibula-dtm",
-    "observacao": "Bruxismo aparece como pergunta relacionada do artigo de DTM"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/ranger-os-dentes-bruxismo",
+    "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
     "estagio": "descoberta",
@@ -94,9 +94,9 @@
     "tipo": "descoberta",
     "pergunta": "Dente de leite com cárie precisa tratar?",
     "localizada": false,
-    "cobertura": "PARCIAL",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria",
-    "observacao": "Página de odontopediatria; cárie em dente de leite não é detalhada"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/carie-no-dente-de-leite",
+    "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
     "estagio": "descoberta",
@@ -112,18 +112,18 @@
     "tipo": "descoberta",
     "pergunta": "Boca seca aumenta o risco de cárie?",
     "localizada": false,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/boca-seca-carie",
+    "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
     "estagio": "descoberta",
     "tipo": "descoberta",
     "pergunta": "Tártaro sai com escovação?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
-    "observacao": "FAQ distingue limpeza e remoção de tártaro; não responde sobre escovação"
+    "observacao": "FAQ 'Escovar bem em casa substitui a limpeza profissional?' (aprovada pela RT em 04/12/2026)"
   },
   {
     "estagio": "descoberta",
@@ -301,9 +301,9 @@
     "tipo": "descoberta",
     "pergunta": "Implante ou prótese: qual a diferença?",
     "localizada": false,
-    "cobertura": "PARCIAL",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
-    "observacao": "Artigo compara dentadura e protocolo; implante x prótese não é o foco"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "observacao": "FAQ 'Qual é a diferença entre implante e prótese?' (aprovada pela RT em 04/12/2026)"
   },
   {
     "estagio": "comparação",
@@ -337,9 +337,9 @@
     "tipo": "descoberta",
     "pergunta": "Restauração ou coroa?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
-    "observacao": "Página de restaurações; coroa não tem página própria"
+    "observacao": "FAQ 'Qual é a diferença entre restauração e coroa?' (aprovada pela RT em 04/12/2026)"
   },
   {
     "estagio": "comparação",
@@ -427,9 +427,9 @@
     "tipo": "descoberta",
     "pergunta": "Diabético pode fazer implante?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
-    "observacao": "Condição clínica específica; sem texto dedicado, não afirmar sem a RT"
+    "observacao": "FAQ 'Diabetes ou cigarro impedem o implante?' (aprovada pela RT em 04/12/2026)"
   },
   {
     "estagio": "consideração",
@@ -445,9 +445,9 @@
     "tipo": "descoberta",
     "pergunta": "Gestante pode ir ao dentista?",
     "localizada": false,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/gestante-no-dentista",
+    "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
     "estagio": "consideração",
@@ -823,9 +823,9 @@
     "tipo": "descoberta",
     "pergunta": "Atende urgência odontológica?",
     "localizada": false,
-    "cobertura": "BLOQUEADA PELA CLÍNICA",
-    "paginaAlvo": null,
-    "observacao": "Urgência não declarada; não afirmar"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/urgencia-odontologica",
+    "observacao": "Página de urgência com horário (seg–sex, 9h–18h) e texto aprovado pela RT em 04/12/2026"
   },
   {
     "estagio": "pós-atendimento",
@@ -850,9 +850,9 @@
     "tipo": "descoberta",
     "pergunta": "Sensibilidade depois da restauração é normal?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
-    "observacao": "Sensibilidade não é tratada; orientação exige revisão da RT"
+    "observacao": "FAQ 'É normal sentir sensibilidade depois da restauração?' (aprovada pela RT em 04/12/2026)"
   },
   {
     "estagio": "pós-atendimento",
@@ -877,18 +877,18 @@
     "tipo": "descoberta",
     "pergunta": "Como limpar aparelho fixo?",
     "localizada": false,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "observacao": "FAQ 'Como cuidar dos dentes com aparelho?' (aprovada pela RT em 04/12/2026)"
   },
   {
     "estagio": "pós-atendimento",
     "tipo": "descoberta",
     "pergunta": "Contenção depois do aparelho é obrigatória?",
     "localizada": false,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT"
+    "cobertura": "RESPONDIDA",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "observacao": "FAQ 'Preciso usar contenção depois de tirar o aparelho?' (aprovada pela RT em 04/12/2026)"
   },
   {
     "estagio": "pós-atendimento",
