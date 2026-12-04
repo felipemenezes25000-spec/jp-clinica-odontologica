@@ -52,9 +52,9 @@ const ENDERECO = {
  */
 export const AVALIACOES = {
   nota: 4.6,
-  total: 213,
-  /** Total informado pelo Felipe em 16/11/2026 (antes 211, em 06/11); a última conferência direta na ficha foi em 21/09. */
-  conferidoEm: "2026-11-16",
+  total: 215,
+  /** Total confirmado pelo Felipe em 04/12/2026, igual ao visto na ficha do Google no mesmo dia (antes 213, em 16/11; 211, em 06/11). */
+  conferidoEm: "2026-12-04",
 };
 
 /** "4,6" — a nota como o Brasil escreve, derivada de `AVALIACOES.nota`. */

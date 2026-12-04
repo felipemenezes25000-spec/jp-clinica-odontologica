@@ -6,7 +6,7 @@ import { querMenosMovimento } from "@/components/site/sistema/ambiente";
  * Um número que sobe até o valor quando entra na tela.
  *
  * O HTML do servidor já traz o valor real: robô, leitor de tela e quem está
- * sem JavaScript leem "211", nunca "0". Só depois de montar, e só se o número
+ * sem JavaScript leem o número final (ex.: o total de avaliações), nunca "0". Só depois de montar, e só se o número
  * ainda estiver FORA da tela, ele volta a zero para subir quando aparecer. Já
  * visível na chegada (primeira dobra), fica parado: animar o que a pessoa já
  * está lendo é ruído. Com "reduzir movimento", nunca anima.
