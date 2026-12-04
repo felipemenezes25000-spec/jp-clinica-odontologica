@@ -41,6 +41,13 @@ describe("JSON-LD da home", () => {
     expect(porId(`${SITE_URL}/#clinica`)?.["@type"]).toContain("MedicalClinic");
   });
 
+  it("não publica formas de pagamento (item 2.4, CFO)", () => {
+    expect(DADOS_ESTRUTURADOS).not.toMatch(
+      /paymentAccepted|currenciesAccepted|Cartão de crédito|Boleto|Parcelamento/u,
+    );
+    expect(JSON.stringify(FAQ_SITE)).not.toMatch(/Cartão de crédito|Boleto|Parcelamento/u);
+  });
+
   it("não fabrica avaliação nem revisor", () => {
     expect(DADOS_ESTRUTURADOS).not.toMatch(/aggregateRating|"review"|reviewedBy|lastReviewed/u);
   });

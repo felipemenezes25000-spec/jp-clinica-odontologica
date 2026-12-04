@@ -6,7 +6,6 @@ import { ChevronLeft, ChevronRight, Pause, Play, Quote } from "lucide-react";
 import { EQUIPE, RESPONSAVEL_TECNICA, type Depoimento } from "@/lib/jp";
 import { querMenosMovimento } from "@/components/site/sistema/ambiente";
 
-
 /**
  * Os depoimentos reais do Google num carrossel (Embla).
  *

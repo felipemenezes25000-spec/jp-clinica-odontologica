@@ -1298,13 +1298,16 @@ export const CONVENIOS_SITE_POR_EXTENSO = listaPorExtenso(CONVENIOS_SITE.map((c)
  *  tratamento na mão. Por isso `condicoes` continua aqui, escrito e versionado
  *  — é o script do WhatsApp e do CRC, não a vitrine.
  *
- *  Se a clínica decidir publicar assim mesmo, é uma linha: virar
- *  `publicarCondicoes` para true e a seção passa a mostrar `condicoes`. A
- *  decisão é dela; este comentário existe para ela decidir sabendo o que está
- *  em jogo.
+ *  DESDE 04/12/2026 NEM AS FORMAS VÃO AO AR (prompt de visibilidade local,
+ *  item 2.4, aprovado pelo Felipe): o site, o schema (`paymentAccepted`), a
+ *  FAQ do site e o llms.txt dizem só `textoDoSite`. `formas` e `condicoes`
+ *  continuam aqui para a FAQ do CRC (base de conhecimento da recepção), que
+ *  não é publicada. `publicarCondicoes` deixou de ser lido pelo site.
  * ============================================================================
  */
 export const PAGAMENTO = {
+  /** A única frase sobre pagamento que o site publica. */
+  textoDoSite: "Informações sobre pagamento na recepção.",
   /* Sem vírgula dentro do item: eles entram numa enumeração separada por
      vírgula, e "Boleto, mediante consulta" produzia quatro itens onde há três. */
   formas: ["Cartão de crédito", "Boleto mediante consulta", "Parcelamento direto com a clínica"],
@@ -1454,6 +1457,9 @@ export const COMO_CHEGAR = [
   { prefixo: "Próximo às obras da", referencia: "futura estação Penteado do metrô" },
 ];
 
+/** Fica na FAQ do CRC e fora da do site (PAGAMENTO, item 2.4). */
+const PERGUNTA_DE_PAGAMENTO = "Quais são as formas de pagamento?";
+
 export const FAQ = [
   {
     q: "Como faço para agendar uma avaliação?",
@@ -1518,7 +1524,7 @@ export const FAQ = [
     a: `Sim. Atendemos ${CONVENIOS_POR_EXTENSO}. A cobertura de cada procedimento depende do seu plano e é confirmada na avaliação — mande os dados da carteirinha pelo WhatsApp ${CLINICA.whatsapp} antes da consulta e a recepção confere para você.`,
   },
   {
-    q: "Quais são as formas de pagamento?",
+    q: PERGUNTA_DE_PAGAMENTO,
     /** Formas, sem múltiplo — o porquê está em `PAGAMENTO`, em cima. */
     a: `No particular trabalhamos com ${listaPorExtenso(PAGAMENTO.formas).toLowerCase()}. As condições são apresentadas junto com o plano de tratamento, depois da avaliação.`,
   },
@@ -1545,10 +1551,10 @@ export const FAQ = [
 
 /**
  * A FAQ como o SITE a publica: igual à `FAQ` (que o CRC usa como base de
- * conhecimento), só que a resposta sobre convênio lista os do site
- * (`CONVENIOS_SITE`). A seção de perguntas e o JSON-LD leem esta.
+ * conhecimento), só que sem a pergunta de formas de pagamento (item 2.4) e
+ * com a resposta sobre convênio listando os do site (`CONVENIOS_SITE`). A seção de perguntas e o JSON-LD leem esta.
  */
-export const FAQ_SITE = FAQ.map((item) =>
+export const FAQ_SITE = FAQ.filter((item) => item.q !== PERGUNTA_DE_PAGAMENTO).map((item) =>
   item.a.includes(CONVENIOS_POR_EXTENSO)
     ? { ...item, a: item.a.replace(CONVENIOS_POR_EXTENSO, CONVENIOS_SITE_POR_EXTENSO) }
     : item,

@@ -10,6 +10,12 @@ import { gerarLlmsFullTxt, gerarLlmsTxt } from "./llms";
 const txt = gerarLlmsTxt();
 
 describe("/llms.txt", () => {
+  it("não lista formas de pagamento, só a frase da recepção (item 2.4)", () => {
+    const txt = gerarLlmsTxt();
+    expect(txt).not.toMatch(/Cartão de crédito|Boleto|Parcelamento|24x|6x/u);
+    expect(txt).toContain("Informações sobre pagamento na recepção.");
+  });
+
   it("traz NAP e horário exatamente como jp.ts", () => {
     for (const v of [CLINICA.endereco, CLINICA.telefone, CLINICA.whatsapp, CLINICA.horario]) {
       expect(txt).toContain(v);

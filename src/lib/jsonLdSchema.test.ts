@@ -44,8 +44,6 @@ const CLINICA = [
   "geo",
   "hasMap",
   "foundingDate",
-  "currenciesAccepted",
-  "paymentAccepted",
   "sameAs",
   "openingHoursSpecification",
   "founder",

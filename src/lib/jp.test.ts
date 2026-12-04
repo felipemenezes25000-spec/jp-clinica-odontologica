@@ -74,7 +74,8 @@ describe("convênios", () => {
     const doSite = FAQ_SITE.find((f) => f.q.toLowerCase().includes("convênio"))?.a ?? "";
     expect(doSite).toContain(CONVENIOS_SITE_POR_EXTENSO);
     for (const c of CONVENIOS_SITE) expect(doSite).toContain(c.nome);
-    expect(FAQ_SITE).toHaveLength(FAQ.length);
+    // Só a pergunta de formas de pagamento fica fora do site (item 2.4).
+    expect(FAQ_SITE).toHaveLength(FAQ.length - 1);
   });
 });
 
@@ -94,6 +95,11 @@ describe("pagamento", () => {
   it("não publica múltiplo de parcelamento nas formas", () => {
     expect(PAGAMENTO.publicarCondicoes).toBe(false);
     for (const forma of PAGAMENTO.formas) expect(forma).not.toMatch(/\d/);
+  });
+
+  it("o site diz só a frase da recepção (item 2.4, 04/12/2026)", () => {
+    expect(PAGAMENTO.textoDoSite).toBe("Informações sobre pagamento na recepção.");
+    expect(FAQ_SITE.some((f) => /pagamento/iu.test(f.q))).toBe(false);
   });
 });
 

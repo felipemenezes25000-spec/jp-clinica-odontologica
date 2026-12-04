@@ -81,7 +81,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   l.push(
     "- Pelo WhatsApp ou telefone acima. A primeira etapa é uma avaliação com o dentista; valores e plano de tratamento dependem dela, por isso o site não publica preços.",
   );
-  l.push(`- Formas de pagamento: ${PAGAMENTO.formas.join(", ")}.`);
+  l.push(`- Pagamento: ${PAGAMENTO.textoDoSite}`);
   l.push(`- Convênios aceitos: ${CONVENIOS_SITE.map((c) => c.nome).join(", ")}.`);
   l.push("");
   l.push("## Tratamentos com página própria");

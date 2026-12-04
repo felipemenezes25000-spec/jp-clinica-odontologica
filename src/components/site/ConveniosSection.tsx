@@ -95,11 +95,8 @@ export function ConveniosSection() {
           </span>
           <div className="convenios-particular-texto" data-item>
             <h3 className="convenios-particular-titulo">Sem convênio? Atendimento particular</h3>
-            <p>
-              {PAGAMENTO.formas.join(" · ")}.{" "}
-              {PAGAMENTO.publicarCondicoes ? `${PAGAMENTO.condicoes} ` : ""}As condições são
-              apresentadas junto com o plano de tratamento, depois da avaliação.
-            </p>
+            {/* Só esta frase: formas e condições ficam com a recepção (PAGAMENTO, 2.4). */}
+            <p>{PAGAMENTO.textoDoSite}</p>
           </div>
           <a
             data-item

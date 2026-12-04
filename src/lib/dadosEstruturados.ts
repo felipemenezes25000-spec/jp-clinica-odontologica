@@ -9,7 +9,6 @@ import {
   GESTOR,
   HISTORIA,
   HORARIO_ESTRUTURADO,
-  PAGAMENTO,
   PERFIL_GOOGLE,
   RESPONSAVEL_TECNICA,
   SITE_URL,
@@ -228,9 +227,8 @@ function consultorio() {
     // A ficha do Perfil da Empresa (por CID), e não uma busca por endereço.
     hasMap: PERFIL_GOOGLE.ficha,
     foundingDate: fundacaoISO,
-    currenciesAccepted: "BRL",
-    /* As formas, sem os múltiplos — mesma regra do site. Ver `PAGAMENTO`. */
-    paymentAccepted: PAGAMENTO.formas.join(", "),
+    /* Sem paymentAccepted/currenciesAccepted desde 04/12/2026: o site não
+       publica formas de pagamento (PAGAMENTO, item 2.4). */
     sameAs: [CLINICA.instagram, CLINICA.facebook, PERFIL_GOOGLE.ficha],
 
     openingHoursSpecification: horarioDeFuncionamento(),
