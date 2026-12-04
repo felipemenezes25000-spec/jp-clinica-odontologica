@@ -302,4 +302,166 @@ export const EM_REVISAO: readonly Rascunho[] = [
     ],
     tratamentoRelacionado: "odontopediatria",
   },
+  // Três textos de 04/12/2026 (pedidos no prompt de correções de SEO local):
+  // redigidos e conferidos contra as fontes, sem aprovação ainda.
+  {
+    slug: "quanto-custa-implante-dentario",
+    pergunta: "O que muda o orçamento de um implante dentário?",
+    respostaDireta:
+      "Não existe um valor único para o implante dentário, porque cada boca pede um plano diferente. O orçamento depende de fatores como exames, estado do osso e da gengiva, número de dentes, tipo de prótese e etapas extras. Por isso ele só é feito depois da avaliação.",
+    secoes: [
+      {
+        titulo: "Por que não há um valor único",
+        texto:
+          "Implante não é um produto de prateleira. É um plano de tratamento com cirurgia, uma peça que fica no osso e uma prótese por cima. Cada pessoa chega com uma situação: um dente a repor ou vários, osso firme ou com pouca altura, gengiva saudável ou inflamada. Dar um valor sem examinar a boca seria apenas um palpite. Por isso este texto não traz valores: a odontologia tem regras éticas sobre como divulgar preços ao público, e o orçamento correto só sai depois do exame.",
+      },
+      {
+        titulo: "O que costuma mudar o orçamento",
+        texto:
+          "Em geral, entram na conta: os exames de imagem e a avaliação inicial; a quantidade de dentes a repor; a necessidade de preparar o local antes, como tratar a gengiva ou reconstruir parte do osso; o tipo de prótese que será colocada sobre o implante (uma coroa, uma ponte ou uma prótese maior); os materiais usados; e os retornos de acompanhamento. Nem todo caso precisa de todas essas etapas. Quem diz quais fazem sentido é o dentista, depois de examinar.",
+      },
+      {
+        titulo: "Como comparar orçamentos com cuidado",
+        texto:
+          "Peça o plano por escrito e confira se ele descreve o que está incluído: exames, cirurgia, prótese e retornos. Pergunte quais etapas podem ser necessárias além das previstas e o que acontece se o plano mudar no meio do caminho. Dois orçamentos só são comparáveis se falam da mesma coisa. Desconfie de valor dado por mensagem sem nenhum exame e de pressa para fechar.",
+      },
+      {
+        titulo: "Existem outros caminhos",
+        texto:
+          "O implante é uma das formas de repor dente. Há também a prótese fixa (ponte) e a prótese removível. Cada opção tem vantagens, limites e cuidados diferentes, e a boa conversa de avaliação deve apresentar as alternativas, não só uma. A escolha considera saúde geral, hábitos como o cigarro, o osso disponível e o que a pessoa espera.",
+      },
+    ],
+    quandoProcurarAvaliacao:
+      "Procure o dentista se faltam um ou mais dentes, se a prótese que você usa machuca ou se solta, ou se há dor, pus ou inchaço perto de um dente comprometido. Dor forte, inchaço no rosto ou febre pedem atendimento sem demora.",
+    limitacoes:
+      "Este texto explica o que influencia o orçamento e não informa valores nem indica tratamento. Se o implante é possível e quais etapas ele exigirá só se define com exame clínico e de imagem. Doenças como diabetes sem controle e o uso de tabaco podem interferir na cicatrização.",
+    perguntasRelacionadas: [
+      "Quem pode colocar implante dentário?",
+      "Implante, ponte ou prótese removível: qual a diferença?",
+      "Quanto tempo leva um tratamento com implante?",
+    ],
+    referencias: [
+      {
+        titulo: "Implants (Implantes) - MouthHealthy, American Dental Association",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/implants",
+        fonte: "ADA",
+      },
+      {
+        titulo: "Dentures (Próteses dentárias) - NHS",
+        url: "https://www.nhs.uk/conditions/dentures/",
+        fonte: "NHS",
+      },
+      {
+        titulo: "Conselho Federal de Odontologia (CFO)",
+        url: "https://website.cfo.org.br/",
+        fonte: "CFO",
+      },
+    ],
+    tratamentoRelacionado: "implantes-dentarios",
+  },
+  {
+    slug: "como-saber-se-um-dentista-e-bom",
+    pergunta: "Como saber se um dentista é bom?",
+    respostaDireta:
+      "Não há teste único, mas dá para checar sinais objetivos: inscrição ativa no conselho regional (CRO), responsável técnico identificado, explicação clara do diagnóstico e das alternativas, cuidados de biossegurança visíveis e avaliações públicas lidas com senso crítico.",
+    secoes: [
+      {
+        titulo: "Confira o registro no CRO",
+        texto:
+          "Todo dentista precisa estar inscrito no Conselho Regional de Odontologia do estado onde atende. A clínica, como empresa, também tem inscrição. O Conselho Federal de Odontologia mantém uma consulta pública de profissionais e entidades. Digite o nome ou o número e veja se a inscrição está ativa. A norma de publicidade da odontologia pede que o nome e o número do CRO apareçam em anúncios e materiais, então a ausência desse dado é um sinal de alerta. Procure também quem é o responsável técnico da clínica.",
+      },
+      {
+        titulo: "Veja como o dentista conversa com você",
+        texto:
+          "Um bom atendimento começa por ouvir sua queixa e examinar antes de propor qualquer coisa. Depois, o dentista deve explicar o que encontrou, mostrar as opções (inclusive esperar ou tratar de forma mais simples, quando couber), falar dos riscos e dos cuidados em casa, e responder suas dúvidas sem pressa. Desconfie de quem promete resultado, impõe urgência para fechar ou não explica o motivo de cada etapa.",
+      },
+      {
+        titulo: "Observe a biossegurança",
+        texto:
+          "Dá para notar sem ser da área: o profissional usa luvas, máscara e óculos, troca as luvas entre pacientes, os instrumentos saem de embalagens fechadas e a bancada é limpa entre um atendimento e outro. Você pode perguntar como os instrumentos são esterilizados. Clínicas sérias respondem com naturalidade.",
+      },
+      {
+        titulo: "Leia as avaliações com senso crítico",
+        texto:
+          "Notas e comentários públicos ajudam, mas têm limite. Olhe o conjunto, não só a média: veja se há muitos relatos, se as opiniões são recentes e se citam situações concretas, como pontualidade, explicação e acompanhamento. Uma avaliação elogiosa não prova qualidade técnica, e uma crítica isolada não prova o contrário. Use esse dado junto com os outros, nunca sozinho.",
+      },
+    ],
+    quandoProcurarAvaliacao:
+      "Se você está com dor, inchaço, sangramento ou dente quebrado, procure um profissional inscrito sem esperar a pesquisa ficar completa. Se algo no atendimento parecer errado ou sem explicação, peça uma segunda opinião.",
+    limitacoes:
+      "Estes critérios mostram regularidade e boas práticas, mas não medem a qualidade técnica de um tratamento específico, que só aparece com o tempo. Eles servem para você escolher com mais informação, não para dar nota a nenhum profissional.",
+    perguntasRelacionadas: [
+      "Como consultar se o dentista está registrado no CRO?",
+      "Vale pedir uma segunda opinião odontológica?",
+      "O que perguntar na primeira consulta?",
+    ],
+    referencias: [
+      {
+        titulo: "Consulta de inscritos - Conselho Federal de Odontologia",
+        url: "https://website.cfo.org.br/consulta-inscritos/",
+        fonte: "CFO",
+      },
+      {
+        titulo: "Busca por Profissionais - Conselho Federal de Odontologia",
+        url: "https://website.cfo.org.br/busca-profissionais",
+        fonte: "CFO",
+      },
+      {
+        titulo: "How to find an NHS dentist (Como encontrar um dentista) - NHS",
+        url: "https://www.nhs.uk/nhs-services/dentists/how-to-find-an-nhs-dentist/",
+        fonte: "NHS",
+      },
+    ],
+    tratamentoRelacionado: "limpeza-profilaxia",
+  },
+  {
+    slug: "clareamento-caseiro-ou-no-consultorio",
+    pergunta: "Clareamento caseiro ou no consultório: qual a diferença?",
+    respostaDireta:
+      "No clareamento caseiro supervisionado, o dentista prepara moldeiras e orienta o uso do gel em casa por um período combinado. No de consultório, o gel é aplicado na clínica, com proteção da gengiva. Os dois exigem avaliação antes, e a sensibilidade pode aparecer em ambos.",
+    secoes: [
+      {
+        titulo: "Clareamento caseiro supervisionado",
+        texto:
+          "O dentista examina os dentes e a gengiva e, se houver indicação, faz moldeiras sob medida. Você recebe o gel, aprende o tempo de uso e como proteger a gengiva, e usa em casa durante um período combinado. Há retornos para acompanhar. Supervisionado quer dizer que o gel e a moldeira foram indicados para o seu caso e que alguém acompanha como a boca reage.",
+      },
+      {
+        titulo: "Clareamento no consultório",
+        texto:
+          "Na clínica, o dentista isola e protege a gengiva e aplica o gel em concentração própria para uso profissional. Pode ser feito em uma ou mais sessões, conforme a indicação. A vantagem é o controle de quem aplica. O limite é o mesmo do caseiro: o efeito varia de pessoa para pessoa, e o tom que cada um alcança não pode ser prometido.",
+      },
+      {
+        titulo: "Sensibilidade e outros efeitos",
+        texto:
+          "Os efeitos mais relatados nos dois tipos são sensibilidade ao frio ou ao doce e irritação na gengiva, em geral temporárias. Se incomodar, avise o dentista, que pode ajustar o tempo de uso ou orientar produtos para a sensibilidade. Clareamento age só em dentes naturais: restaurações, coroas e facetas não mudam de cor, e isso precisa entrar no planejamento.",
+      },
+      {
+        titulo: "Produtos de farmácia e sem orientação",
+        texto:
+          "Kits comprados sem orientação e tratamentos feitos fora de um consultório odontológico não passam por avaliação da boca. Podem machucar a gengiva ou piorar a sensibilidade, e podem esconder problemas como cárie, que precisam de tratamento antes de clarear. Receitas caseiras da internet também não têm comprovação de segurança. Os serviços de saúde do Reino Unido e a Associação Dentária Americana apontam a avaliação e o acompanhamento por dentista como o caminho mais seguro.",
+      },
+    ],
+    quandoProcurarAvaliacao:
+      "Procure o dentista antes de clarear, para saber se os dentes e a gengiva estão aptos. Procure também se tiver dor forte, sensibilidade que não passa, gengiva branca, ferida ou inchada depois de qualquer produto clareador.",
+    limitacoes:
+      "Este texto compara os formatos de modo geral e não diz qual serve para você nem quantos tons os dentes vão clarear. Gestantes, lactantes, menores de idade e pessoas com cáries ou problemas na gengiva precisam de orientação específica antes de qualquer clareamento.",
+    perguntasRelacionadas: [
+      "Clareamento dental estraga o dente?",
+      "Quem não deve fazer clareamento?",
+      "O que fazer para diminuir a sensibilidade depois do clareamento?",
+    ],
+    referencias: [
+      {
+        titulo: "Teeth whitening (Clareamento dental) - NHS",
+        url: "https://www.nhs.uk/conditions/teeth-whitening/",
+        fonte: "NHS",
+      },
+      {
+        titulo: "Whitening (Clareamento) - American Dental Association",
+        url: "https://www.ada.org/resources/ada-library/oral-health-topics/whitening",
+        fonte: "ADA",
+      },
+    ],
+    tratamentoRelacionado: "clareamento-dental",
+  },
 ];

@@ -42,7 +42,7 @@ Este texto é informativo e não substitui o exame. Nem toda dor de dente é cas
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1355e256ba727f
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1355e256ba727f
 
 ---
 
@@ -86,7 +86,7 @@ Sangramento gengival também pode ter outras causas (alguns medicamentos, altera
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1bb10f14993a76
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1bb10f14993a76
 
 ---
 
@@ -130,7 +130,7 @@ Texto informativo. A indicação de extrair ou manter depende do exame clínico 
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 175ad75d96fa61
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 175ad75d96fa61
 
 ---
 
@@ -174,7 +174,7 @@ Texto informativo, sem valores: custo e prazo dependem do plano de cada paciente
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 065737bf7be34f
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 065737bf7be34f
 
 ---
 
@@ -218,7 +218,7 @@ Texto informativo. Dor facial pode ter origem dentária, nos seios da face, neur
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0c51520bf8f734
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0c51520bf8f734
 
 ---
 
@@ -262,7 +262,7 @@ Texto informativo, que não substitui o exame e não permite diagnóstico à dis
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 09969b8ebf137b
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 09969b8ebf137b
 
 ---
 
@@ -307,7 +307,7 @@ Texto informativo, que não substitui o exame: o cheiro não permite saber a cau
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 020e6f77f9d055
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 020e6f77f9d055
 
 ---
 
@@ -352,7 +352,7 @@ Texto informativo, que não substitui o exame. O mesmo sintoma pode ter outras c
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1314760378713f
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1314760378713f
 
 ---
 
@@ -397,7 +397,7 @@ Texto informativo, sem indicação de medicamento ou produto específico. A boca
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1d5be1eb54babf
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1d5be1eb54babf
 
 ---
 
@@ -441,7 +441,7 @@ Texto informativo, sem indicação de medicamento. Gestação de alto risco ou o
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0ff50f942efe43
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0ff50f942efe43
 
 ---
 
@@ -485,6 +485,548 @@ Texto informativo, que não substitui o exame da criança. Nem toda mancha é c�
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0bf31f8fb76a8c
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0bf31f8fb76a8c
+
+---
+
+## O que muda o orçamento de um implante dentário?
+
+`/conteudo/quanto-custa-implante-dentario` · versão `0340f1e9f41596` · **AGUARDANDO REVISÃO — não publicado**
+
+**Resposta direta.** Não existe um valor único para o implante dentário, porque cada boca pede um plano diferente. O orçamento depende de fatores como exames, estado do osso e da gengiva, número de dentes, tipo de prótese e etapas extras. Por isso ele só é feito depois da avaliação.
+
+### Por que não há um valor único
+
+Implante não é um produto de prateleira. É um plano de tratamento com cirurgia, uma peça que fica no osso e uma prótese por cima. Cada pessoa chega com uma situação: um dente a repor ou vários, osso firme ou com pouca altura, gengiva saudável ou inflamada. Dar um valor sem examinar a boca seria apenas um palpite. Por isso este texto não traz valores: a odontologia tem regras éticas sobre como divulgar preços ao público, e o orçamento correto só sai depois do exame.
+
+### O que costuma mudar o orçamento
+
+Em geral, entram na conta: os exames de imagem e a avaliação inicial; a quantidade de dentes a repor; a necessidade de preparar o local antes, como tratar a gengiva ou reconstruir parte do osso; o tipo de prótese que será colocada sobre o implante (uma coroa, uma ponte ou uma prótese maior); os materiais usados; e os retornos de acompanhamento. Nem todo caso precisa de todas essas etapas. Quem diz quais fazem sentido é o dentista, depois de examinar.
+
+### Como comparar orçamentos com cuidado
+
+Peça o plano por escrito e confira se ele descreve o que está incluído: exames, cirurgia, prótese e retornos. Pergunte quais etapas podem ser necessárias além das previstas e o que acontece se o plano mudar no meio do caminho. Dois orçamentos só são comparáveis se falam da mesma coisa. Desconfie de valor dado por mensagem sem nenhum exame e de pressa para fechar.
+
+### Existem outros caminhos
+
+O implante é uma das formas de repor dente. Há também a prótese fixa (ponte) e a prótese removível. Cada opção tem vantagens, limites e cuidados diferentes, e a boa conversa de avaliação deve apresentar as alternativas, não só uma. A escolha considera saúde geral, hábitos como o cigarro, o osso disponível e o que a pessoa espera.
+
+### Quando procurar avaliação
+
+Procure o dentista se faltam um ou mais dentes, se a prótese que você usa machuca ou se solta, ou se há dor, pus ou inchaço perto de um dente comprometido. Dor forte, inchaço no rosto ou febre pedem atendimento sem demora.
+
+### Limitações
+
+Este texto explica o que influencia o orçamento e não informa valores nem indica tratamento. Se o implante é possível e quais etapas ele exigirá só se define com exame clínico e de imagem. Doenças como diabetes sem controle e o uso de tabaco podem interferir na cicatrização.
+
+**Perguntas relacionadas:** Quem pode colocar implante dentário? · Implante, ponte ou prótese removível: qual a diferença? · Quanto tempo leva um tratamento com implante?
+
+**Referências:**
+
+- [Implants (Implantes) - MouthHealthy, American Dental Association](https://www.mouthhealthy.org/all-topics-a-z/implants) — ADA
+- [Dentures (Próteses dentárias) - NHS](https://www.nhs.uk/conditions/dentures/) — NHS
+- [Conselho Federal de Odontologia (CFO)](https://website.cfo.org.br/) — CFO
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Referências adequadas (trocar/acrescentar se preciso)
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0340f1e9f41596
+
+---
+
+## Como saber se um dentista é bom?
+
+`/conteudo/como-saber-se-um-dentista-e-bom` · versão `080c7a83d6f4f3` · **AGUARDANDO REVISÃO — não publicado**
+
+**Resposta direta.** Não há teste único, mas dá para checar sinais objetivos: inscrição ativa no conselho regional (CRO), responsável técnico identificado, explicação clara do diagnóstico e das alternativas, cuidados de biossegurança visíveis e avaliações públicas lidas com senso crítico.
+
+### Confira o registro no CRO
+
+Todo dentista precisa estar inscrito no Conselho Regional de Odontologia do estado onde atende. A clínica, como empresa, também tem inscrição. O Conselho Federal de Odontologia mantém uma consulta pública de profissionais e entidades. Digite o nome ou o número e veja se a inscrição está ativa. A norma de publicidade da odontologia pede que o nome e o número do CRO apareçam em anúncios e materiais, então a ausência desse dado é um sinal de alerta. Procure também quem é o responsável técnico da clínica.
+
+### Veja como o dentista conversa com você
+
+Um bom atendimento começa por ouvir sua queixa e examinar antes de propor qualquer coisa. Depois, o dentista deve explicar o que encontrou, mostrar as opções (inclusive esperar ou tratar de forma mais simples, quando couber), falar dos riscos e dos cuidados em casa, e responder suas dúvidas sem pressa. Desconfie de quem promete resultado, impõe urgência para fechar ou não explica o motivo de cada etapa.
+
+### Observe a biossegurança
+
+Dá para notar sem ser da área: o profissional usa luvas, máscara e óculos, troca as luvas entre pacientes, os instrumentos saem de embalagens fechadas e a bancada é limpa entre um atendimento e outro. Você pode perguntar como os instrumentos são esterilizados. Clínicas sérias respondem com naturalidade.
+
+### Leia as avaliações com senso crítico
+
+Notas e comentários públicos ajudam, mas têm limite. Olhe o conjunto, não só a média: veja se há muitos relatos, se as opiniões são recentes e se citam situações concretas, como pontualidade, explicação e acompanhamento. Uma avaliação elogiosa não prova qualidade técnica, e uma crítica isolada não prova o contrário. Use esse dado junto com os outros, nunca sozinho.
+
+### Quando procurar avaliação
+
+Se você está com dor, inchaço, sangramento ou dente quebrado, procure um profissional inscrito sem esperar a pesquisa ficar completa. Se algo no atendimento parecer errado ou sem explicação, peça uma segunda opinião.
+
+### Limitações
+
+Estes critérios mostram regularidade e boas práticas, mas não medem a qualidade técnica de um tratamento específico, que só aparece com o tempo. Eles servem para você escolher com mais informação, não para dar nota a nenhum profissional.
+
+**Perguntas relacionadas:** Como consultar se o dentista está registrado no CRO? · Vale pedir uma segunda opinião odontológica? · O que perguntar na primeira consulta?
+
+**Referências:**
+
+- [Consulta de inscritos - Conselho Federal de Odontologia](https://website.cfo.org.br/consulta-inscritos/) — CFO
+- [Busca por Profissionais - Conselho Federal de Odontologia](https://website.cfo.org.br/busca-profissionais) — CFO
+- [How to find an NHS dentist (Como encontrar um dentista) - NHS](https://www.nhs.uk/nhs-services/dentists/how-to-find-an-nhs-dentist/) — NHS
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Referências adequadas (trocar/acrescentar se preciso)
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 080c7a83d6f4f3
+
+---
+
+## Clareamento caseiro ou no consultório: qual a diferença?
+
+`/conteudo/clareamento-caseiro-ou-no-consultorio` · versão `0d954d74ae6a0d` · **AGUARDANDO REVISÃO — não publicado**
+
+**Resposta direta.** No clareamento caseiro supervisionado, o dentista prepara moldeiras e orienta o uso do gel em casa por um período combinado. No de consultório, o gel é aplicado na clínica, com proteção da gengiva. Os dois exigem avaliação antes, e a sensibilidade pode aparecer em ambos.
+
+### Clareamento caseiro supervisionado
+
+O dentista examina os dentes e a gengiva e, se houver indicação, faz moldeiras sob medida. Você recebe o gel, aprende o tempo de uso e como proteger a gengiva, e usa em casa durante um período combinado. Há retornos para acompanhar. Supervisionado quer dizer que o gel e a moldeira foram indicados para o seu caso e que alguém acompanha como a boca reage.
+
+### Clareamento no consultório
+
+Na clínica, o dentista isola e protege a gengiva e aplica o gel em concentração própria para uso profissional. Pode ser feito em uma ou mais sessões, conforme a indicação. A vantagem é o controle de quem aplica. O limite é o mesmo do caseiro: o efeito varia de pessoa para pessoa, e o tom que cada um alcança não pode ser prometido.
+
+### Sensibilidade e outros efeitos
+
+Os efeitos mais relatados nos dois tipos são sensibilidade ao frio ou ao doce e irritação na gengiva, em geral temporárias. Se incomodar, avise o dentista, que pode ajustar o tempo de uso ou orientar produtos para a sensibilidade. Clareamento age só em dentes naturais: restaurações, coroas e facetas não mudam de cor, e isso precisa entrar no planejamento.
+
+### Produtos de farmácia e sem orientação
+
+Kits comprados sem orientação e tratamentos feitos fora de um consultório odontológico não passam por avaliação da boca. Podem machucar a gengiva ou piorar a sensibilidade, e podem esconder problemas como cárie, que precisam de tratamento antes de clarear. Receitas caseiras da internet também não têm comprovação de segurança. Os serviços de saúde do Reino Unido e a Associação Dentária Americana apontam a avaliação e o acompanhamento por dentista como o caminho mais seguro.
+
+### Quando procurar avaliação
+
+Procure o dentista antes de clarear, para saber se os dentes e a gengiva estão aptos. Procure também se tiver dor forte, sensibilidade que não passa, gengiva branca, ferida ou inchada depois de qualquer produto clareador.
+
+### Limitações
+
+Este texto compara os formatos de modo geral e não diz qual serve para você nem quantos tons os dentes vão clarear. Gestantes, lactantes, menores de idade e pessoas com cáries ou problemas na gengiva precisam de orientação específica antes de qualquer clareamento.
+
+**Perguntas relacionadas:** Clareamento dental estraga o dente? · Quem não deve fazer clareamento? · O que fazer para diminuir a sensibilidade depois do clareamento?
+
+**Referências:**
+
+- [Teeth whitening (Clareamento dental) - NHS](https://www.nhs.uk/conditions/teeth-whitening/) — NHS
+- [Whitening (Clareamento) - American Dental Association](https://www.ada.org/resources/ada-library/oral-health-topics/whitening) — ADA
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Referências adequadas (trocar/acrescentar se preciso)
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0d954d74ae6a0d
+
+---
+
+# Tratamentos, FAQ e urgência (aguardando revisão)
+
+> De `src/lib/conteudo/tratamentos-em-revisao.ts`. Nada disto está no site. Depois de aprovado, cada bloco entra na página do tratamento, na FAQ ou na página de urgência.
+
+## Tratamento: `/tratamentos/limpeza-profilaxia`
+
+**Resposta direta.** A limpeza profissional remove placa e tártaro, depósitos que a escovação em casa nem sempre alcança. Costuma ser indicada para quem quer manter a prevenção em dia ou tem acúmulo desses depósitos. Em geral, a consulta começa com o exame de dentes e gengiva, segue com a limpeza e termina com orientações de higiene.
+
+**Do que depende o valor.** O valor da limpeza depende do que a avaliação mostrar: a quantidade de placa e tártaro, o estado da gengiva, a presença de sensibilidade e a necessidade de mais de uma etapa ou de cuidados extras com a gengiva. Por isso o orçamento é feito depois da avaliação clínica na JP, e não por mensagem ou telefone. Assim, a informação que você recebe parte do seu caso e não de uma média.
+
+### A limpeza desgasta o dente?
+
+Não, esse não é o objetivo da limpeza. Ela remove placa e tártaro que ficam sobre os dentes e perto da gengiva. Se você sentir sensibilidade durante o atendimento, avise a equipe. A conduta é adaptada ao que for visto na avaliação dos seus dentes e da sua gengiva.
+
+### Minha gengiva sangra ao escovar. Posso fazer a limpeza?
+
+O sangramento ao escovar pode ser sinal de inflamação na gengiva, muitas vezes ligada ao acúmulo de placa. A avaliação mostra se basta uma limpeza ou se é preciso outro cuidado. Continue escovando e usando fio dental e procure a clínica para avaliar o seu caso.
+
+### Escovar bem em casa substitui a limpeza profissional?
+
+Não substitui. Escovação e fio dental removem a placa no dia a dia. Já o tártaro, que é a placa endurecida, só sai com limpeza feita por profissional. Por isso os dois cuidados se somam: o de casa mantém a rotina e o da clínica revisa o que a escova não alcança.
+
+### Preciso me preparar para a consulta de limpeza?
+
+Em geral, basta escovar os dentes antes e contar à equipe sobre doenças, remédios em uso e incômodos, como sensibilidade ou sangramento na gengiva. Essas informações ajudam a avaliar dentes e gengiva com segurança e a adaptar a limpeza ao seu caso.
+
+**Referências:**
+
+- [Gum disease (doença gengival): causas, diagnóstico e tratamento](https://www.nidcr.nih.gov/health-info/gum-disease) — NIDCR / National Institutes of Health (EUA)
+- [Gum disease: treatment](https://www.nhs.uk/conditions/gum-disease/treatment/) — NHS (Reino Unido)
+- [Take care of your teeth and gums](https://www.nhs.uk/live-well/healthy-body/take-care-of-your-teeth-and-gums/) — NHS (Reino Unido)
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento limpeza-profilaxia
+
+---
+
+## Tratamento: `/tratamentos/restauracoes`
+
+**Resposta direta.** A restauração recompõe a parte do dente perdida por cárie ou fratura. Costuma ser indicada quando há perda de estrutura que precisa ser reconstruída para devolver forma e função. Em geral, o dentista remove o tecido comprometido, reconstrói o dente com um material adequado e confere a mordida ao final.
+
+**Do que depende o valor.** O valor de uma restauração muda conforme o tamanho da perda no dente, quantos dentes precisam de tratamento, a profundidade da cárie, a face do dente envolvida e o material indicado para o caso. Às vezes é preciso outro cuidado antes, como tratar a gengiva ou ajustar a mordida. Por isso o orçamento é feito depois da avaliação clínica na JP, quando a equipe consegue ver o que cada dente realmente precisa.
+
+### Qual é a diferença entre restauração e coroa?
+
+Restauração recompõe uma parte do dente que se perdeu, geralmente por cárie ou fratura. A coroa cobre o dente inteiro e costuma ser considerada quando a perda de estrutura é maior. Só o exame mostra qual é a indicação em cada caso, e o dentista explica a escolha.
+
+### A restauração pode ficar da cor do dente?
+
+Existem materiais restauradores da cor do dente e outros de cor diferente. A escolha depende do dente tratado, do tamanho da perda e da indicação do dentista. Na avaliação, a equipe explica as opções possíveis para o seu caso, com as vantagens e os limites de cada uma.
+
+### O dente restaurado pode ter cárie de novo?
+
+O dente restaurado continua sujeito à cárie, inclusive nas bordas da restauração. Escovar com creme dental com flúor, limpar entre os dentes todos os dias e manter as consultas de revisão ajuda a acompanhar a restauração e a perceber problemas cedo.
+
+### É normal sentir sensibilidade depois da restauração?
+
+Pode haver sensibilidade ao frio, ao calor ou ao mastigar depois do atendimento. Se ela continuar, ou se a mordida parecer alta, avise a clínica para revisar a restauração. Só a avaliação mostra a causa e define se é preciso algum ajuste.
+
+**Referências:**
+
+- [Tooth decay (cárie): tratamento e prevenção](https://www.nidcr.nih.gov/health-info/tooth-decay) — NIDCR / National Institutes of Health (EUA)
+- [Cavities (cáries)](https://www.mouthhealthy.org/all-topics-a-z/cavities) — MouthHealthy / American Dental Association
+- [Tooth decay](https://www.nhs.uk/conditions/tooth-decay/) — NHS (Reino Unido)
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento restauracoes
+
+---
+
+## Tratamento: `/tratamentos/proteses-dentarias`
+
+**Resposta direta.** Prótese dentária é a peça que substitui um ou mais dentes ausentes. Pode ser fixa, presa a dentes ou implantes, ou removível, que o paciente retira para higienizar. Em geral, o processo reúne avaliação, escolha da solução, provas de adaptação e entrega com orientações de uso e higiene.
+
+**Do que depende o valor.** O valor de uma prótese depende do tipo escolhido (fixa ou removível), de quantos dentes precisam ser repostos, do material indicado e da necessidade de preparar os dentes de apoio ou tratar antes a gengiva e os dentes que ficam. O número de provas também pesa. Por isso o orçamento é feito depois da avaliação clínica na JP, quando a equipe apresenta as possibilidades adequadas ao seu caso.
+
+### Qual é a diferença entre prótese fixa e removível?
+
+A prótese fixa fica presa a dentes ou a implantes e não é retirada pelo paciente. A removível é colocada e tirada da boca, por exemplo para a limpeza. A escolha depende de quantos dentes faltam, da saúde dos dentes e da gengiva e das prioridades de cada pessoa.
+
+### Como limpar a prótese?
+
+A prótese removível costuma ser limpa fora da boca, com escova macia e o produto indicado pelo dentista. Gengiva, língua e dentes que restam também precisam de escovação. A fixa pede higiene entre os dentes e sob a peça, com fio ou escova indicados pela equipe.
+
+### É normal a prótese incomodar no começo?
+
+É comum haver um período de adaptação, com sensação de peça estranha e mudança ao falar e mastigar. Se algum ponto machucar, avise a clínica para que seja ajustado. Não lixe nem tente corrigir a prótese por conta própria, pois isso pode piorar o encaixe.
+
+### Minha prótese antiga está frouxa. Dá para revisar?
+
+Com o tempo a boca muda, e uma prótese antiga pode ficar frouxa, machucar ou dificultar a mastigação. Esses sinais merecem avaliação. Conforme o caso, a equipe pode indicar ajuste, reparo ou uma nova prótese, depois de examinar a prótese e os tecidos da boca.
+
+**Referências:**
+
+- [Dentures (dentaduras): para que servem e alternativas](https://www.nhs.uk/conditions/dentures/) — NHS (Reino Unido)
+- [Dentures](https://www.mouthhealthy.org/all-topics-a-z/dentures) — MouthHealthy / American Dental Association
+- [Bridges (pontes fixas)](https://www.mouthhealthy.org/all-topics-a-z/bridges) — MouthHealthy / American Dental Association
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento proteses-dentarias
+
+---
+
+## Tratamento: `/tratamentos/implantes-dentarios`
+
+**Resposta direta.** O implante dentário é um pino colocado no osso do maxilar para substituir a raiz de um dente ausente e apoiar uma prótese. Costuma ser considerado após avaliação e exames. Em geral, o processo passa por planejamento, colocação, cicatrização do osso e fase protética.
+
+**Do que depende o valor.** O valor de um tratamento com implante varia com o número de dentes a repor, a condição do osso e da gengiva, os exames necessários, a necessidade de preparo prévio da região e o tipo de prótese que vai sobre o implante. A saúde geral também entra no planejamento. Por isso o orçamento é feito depois da avaliação clínica na JP, com o plano do seu caso já definido, e não por mensagem ou telefone.
+
+### Qual é a diferença entre implante e prótese?
+
+O implante é o pino colocado no osso do maxilar, que faz o papel de raiz. A prótese, como a coroa de um dente só, é a parte que substitui o dente visível e fica apoiada nele. São partes diferentes, que se completam no mesmo tratamento de reabilitação.
+
+### Como o implante fica firme no osso?
+
+Depois que o implante é colocado, o osso cresce ao redor dele e o mantém no lugar. Esse processo se chama osseointegração e leva um tempo que varia de pessoa para pessoa. A equipe define, caso a caso, o momento certo de colocar a parte protética.
+
+### Diabetes ou cigarro impedem o implante?
+
+Doenças crônicas, como diabetes, e o uso de tabaco podem atrapalhar a cicatrização. Isso não define sozinho se o implante é possível. Avise a equipe sobre seu histórico de saúde e hábitos, pois a indicação é feita caso a caso, às vezes com apoio do seu médico.
+
+### O implante precisa de cuidados e retornos depois de pronto?
+
+Sim. O implante precisa de higiene cuidadosa, com escovação e limpeza entre os dentes e ao redor da prótese, como a equipe orientar. Os retornos permitem revisar a gengiva, a mordida e a prótese. Cada caso pede cuidados específicos, explicados no acompanhamento.
+
+**Referências:**
+
+- [Implants (implantes dentários)](https://www.mouthhealthy.org/all-topics-a-z/implants) — MouthHealthy / American Dental Association
+- [Dentures: alternativas, incluindo implantes e pontes](https://www.nhs.uk/conditions/dentures/) — NHS (Reino Unido)
+- [Crowns (coroas)](https://www.mouthhealthy.org/all-topics-a-z/crowns) — MouthHealthy / American Dental Association
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento implantes-dentarios
+
+---
+
+## Tratamento: `/tratamentos/clareamento-dental`
+
+**Resposta direta.** O clareamento dental usa um gel clareador para deixar os dentes naturais com um tom mais claro. Costuma ser indicado para quem tem dentes manchados ou escurecidos e saúde bucal em dia. O dentista examina dentes e gengiva, define a técnica e orienta os cuidados durante o processo.
+
+**Do que depende o valor.** O valor do clareamento depende de fatores clínicos: a condição dos dentes e da gengiva, o tipo de mancha, a técnica indicada para o caso, o tempo de acompanhamento e se há outros cuidados a fazer antes, como tratar uma cárie. Por isso não há como informar um valor sem examinar a boca. O orçamento é feito depois da avaliação clínica na JP, com a explicação do plano.
+
+### O clareamento causa sensibilidade?
+
+Pode causar. Fontes de saúde citam sensibilidade a alimentos frios e doces e irritação na gengiva por um período curto. Por isso o dentista avalia dentes e gengiva antes e orienta como proteger a região. Se o incômodo continuar, fale com a equipe. Cada pessoa reage de um jeito.
+
+### Clareamento funciona em coroa, faceta ou restauração?
+
+Não. O clareamento só muda a cor do dente natural. Restaurações, coroas e facetas não clareiam, então podem ficar com tom diferente do resto. Por isso o dentista examina a boca antes e explica se o clareamento faz sentido para o seu caso.
+
+### Qual a diferença entre clareamento caseiro e de consultório?
+
+No caseiro, o dentista prepara moldeiras e orienta o uso em casa por um período. No de consultório, o gel é aplicado pelo dentista na clínica. A JP oferece {{PREENCHER: técnicas de clareamento realizadas na clínica (caseiro, de consultório ou ambos)}}. A escolha depende da avaliação.
+
+### O clareamento dura para sempre?
+
+Não. Fontes de saúde explicam que o efeito não é permanente e que hábitos como café, chá, vinho tinto e cigarro podem escurecer os dentes de novo. O dentista orienta os cuidados de manutenção e diz quando faz sentido reavaliar o caso.
+
+**Referências:**
+
+- [Teeth whitening - NHS](https://www.nhs.uk/tests-and-treatments/teeth-whitening/) — NHS (Reino Unido)
+- [Teeth Whitening - MouthHealthy](https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening) — ADA (Associação Dentária Americana)
+
+**Depende da clínica:**
+
+- {{PREENCHER: técnicas de clareamento realizadas na clínica (caseiro, de consultório ou ambos)}}
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento clareamento-dental
+
+---
+
+## Tratamento: `/tratamentos/ortodontia`
+
+**Resposta direta.** A ortodontia reposiciona os dentes e ajusta a relação entre as arcadas, com aparelhos fixos ou removíveis. Costuma ser indicada para dentes tortos, apinhados ou espaçados e para alterações de mordida, em crianças e adultos. Começa por avaliação e planejamento, seguidos de consultas periódicas e, no fim, contenção.
+
+**Do que depende o valor.** O valor da ortodontia varia conforme o diagnóstico, a complexidade do caso, o tipo de aparelho indicado, o tempo de acompanhamento e a necessidade de exames de documentação. Casos diferentes pedem planos diferentes, por isso não dá para informar um valor sem avaliar a boca. O orçamento é feito depois da avaliação clínica na JP, junto com a explicação do plano de tratamento.
+
+### Com que idade a criança deve ser avaliada?
+
+Alterações de mordida costumam ficar visíveis entre 6 e 12 anos, e o tratamento muitas vezes começa entre 8 e 14, segundo a ADA. Cada criança tem seu ritmo. A avaliação com o dentista mostra se já é hora de tratar ou só de acompanhar.
+
+### Preciso usar contenção depois de tirar o aparelho?
+
+Em geral, sim. A contenção é um dispositivo que ajuda a manter os dentes na nova posição, porque eles podem voltar a se mover. O dentista explica qual tipo usar e por quanto tempo, de acordo com o seu caso.
+
+### Aparelho incomoda?
+
+Nos primeiros dias, os dentes podem ficar doloridos e a pessoa pode precisar de comida mais macia. Isso costuma diminuir com o tempo. Se a dor durar mais do que o esperado ou o aparelho machucar ou quebrar, procure a clínica para avaliar.
+
+### Como cuidar dos dentes com aparelho?
+
+A higiene pede mais atenção: escovar com pasta com flúor, limpar entre os dentes e em volta do aparelho e manter as consultas. Alimentos duros ou pegajosos podem quebrar o aparelho, e muito açúcar favorece cárie. O dentista dá orientações para o seu caso.
+
+**Referências:**
+
+- [Braces - NHS](https://www.nhs.uk/tests-and-treatments/braces/) — NHS (Reino Unido)
+- [Braces - MouthHealthy](https://www.mouthhealthy.org/all-topics-a-z/braces) — ADA (Associação Dentária Americana)
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento ortodontia
+
+---
+
+## Tratamento: `/tratamentos/odontopediatria`
+
+**Resposta direta.** A odontopediatria cuida da saúde bucal de bebês e crianças, com foco em prevenção, orientação aos responsáveis e adaptação gradual à consulta. Costuma ser indicada desde os primeiros dentes e nas fases de troca. O atendimento respeita o tempo e a idade da criança.
+
+**Do que depende o valor.** O valor do atendimento infantil depende de fatores clínicos: a idade e a fase de desenvolvimento, a colaboração da criança, o que a avaliação encontrar, como cárie ou hábitos que afetam os dentes, e a quantidade de consultas necessárias. Por isso não há como informar um valor antes de examinar a criança. O orçamento é feito depois da avaliação clínica na JP.
+
+### Dente de leite precisa de cuidado se vai cair?
+
+Sim. Os dentes de leite ajudam a mastigar, a falar e a guardar espaço para os dentes permanentes. Cárie neles pode causar dor e afetar os dentes que vêm depois. Por isso a higiene e as consultas de rotina importam desde cedo.
+
+### Quando começar a escovar os dentes do bebê?
+
+Assim que o primeiro dente aparecer, em geral por volta dos 6 meses. Os responsáveis escovam com escova macia e uma quantidade muito pequena de pasta com flúor, do tamanho de um grão de arroz. A equipe mostra como fazer na consulta.
+
+### Chupeta e chupar o dedo prejudicam os dentes?
+
+Podem afetar a posição dos dentes quando o hábito é intenso ou continua por muito tempo. Muitas crianças abandonam por volta de 2 a 4 anos. Se notar mudanças nos dentes ou tiver dúvida, converse com o dentista, que orienta como ajudar a criança.
+
+### Os responsáveis podem acompanhar a consulta?
+
+Muitos responsáveis querem ficar perto da criança, e a conversa com a equipe ajuda a combinar como será em cada fase. Sobre a entrada na sala de atendimento, a regra da clínica é {{PREENCHER: política da JP sobre acompanhante dentro do consultório infantil}}. Pergunte ao agendar para saber como será.
+
+**Referências:**
+
+- [Children's teeth - NHS](https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/) — NHS (Reino Unido)
+- [Baby Teeth - MouthHealthy](https://www.mouthhealthy.org/all-topics-a-z/baby-teeth) — ADA (Associação Dentária Americana)
+- [Thumbsucking - MouthHealthy](https://www.mouthhealthy.org/all-topics-a-z/thumbsucking) — ADA (Associação Dentária Americana)
+
+**Depende da clínica:**
+
+- {{PREENCHER: política da JP sobre acompanhante dentro do consultório infantil}}
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento odontopediatria
+
+---
+
+## Tratamento: `/tratamentos/harmonizacao-orofacial`
+
+**Resposta direta.** A harmonização orofacial reúne procedimentos que atuam na estética e na função do rosto, como toxina botulínica (botox), preenchimento e skinbooster. Só é indicada após avaliação individual, e a decisão considera anatomia, saúde e expectativas. Todo procedimento tem riscos, que devem ser explicados antes.
+
+**Do que depende o valor.** O valor depende de fatores clínicos: quais procedimentos foram indicados, a área tratada, a quantidade e o tipo de produto, a necessidade de retornos e o que a avaliação do rosto mostrar. Por isso não há como informar um valor antes da consulta. O orçamento é feito depois da avaliação clínica na JP, com explicação sobre indicação, produtos e riscos.
+
+### Quem pode fazer harmonização orofacial?
+
+Deve ser um profissional habilitado, com registro ativo no conselho da categoria. A Resolução CFO 198/2019 reconhece a harmonização orofacial como especialidade odontológica e trata da formação. Pergunte sobre a formação do profissional e confira o registro dele no CROSP antes de decidir.
+
+### Harmonização orofacial tem riscos?
+
+Sim. Todo procedimento estético tem riscos, inclusive os injetáveis, e pode causar complicações se não for bem indicado ou bem feito. O resultado também pode não ser o esperado. Por isso é importante perguntar sobre os produtos usados e o que pode dar errado.
+
+### O que perguntar antes de fazer um procedimento facial?
+
+Pergunte por que está indicado, quais produtos serão usados, quais os riscos e como é o acompanhamento depois. Pesquise o profissional e tenha cuidado com propaganda em redes sociais, pois influenciadores costumam ser pagos para divulgar. Anote as dúvidas e leve para a consulta.
+
+### Preciso decidir na primeira consulta?
+
+Não. A primeira conversa serve para avaliação, esclarecer dúvidas e entender se há indicação. Fontes de saúde recomendam tomar tempo para decidir e pensar com calma antes de fazer qualquer procedimento estético. Não há obrigação de fechar nada no mesmo dia.
+
+**Referências:**
+
+- [Resolução CFO 198/2019 - perguntas e respostas](https://website.cfo.org.br/resolucao-cfo-198-2019/) — CFO (Conselho Federal de Odontologia)
+- [Before you have a cosmetic procedure - NHS](https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/before-you-have-a-cosmetic-procedure/) — NHS (Reino Unido)
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento harmonizacao-orofacial
+
+---
+
+## Perguntas frequentes (FAQ do site)
+
+### Qual o valor de uma consulta no dentista?
+
+O valor muda de clínica para clínica e depende do que a pessoa precisa: só avaliação, exames como radiografia, ou já algum procedimento. Por isso o site não informa valores. Na JP Clínica, a avaliação define o plano de tratamento, e o dentista explica o que será feito antes de qualquer decisão.
+
+### Como saber se um dentista é bom?
+
+Comece pelo registro: todo dentista precisa de inscrição ativa no CRO, que você consulta no site do CRO-SP. Veja também quem é o responsável técnico da clínica, se o plano é explicado com clareza antes de começar e o que outros pacientes dizem nas avaliações públicas, como as do Google. Quem explica e tira dúvidas merece atenção.
+
+### Onde encontro dentista pelo SUS?
+
+A porta de entrada é a Unidade Básica de Saúde (UBS) do seu bairro, que costuma ter equipe de saúde bucal. Se for preciso, a UBS encaminha para um Centro de Especialidades Odontológicas (CEO), dentro do programa Brasil Sorridente. A JP Clínica é uma clínica privada e não faz parte da rede pública de saúde.
+
+### Quanto custa colocar um dente?
+
+Depende do caso. Pode ser um implante, uma prótese ou outro tipo de reposição, e há fatores como a quantidade de dentes, a condição do osso e da gengiva, a necessidade de enxerto e os materiais usados. Só o exame mostra o caminho indicado. Na JP Clínica, a avaliação define o plano de tratamento.
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: FAQ
+
+---
+
+## Urgência: Urgência odontológica: o que fazer e quando procurar atendimento
+
+**Resposta direta.** Urgência odontológica é dor forte que não passa, inchaço no rosto, dente quebrado ou que saiu do lugar, sangramento que não para ou restauração que soltou causando dor. A JP Clínica atende urgência odontológica de segunda a sexta, das 9h às 18h. Chame primeiro pelo WhatsApp (11) 97616-5117. Se houver inchaço que dificulta respirar ou engolir, procure um pronto-socorro na hora.
+
+### O que costuma ser urgência
+
+Dor de dente forte, que acorda a pessoa ou não melhora. Inchaço na gengiva, no rosto ou no pescoço. Dente quebrado, trincado ou que saiu do lugar depois de uma batida. Sangramento na boca que continua. Restauração, coroa ou prótese que soltou e machuca. Gosto ruim na boca com pus. Em muitos desses casos a causa é cárie profunda, infecção na raiz ou na gengiva, ou trauma. Só o exame com o dentista mostra o que está acontecendo.
+
+### O que fazer até ser atendido
+
+Coma alimentos macios e evite mastigar do lado que dói. Evite comida muito doce, quente ou gelada. Escove os dentes com escova macia, com cuidado. Enxaguar a boca com água morna e sal pode aliviar; crianças não devem fazer isso, porque podem engolir. Não fure nem mexa no inchaço. Não use remédio por conta própria: se precisar de algo para a dor, pergunte a um farmacêutico ou médico, que consideram sua idade e seus outros problemas de saúde. Se um dente saiu inteiro após uma batida, pegue-o pela coroa (a parte branca), sem esfregar a raiz, e procure atendimento o quanto antes. Se a ajuda demorar, guardar o dente em leite costuma ser recomendado até chegar ao dentista.
+
+### Quando a dor ou o inchaço não podem esperar
+
+Fique atento a dor que dura mais de 2 dias, que não melhora com analgésico ou que vem com febre, gosto ruim, gengiva vermelha ou dor ao morder. Esses sinais pedem avaliação do dentista sem demora. Inchaço que cresce, que chega perto do olho ou do pescoço, ou que atrapalha respirar, engolir ou falar é mais sério e exige serviço de urgência médica.
+
+### Atendimento na JP
+
+A JP Clínica atende urgência odontológica de segunda a sexta, das 9h às 18h. O contato principal é o WhatsApp (11) 97616-5117: descreva o que está sentindo para a recepção orientar o atendimento. O telefone fixo (11) 3975-9902 é o canal secundário. A clínica fica na R. Rio Verde, 1029, Vila Bruna, Freguesia do Ó, São Paulo. A conduta de cada caso é definida pelo dentista, depois do exame.
+
+### Fora do horário
+
+Fora do horário de atendimento da clínica, se a dor estiver forte ou houver inchaço, procure uma UPA ou um pronto-socorro. Se houver dificuldade para respirar ou engolir, inchaço que se espalha pelo rosto ou pescoço, desmaio ou trauma grave, ligue para o SAMU, no 192. Depois, procure o dentista para tratar a causa, já que o pronto-socorro costuma aliviar o quadro, mas nem sempre trata o dente.
+
+### Sinais de alarme
+
+Procure um pronto-socorro ou ligue para o SAMU (192) sem esperar a clínica abrir se houver: inchaço no rosto, na boca ou no pescoço que dificulte respirar, engolir ou falar; inchaço ou dor no olho; dificuldade de abrir a boca; febre alta junto com dor ou inchaço; sangramento que não para; ou batida forte na cabeça ou no rosto, com desmaio, tontura ou vômito.
+
+**Referências:**
+
+- [Toothache (dor de dente): quando procurar dentista e quando ir ao pronto-socorro](https://www.nhs.uk/conditions/toothache/) — NHS (Reino Unido)
+- [Dental abscess (abscesso dentário): sintomas e sinais de alerta](https://www.nhs.uk/conditions/dental-abscess/) — NHS (Reino Unido)
+- [Dental emergencies (emergências odontológicas, incluindo dente que saiu)](https://www.mouthhealthy.org/dental-care/dental-emergencies/) — ADA, Mouth Healthy
+- [SAMU 192](https://www.gov.br/saude/pt-br/composicao/saes/samu-192) — Ministério da Saúde
+
+**Depende da clínica:**
+
+- Confirmar com a clínica se o atendimento de urgência exige agendamento pelo WhatsApp ou aceita paciente sem hora marcada; o texto apenas orienta chamar antes.
+- Resolvido em 04/12/2026: o site separa o horário de urgência (URGENCIA em jp.ts, segunda a sexta, 09:00 às 18:00) do horário da clínica (08:00 às 18:00).
+- Confirmar se a clínica atende urgência de convênio e particular, ou só de um deles; o texto não afirma nada.
+- Se a clínica quiser citar uma UPA ou pronto-socorro da região, o dono precisa informar e confirmar; o texto cita só orientação genérica.
+- Fontes: dor de dente, abscesso e dente avulsionado estão em inglês (NHS e ADA), sem equivalente em português com as mesmas orientações. A responsável técnica pode indicar fonte do CFO. As 4 URLs responderam 200 e os títulos batem (gov.br só com User-Agent de navegador).
+- O texto cita enxágue com água e sal e leite para dente avulsionado, apoiados em NHS e ADA; a Dra. Juliana deve revisar essas duas condutas.
+- Aprovação da Dra. Juliana Pelisser Barbosa (CROSP 75.159) pendente antes de publicar.
+
+**Checklist da revisora:**
+
+- [ ] Informação clínica correta e atual
+- [ ] Nenhuma promessa de resultado nem afirmação absoluta
+- [ ] Aprovo a publicação com meu nome e CRO
+
+Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: urgência
 
 ---
