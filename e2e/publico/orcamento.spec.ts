@@ -20,7 +20,10 @@ test.describe("orçamento de carregamento", () => {
   for (const [rota, teto] of Object.entries(ORCAMENTO)) {
     if (typeof teto === "string") continue;
     test(`${rota} cabe no orçamento`, async ({ request }) => {
-      const html = await (await request.get(rota)).text();
+      const resposta = await request.get(rota);
+      // 404/500 com HTML pequeno cabe em qualquer teto: só 200 vale como medição.
+      expect(resposta.status(), `${rota} precisa responder 200`).toBe(200);
+      const html = await resposta.text();
       const js = [
         ...new Set(
           [

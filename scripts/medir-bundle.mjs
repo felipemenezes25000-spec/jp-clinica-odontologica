@@ -5,21 +5,24 @@
  *
  *   node scripts/medir-bundle.mjs <URL base> [--json] [--limites]
  *
- * --limites compara com scripts/orcamento-de-bundle.json e sai com 1 se
- * alguma página passar do teto. Serve contra produção ou contra o servidor
- * local do E2E (node scripts/servidor-site-e2e.mjs).
+ * As rotas medidas são as chaves de scripts/orcamento-de-bundle.json.
+ * --limites compara com os tetos desse arquivo e sai com 1 se alguma página
+ * passar do teto, não responder 200 ou não tiver teto. Serve contra produção
+ * ou contra o servidor local do E2E (node scripts/servidor-site-e2e.mjs).
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const base = (process.argv[2] ?? "http://127.0.0.1:3220").replace(/\/$/u, "");
-const ROTAS = [
-  "/",
-  "/tratamentos/implantes-dentarios",
-  "/tratamentos/ortodontia",
-  "/implante-dentario",
-];
+
+// As rotas vêm do MESMO JSON dos tetos: uma lista aqui e outra lá divergiam em
+// silêncio (rota medida sem teto passava sem ninguém ver).
+const limites = JSON.parse(
+  readFileSync(join(import.meta.dirname, "orcamento-de-bundle.json"), "utf8"),
+);
+const ROTAS = Object.keys(limites).filter((k) => k.startsWith("/"));
+const problemas = [];
 
 const cache = new Map();
 async function tamanho(url) {
@@ -33,7 +36,13 @@ async function tamanho(url) {
 
 const resultado = {};
 for (const rota of ROTAS) {
-  const html = await (await fetch(base + rota)).text();
+  const resposta = await fetch(base + rota);
+  // 404/500 com HTML pequeno cabe em qualquer teto: só 200 vale como medição.
+  if (resposta.status !== 200) {
+    problemas.push(`${rota}: HTTP ${String(resposta.status)} (esperado 200)`);
+    continue;
+  }
+  const html = await resposta.text();
   const js = [
     ...new Set(
       [...html.matchAll(/(?:modulepreload" href|<script[^>]*src)="(\/assets\/[^"]+\.js)"/gu)].map(
@@ -65,21 +74,22 @@ else
       `${r.padEnd(36)} JS ${String(v.jsKbGz).padStart(4)} KB (${String(v.arquivosJs)} arq.)  CSS ${String(v.cssKbGz).padStart(3)} KB  HTML ${String(v.htmlKbGz).padStart(3)} KB`,
     );
 
+for (const p of problemas) console.error(`✗ ${p}`);
+let falhou = problemas.length > 0;
+
 if (process.argv.includes("--limites")) {
-  const limites = JSON.parse(
-    readFileSync(join(import.meta.dirname, "orcamento-de-bundle.json"), "utf8"),
-  );
-  let falhou = false;
   for (const [rota, v] of Object.entries(resultado)) {
     const l = limites[rota];
-    if (l === undefined) continue;
     for (const k of ["jsKbGz", "cssKbGz", "htmlKbGz"]) {
-      if (v[k] > l[k]) {
+      if (typeof l?.[k] !== "number") {
+        console.error(`✗ ${rota}: sem teto de ${k} em orcamento-de-bundle.json`);
+        falhou = true;
+      } else if (v[k] > l[k]) {
         console.error(`✗ ${rota}: ${k} = ${String(v[k])} > teto ${String(l[k])}`);
         falhou = true;
       }
     }
   }
   if (!falhou) console.log("✓ dentro do orçamento");
-  process.exit(falhou ? 1 : 0);
 }
+process.exit(falhou ? 1 : 0);
