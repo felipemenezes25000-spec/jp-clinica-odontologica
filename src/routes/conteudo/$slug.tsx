@@ -3,7 +3,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PaginaDeArtigo } from "@/components/site/conteudo/PaginaDeArtigo";
 import { artigoPorSlug, dadosDoArtigo, resumoDoArtigo } from "@/lib/conteudo/artigos";
 import { CLINICA, SITE_URL } from "@/lib/jp";
-import { descricaoLocal } from "@/lib/seo";
+import { descricaoEntre, metaImagemSocial, tituloDeArtigo } from "@/lib/seo";
 
 export const Route = createFileRoute("/conteudo/$slug")({
   loader: ({ params }) => {
@@ -14,9 +14,13 @@ export const Route = createFileRoute("/conteudo/$slug")({
     const a = artigoPorSlug(params.slug);
     if (a === undefined) return {};
     const url = `${SITE_URL}/conteudo/${a.slug}`;
-    const titulo = `${a.pergunta} | JP Clínica`;
+    const titulo = tituloDeArtigo(a.pergunta);
     const curta = resumoDoArtigo(a);
-    const descricao = descricaoLocal(curta, `Revisado por ${a.revisor}.`) || curta;
+    const descricao = descricaoEntre([
+      curta,
+      `Revisado por ${a.revisor}.`,
+      "Não substitui consulta.",
+    ]);
     return {
       meta: [
         { title: titulo },
@@ -25,7 +29,12 @@ export const Route = createFileRoute("/conteudo/$slug")({
         { property: "og:description", content: descricao },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
-        { property: "og:image", content: `${SITE_URL}/og.png` },
+        ...metaImagemSocial({
+          url: `${SITE_URL}/og.png`,
+          largura: 1200,
+          altura: 630,
+          alt: "Marca da JP Clínica Odontológica",
+        }),
         { property: "article:published_time", content: a.publicadoEm },
         { property: "article:modified_time", content: a.revisadoEm },
         { name: "twitter:title", content: titulo },

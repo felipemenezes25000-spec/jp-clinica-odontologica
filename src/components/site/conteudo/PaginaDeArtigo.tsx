@@ -1,16 +1,31 @@
-import { Link } from "@tanstack/react-router";
-
+import { FloatingCTA } from "@/components/site/FloatingCTA";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
-import type { Artigo } from "@/lib/conteudo/artigos";
-import { RESPONSAVEL_TECNICA, TRATAMENTOS, whatsappLink } from "@/lib/jp";
+import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { NOME_DO_INDICE, type Artigo } from "@/lib/conteudo/artigos";
+import { outrosArtigos, tratamentoDoArtigo } from "@/lib/conteudo/relacionados";
+import { CLINICA, HISTORIA, RESPONSAVEL_TECNICA } from "@/lib/jp";
+import { Trilha } from "./Trilha";
 
 const dataBR = (iso: string) => iso.split("-").reverse().join("/");
 
+/**
+ * Onde a clínica fica — a MESMA frase em todo artigo, montada de `jp.ts` (é o
+ * texto da FAQ de endereço). Fato fixo e igual em todas as páginas: não varia
+ * por palavra-chave, não vira página-porta e não repete o bairro além desta
+ * linha. Não diz que a clínica realiza o procedimento do artigo.
+ */
+const ONDE_FICA = `A ${CLINICA.nome} fica na ${CLINICA.local.logradouro} — ${CLINICA.local.bairro}, região da ${HISTORIA.regiaoAtual}, em ${CLINICA.local.cidade}. Atendemos ${CLINICA.horario.toLowerCase()}.`;
+
 /** Página de um artigo clínico aprovado. Todo o texto vem do HTML do servidor. */
 export function PaginaDeArtigo({ artigo }: { artigo: Artigo }) {
-  const tratamento = TRATAMENTOS.find((t) => t.slug === artigo.tratamentoRelacionado);
+  const tratamento = tratamentoDoArtigo(artigo.slug);
+  const leiaTambem = outrosArtigos(artigo.slug, 3);
+  // Mensagem NEUTRA de propósito: não cita o tema de saúde do artigo. Quem lê
+  // sobre canal ou DTM não deve ver o assunto gravado na conversa só por ter
+  // clicado; a recepção pergunta o motivo.
+  const wa = useContatoWhatsApp("agendar");
   const revisor =
     artigo.revisorExterno ??
     (artigo.revisor === RESPONSAVEL_TECNICA.nome ? RESPONSAVEL_TECNICA : null);
@@ -20,23 +35,14 @@ export function PaginaDeArtigo({ artigo }: { artigo: Artigo }) {
       <SkipLink />
       <Header />
       <main id="conteudo" className="quadro py-[clamp(2rem,1rem+4vw,5rem)]">
-        <nav aria-label="Trilha" className="text-pequeno text-tinta-suave">
-          <ol className="flex flex-wrap gap-2">
-            <li>
-              <a href="/" className="link">
-                Início
-              </a>{" "}
-              ›
-            </li>
-            <li>
-              <Link to="/conteudo" className="link">
-                Dúvidas de saúde bucal
-              </Link>{" "}
-              ›
-            </li>
-            <li aria-current="page">{artigo.pergunta}</li>
-          </ol>
-        </nav>
+        {/* Os nomes são os do BreadcrumbList do JSON-LD (dadosDoArtigo). */}
+        <Trilha
+          itens={[
+            { nome: "Início", href: "/" },
+            { nome: NOME_DO_INDICE, href: "/conteudo" },
+            { nome: artigo.pergunta },
+          ]}
+        />
 
         <article className="mt-[var(--ritmo-2)] max-w-[46rem]">
           <h1 className="text-titulo">{artigo.pergunta}</h1>
@@ -66,23 +72,50 @@ export function PaginaDeArtigo({ artigo }: { artigo: Artigo }) {
             <p className="text-corpo mt-[var(--ritmo-1)]">{artigo.limitacoes}</p>
           </section>
 
-          <div className="mt-[var(--ritmo-3)] flex flex-wrap gap-3">
-            <a
-              href={whatsappLink(
-                "Olá! Li um conteúdo no site da JP e gostaria de agendar uma avaliação.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="botao botao-acento"
-            >
-              Agendar avaliação pelo WhatsApp
-            </a>
-            {tratamento && (
-              <a href={`/tratamentos/${tratamento.slug}`} className="botao botao-chao">
-                {tratamento.titulo} na JP
+          <section className="mt-[var(--ritmo-3)]" aria-labelledby="art-avaliacao">
+            <h2 id="art-avaliacao" className="text-frase">
+              Agende uma avaliação
+            </h2>
+            <p className="text-corpo mt-[var(--ritmo-1)]">
+              {ONDE_FICA}{" "}
+              <a href={CLINICA.mapsHref} className="link" target="_blank" rel="noopener noreferrer">
+                Ver no mapa
               </a>
-            )}
-          </div>
+            </p>
+            <div className="mt-[var(--ritmo-1)] flex flex-wrap gap-3">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="botao botao-acento">
+                Agendar avaliação pelo WhatsApp
+              </a>
+              <a href={CLINICA.telefoneHref} className="botao botao-chao">
+                Ligar: {CLINICA.telefone}
+              </a>
+              {tratamento && (
+                <a href={`/tratamentos/${tratamento.slug}`} className="botao botao-chao">
+                  {tratamento.titulo} na JP
+                </a>
+              )}
+            </div>
+          </section>
+
+          <section className="mt-[var(--ritmo-3)]" aria-labelledby="art-leia-tambem">
+            <h2 id="art-leia-tambem" className="text-frase">
+              Outras dúvidas de saúde bucal
+            </h2>
+            <ul className="text-corpo mt-[var(--ritmo-1)] list-disc space-y-2 pl-5">
+              {leiaTambem.map((o) => (
+                <li key={o.slug}>
+                  <a href={`/conteudo/${o.slug}`} className="link">
+                    {o.pergunta}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-[var(--ritmo-1)]">
+              <a href="/conteudo" className="link">
+                Ver todas as dúvidas
+              </a>
+            </p>
+          </section>
 
           <section className="mt-[var(--ritmo-3)]">
             <h2 className="text-frase">Referências</h2>
@@ -105,6 +138,9 @@ export function PaginaDeArtigo({ artigo }: { artigo: Artigo }) {
         </article>
       </main>
       <Footer />
+      {/* O CTA que acompanha a rolagem: no celular, a barra fixa com telefone e
+          WhatsApp (#cta-mobile). Sem `assunto`, a mensagem é a neutra do site. */}
+      <FloatingCTA />
     </div>
   );
 }
