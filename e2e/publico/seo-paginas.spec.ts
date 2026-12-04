@@ -153,7 +153,7 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(pegar(html, /<h1[^>]*>([^<]*)<\/h1>/gu)[0]).toBe("Dúvidas de saúde bucal");
   });
 
-  test("JSON-LD do artigo: dateModified, datePublished, mainEntityOfPage, pt-BR e isPartOf", async ({
+  test("JSON-LD do artigo: dateModified, datePublished, @id da página, pt-BR e isPartOf", async ({
     request,
   }) => {
     for (const slug of ARTIGOS) {
@@ -164,7 +164,7 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
       expect(j["datePublished"], slug).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
       expect(j["inLanguage"], slug).toBe("pt-BR");
       expect(j["isPartOf"], slug).toBeTruthy();
-      expect(j["mainEntityOfPage"], slug).toBeTruthy();
+      expect(j["@id"], slug).toContain(`/conteudo/${slug}#pagina`);
     }
   });
 

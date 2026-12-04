@@ -3,6 +3,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PaginaDeArtigo } from "@/components/site/conteudo/PaginaDeArtigo";
 import { artigoPorSlug, dadosDoArtigo, resumoDoArtigo } from "@/lib/conteudo/artigos";
 import { CLINICA, SITE_URL } from "@/lib/jp";
+import { jsonLdSeguro } from "@/lib/jsonLd";
 import { descricaoEntre, metaImagemSocial, tituloDeArtigo } from "@/lib/seo";
 
 export const Route = createFileRoute("/conteudo/$slug")({
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/conteudo/$slug")({
         { name: "author", content: CLINICA.nome },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [{ type: "application/ld+json", children: JSON.stringify(dadosDoArtigo(a)) }],
+      scripts: [{ type: "application/ld+json", children: jsonLdSeguro(dadosDoArtigo(a)) }],
     };
   },
   component: Artigo,

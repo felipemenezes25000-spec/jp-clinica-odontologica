@@ -114,8 +114,10 @@ describe("revisora externa e rascunhos", () => {
       expect(a.revisor).toBe(RESPONSAVEL_TECNICA.nome);
       expect(a.autor).toBeUndefined();
       expect(validarArtigo(a, new Date(2026, 11, 3))).toEqual([]);
-      expect(dadosDoArtigo(a).author).toEqual({
+      expect(dadosDoArtigo(a).author).toMatchObject({
         "@id": "https://www.jpclinicaodontologica.com.br/#clinica",
+        name: expect.any(String),
+        address: expect.objectContaining({ streetAddress: expect.any(String) }),
       });
     }
   });
@@ -216,16 +218,17 @@ describe("aprovação por versão — rascunho não se publica sozinho", () => {
 });
 
 describe("JSON-LD do artigo (E-06) e validação de datas", () => {
-  it("dateModified é a data da revisão; datePublished, idioma, página principal e site vêm junto", () => {
+  it("dateModified é a data da revisão; datePublished, idioma e site vêm junto", () => {
     const j = dadosDoArtigo(exemplo());
     expect(j.dateModified).toBe("2026-11-02");
     expect(j.dateModified).toBe(j.lastReviewed);
     expect(j.datePublished).toBe("2026-11-01");
     expect(j.inLanguage).toBe("pt-BR");
     expect(j.isPartOf["@id"]).toMatch(/\/#site$/u);
-    expect(j.mainEntityOfPage["@id"]).toBe(
-      "https://www.jpclinicaodontologica.com.br/conteudo/exemplo",
-    );
+    // O nó JÁ é a página (MedicalWebPage com @id e url): mainEntityOfPage
+    // apontando para si mesmo seria redundante e fora do Schema.org usual.
+    expect(j["@id"]).toBe("https://www.jpclinicaodontologica.com.br/conteudo/exemplo#pagina");
+    expect("mainEntityOfPage" in j).toBe(false);
   });
 
   it("o nome do 2º nível do breadcrumb é o mesmo do texto visível do índice", () => {

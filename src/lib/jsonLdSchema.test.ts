@@ -100,6 +100,7 @@ const PERMITIDO: Record<string, readonly string[]> = {
     "author",
     "reviewedBy",
     "datePublished",
+    "dateModified",
     "lastReviewed",
     "breadcrumb",
     "citation",

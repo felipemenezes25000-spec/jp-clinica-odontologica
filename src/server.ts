@@ -176,7 +176,7 @@ const ROTAS_CACHEAVEIS = [
   // Biblioteca editorial (PR #18): só artigo aprovado vira rota; slug
   // desconhecido é 404, e 404 nunca vai para a borda (status !== 200).
   /^\/conteudo(\/[a-z0-9-]+)?$/u,
-  /^\/(implante-dentario|clareamento-dental|limpeza-dental|ortodontia|odontopediatria|protese-dentaria|restauracao-dentaria|harmonizacao-facial|politica-de-privacidade)$/u,
+  /^\/(implante-dentario|clareamento-dental|limpeza-dental|ortodontia|odontopediatria|protese-dentaria|restauracao-dentaria|harmonizacao-facial|politica-de-privacidade|como-chegar)$/u,
 ];
 export const CACHE_DE_PAGINA_PUBLICA =
   "public, max-age=0, s-maxage=600, stale-while-revalidate=86400";
@@ -220,16 +220,21 @@ export function comCacheDePaginaPublica(request: Request, response: Response): R
  * Previews e o domínio *.vercel.app de produção não podem competir com o
  * canônico (www.jpclinicaodontologica.com.br): o mesmo conteúdo em outro host é
  * conteúdo duplicado e, pior, pode ser indexado no lugar do site oficial.
- * Servidas a esse host, TODAS as respostas levam `X-Robots-Tag: noindex,
- * nofollow` (cabeçalho, e não só meta tag, porque vale também para texto,
- * sitemap e imagens). O host canônico não é tocado.
+ * Servidas a esse host, as respostas QUE PASSAM POR ESTE SERVIDOR (páginas SSR,
+ * /llms*.txt, APIs) levam `X-Robots-Tag: noindex, nofollow`. Arquivos de
+ * `public/` (sitemap.xml, robots.txt, imagens) saem direto da CDN e não
+ * recebem o cabeçalho; o que importa — o HTML duplicado — está coberto. O
+ * host canônico não é tocado.
  *
- * Confere o Host que a Vercel repassa e o `x-forwarded-host`, além da URL.
+ * SÓ `Host` E A URL DECIDEM. `x-forwarded-host` vem do cliente em qualquer
+ * proxy que não o sobrescreva: aceitá-lo deixaria um pedido ao host canônico
+ * com `x-forwarded-host: x.vercel.app` receber noindex — e, numa rota com
+ * s-maxage, gravar essa resposta na borda do domínio oficial.
  */
 const NOINDEX_VERCEL_APP = "noindex, nofollow";
 
 export function ehHostDeVercelApp(request: Request): boolean {
-  const candidatos = [request.headers.get("host"), request.headers.get("x-forwarded-host")];
+  const candidatos = [request.headers.get("host")];
   try {
     candidatos.push(new URL(request.url).host);
   } catch {
@@ -237,11 +242,9 @@ export function ehHostDeVercelApp(request: Request): boolean {
   }
   return candidatos.some((h) => {
     if (!h) return false;
-    // `x-forwarded-host` pode listar vários hosts; porta não conta.
-    return h.split(",").some((parte) => {
-      const host = parte.trim().toLowerCase().replace(/:\d+$/u, "");
-      return host === "vercel.app" || host.endsWith(".vercel.app");
-    });
+    // Porta não conta.
+    const host = h.trim().toLowerCase().replace(/:\d+$/u, "");
+    return host === "vercel.app" || host.endsWith(".vercel.app");
   });
 }
 

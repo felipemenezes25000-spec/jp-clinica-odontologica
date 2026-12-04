@@ -1,4 +1,4 @@
-import { idPessoa } from "@/lib/dadosEstruturados";
+import { idPessoa, noMinimoDaClinica } from "@/lib/dadosEstruturados";
 import { EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS, ehDentista } from "@/lib/jp";
 
 import { APROVACOES, type Aprovacao } from "./aprovacoes";
@@ -219,12 +219,14 @@ export function dadosDoArtigo(a: Artigo) {
     description: a.respostaDireta,
     inLanguage: "pt-BR",
     isPartOf: { "@id": `${SITE_URL}/#site` },
-    publisher: { "@id": `${SITE_URL}/#clinica` },
-    author: a.autor !== undefined ? pessoaDoArtigo(a, a.autor) : { "@id": `${SITE_URL}/#clinica` },
+    /*
+     * A clínica entra como nó (nome, telefone, endereço), e não só como
+     * referência "@id": a página do artigo não carrega o nó completo da home,
+     * e um "@id" solto não resolve para quem lê só esta URL (SEOL-03).
+     */
+    publisher: noMinimoDaClinica(),
+    author: a.autor !== undefined ? pessoaDoArtigo(a, a.autor) : noMinimoDaClinica(),
     reviewedBy: pessoaDoArtigo(a, a.revisor),
-    // A página ESTÁ em /conteudo/<slug>: o nó diz de si mesmo que é a página
-    // principal daquela URL, que é o que o buscador usa para juntar variantes.
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     datePublished: a.publicadoEm,
     // dateModified é o campo de frescor que buscadores e IAs mais leem; aqui
     // ele é a data da última revisão aprovada pela RT, nunca "hoje".
@@ -261,7 +263,7 @@ export function dadosDoIndice(artigos: readonly Artigo[] = ARTIGOS) {
     name: NOME_DO_INDICE,
     inLanguage: "pt-BR",
     isPartOf: { "@id": `${SITE_URL}/#site` },
-    publisher: { "@id": `${SITE_URL}/#clinica` },
+    publisher: noMinimoDaClinica(),
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [

@@ -6,6 +6,7 @@ import { SkipLink } from "@/components/site/SkipLink";
 import { ARTIGOS, NOME_DO_INDICE, dadosDoIndice, resumoDoArtigo } from "@/lib/conteudo/artigos";
 import { tratamentoDoArtigo } from "@/lib/conteudo/relacionados";
 import { RESPONSAVEL_TECNICA, SITE_URL } from "@/lib/jp";
+import { jsonLdSeguro } from "@/lib/jsonLd";
 import { metaImagemSocial } from "@/lib/seo";
 
 const TITULO = "Dúvidas de saúde bucal, respondidas | JP Clínica";
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/conteudo/")({
       }),
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/conteudo` }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(dadosDoIndice()) }],
+    scripts: [{ type: "application/ld+json", children: jsonLdSeguro(dadosDoIndice()) }],
   }),
   component: Indice,
 });

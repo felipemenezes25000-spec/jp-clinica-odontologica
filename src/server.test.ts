@@ -117,6 +117,12 @@ describe("cache de CDN das páginas públicas", () => {
     expect(comCacheDePaginaPublica(comAuth, html()).headers.get("Cache-Control")).toBeNull();
   });
 
+  it("/como-chegar (página pública estática) vai para a borda como as irmãs", () => {
+    expect(
+      comCacheDePaginaPublica(pedir("/como-chegar"), html()).headers.get("Cache-Control"),
+    ).toBe(CACHE_DE_PAGINA_PUBLICA);
+  });
+
   it("mantém o Vary que a rota já definiu (ex.: Accept-Encoding)", () => {
     const r = comCacheDePaginaPublica(pedir("/"), html({ vary: "Accept-Encoding" }));
     expect(r.headers.get("Cache-Control")).toBe(CACHE_DE_PAGINA_PUBLICA);
@@ -138,12 +144,14 @@ describe("noindex em hosts *.vercel.app (GAP-01)", () => {
     }
   });
 
-  it("reconhece o host pelo cabeçalho Host/x-forwarded-host", () => {
-    expect(
-      ehHostDeVercelApp(
-        pedido("http://127.0.0.1/", { "x-forwarded-host": "abc.vercel.app:443, outro.com" }),
-      ),
-    ).toBe(true);
+  it("ignora x-forwarded-host forjado: o domínio oficial nunca recebe noindex por ele", () => {
+    const forjado = pedido("https://www.jpclinicaodontologica.com.br/", {
+      "x-forwarded-host": "abc.vercel.app:443, outro.com",
+    });
+    expect(ehHostDeVercelApp(forjado)).toBe(false);
+    expect(comNoindexEmVercelApp(forjado, new Response("ok")).headers.has("X-Robots-Tag")).toBe(
+      false,
+    );
   });
 
   it("não toca o host canônico nem um host que só contém vercel.app no nome", () => {
