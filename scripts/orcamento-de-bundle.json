@@ -1,19 +1,19 @@
 {
-  "_leia": "Teto em KB gzip do que cada página pede no carregamento (HTML + scripts/modulepreload + CSS). Linha de base 03/12/2026 + ~8%. /conteudo e um artigo: medidos em 04/12/2026 no build local (+~8%). Rota nova entra aqui com teto = medição + ~8%; rota daqui que não responde 200 ou não tem teto reprova. Subir o teto exige justificar no PR.",
+  "_leia": "Teto em KB gzip do que cada página pede no carregamento (HTML + scripts/modulepreload + CSS). Rebaixado em 04/12/2026 para a medição do build local + ~8% (só desce: onde a medição + 8% passava do teto anterior, ficou o anterior). Rota nova entra aqui com teto = medição + ~8%; rota daqui que não responde 200 ou não tem teto reprova. Subir o teto exige justificar no commit.",
   "/": {
-    "jsKbGz": 208,
+    "jsKbGz": 190,
     "cssKbGz": 33,
-    "htmlKbGz": 65
+    "htmlKbGz": 32
   },
   "/tratamentos/implantes-dentarios": {
     "jsKbGz": 163,
     "cssKbGz": 33,
-    "htmlKbGz": 40
+    "htmlKbGz": 20
   },
   "/tratamentos/ortodontia": {
     "jsKbGz": 163,
     "cssKbGz": 33,
-    "htmlKbGz": 26
+    "htmlKbGz": 14
   },
   "/conteudo": {
     "jsKbGz": 155,
@@ -28,6 +28,6 @@
   "/implante-dentario": {
     "jsKbGz": 152,
     "cssKbGz": 29,
-    "htmlKbGz": 39
+    "htmlKbGz": 18
   }
 }
