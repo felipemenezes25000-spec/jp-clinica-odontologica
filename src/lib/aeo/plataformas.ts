@@ -15,6 +15,7 @@
 import { buscarComRetry } from "../monitor/http.ts";
 import type { OpcoesRetry } from "../monitor/http.ts";
 import type { Citacao } from "./analisar.ts";
+import type { LinhaConsulta } from "./registro.ts";
 
 export type IdPlataforma = "openai" | "perplexity" | "gemini";
 export const IDS_PLATAFORMAS: readonly IdPlataforma[] = ["openai", "perplexity", "gemini"];
@@ -104,9 +105,19 @@ export function montarPrompt(p: PlataformaConfig, pergunta: string, localizada: 
 }
 
 /** Localização realmente declarada à plataforma, para o registro. */
-export function localizacaoDeclarada(p: PlataformaConfig, localizada: boolean) {
-  if (!localizada) return null;
+export function localizacaoDeclarada(
+  p: PlataformaConfig,
+  localizada: boolean,
+): LinhaConsulta["localizacaoDeclarada"] {
+  if (!localizada) {
+    // Com parâmetro de API, o país BR é enviado mesmo sem localizar (ver
+    // montarRequisicao); o registro precisa dizer isso. Gemini só declara no prompt.
+    return p.metodoLocalizacao === "parametro_api"
+      ? { pais: LOCALIZACAO.pais, cidade: null, bairro: null, metodo: "parametro_api" }
+      : null;
+  }
   return {
+    pais: LOCALIZACAO.pais,
     cidade: LOCALIZACAO.cidade,
     bairro: p.metodoLocalizacao === "prompt" ? LOCALIZACAO.bairro : null,
     metodo: p.metodoLocalizacao,
@@ -246,18 +257,38 @@ export function lerResposta(p: PlataformaConfig, json: unknown): RespostaBruta {
     if (url === undefined) continue;
     const titulo = str(web["title"]);
     // O uri do Gemini é um redirecionamento (vertexaisearch…); o título costuma
-    // ser o domínio real da fonte, que é o que interessa medir.
+    // ser o domínio real da fonte, que é o que interessa medir. Sem título com
+    // cara de domínio e com URL de redirecionamento, o domínio NÃO se resolve:
+    // fica null (sem HEAD nem rede extra) e o resumo conta essas citações.
     const dominio =
       titulo !== undefined && /^[a-z0-9.-]+\.[a-z]{2,}$/iu.test(titulo) ? titulo : undefined;
+    const ehRedirecionamento = hostDe(url)?.endsWith("vertexaisearch.cloud.google.com") ?? true;
     citacoes.push({
       url,
       ...(titulo === undefined ? {} : { titulo }),
-      ...(dominio === undefined ? {} : { dominio: dominio.toLowerCase() }),
+      ...(dominio !== undefined
+        ? { dominio: dominio.toLowerCase() }
+        : ehRedirecionamento
+          ? { dominio: null }
+          : {}),
     });
   }
   return { texto, citacoes, modeloRetornado: str(j["modelVersion"]) ?? null };
 }
 
+function hostDe(url: string): string | null {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * ATENÇÃO ao custo: o teto em US$ é por TENTATIVA. `onTentativa` (do executor)
+ * reserva o custo a cada tentativa, e por ser API paga só o 429 é repetido
+ * (`somente429`): timeout e 5xx não repetem, pois a chamada pode já ter sido cobrada.
+ */
 export async function perguntarPlataforma(
   p: PlataformaConfig,
   chave: string,
@@ -267,6 +298,6 @@ export async function perguntarPlataforma(
 ): Promise<RespostaBruta & { promptEnviado: string }> {
   const prompt = montarPrompt(p, pergunta, localizada);
   const { url, init } = montarRequisicao(p, chave, prompt, localizada);
-  const r = await buscarComRetry(url, init, opcoes);
+  const r = await buscarComRetry(url, init, { ...opcoes, somente429: true });
   return { ...lerResposta(p, await r.json()), promptEnviado: prompt };
 }

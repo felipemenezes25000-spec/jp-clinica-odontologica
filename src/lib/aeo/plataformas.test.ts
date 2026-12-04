@@ -116,7 +116,8 @@ describe("leitura de respostas", () => {
       ],
     });
     expect(r.citacoes[0]?.dominio).toBe("jpclinicaodontologica.com.br");
-    expect(r.citacoes[1]?.dominio).toBeUndefined();
+    // título sem cara de domínio + URL de redirecionamento: não resolvido
+    expect(r.citacoes[1]?.dominio).toBeNull();
     expect(r.modeloRetornado).toBe("gemini-2.5-flash");
   });
 

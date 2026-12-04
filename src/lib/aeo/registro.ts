@@ -24,7 +24,16 @@ export type LinhaConsulta = {
   modeloRetornado: string | null;
   ferramentaBusca: string;
   idioma: "pt-BR";
-  localizacaoDeclarada: { cidade: string; bairro: string | null; metodo: string } | null;
+  /**
+   * O que foi realmente enviado à plataforma. `pais` BR vai sempre que há
+   * parâmetro de API (OpenAI/Perplexity), mesmo em pergunta não localizada.
+   */
+  localizacaoDeclarada: {
+    pais: string;
+    cidade: string | null;
+    bairro: string | null;
+    metodo: string;
+  } | null;
   /** "api": NUNCA comparar com a interface de consumo de um usuário logado. */
   canal: "api";
   /** Texto exato do JSON de perguntas; null na linha de sem_credencial. */

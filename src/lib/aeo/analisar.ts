@@ -9,7 +9,11 @@
  * acento) e nunca o primeiro token do nome ("Clínica", "Oral" casavam em quase
  * toda resposta de saúde bucal).
  */
-export type Citacao = { url: string; titulo?: string; dominio?: string };
+/**
+ * `dominio` ausente = o chamador deduz do URL; `null` = domínio NÃO resolvido
+ * (ex.: redirecionamento vertexaisearch do Gemini sem título com domínio).
+ */
+export type Citacao = { url: string; titulo?: string; dominio?: string | null };
 
 export type ConcorrenteAnalise = {
   nome: string;

@@ -8,7 +8,11 @@
  *   e uma linha "sem_credencial" por plataforma sem chave: assim o
  *   denominador das métricas é auditável.
  * - 401/403 encerra a plataforma inteira na hora (nada de repetir).
- * - O teto em US$ é conferido a cada consulta, além do corte do plano.
+ * - O teto em US$ é por TENTATIVA HTTP, não por consulta: a 1ª tentativa é
+ *   reservada antes da chamada e cada nova tentativa (429 com espera) reserva
+ *   de novo via `onTentativa`; estourar o teto aborta e encerra a rodada.
+ * - 401/403: as consultas que sobrarem daquela plataforma são contadas como
+ *   "puladas" (nada de linha inventada: o denominador continua auditável).
  */
 import { analisarResposta } from "./analisar.ts";
 import type { ConcorrenteAnalise, HomonimoAnalise } from "./analisar.ts";
@@ -18,10 +22,23 @@ import { PLATAFORMAS, localizacaoDeclarada } from "./plataformas.ts";
 import type { IdPlataforma, RespostaBruta } from "./plataformas.ts";
 import { ESQUEMA_VERSAO } from "./registro.ts";
 import type { LinhaConsulta } from "./registro.ts";
-import { ErroFatalCredencial, ErroHttp, ErroRede, ErroTimeout } from "../monitor/http.ts";
+import {
+  ErroFatalCredencial,
+  ErroHttp,
+  ErroRede,
+  ErroTetoUsd,
+  ErroTimeout,
+} from "../monitor/http.ts";
 
 export type DepsExecutor = {
-  consultar: (item: ItemPlano) => Promise<RespostaBruta & { promptEnviado: string }>;
+  /**
+   * `onTentativa(n)` deve ser repassado a `buscarComRetry`: o executor reserva
+   * o custo das tentativas 2+ (a 1ª já foi reservada) e lança ErroTetoUsd.
+   */
+  consultar: (
+    item: ItemPlano,
+    onTentativa: (numero: number) => void,
+  ) => Promise<RespostaBruta & { promptEnviado: string }>;
   gravar: (linha: LinhaConsulta) => void;
   runId: string;
   agora?: () => Date;
@@ -40,6 +57,10 @@ export type ResultadoExecucao = {
   gastoEstimadoUsd: number;
   paradaPor: "teto_usd" | null;
   abortadas: IdPlataforma[];
+  /** Consultas não feitas por plataforma abortada (401/403), por plataforma. */
+  puladas: Partial<Record<IdPlataforma, number>>;
+  /** Citações gravadas com dominio null (não resolvido), na rodada. */
+  citacoesSemDominio: number;
 };
 
 function linhaBase(
@@ -107,22 +128,35 @@ export async function executarPlano(
   let gasto = 0;
   let feitas = 0;
   let parada: ResultadoExecucao["paradaPor"] = null;
+  const puladas: Partial<Record<IdPlataforma, number>> = {};
+  let citacoesSemDominio = 0;
+  const arred = (x: number) => Math.round(x * 1e6) / 1e6;
 
   async function trabalhador(): Promise<void> {
     for (;;) {
       if (parada !== null) return;
       const item = itens[proximo++];
       if (item === undefined) return;
-      if (abortadas.has(item.plataforma)) continue;
+      if (abortadas.has(item.plataforma)) {
+        puladas[item.plataforma] = (puladas[item.plataforma] ?? 0) + 1;
+        continue;
+      }
       const p = PLATAFORMAS[item.plataforma];
       const custo = custoPorConsulta(p);
       // Reserva o custo ANTES da chamada: com concorrência 2, conferir depois
       // deixaria duas chamadas furarem o teto juntas.
-      if (d.tetoUsd !== null && Math.round((gasto + custo) * 1e6) / 1e6 > d.tetoUsd) {
+      const reservar = () => {
+        if (d.tetoUsd !== null && arred(gasto + custo) > d.tetoUsd) {
+          parada = "teto_usd";
+          throw new ErroTetoUsd();
+        }
+        gasto = arred(gasto + custo);
+      };
+      if (d.tetoUsd !== null && arred(gasto + custo) > d.tetoUsd) {
         parada = "teto_usd";
         return;
       }
-      gasto = Math.round((gasto + custo) * 1e6) / 1e6;
+      gasto = arred(gasto + custo);
       const q = item.pergunta;
       const base = {
         ...linhaBase(d, item.plataforma),
@@ -132,7 +166,9 @@ export async function executarPlano(
         estagio: q.estagio,
       };
       try {
-        const r = await d.consultar(item);
+        const r = await d.consultar(item, (n) => {
+          if (n > 1) reservar();
+        });
         feitas++;
         const vazia = r.texto.trim() === "";
         const a = analisarResposta(r.texto, r.citacoes, d.concorrentes, d.homonimos);
@@ -143,7 +179,12 @@ export async function executarPlano(
           status: vazia ? "erro" : "ok",
           erro: vazia ? "resposta_vazia" : null,
           resposta: r.texto,
-          citacoes: r.citacoes.map((c) => ({ ...c, dominio: c.dominio ?? dominioDoUrl(c.url) })),
+          citacoes: r.citacoes.map((c) => {
+            // undefined = deduzir do URL; null = não resolvido (fica null).
+            const dominio = c.dominio === undefined ? dominioDoUrl(c.url) : c.dominio;
+            if (dominio === null) citacoesSemDominio++;
+            return { ...c, dominio };
+          }),
           marcaMencionada: a.marcaMencionada,
           marcaPorContato: a.marcaPorContato,
           recomendada: a.recomendada,
@@ -171,6 +212,7 @@ export async function executarPlano(
           erro:
             e instanceof ErroHttp ||
             e instanceof ErroFatalCredencial ||
+            e instanceof ErroTetoUsd ||
             e instanceof ErroTimeout ||
             e instanceof ErroRede
               ? e.message
@@ -189,6 +231,8 @@ export async function executarPlano(
     gastoEstimadoUsd: gasto,
     paradaPor: parada,
     abortadas: [...abortadas],
+    puladas,
+    citacoesSemDominio,
   };
 }
 

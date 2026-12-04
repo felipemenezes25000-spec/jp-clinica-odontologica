@@ -12,6 +12,10 @@
  *   pode travar a conta. Lança ErroFatalCredencial e o chamador para a
  *   plataforma inteira.
  * - Qualquer outro 4xx (400/404/422…) é definitivo, sem retry.
+ * - API PAGA (POST que cobra por chamada): `somente429` repete apenas o 429
+ *   (a cobrança não ocorreu) e NUNCA timeout/5xx/rede, porque a chamada pode
+ *   ter sido processada e cobrada. `onTentativa` roda antes de CADA tentativa
+ *   (a 1ª inclusive) para o chamador reservar o custo e abortar no teto.
  * - A mensagem do erro NUNCA leva cabeçalho, corpo, URL com query nem chave:
  *   erro vai para o jsonl versionado.
  */
@@ -49,6 +53,14 @@ export class ErroRede extends Error {
   }
 }
 
+/** Lançado pelo chamador em `onTentativa` quando a próxima tentativa estouraria o teto. */
+export class ErroTetoUsd extends Error {
+  constructor() {
+    super("teto_usd_atingido");
+    this.name = "ErroTetoUsd";
+  }
+}
+
 export type OpcoesRetry = {
   /** Total de tentativas (1 = sem retry). */
   tentativas?: number;
@@ -64,6 +76,13 @@ export type OpcoesRetry = {
   statusFatais?: readonly number[];
   /** Status 4xx que o chamador quer receber como Response (ex.: 403 do robots). */
   aceitarStatus?: readonly number[];
+  /**
+   * Chamado ANTES de cada tentativa (n = 1, 2, 3…). Se lançar, a requisição
+   * não é feita e o erro sobe como está (use ErroTetoUsd para estourar o teto).
+   */
+  onTentativa?: (numero: number) => void;
+  /** API paga: só o 429 é repetido; timeout, 5xx e erro de rede encerram. */
+  somente429?: boolean;
 };
 
 const dormirReal = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -133,6 +152,7 @@ export async function buscarComRetry(
 
   let ultimo: Error = new ErroRede("desconhecida");
   for (let n = 1; n <= tentativas; n++) {
+    opcoes.onTentativa?.(n);
     let espera: number | null = null;
     try {
       const r = await umaTentativa(url, init, timeoutMs, fetchImpl);
@@ -140,12 +160,16 @@ export async function buscarComRetry(
       if (fatais.includes(r.status)) throw new ErroFatalCredencial(r.status);
       if (!STATUS_TRANSITORIOS.includes(r.status)) throw new ErroHttp(r.status);
       ultimo = new ErroHttp(r.status);
+      // Lançar aqui cai no catch, que encerra quando `somente429` e o status não é 429.
+      if (opcoes.somente429 === true && r.status !== 429) throw ultimo;
       espera = lerRetryAfter(r.headers.get("retry-after"));
     } catch (e) {
       if (e instanceof ErroFatalCredencial) throw e;
       if (e instanceof ErroHttp && !STATUS_TRANSITORIOS.includes(e.status)) throw e;
       if (e instanceof ErroHttp || e instanceof ErroTimeout || e instanceof ErroRede) ultimo = e;
       else throw e;
+      // Cobrada ou possivelmente cobrada: só o 429 justifica nova tentativa.
+      if (opcoes.somente429 === true && !(e instanceof ErroHttp && e.status === 429)) throw e;
     }
     if (n < tentativas) {
       const backoff = esperaDoBackoff(n, baseMs, maxMs, aleatorio);
