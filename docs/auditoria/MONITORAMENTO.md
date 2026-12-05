@@ -1,6 +1,6 @@
 # Monitoramento
 
-> Rodada de 03/12/2026 · base `main` em `ef465ee` (PR #15, em produção) · branch `claude/engenharia-performance`.
+> Atualizado em 05/12/2026 (missão de encerramento). Procedimento completo de deploy, smoke, rollback e incidentes: `RUNBOOK-OPERACAO.md`. Periodicidade e donos: `PLANO-DE-MANUTENCAO.md`. A coluna "Estado" abaixo é a da rodada de 03/12; o estado vigente de cada item está em `MATRIZ-ENCERRAMENTO.md`.
 
 | Rotina                                                                 | Como                                                                                         | Onde                                                                   | Estado                                                                                              |
 | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -46,19 +46,21 @@ Sem a variável o build tenta `git rev-parse` e, se não houver `.git`, o cabeç
 
 ## Incidente e rollback (runbook curto)
 
+Versão completa, com a tabela de deploys e os casos que justificam rollback: `RUNBOOK-OPERACAO.md`.
+
 1. **Ler a issue** `monitor-producao` e o log da execução citada nela. Reproduzir com `node scripts/verificar-producao.mjs https://www.jpclinicaodontologica.com.br`.
 2. **Classificar**: falha de rede ou da Vercel (status page da Vercel; costuma sumir sozinha em minutos), regressão de código (comparar com o último deploy bom) ou dado/conteúdo (sitemap, `llms.txt`, artigo).
 3. **Conter**: se o problema veio do último deploy, voltar para o deploy anterior. O deploy deste projeto é **local e manual**, pela Vercel CLI, e **só com autorização do dono**: o merge no GitHub não publica. O rollback também é um ato dele (`vercel rollback` ou `vercel promote` do deploy anterior, ou novo `vercel deploy --prod` a partir da `main` corrigida, trazendo antes `origin/main`).
 4. **Corrigir** no código com teste que reproduza a falha; commit direto na `main`.
 5. **Confirmar**: `workflow_dispatch` do monitor (ou o comando do passo 1) verde; a issue fecha sozinha na execução seguinte.
-6. **Pós-deploy**: `node scripts/indexnow.mjs`.
+6. **Pós-deploy**: `node scripts/indexnow.mjs --desde <data do deploy anterior>` (simular antes de `--enviar`).
 
 ## Limitações conhecidas
 
 - **Cache de borda e `gclid`/`fbclid`/`utm_*`.** `/conteudo` e os artigos já entram no cache de CDN (commit `e92908b`). A chave de cache da Vercel inclui a query string, então `/?gclid=…` é sempre MISS e o tráfego de anúncio não ganha o HIT da home. O HTML não depende desses parâmetros (o rastreio é no navegador), mas ignorar a query na chave exigiria configuração de roteamento na Vercel que só se valida com deploy autorizado pelo dono. Fica registrado como experimento, sem promessa de HIT para anúncio.
 - O cache de borda (`comCacheDePaginaPublica`) não reescreve `Cache-Control` `private`/`no-store`/`no-cache`, nem resposta com `Vary: Cookie`/`Authorization`, nem pedido com `Authorization`.
 - O redirecionamento do domínio sem `www` é conferido por fora (a configuração de DNS/domínio é da Vercel e não está no repositório): o monitor segue a cadeia http/https do apex e exige 308 para `https://www`.
-- Os workflows `crc-*.yml` ainda não declaram `permissions:` no topo (ver PLANO-DE-MANUTENCAO.md).
+- Todos os workflows declaram `permissions:` no topo desde 04/12/2026 (os `crc-*.yml` entraram na trilha A do encerramento; contrato em `src/lib/monitor-producao/workflows.test.ts`).
 
 ## Search Console e referências perecíveis
 
