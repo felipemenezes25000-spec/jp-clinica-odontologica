@@ -18,11 +18,11 @@
     {
       "nome": "Sorridents Freguesia do Ó",
       "unidade": "Freguesia do Ó",
-      "endereco": "Av. Itaberaba, 831, Freguesia do Ó, São Paulo, CEP 02734-000",
+      "endereco": "Av. Itaberaba, 831, Freguesia do Ó, São Paulo",
       "url": "https://sorridents.com.br/unidade/freguesia-do-o",
       "url_oficial": "https://sorridents.com.br/unidade/freguesia-do-o",
       "tipo_fonte": "site_oficial",
-      "fonte": "site oficial da marca, página da unidade (dados estruturados na própria página); GET 200 em 2026-12-04",
+      "fonte": "site oficial da marca, página da unidade (endereço lido do texto da página; CEP não conferido no snapshot); GET 200 em 2026-12-04",
       "data_da_verificacao": "2026-12-04",
       "rede": true,
       "observacao": "Em 03/12 o legado registrou 403 (não era retrato). Se o monitor tomar 403 de novo, é lacuna: não contornar. A página lista unidades de outros bairros; não misturar.",

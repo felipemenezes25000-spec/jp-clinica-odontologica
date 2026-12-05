@@ -170,7 +170,10 @@ function enderecoDoJsonLd(html: string): string | null {
     const rua = /"streetAddress"\s*:\s*"([^"]{3,120})"/u.exec(bloco[1] ?? "")?.[1];
     if (rua === undefined) continue;
     const cidade = /"addressLocality"\s*:\s*"([^"]{2,60})"/u.exec(bloco[1] ?? "")?.[1];
-    const cep = /"postalCode"\s*:\s*"([^"]{5,10})"/u.exec(bloco[1] ?? "")?.[1];
+    const cepBruto = /"postalCode"\s*:\s*"([^"]{5,12})"/u.exec(bloco[1] ?? "")?.[1];
+    // CEP de terceiro: tira espaços e só aceita o formato brasileiro; senão descarta.
+    const cepLimpo = cepBruto?.replace(/\s+/gu, "");
+    const cep = cepLimpo !== undefined && /^\d{5}-?\d{3}$/u.test(cepLimpo) ? cepLimpo : undefined;
     return [rua, cidade, cep].filter((x) => x !== undefined).join(", ");
   }
   return null;

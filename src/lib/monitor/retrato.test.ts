@@ -5,6 +5,7 @@ import {
   cobertura,
   compararRetratos,
   detectarIntencoes,
+  extrairSinaisLocais,
   hashCampo,
   lacunasPersistentes,
   normalizarCorpo,
@@ -142,6 +143,17 @@ describe("retrato esquema 2 (observável)", () => {
       texto: "Av. Exemplo, 100, São Paulo, 02734-000",
       fonte: "json-ld",
     });
+  });
+
+  it("CEP do JSON-LD: normaliza espaço e descarta o que não for CEP", () => {
+    const com = (cep: string) =>
+      extrairSinaisLocais(
+        `<script type="application/ld+json">{"address":{"streetAddress":"Rua A, 1","addressLocality":"SP","postalCode":"${cep}"}}</script>`,
+        "",
+      ).endereco?.texto;
+    expect(com("02 831-000")).toBe("Rua A, 1, SP, 02831-000");
+    expect(com("02831000")).toBe("Rua A, 1, SP, 02831000");
+    expect(com("sem cep aqui")).toBe("Rua A, 1, SP");
   });
 
   it("o JSON gravado não contém texto de terceiros (títulos, headings, corpo)", () => {
