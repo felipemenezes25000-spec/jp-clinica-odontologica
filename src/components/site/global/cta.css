@@ -21,6 +21,23 @@
     padding: 0.625rem var(--margem) max(0.625rem, env(safe-area-inset-bottom));
   }
 
+  /* Abaixo de 360 px o rótulo não cabe numa linha: com telefone, fechar e as
+     margens, o botão fica com 176 px, e ícone + "Agendar avaliação" pedem
+     ~177 px mesmo sem respiro lateral (medido em 05/12/2026; no Linux do CI a
+     fonte sai um pouco mais larga e o texto aparecia cortado, reflow.spec.ts).
+     Ali o rótulo quebra em duas linhas, com menos respiro, e o botão cresce
+     na altura. De 360 px para cima nada muda. */
+  @media (width < 360px) {
+    .cta-barra .botao-acento {
+      gap: 0.4rem;
+      padding-inline: 0.875rem;
+      white-space: normal;
+      text-align: center;
+      text-wrap: balance;
+      line-height: 1.15;
+    }
+  }
+
   /* Fechar: alvo de 44px (48 no celular) sem desenho de caixa. */
   .cta-fechar {
     display: grid;
