@@ -111,3 +111,4 @@ Cota diária do Search Console acabou na 6ª URL em 04/12/2026. Registrar data e
 | --------------------- | ------------- | ----------------------------------------------------------------------------------------- | -------- |
 | rodada 8 (04/12/2026) | 04/12/2026    | 14 URLs                                                                                   | HTTP 200 |
 | 824c8b3 a b961fbc     | 05/12/2026    | `/como-chegar` (05/12); clareamento e `/como-chegar` (02:24); 24 URLs desde 04/12 (02:27) | HTTP 200 |
+| c9b1853               | 05/12/2026    | 11 URLs desde 05/12 (09:47): 5 artigos novos, `/conteudo`, 4 tratamentos e `/como-chegar` | HTTP 200 |

@@ -4,8 +4,8 @@
 
 ## 1. Resumo executivo (fatos)
 
-- **Produção:** `dpl_77dLWSSBUkF1QCyRS1puYWULdSvL`, código `b961fbc`, publicado em 05/12/2026 02:22 com autorização do dono no chat. O cabeçalho `X-JP-Build` devolve `b961fbc1965e`. Smoke de produção sem problema.
-- **Foram três deploys em 05/12:** `c7fa186` (código da missão), `2403517` (correções que o CI remoto pegou) e `b961fbc` (FAQ do clareamento, achado na conferência de produção do segundo).
+- **Produção:** `dpl_8aCGeek34KS5tUEQfj31sXWjaUXw`, código `c9b1853` (5 artigos aprovados pela RT, um pacote por texto), publicado em 05/12/2026 09:46 com autorização do dono no chat. O cabeçalho `X-JP-Build` devolve `c9b1853c412a`. Smoke de produção sem problema.
+- **Foram quatro deploys em 05/12:** `c7fa186` (código da missão), `2403517` (correções que o CI remoto pegou), `b961fbc` (FAQ do clareamento, achado na conferência de produção do segundo) e `c9b1853` (os 5 artigos aprovados pela RT).
 - **Site público:** 35 URLs no sitemap, 19 artigos aprovados pela RT (os 5 últimos em 05/12), JSON-LD com entidades resolvidas por página, toda pergunta do `FAQPage` visível na tela, sem nota de avaliação.
 - **Velocidade de laboratório (PageSpeed mobile, 05/12):** mediana 98 na home e 100 nas outras 7 rotas medidas. **Campo:** sem amostra no CrUX; nenhum p75 de usuário real existe.
 - **AEO:** 101 perguntas mapeadas; presença em respostas de IA **não medida** (piloto pago não autorizado).
@@ -45,7 +45,7 @@ Commits que corrigiram o que o CI remoto e a produção acharam depois do merge 
 
 ## 5. Produção
 
-- **Deployment:** `dpl_77dLWSSBUkF1QCyRS1puYWULdSvL` (`b961fbc`), alias `www.jpclinicaodontologica.com.br`; alvo de rollback `dpl_6keUCMHUFMMmXcjwAHo68arLHHvJ` (`2403517`).
+- **Deployment:** `dpl_8aCGeek34KS5tUEQfj31sXWjaUXw` (`c9b1853`), alias `www.jpclinicaodontologica.com.br`; alvo de rollback `dpl_77dLWSSBUkF1QCyRS1puYWULdSvL` (`b961fbc`).
 - **URLs:** 30 no sitemap, todas 200 com canonical exato; o verificador confere 44 URLs (sitemap, privadas, 404, robots, llms e o alias `*.vercel.app`).
 - **Status por rota** (curl em 05/12/2026 02:22):
 
@@ -91,7 +91,7 @@ Home: LCP 1,7 s, TBT 0 ms, CLS 0. Base `0536ec9`: home 99/99/97. As mudanças po
 ## 8. AEO
 
 - **Mapa:** 101 perguntas em `aeo-perguntas.json`: 60 RESPONDIDA, 27 PARCIAL, 2 LACUNA, 11 BLOQUEADA, 1 NÃO APLICÁVEL (05/12, depois dos 5 artigos aprovados pela RT; antes 54/32/3/11/1). A tabela de `AEO-GEO-MONITORAMENTO.md` é gerada do JSON e travada por teste.
-- **Visibilidade em produção:** o trecho de evidência de cada RESPONDIDA foi procurado no HTML publicado: 53 de 54 em `2403517`; a que faltava (FAQ do clareamento) foi corrigida em `b961fbc`. Em `b961fbc`: 54 de 54.
+- **Visibilidade em produção:** o trecho de evidência de cada RESPONDIDA foi procurado no HTML publicado: 53 de 54 em `2403517`; a que faltava (FAQ do clareamento) foi corrigida em `b961fbc`. Em `b961fbc`: 54 de 54. Em `c9b1853` (19 artigos): 60 de 60.
 - **Presença em respostas de IA:** **não medido**. Nenhuma consulta paga foi feita; nenhuma taxa foi inventada.
 - **Custo do piloto (estimado, preços oficiais lidos em 05/12):** 1 pergunta por plataforma (OpenAI, Perplexity, Gemini) ≈ **US$ 0,08**; depois, o conjunto `benchmark` de 26 perguntas × 3 plataformas = 78 consultas ≈ **US$ 2,00**, sempre com `--teto-usd`. Autorização e chaves: H10.
 - **Lacuna declarada:** o guia oficial de busca web da OpenAI não cita o modelo `gpt-5.4-mini`; o piloto é o que prova o contrato.
@@ -149,7 +149,7 @@ Home: LCP 1,7 s, TBT 0 ms, CLS 0. Base `0536ec9`: home 99/99/97. As mudanças po
 
 ## 13. Rollback e manutenção
 
-- **Rollback:** `npx vercel promote dpl_6keUCMHUFMMmXcjwAHo68arLHHvJ --yes` (volta a `2403517`) e depois `node scripts/verificar-producao.mjs https://www.jpclinicaodontologica.com.br --esperar-sha 2403517`. Quando usar e o que fazer depois: `RUNBOOK-OPERACAO.md`, seção 4.
+- **Rollback:** `npx vercel promote dpl_77dLWSSBUkF1QCyRS1puYWULdSvL --yes` (volta a `b961fbc`, com 14 artigos) e depois `node scripts/verificar-producao.mjs https://www.jpclinicaodontologica.com.br --esperar-sha b961fbc`. Quando usar e o que fazer depois: `RUNBOOK-OPERACAO.md`, seção 4.
 - **Deploy:** só com autorização explícita; pela CLI da Vercel a partir de árvore limpa igual a `origin/main`, com `--build-env JP_BUILD_SHA=$(git rev-parse --short=12 HEAD)`; smoke da seção 3 do runbook (com `--esperar-sha` e `--alias-vercel`).
 - **Rotina:** `PLANO-DE-MANUTENCAO.md` (frequência, responsável, ação em falha). O monitor diário abre a issue `monitor-producao` quando algo reprova e a fecha na próxima execução verde.
 - **Datas que vencem:** aniversário da clínica (17/08/2027, teste fica vermelho até atualizar a idade); referência da futura estação de metrô (revisar até 01/02/2027, H22).
