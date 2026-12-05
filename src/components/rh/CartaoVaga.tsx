@@ -71,7 +71,7 @@ export function CartaoVaga({
 
       <h3 className="mt-4 font-display text-xl font-extrabold leading-tight tracking-[-.02em] text-forest-2 sm:text-2xl">
         <a
-          href={`/carreiras/${vaga.slug}`}
+          href={`/carreiras/${encodeURIComponent(vaga.slug)}`}
           className="stretch-link rounded-sm outline-offset-4 transition group-hover:text-ink"
         >
           {vaga.titulo}

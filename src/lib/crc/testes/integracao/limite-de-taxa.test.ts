@@ -17,6 +17,17 @@ describe("supabase/47 — limite de taxa e EXECUTE público", () => {
     expect(r[0]).toEqual({ a: true, b: true, c: false });
   });
 
+  it("sob concorrência real, 20 chamadas paralelas com máximo 5 aceitam exatamente 5", async () => {
+    const chave = `teste-conc-${String(Math.random()).slice(2)}`;
+    const resultados = await Promise.all(
+      Array.from({ length: 20 }, () =>
+        sql<{ ok: boolean }>(`select public.crc_consumir_limite('${chave}', 5, 600) as ok`),
+      ),
+    );
+    const aceitos = resultados.filter((r) => r[0]?.ok === true).length;
+    expect(aceitos).toBe(5);
+  });
+
   it("anon não executa as funções SECURITY DEFINER nem o contador", async () => {
     const r = await sql<{ proname: string }>(`
       select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace

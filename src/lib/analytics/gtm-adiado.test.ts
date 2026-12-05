@@ -13,7 +13,10 @@ type Link = {
 type Alvo = { closest?: (seletor: string) => unknown } | undefined;
 type Opcoes = boolean | { passive?: boolean; capture?: boolean } | undefined;
 
-function ambiente(readyState: "loading" | "complete", { semOciosidade = false } = {}) {
+function ambiente(
+  readyState: "loading" | "complete",
+  { semOciosidade = false, pathname }: { semOciosidade?: boolean; pathname?: string } = {},
+) {
   const ouvintes: Record<string, ((e?: { target: Alvo }) => void)[]> = {};
   const opcoes: Record<string, Opcoes> = {};
   const anexados: { src: string }[] = [];
@@ -27,6 +30,7 @@ function ambiente(readyState: "loading" | "complete", { semOciosidade = false } 
       opcoes[e] = o;
     },
   };
+  if (pathname !== undefined) w["location"] = { pathname };
   // Guarda o callback: a ociosidade só "chega" quando o teste manda.
   if (!semOciosidade) {
     w["requestIdleCallback"] = (f: () => void, o?: { timeout?: number }) =>
@@ -219,5 +223,78 @@ describe("GTM adiado", () => {
   it("sem ID não gera nada", () => {
     vi.stubEnv("VITE_GTM_ID", "");
     expect(scriptDoGTM()).toBeNull();
+  });
+
+  it("gtm.elementUrl sai SEM query: nem ?text= (tratamento) nem telefone entram no dataLayer", () => {
+    vi.stubEnv("VITE_GTM_ID", "GTM-ABC1234");
+    const a = ambiente("loading");
+    rodar(scriptDoGTM() ?? "", a);
+    const texto = encodeURIComponent(
+      "Olá! Vi a página sobre Implantes dentários no site da JP e gostaria de agendar uma avaliação.\n\nRef.: IMP-G-A01",
+    );
+    a.disparar(
+      "click",
+      dentroDe({ ...WHATSAPP, href: `https://wa.me/5511976165117?text=${texto}#topo` }),
+    );
+    const url = cliquesNoDataLayer(a)[0]?.["gtm.elementUrl"];
+    expect(url).toBe("https://wa.me/5511976165117");
+    const tudo = JSON.stringify(
+      (a.w.dataLayer ?? []).map((x) => ({ ...x, "gtm.element": undefined })),
+    );
+    expect(tudo).not.toMatch(/implante|text=|avalia|IMP-G/iu);
+    // O gatilho do contêiner (regex sobre a Click URL) continua casando.
+    expect(String(url)).toMatch(/wa\.me|whatsapp/u);
+  });
+
+  it("o gatilho tel: continua casando com a URL sem query", () => {
+    vi.stubEnv("VITE_GTM_ID", "GTM-ABC1234");
+    const a = ambiente("loading");
+    rodar(scriptDoGTM() ?? "", a);
+    a.disparar("click", dentroDe({ href: "tel:+551139759902" }));
+    expect(String(cliquesNoDataLayer(a)[0]?.["gtm.elementUrl"])).toMatch(/^tel:/u);
+  });
+});
+
+describe("GTM desligado nas rotas internas (/rh, /crc)", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.useRealTimers();
+  });
+
+  it.each(["/rh", "/rh/candidaturas", "/crc", "/crc/inbox/abc"])(
+    "em %s o GTM não carrega, não grava gtm.start e não empurra gtm.linkClick",
+    (pathname) => {
+      vi.useFakeTimers();
+      vi.stubEnv("VITE_GTM_ID", "GTM-ABC1234");
+      const a = ambiente("complete", { pathname });
+      rodar(scriptDoGTM() ?? "", a);
+      a.disparar("pointerdown", dentroDe(WHATSAPP));
+      a.disparar("click", dentroDe({ ...WHATSAPP, href: "https://wa.me/5511999990000?text=oi" }));
+      vi.advanceTimersByTime(20_000);
+      a.rodarOciosidade();
+      expect(a.anexados).toHaveLength(0);
+      expect(a.w.dataLayer).toBeUndefined();
+    },
+  );
+
+  it.each(["/rhum", "/crc-vitrine", "/", "/tratamentos/ortodontia", "/carreiras"])(
+    "em %s (pública) o GTM segue funcionando e o clique vira gtm.linkClick",
+    (pathname) => {
+      vi.stubEnv("VITE_GTM_ID", "GTM-ABC1234");
+      const a = ambiente("loading", { pathname });
+      rodar(scriptDoGTM() ?? "", a);
+      a.disparar("click", dentroDe(WHATSAPP));
+      expect(cliquesNoDataLayer(a)).toHaveLength(1);
+      expect(a.anexados).toHaveLength(1);
+    },
+  );
+
+  it("navegação SPA da página pública para /rh: o snippet para de anotar cliques", () => {
+    vi.stubEnv("VITE_GTM_ID", "GTM-ABC1234");
+    const a = ambiente("loading", { pathname: "/" });
+    rodar(scriptDoGTM() ?? "", a);
+    (a.w["location"] as { pathname: string }).pathname = "/rh/candidaturas";
+    a.disparar("click", dentroDe(WHATSAPP));
+    expect(cliquesNoDataLayer(a)).toHaveLength(0);
   });
 });

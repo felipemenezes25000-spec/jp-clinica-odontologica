@@ -7,6 +7,7 @@ import {
   lerConsentimento,
   reaplicarConsentimento,
 } from "@/lib/analytics/consentimento";
+import { rotaInterna } from "@/lib/analytics/rotas";
 
 /**
  * ============================================================================
@@ -30,11 +31,7 @@ import {
  *  visitante do site público, que é quem o GA4 e o Pixel medem.
  * ============================================================================
  */
-const INTERNAS = ["/crc", "/rh"];
-
-function ehFerramentaInterna(pathname: string): boolean {
-  return INTERNAS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-}
+const ehFerramentaInterna = rotaInterna;
 
 /**
  * O aviso de cookies — pequeno, porque o que ele governa é pequeno.

@@ -110,6 +110,27 @@ jobs:
           path: sbom.json
           retention-days: 90
 
+  segredos:
+    name: varredura de segredos (sem imprimir trecho)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      # Só node: nativo, sem dependência. Padrões: ghp_, github_pat_, sk-, AKIA,
+      # chave privada PEM e JWT de 3 partes. Imprime arquivo e contagem; NUNCA o
+      # trecho. Exceções justificadas ficam em scripts/varrer-segredos.mjs.
+      - name: Varrer os arquivos rastreados
+        run: node scripts/varrer-segredos.mjs
+
   dependencia-nova:
     name: dependência nova no PR
     runs-on: ubuntu-latest

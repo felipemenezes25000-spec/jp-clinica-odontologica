@@ -149,6 +149,140 @@ describe("Meta e páginas sensíveis", () => {
   });
 });
 
+describe("privacidade: nenhum parâmetro carrega conteúdo clínico, telefone, e-mail ou CPF", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  /**
+   * LISTA FECHADA de parâmetros que podem existir em QUALQUER evento. Um
+   * parâmetro novo reprova aqui até alguém, de propósito, decidir (com a
+   * revisão de privacidade/jurídico) que ele pode entrar. Atualizar também o
+   * ANALYTICS-CONVERSOES.md.
+   */
+  const PARAMETROS_APROVADOS = new Set([
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+    "gclid",
+    "fbclid",
+    "gbraid",
+    "wbraid",
+    "landing_page",
+    "event_id",
+    "origem",
+    "rotulo",
+    "pagina",
+    "treatment",
+    "formulario",
+    "channel",
+    "lead_stage",
+    "etapa",
+    "vaga",
+  ]);
+
+  /**
+   * Os ÚNICOS parâmetros que, sozinhos, revelam interesse em saúde: o
+   * tratamento da página, o caminho dela, a palavra digitada na busca paga e a
+   * URL de entrada. Fixados aqui para que ninguém acrescente outro sem
+   * perceber. Se o jurídico mandar tirar `treatment`/`utm_term` do
+   * `generate_lead`, a mudança é neste teste, em `eventos.ts` e no documento.
+   */
+  const INTERESSE_EM_SAUDE = ["landing_page", "pagina", "treatment", "utm_term"];
+
+  it("todo parâmetro de todo evento está na lista aprovada", () => {
+    for (const e of EVENTOS) {
+      for (const p of ESPECIFICACAO_DE_EVENTOS[e].parametros) {
+        expect(PARAMETROS_APROVADOS.has(p), `${e}.${p}`).toBe(true);
+      }
+    }
+  });
+
+  it("os parâmetros de interesse em saúde são exatamente os quatro documentados", () => {
+    const emUso = new Set(EVENTOS.flatMap((e) => ESPECIFICACAO_DE_EVENTOS[e].parametros));
+    for (const p of INTERESSE_EM_SAUDE) expect(emUso.has(p), p).toBe(true);
+    // Os demais parâmetros não podem ser de conteúdo livre: são rótulos fixos,
+    // identificadores opacos ou nomes de página/seção.
+    const livres = [...emUso].filter(
+      (p) =>
+        !INTERESSE_EM_SAUDE.includes(p) && /text|mensagem|message|obs|queixa|sintoma/iu.test(p),
+    );
+    expect(livres).toEqual([]);
+  });
+
+  it("nenhum nome de parâmetro sugere nome, telefone, e-mail, CPF, mensagem ou sintoma", () => {
+    const proibidos =
+      /(^|_)(nome|name|tel|fone|phone|mail|email|cpf|rg|doc|mensagem|message|texto|text|obs|sintoma|diagnostico|queixa|dor)($|_)/iu;
+    for (const p of PARAMETROS_APROVADOS) expect(p, p).not.toMatch(proibidos);
+  });
+
+  const TELEFONE = /(?:\+?55\s?)?\(?\d{2}\)?[\s-]?9?\d{4}[\s-]?\d{4}/u;
+  const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/u;
+  const CPF = /\d{3}\.?\d{3}\.?\d{3}-?\d{2}/u;
+  const CLINICO =
+    /\b(dor|sangr\w*|infec\w*|inchad\w*|abscess\w*|fratur\w*|quebrou|sensibilidade|c[aá]rie|gengivite|periodontite|sintoma\w*)\b/iu;
+
+  it("os valores realmente empurrados não têm telefone, e-mail, CPF, texto clínico nem a mensagem", () => {
+    const { dataLayer } = emPagina("/implante-dentario", "?utm_source=google");
+    const mensagens = [
+      "Olá! Vi a página sobre Implantes dentários no site da JP Clínica Odontológica e gostaria de agendar uma avaliação.",
+      "Olá! Vim pelo site da JP e fiquei com uma dúvida.",
+    ];
+    for (const m of mensagens) {
+      const plano = decidirEventoDeClique({
+        href: wa(m),
+        rotulo: "Agendar avaliação",
+        origem: "hero",
+        pathname: "/implante-dentario",
+      });
+      if (plano !== null) rastrear(plano.evento, plano.dados);
+    }
+    const tel = decidirEventoDeClique({
+      href: "tel:+551139759902",
+      rotulo: "Ligar",
+      origem: "topo",
+      pathname: "/",
+    });
+    if (tel !== null) rastrear(tel.evento, tel.dados);
+    rastrearEnvioDeFormulario(form);
+
+    expect(dataLayer.length).toBeGreaterThan(0);
+    for (const item of dataLayer) {
+      for (const [chave, valor] of Object.entries(item)) {
+        if (chave === "event") continue;
+        expect(PARAMETROS_APROVADOS.has(chave), chave).toBe(true);
+        // `event_id` e click ids são identificadores opacos, não telefone.
+        if (chave === "event_id" || chave.endsWith("clid")) continue;
+        const v = String(valor);
+        expect(v, `${String(item["event"])}.${chave}`).not.toMatch(TELEFONE);
+        expect(v, chave).not.toMatch(EMAIL);
+        expect(v, chave).not.toMatch(CPF);
+        expect(v, chave).not.toMatch(CLINICO);
+        // O texto da mensagem do WhatsApp nunca vira parâmetro.
+        expect(v, chave).not.toMatch(/gostaria de agendar|fiquei com uma d[uú]vida/iu);
+      }
+    }
+  });
+
+  it.each(["/rh", "/rh/candidaturas", "/crc", "/crc/inbox"])(
+    "rastrear() em %s (rota interna) não empurra nada nem chama o fbq",
+    (pathname) => {
+      const { dataLayer, fbq } = emPagina(pathname);
+      rastrear("generate_lead", { channel: "whatsapp" });
+      rastrear("contact_click", { channel: "whatsapp" });
+      rastrear("phone_click", { channel: "telefone" });
+      expect(dataLayer).toEqual([]);
+      expect(fbq).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["/rhum", "/crc-vitrine"])("rastrear() em %s (pública) continua emitindo", (pathname) => {
+    const { dataLayer } = emPagina(pathname);
+    rastrear("contact_click", { channel: "whatsapp" });
+    expect(dataLayer).toHaveLength(1);
+  });
+});
+
 describe("consentimento no <head>", () => {
   function rodar(guardado: string | null) {
     const dataLayer: unknown[] = [];

@@ -10,7 +10,7 @@ import {
   rastrearEnvioDeFormulario,
 } from "@/lib/analytics/formulario";
 import { NOME_FILA_DE_CLIQUES } from "@/lib/analytics/scripts";
-import { tratamentoDaRota } from "@/lib/analytics/rotas";
+import { rotaInterna, tratamentoDaRota } from "@/lib/analytics/rotas";
 
 /**
  * Registra o que vale medir — num lugar só.
@@ -90,6 +90,9 @@ export function RastreioDeContato() {
     };
 
     const processarLink = (link: Element) => {
+      // /rh e /crc: os links dali (WhatsApp de candidata, por exemplo) carregam
+      // telefone de terceiros e não são visita de paciente. Nada é medido.
+      if (rotaInterna(window.location.pathname)) return;
       const planejado = decidirEventoDeClique({
         href: link.getAttribute("href") ?? "",
         rotulo: (link.textContent ?? "").trim().replace(/\s+/gu, " ").slice(0, 60),

@@ -23,7 +23,7 @@
  * como sem consentimento.
  */
 
-import { ehPaginaSensivel, PREFIXOS_SENSIVEIS, ROTAS_PAGAS } from "./rotas";
+import { ehPaginaSensivel, PREFIXOS_SENSIVEIS, REGEX_ROTA_INTERNA, ROTAS_PAGAS } from "./rotas";
 
 /**
  * OS IDs SÃO VALIDADOS ANTES DE ENTRAR NO SCRIPT, e não por preciosismo.
@@ -88,8 +88,16 @@ export const SCRIPT_CONSENTIMENTO = [
  */
 export const NOME_FILA_DE_CLIQUES = "__jpPararCliquesAntes";
 
+/**
+ * O TRECHO QUE DECIDE, EM TEMPO DE EXECUÇÃO, SE A URL É FERRAMENTA INTERNA
+ * (`/rh`, `/crc`). Vem de `REGEX_ROTA_INTERNA`, a mesma regra do resto do
+ * código. Tolera `window.location` ausente (ambientes de teste): sem URL, não é
+ * interna.
+ */
+const E_ROTA_INTERNA = `var q=(window.location&&window.location.pathname)||'';var I=/${REGEX_ROTA_INTERNA.source}/.test(q);`;
+
 export const SCRIPT_CLIQUES_ANTES = [
-  "(function(){var f=[];",
+  `(function(){${E_ROTA_INTERNA}if(I)return;var f=[];`,
   "function o(e){var t=e.target,a=t&&t.closest&&t.closest('a[href]');if(a)f.push(a);}",
   "document.addEventListener('click',o,true);",
   `window.${NOME_FILA_DE_CLIQUES}=function(){document.removeEventListener('click',o,true);var r=f.slice();f.length=0;return r;};`,
@@ -141,8 +149,11 @@ export function scriptDoGTM(): string | null {
    * load sem rolar nem tocar em nada.
    */
   return [
-    "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
-    "function c(){if(w.__jpGtm)return;w.__jpGtm=1;var j=d.createElement(s);j.async=true;",
+    // Rota interna (/rh, /crc): o GTM nem carrega nem empurra nada, nem o
+    // `gtm.start`. A decisão é pela URL real, em tempo de execução.
+    `(function(w,d,s,l,i){function I(){return /${REGEX_ROTA_INTERNA.source}/.test((w.location&&w.location.pathname)||'');}if(I())return;`,
+    "w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
+    "function c(){if(w.__jpGtm||I())return;w.__jpGtm=1;var j=d.createElement(s);j.async=true;",
     "j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}",
     "function a(t){(w.requestIdleCallback||function(f){setTimeout(f,1)})(c,{timeout:t});}",
     "var p=0;function g(e){if(w.__jpGtm)return;var x=e&&e.target,k=x&&x.closest&&x.closest('a[href]');",
@@ -150,9 +161,9 @@ export function scriptDoGTM(): string | null {
     "function f(){setTimeout(function(){a(2000);},8000);}",
     "if(d.readyState==='complete')f();else w.addEventListener('load',f);",
     "['pointerdown','keydown','touchstart','scroll'].forEach(function(e){w.addEventListener(e,g,{passive:true,capture:true});});",
-    "function n(e){var m=w.google_tag_manager;if(m&&m[i])return;var x=e&&e.target,k=x&&x.closest&&x.closest('a[href]');if(!k)return;",
+    "function n(e){if(I())return;var m=w.google_tag_manager;if(m&&m[i])return;var x=e&&e.target,k=x&&x.closest&&x.closest('a[href]');if(!k)return;",
     "w[l].push({event:'gtm.linkClick','gtm.element':k,'gtm.elementClasses':k.className||'','gtm.elementId':k.id||'',",
-    "'gtm.elementTarget':k.target||'','gtm.elementUrl':k.href||''});c();}",
+    "'gtm.elementTarget':k.target||'','gtm.elementUrl':(k.href||'').split('?')[0].split('#')[0]});c();}",
     "w.addEventListener('click',n,true);",
     `})(window,document,'script','dataLayer','${id}');`,
   ].join("");

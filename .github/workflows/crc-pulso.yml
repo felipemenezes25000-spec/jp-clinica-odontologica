@@ -38,6 +38,10 @@ on:
   # Para bater o pulso à mão quando se está investigando alguma coisa.
   workflow_dispatch:
 
+# Menor privilégio: o job só faz uma requisição HTTP, sem tocar no repositório.
+permissions:
+  contents: read
+
 # Duas voltas sobrepostas não causariam dano — a reserva é atômica e todo passo
 # é idempotente —, mas também não adiantam nada: a segunda encontraria a fila
 # já reservada pela primeira. Cancelar a anterior evita empilhar execução à toa

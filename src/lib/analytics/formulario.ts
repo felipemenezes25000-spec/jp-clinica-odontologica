@@ -1,5 +1,5 @@
 import { rastrear } from "./eventos";
-import { tratamentoDaRota } from "./rotas";
+import { rotaInterna, tratamentoDaRota } from "./rotas";
 
 /**
  * O envio de formulário como evento de funil.
@@ -15,7 +15,7 @@ export const ATRIBUTO_RASTREIO_PROPRIO = "data-rastreio-proprio";
 
 /** Ferramentas internas: nada que se envia nelas é lead de paciente. */
 export function ehFerramentaInterna(pathname: string): boolean {
-  return /^\/(rh|crc)(\/|$)/.test(pathname);
+  return rotaInterna(pathname);
 }
 
 export function dadosDoFormulario(form: HTMLFormElement) {

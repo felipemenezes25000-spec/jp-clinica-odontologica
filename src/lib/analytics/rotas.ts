@@ -111,3 +111,19 @@ export function tituloDaRota(pathname: string): string | null {
   if (slug === null) return null;
   return TRATAMENTOS.find((t) => t.slug === slug)?.titulo ?? null;
 }
+
+/**
+ * FERRAMENTA INTERNA (`/rh`, `/crc`): nada que acontece ali é visita de
+ * paciente, e os links dali (WhatsApp de candidata, por exemplo) carregam
+ * telefone de terceiros. Medição de publicidade não pode ver essas rotas.
+ *
+ * Fonte única. O trecho `.source` entra nos scripts inline do `<head>` (que
+ * decidem em tempo de execução, pela URL real, porque o HTML é idêntico no
+ * servidor e no navegador), e `formulario.ts` e o aviso de cookies a reusam.
+ * `/rhum` e `/crc-vitrine` NÃO são internas: exige `/` ou fim depois do nome.
+ */
+export const REGEX_ROTA_INTERNA = /^\/(rh|crc)(\/|$)/u;
+
+export function rotaInterna(pathname: string): boolean {
+  return REGEX_ROTA_INTERNA.test(pathname);
+}
