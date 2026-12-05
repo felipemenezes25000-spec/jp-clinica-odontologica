@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -12,12 +12,18 @@ const ler = (nome: string) =>
 const temPermissoesNoTopo = (yml: string) => /^permissions:\n {2}contents: read$/mu.test(yml);
 
 describe("workflows do GitHub Actions", () => {
-  it.each(["quality.yml", "monitor-producao.yml", "supply-chain.yml"])(
-    "%s declara permissions mínimas no topo",
-    (nome) => {
-      expect(temPermissoesNoTopo(ler(nome))).toBe(true);
-    },
+  // Todos os workflows da pasta: um novo não entra sem permissões mínimas.
+  const TODOS = readdirSync(join(process.cwd(), ".github/workflows")).filter((n) =>
+    /.ya?ml$/u.test(n),
   );
+
+  it("a pasta tem os workflows conhecidos (a lista não está vazia)", () => {
+    expect(TODOS).toEqual(expect.arrayContaining(["quality.yml", "monitor-producao.yml"]));
+  });
+
+  it.each(TODOS)("%s declara permissions mínimas no topo", (nome) => {
+    expect(temPermissoesNoTopo(ler(nome))).toBe(true);
+  });
 
   it("o monitor só ganha issues: write no job, e nada além disso", () => {
     const yml = ler("monitor-producao.yml");
