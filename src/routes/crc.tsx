@@ -82,6 +82,7 @@ import { Paleta, type AcaoPaleta } from "@/components/crc/Paleta";
 import { FolhaDoPaciente } from "@/components/crc/FolhaDoPaciente";
 import { ProvedorDoCrc } from "@/components/crc/contexto-crc";
 import { abaDoCaminho, caminhoDaAba, type Aba } from "@/components/crc/rotas";
+import { validarBuscaDoCrc } from "@/components/crc/busca-da-url";
 import { Aviso, Botao, Campo, Entrada, useAcao } from "@/components/crc/base";
 /*
  * ============================================================================
@@ -158,70 +159,13 @@ export const Route = createFileRoute("/crc")({
    *  ficha do paciente é aberta a partir da fila, da agenda, do funil e das
    *  conversas.
    *
-   *  A validação devolve a chave AUSENTE quando o valor não presta, em vez de
-   *  `undefined` — com `exactOptionalPropertyTypes` as duas coisas são
-   *  diferentes, e a segunda não compila.
+   *  A validação (`validarBuscaDoCrc`) devolve TODA chave conhecida, com
+   *  `undefined` quando o valor não presta: o roteador espalha a busca bruta
+   *  por baixo da validada, e uma chave omitida deixaria o valor bruto passar
+   *  (ver o comentário em `components/crc/busca-da-url.ts`).
    * ==========================================================================
    */
-  validateSearch: (
-    busca: Record<string, unknown>,
-  ): {
-    paciente?: string;
-    conversa?: string;
-    janela?: number;
-    q?: string;
-    ficha?: string;
-    tipo?: string;
-    etapa?: string;
-    minhas?: boolean;
-    periodo?: number;
-    clinica?: string;
-  } => {
-    const texto = (v: unknown): string | null =>
-      typeof v === "string" && v.trim().length > 0 ? v.trim() : null;
-
-    const paciente = texto(busca["paciente"]);
-    const conversa = texto(busca["conversa"]);
-    const q = texto(busca["q"]);
-    const ficha = texto(busca["ficha"]);
-    const tipo = texto(busca["tipo"]);
-    const etapa = texto(busca["etapa"]);
-
-    /*
-     * A JANELA SÓ ACEITA OS TRÊS VALORES QUE A TELA OFERECE.
-     *
-     * `?janela=9000` viraria uma consulta de vinte e cinco anos de agenda
-     * porque alguém digitou errado na barra de endereço. Recusar aqui é mais
-     * barato do que descobrir na conta de banco.
-     */
-    const janelaBruta = Number(busca["janela"]);
-    const janela = [7, 14, 30].includes(janelaBruta) ? janelaBruta : null;
-
-    // `?minhas=1` e `?minhas=true` são a mesma intenção. Qualquer outra coisa
-    // é ausência: um filtro ligado por engano esconde trabalho de alguém.
-    const cru = busca["minhas"];
-    const minhas = cru === true || cru === "1" || cru === "true";
-
-    // Growth: o período só aceita os três valores que a tela oferece, e a
-    // unidade é só um identificador (o servidor confere se o usuário a alcança).
-    const periodoBruto = Number(busca["periodo"]);
-    const periodo = [7, 30, 90].includes(periodoBruto) ? periodoBruto : null;
-    const clinicaBruta = texto(busca["clinica"]);
-    const clinica = clinicaBruta !== null && clinicaBruta.length <= 64 ? clinicaBruta : null;
-
-    return {
-      ...(paciente !== null ? { paciente } : {}),
-      ...(conversa !== null ? { conversa } : {}),
-      ...(janela !== null ? { janela } : {}),
-      ...(q !== null ? { q } : {}),
-      ...(ficha !== null ? { ficha } : {}),
-      ...(tipo !== null ? { tipo } : {}),
-      ...(etapa !== null ? { etapa } : {}),
-      ...(minhas ? { minhas } : {}),
-      ...(periodo !== null ? { periodo } : {}),
-      ...(clinica !== null ? { clinica } : {}),
-    };
-  },
+  validateSearch: validarBuscaDoCrc,
   head: () => ({
     meta: [
       { title: "JP CRC — Central de Relacionamento" },

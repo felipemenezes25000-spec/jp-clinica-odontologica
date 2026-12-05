@@ -17,13 +17,14 @@ Site: **https://www.jpclinicaodontologica.com.br**
 
 A fonte de verdade é `src/lib/jp.ts`. Não copie telefone, endereço, avaliação ou equipe para JSX ou documentação operacional.
 
-- endereço: R. Rio Verde, 1029, Vila Bruna, São Paulo-SP, região da Freguesia do Ó;
-- telefone: `(11) 3975-9902`;
-- WhatsApp: `(11) 97616-5117`;
-- atendimento: segunda a sexta, 08:00–18:00;
-- responsável técnica: Dra. Juliana Pelisser Barbosa — CROSP 75.159;
-- fundação: 17/08/2002 — 24 anos em 2026;
-- prova social exibida atualmente: ver `AVALIACOES` em `src/lib/jp.ts` (não copie o número para cá — ele já ficou desatualizado aqui uma vez).
+Onde está cada dado (consulte o arquivo, não esta página):
+
+- endereço, telefone, WhatsApp e horário: `CLINICA` e `HORARIO_ESTRUTURADO`;
+- responsável técnica e registro: `RESPONSAVEL_TECNICA`;
+- fundação e idade da clínica: `HISTORIA` (o teste fica vermelho no aniversário, 17/08, até a idade mudar);
+- equipe: `EQUIPE`;
+- nota e total de avaliações do Perfil da Empresa: `AVALIACOES` (com a data da conferência);
+- convênios exibidos: `CONVENIOS_SITE`.
 
 A seção pública de equipe filtra placeholders, registros fictícios e membros inativos no ponto de exibição. Não publique profissional de um tratamento específico sem dado verificável.
 
@@ -184,15 +185,25 @@ A documentação do CRC é extensa e contém snapshots históricos. Use esta ord
 
 ## CI
 
-Workflows atuais em `.github/workflows/`:
+Workflows atuais em `.github/workflows/` (todos com `permissions: contents: read` no topo; `src/lib/monitor-producao/workflows.test.ts` cobra isso de cada arquivo):
 
-- `quality.yml` — lint, typecheck, testes, build, verificação do bundle e E2E público;
-- `crc-integracao.yml` — schema/tenant/concorrência/recovery e navegador do CRC;
-- `crc-pulso.yml` — execução programada/manual do pulso;
-- `crc-smoke.yml` — smoke do CRC;
-- `supply-chain.yml` — controles de dependências/segurança.
+- `quality.yml`: lint, typecheck, testes, build, verificação do bundle e E2E público com orçamento de carregamento;
+- `crc-integracao.yml`: schema, tenant, concorrência, recovery e navegador do CRC, em banco isolado;
+- `crc-pulso.yml`: pulso programado/manual da fila do CRC;
+- `crc-smoke.yml`: smoke do CRC;
+- `supply-chain.yml`: auditoria de dependências e varredura de segredos (também semanal);
+- `monitor-producao.yml`: monitor diário da produção (07:17, Brasília); abre a issue `monitor-producao` na falha e a fecha sozinho quando volta a passar;
+- `relatorio-search-console.yml`: relatório semanal do Search Console, somente leitura (sem credencial ele diz "indisponível").
 
 Não copie nomes de jobs de um snapshot de auditoria para branch protection sem conferir o workflow atual: nomes de checks são strings e podem mudar.
+
+## Operação
+
+- deploy, smoke, rollback e incidentes: [`docs/auditoria/RUNBOOK-OPERACAO.md`](docs/auditoria/RUNBOOK-OPERACAO.md);
+- rotinas e responsáveis: [`docs/auditoria/PLANO-DE-MANUTENCAO.md`](docs/auditoria/PLANO-DE-MANUTENCAO.md);
+- estado de cada item e pendências humanas: [`docs/auditoria/MATRIZ-ENCERRAMENTO.md`](docs/auditoria/MATRIZ-ENCERRAMENTO.md) e [`docs/auditoria/ENCERRAMENTO-FINAL.md`](docs/auditoria/ENCERRAMENTO-FINAL.md).
+
+O deploy é feito pela CLI da Vercel a partir de um checkout igual ao `origin/main`; merge no GitHub não publica sozinho.
 
 ## Documentação
 
