@@ -172,7 +172,7 @@ export function HistorySection() {
           <div data-item>
             <p className="sobretitulo">Nossa história</p>
             {/* "cuidando de sorrisos" e não "da Freguesia do Ó": a clínica só
-                está neste endereço só desde HISTORIA.mudanca, e os anos de HISTORIA.anos são de dois
+                está neste endereço desde o ano de HISTORIA.mudanca, e os HISTORIA.anos anos são de dois
                 bairros. Quem conta o trajeto é a linha do tempo. */}
             <h2 id="historia-titulo" className="historia-titulo text-titulo">
               {HISTORIA.anos} anos cuidando de sorrisos

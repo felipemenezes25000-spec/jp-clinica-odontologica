@@ -60,6 +60,13 @@ const EXCECOES = [
     maximo: 1,
     motivo: "Valor FICTÍCIO de teste da cifragem de segredos (sk-proj-uma-chave-...).",
   },
+  {
+    arquivo: "src/lib/search-console/search-console.test.ts",
+    padrao: "chave privada PEM",
+    maximo: 1,
+    motivo:
+      'PEM FICTÍCIO (corpo "SEGREDO") para provar que a credencial nunca vai à saída do relatório; a chave usada nas assinaturas é gerada em tempo de teste (generateKeyPairSync).',
+  },
 ];
 
 const TAMANHO_MAXIMO = 5 * 1024 * 1024;

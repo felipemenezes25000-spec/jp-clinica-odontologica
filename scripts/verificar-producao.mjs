@@ -90,7 +90,7 @@ if (args.includes("--json"))
 else {
   console.log(`${String(verificadas)} URLs verificadas em ${base}`);
   console.log(`build no ar: ${build ?? "não identificado"}`);
-  for (const a of avisos) console.log(`  aviso: ${a}`);
+  for (const a of avisos) console.warn(`  ! aviso: ${a}`);
   for (const p of problemas) console.error(`  ✗ ${p}`);
   console.log(
     problemas.length === 0 ? "✓ nenhum problema" : `✗ ${String(problemas.length)} problema(s)`,

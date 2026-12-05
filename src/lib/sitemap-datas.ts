@@ -24,8 +24,8 @@ export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assina
   "/tratamentos/ortodontia": { lastmod: "2026-12-04", assinatura: "01f7050b7462dc" },
   "/tratamentos/odontopediatria": { lastmod: "2026-12-04", assinatura: "0b753c06088c67" },
   "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-04", assinatura: "1e56650a6de48f" },
-  "/sobre": { lastmod: "2026-12-04", assinatura: "10332b5202e1bc" },
-  "/como-chegar": { lastmod: "2026-12-04", assinatura: "18efdcdde719b6" },
+  "/sobre": { lastmod: "2026-12-04", assinatura: "0782fc45b37114" },
+  "/como-chegar": { lastmod: "2026-12-05", assinatura: "1b7fc6fc2b6b5e" },
   "/urgencia-odontologica": { lastmod: "2026-12-04", assinatura: "0670b3b345c12b" },
   "/politica-de-privacidade": { lastmod: "2026-12-04", assinatura: "15c79554dc49f7" },
 };

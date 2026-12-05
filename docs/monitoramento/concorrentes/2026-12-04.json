@@ -20,14 +20,7 @@
       "metaRobots": "index,follow",
       "linksInternos": 32,
       "linksExternos": 26,
-      "servicos": [
-        "familiar",
-        "odontopediatria",
-        "implantes",
-        "protese",
-        "ortodontia",
-        "estetica"
-      ],
+      "servicos": ["familiar", "odontopediatria", "implantes", "protese", "ortodontia", "estetica"],
       "servicosNoSitemap": [],
       "sinaisLocais": {
         "telefone": true,
@@ -69,11 +62,7 @@
       "metaRobots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
       "linksInternos": 29,
       "linksExternos": 16,
-      "servicos": [
-        "implantes",
-        "ortodontia",
-        "estetica"
-      ],
+      "servicos": ["implantes", "ortodontia", "estetica"],
       "servicosNoSitemap": [],
       "sinaisLocais": {
         "telefone": true,
@@ -97,10 +86,7 @@
       "hashH2": "dfe2659b19b521e9",
       "nH1": 5,
       "nH2": 6,
-      "tiposJsonLd": [
-        "Dentist",
-        "PostalAddress"
-      ],
+      "tiposJsonLd": ["Dentist", "PostalAddress"],
       "urlsNoSitemap": 1,
       "hashCorpo": "065ae5772c2ac67b",
       "origem": "observado",
@@ -108,12 +94,7 @@
       "metaRobots": null,
       "linksInternos": 18,
       "linksExternos": 5,
-      "servicos": [
-        "implantes",
-        "protese",
-        "ortodontia",
-        "estetica"
-      ],
+      "servicos": ["implantes", "protese", "ortodontia", "estetica"],
       "servicosNoSitemap": [],
       "sinaisLocais": {
         "telefone": true,

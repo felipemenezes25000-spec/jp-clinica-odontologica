@@ -15,4 +15,3 @@ Limitações:
 - Páginas renderizadas só no navegador (JavaScript) aparecem vazias ou pobres: ausência de termo não prova ausência do serviço.
 - Lacuna (403, timeout, robots) não é retrato e não permite concluir nada sobre o SEO do concorrente.
 - Mudança de página não é estratégia nem resultado: nenhuma métrica de tráfego, receita ou posição é estimada.
-

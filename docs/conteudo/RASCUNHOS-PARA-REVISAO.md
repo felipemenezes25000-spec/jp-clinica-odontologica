@@ -42,7 +42,7 @@ Este texto é informativo e não substitui o exame. Nem toda dor de dente é cas
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1355e256ba727f
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1355e256ba727f
 
 ---
 
@@ -86,7 +86,7 @@ Sangramento gengival também pode ter outras causas (alguns medicamentos, altera
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1bb10f14993a76
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1bb10f14993a76
 
 ---
 
@@ -130,7 +130,7 @@ Texto informativo. A indicação de extrair ou manter depende do exame clínico 
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 175ad75d96fa61
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 175ad75d96fa61
 
 ---
 
@@ -174,7 +174,7 @@ Texto informativo, sem valores: custo e prazo dependem do plano de cada paciente
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 065737bf7be34f
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 065737bf7be34f
 
 ---
 
@@ -218,7 +218,7 @@ Texto informativo. Dor facial pode ter origem dentária, nos seios da face, neur
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0c51520bf8f734
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0c51520bf8f734
 
 ---
 
@@ -262,7 +262,7 @@ Texto informativo, que não substitui o exame e não permite diagnóstico à dis
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 09969b8ebf137b
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 09969b8ebf137b
 
 ---
 
@@ -307,7 +307,7 @@ Texto informativo, que não substitui o exame: o cheiro não permite saber a cau
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 020e6f77f9d055
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 020e6f77f9d055
 
 ---
 
@@ -352,7 +352,7 @@ Texto informativo, que não substitui o exame. O mesmo sintoma pode ter outras c
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1314760378713f
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1314760378713f
 
 ---
 
@@ -397,7 +397,7 @@ Texto informativo, sem indicação de medicamento ou produto específico. A boca
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 1d5be1eb54babf
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 1d5be1eb54babf
 
 ---
 
@@ -441,7 +441,7 @@ Texto informativo, sem indicação de medicamento. Gestação de alto risco ou o
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0ff50f942efe43
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0ff50f942efe43
 
 ---
 
@@ -485,7 +485,7 @@ Texto informativo, que não substitui o exame da criança. Nem toda mancha é c�
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0bf31f8fb76a8c
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0bf31f8fb76a8c
 
 ---
 
@@ -534,7 +534,7 @@ Este texto explica o que influencia o orçamento e não informa valores nem indi
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0340f1e9f41596
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0340f1e9f41596
 
 ---
 
@@ -583,7 +583,7 @@ Estes critérios mostram regularidade e boas práticas, mas não medem a qualida
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 080c7a83d6f4f3
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 080c7a83d6f4f3
 
 ---
 
@@ -631,7 +631,7 @@ Este texto compara os formatos de modo geral e não diz qual serve para você ne
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0d954d74ae6a0d
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0d954d74ae6a0d
 
 ---
 
@@ -676,7 +676,7 @@ Este texto é informativo: não diz se o implante serve para o seu caso, quanto 
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 071040cf1fe065
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 071040cf1fe065
 
 ---
 
@@ -720,7 +720,7 @@ As orientações variam com a técnica, a quantidade de implantes, a necessidade
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 03a7c8f49ae04f
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 03a7c8f49ae04f
 
 ---
 
@@ -764,7 +764,7 @@ Este texto explica causas gerais e não permite saber qual é a do seu dente. N�
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 078c837461b35a
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 078c837461b35a
 
 ---
 
@@ -808,7 +808,7 @@ Este texto não diz a causa do amarelado nos seus dentes, se há indicação de 
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0481c54299d314
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0481c54299d314
 
 ---
 
@@ -854,7 +854,7 @@ Este texto é informativo e não permite dizer a causa da retração nem qual tr
 - [ ] Referências adequadas (trocar/acrescentar se preciso)
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Versão: 0df737e81a5a6b
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0df737e81a5a6b
 
 ---
 
@@ -896,7 +896,7 @@ Em geral, basta escovar os dentes antes e contar à equipe sobre doenças, remé
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento limpeza-profilaxia
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento limpeza-profilaxia
 
 ---
 
@@ -934,7 +934,7 @@ Pode haver sensibilidade ao frio, ao calor ou ao mastigar depois do atendimento.
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento restauracoes
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento restauracoes
 
 ---
 
@@ -972,7 +972,7 @@ Com o tempo a boca muda, e uma prótese antiga pode ficar frouxa, machucar ou di
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento proteses-dentarias
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento proteses-dentarias
 
 ---
 
@@ -1010,7 +1010,7 @@ Sim. O implante precisa de higiene cuidadosa, com escovação e limpeza entre os
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento implantes-dentarios
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento implantes-dentarios
 
 ---
 
@@ -1051,7 +1051,7 @@ Não. Fontes de saúde explicam que o efeito não é permanente e que hábitos c
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento clareamento-dental
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento clareamento-dental
 
 ---
 
@@ -1088,7 +1088,7 @@ A higiene pede mais atenção: escovar com pasta com flúor, limpar entre os den
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento ortodontia
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento ortodontia
 
 ---
 
@@ -1130,7 +1130,7 @@ Muitos responsáveis querem ficar perto da criança, e a conversa com a equipe a
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento odontopediatria
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento odontopediatria
 
 ---
 
@@ -1167,7 +1167,7 @@ Não. A primeira conversa serve para avaliação, esclarecer dúvidas e entender
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: tratamento harmonizacao-orofacial
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: tratamento harmonizacao-orofacial
 
 ---
 
@@ -1183,7 +1183,7 @@ A porta de entrada é a Unidade Básica de Saúde (UBS) do seu bairro, que costu
 - [ ] Nenhuma promessa de resultado nem afirmação absoluta
 - [ ] Aprovo a publicação com meu nome e CRO
 
-Nome: ____________________  CRO: ____________  Data: ___/___/______  Bloco: FAQ
+Nome: ____________________ CRO: ____________ Data: _**/**_/______ Bloco: FAQ
 
 ---
 
