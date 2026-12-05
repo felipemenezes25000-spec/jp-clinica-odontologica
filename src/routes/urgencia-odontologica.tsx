@@ -8,7 +8,9 @@ import { SkipLink } from "@/components/site/SkipLink";
 import { LINK_DA_ROTA } from "@/components/site/comoChegar/dados";
 import { Trilha } from "@/components/site/conteudo/Trilha";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
-import { ARTIGOS } from "@/lib/conteudo/artigos";
+// Alias de propósito: o índice leve (sem o corpo dos artigos) entra com o nome ARTIGOS, para o
+// corpo do arquivo seguir igual (a assinatura do sitemap lê o corpo e o lastmod não pode mudar).
+import { INDICE_DE_ARTIGOS as ARTIGOS } from "@/lib/conteudo/indice";
 import { URGENCIA_TEXTO } from "@/lib/conteudo/urgencia";
 import { dadosEstruturadosDaUrgencia } from "@/lib/dadosEstruturados";
 import { CLINICA, HISTORIA, RESPONSAVEL_TECNICA, SITE_URL, URGENCIA } from "@/lib/jp";

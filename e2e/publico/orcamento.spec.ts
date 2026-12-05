@@ -14,6 +14,12 @@ const ORCAMENTO = JSON.parse(
   readFileSync(join(process.cwd(), "scripts/orcamento-de-bundle.json"), "utf8"),
 ) as Record<string, Teto | string>;
 
+/**
+ * Nomes de propriedade do corpo de um artigo (a minificação os preserva). Se um
+ * import estático devolver o corpo ao JS de entrada, toda página paga ~14 KB gzip.
+ */
+const MARCAS_DO_CORPO = ["quandoProcurarAvaliacao", "perguntasRelacionadas"];
+
 test.describe("orçamento de carregamento", () => {
   test.skip(({ isMobile }) => isMobile);
 
@@ -42,11 +48,25 @@ test.describe("orçamento de carregamento", () => {
           ),
         ),
       ];
+      // Lista vazia = a regex parou de casar: 0 KB passaria em qualquer teto.
+      expect(js.length, `${rota}: nenhum .js achado no HTML (medição zerada)`).toBeGreaterThan(0);
+      expect(css.length, `${rota}: nenhum .css achado no HTML (medição zerada)`).toBeGreaterThan(0);
       const kb = async (lista: string[]) => {
         let total = 0;
         for (const a of lista) total += gzipSync(await (await request.get(a)).body()).length;
         return Math.round(total / 1024);
       };
+      // O corpo dos artigos só pode estar no pacote de /conteudo/<slug>.
+      if (!/^\/conteudo\/[^/]+$/u.test(rota)) {
+        for (const a of js) {
+          const texto = (await (await request.get(a)).body()).toString("utf8");
+          for (const marca of MARCAS_DO_CORPO)
+            expect(
+              texto,
+              `${rota}: ${a} não pode conter o corpo dos artigos (${marca})`,
+            ).not.toContain(marca);
+        }
+      }
       const medido = {
         jsKbGz: await kb(js),
         cssKbGz: await kb(css),

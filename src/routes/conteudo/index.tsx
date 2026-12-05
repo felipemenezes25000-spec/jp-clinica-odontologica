@@ -3,8 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
-import { ARTIGOS, NOME_DO_INDICE, dadosDoIndice, resumoDoArtigo } from "@/lib/conteudo/artigos";
+import { dadosDoIndice } from "@/lib/conteudo/dados-do-indice";
+import { INDICE_DE_ARTIGOS, resumoDoIndice } from "@/lib/conteudo/indice";
 import { tratamentoDoArtigo } from "@/lib/conteudo/relacionados";
+import { NOME_DO_INDICE } from "@/lib/conteudo/resumo";
 import { RESPONSAVEL_TECNICA, SITE_URL } from "@/lib/jp";
 import { jsonLdSeguro } from "@/lib/jsonLd";
 import { metaImagemSocial } from "@/lib/seo";
@@ -46,7 +48,7 @@ function Indice() {
           {RESPONSAVEL_TECNICA.registro}). Não substituem a avaliação no consultório.
         </p>
         <ul className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
-          {ARTIGOS.map((a) => {
+          {INDICE_DE_ARTIGOS.map((a) => {
             const tratamento = tratamentoDoArtigo(a.slug);
             return (
               <li key={a.slug} className="cartao p-5">
@@ -55,7 +57,7 @@ function Indice() {
                     {a.pergunta}
                   </a>
                 </h2>
-                <p className="text-pequeno mt-2 text-tinta-suave">{resumoDoArtigo(a)}</p>
+                <p className="text-pequeno mt-2 text-tinta-suave">{resumoDoIndice(a)}</p>
                 {tratamento && (
                   <p className="text-pequeno mt-2">
                     Tratamento relacionado:{" "}
