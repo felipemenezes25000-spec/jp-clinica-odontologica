@@ -22,6 +22,8 @@ const resposta = (texto: string) => ({
   citacoes: [{ url: "https://www.jpclinicaodontologica.com.br/" }],
   modeloRetornado: "modelo-x",
   promptEnviado: "prompt",
+  buscaAcionada: true,
+  consultasDeBusca: ["dentista"],
 });
 
 function rodar(over: Partial<DepsExecutor>, plataformas = ["openai"] as const) {
@@ -42,18 +44,18 @@ function rodar(over: Partial<DepsExecutor>, plataformas = ["openai"] as const) {
 }
 
 describe("executor", () => {
-  it("grava uma linha por consulta, com o esquema v2 completo", async () => {
+  it("grava uma linha por consulta, com o esquema v3 completo", async () => {
     const { linhas, promessa } = rodar({});
     const r = await promessa;
     expect(r.consultasFeitas).toBe(3);
     expect(linhas).toHaveLength(3);
     expect(linhas[0]).toMatchObject({
-      esquema: 2,
+      esquema: 3,
       runId: "r1",
       plataforma: "openai",
       modeloPedido: PLATAFORMAS.openai.modelo,
       modeloRetornado: "modelo-x",
-      ferramentaBusca: "openai:web_search_preview",
+      ferramentaBusca: "openai:web_search",
       idioma: "pt-BR",
       canal: "api",
       pergunta: "Dentista a?",

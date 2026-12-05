@@ -1,0 +1,23 @@
+{
+  "_leia": "Domínios de diretórios/agregadores (host exato ou subdomínio). Citação de diretório só conta como evidência da JP quando a resposta menciona a marca ou o link é da JP. 'Sempre Sorrindo' é ambíguo (outra rede em Pirituba): decisão da clínica pendente, por isso não conta como menção.",
+  "diretorios": [
+    "dentmap.com.br",
+    "doctoralia.com.br",
+    "encontreumdentista.com.br",
+    "apontador.com.br",
+    "comerciosaopaulo.com.br",
+    "saopauloguiafacil.com.br",
+    "idealconsulta.com.br",
+    "guiamais.com.br",
+    "telelistas.net",
+    "casadosdados.com.br",
+    "consultasocio.com",
+    "empresas.serasaexperian.com.br"
+  ],
+  "aliasesAprovados": [
+    "Dra. Juliana Pelisser Barbosa",
+    "Juliana Pelisser Barbosa",
+    "Dra. Juliana Pelisser"
+  ],
+  "aliasesAmbiguos": ["Sempre Sorrindo"]
+}

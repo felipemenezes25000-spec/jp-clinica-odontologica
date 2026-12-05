@@ -42,6 +42,10 @@ export type PerguntaAeo = {
   /** URL canônica que existe em public/sitemap.xml, ou null. */
   paginaAlvo: string | null;
   observacao: string;
+  /** Só no conjunto benchmark: grupo temático (ver conjuntos.ts). */
+  grupo?: string;
+  /** Só no benchmark: região a declarar/filtrar; null = pergunta sem local. */
+  regiao?: string | null;
 };
 
 export function resumirCobertura(perguntas: readonly PerguntaAeo[]): Record<Cobertura, number> {

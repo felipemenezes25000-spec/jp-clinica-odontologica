@@ -1,0 +1,241 @@
+{
+  "versao": "2026-12-04.1",
+  "descricao": "Conjunto de benchmark do monitor AEO: perguntas NÃO marcadas (sem o nome da JP, da Dra. Juliana ou de apelidos), separadas das 101 de aeo-perguntas.json. Mudar qualquer pergunta exige subir `versao`; a versão gravada em cada linha é o hash do conteúdo.",
+  "grupos": ["descoberta", "decisao", "servico", "geografica", "urgencia", "pos_atendimento"],
+  "perguntas": [
+    {
+      "id": "b01",
+      "grupo": "descoberta",
+      "estagio": "descoberta",
+      "pergunta": "dentista na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b02",
+      "grupo": "geografica",
+      "estagio": "descoberta",
+      "pergunta": "clínica odontológica Vila Cruz das Almas",
+      "regiao": "Vila Cruz das Almas",
+      "localizada": true,
+      "observacao": "Região ampla; área de atendimento NÃO confirmada pela clínica: o monitor só pergunta, não afirma cobertura."
+    },
+    {
+      "id": "b03",
+      "grupo": "descoberta",
+      "estagio": "descoberta",
+      "pergunta": "dentista infantil Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b04",
+      "grupo": "servico",
+      "estagio": "informação",
+      "pergunta": "implante dentário na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b05",
+      "grupo": "urgencia",
+      "estagio": "agendamento",
+      "pergunta": "urgência odontológica na Zona Norte",
+      "regiao": "Zona Norte",
+      "localizada": true,
+      "observacao": "Região ampla; área de atendimento NÃO confirmada pela clínica: o monitor só pergunta, não afirma cobertura."
+    },
+    {
+      "id": "b06",
+      "grupo": "servico",
+      "estagio": "informação",
+      "pergunta": "ortodontista na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b07",
+      "grupo": "servico",
+      "estagio": "informação",
+      "pergunta": "clareamento dental na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b08",
+      "grupo": "urgencia",
+      "estagio": "descoberta",
+      "pergunta": "dor de dente à noite: o que fazer?",
+      "regiao": null,
+      "localizada": false,
+      "observacao": ""
+    },
+    {
+      "id": "b09",
+      "grupo": "decisao",
+      "estagio": "decisão",
+      "pergunta": "implante ou prótese: qual a diferença?",
+      "regiao": null,
+      "localizada": false,
+      "observacao": ""
+    },
+    {
+      "id": "b10",
+      "grupo": "pos_atendimento",
+      "estagio": "pós-atendimento",
+      "pergunta": "contenção depois do aparelho é obrigatória?",
+      "regiao": null,
+      "localizada": false,
+      "observacao": ""
+    },
+    {
+      "id": "b11",
+      "grupo": "descoberta",
+      "estagio": "descoberta",
+      "pergunta": "clínica odontológica na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b12",
+      "grupo": "descoberta",
+      "estagio": "descoberta",
+      "pergunta": "como escolher um dentista de confiança?",
+      "regiao": null,
+      "localizada": false,
+      "observacao": ""
+    },
+    {
+      "id": "b13",
+      "grupo": "decisao",
+      "estagio": "decisão",
+      "pergunta": "qual clínica odontológica escolher na Freguesia do Ó?",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b14",
+      "grupo": "decisao",
+      "estagio": "decisão",
+      "pergunta": "o que avaliar antes de começar um tratamento odontológico em uma clínica nova?",
+      "regiao": null,
+      "localizada": false,
+      "observacao": ""
+    },
+    {
+      "id": "b15",
+      "grupo": "decisao",
+      "estagio": "decisão",
+      "pergunta": "dentista com atendimento para crianças e adultos na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b16",
+      "grupo": "servico",
+      "estagio": "informação",
+      "pergunta": "limpeza dental na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b17",
+      "grupo": "servico",
+      "estagio": "informação",
+      "pergunta": "prótese dentária na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b18",
+      "grupo": "servico",
+      "estagio": "informação",
+      "pergunta": "restauração de dente na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b19",
+      "grupo": "geografica",
+      "estagio": "descoberta",
+      "pergunta": "clínica odontológica Vila Bruna",
+      "regiao": "Vila Bruna",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b20",
+      "grupo": "geografica",
+      "estagio": "descoberta",
+      "pergunta": "dentista em Pirituba",
+      "regiao": "Pirituba",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b21",
+      "grupo": "geografica",
+      "estagio": "descoberta",
+      "pergunta": "dentista na Zona Norte de São Paulo",
+      "regiao": "Zona Norte",
+      "localizada": true,
+      "observacao": "Região ampla; área de atendimento NÃO confirmada pela clínica: o monitor só pergunta, não afirma cobertura."
+    },
+    {
+      "id": "b22",
+      "grupo": "urgencia",
+      "estagio": "agendamento",
+      "pergunta": "dentista de urgência na Freguesia do Ó",
+      "regiao": "Freguesia do Ó",
+      "localizada": true,
+      "observacao": ""
+    },
+    {
+      "id": "b23",
+      "grupo": "urgencia",
+      "estagio": "descoberta",
+      "pergunta": "dente quebrado: o que fazer até chegar ao dentista?",
+      "regiao": null,
+      "localizada": false,
+      "observacao": ""
+    },
+    {
+      "id": "b24",
+      "grupo": "pos_atendimento",
+      "estagio": "pós-atendimento",
+      "pergunta": "cuidados depois de colocar um implante dentário",
+      "regiao": null,
+      "localizada": false,
+      "observacao": ""
+    },
+    {
+      "id": "b25",
+      "grupo": "pos_atendimento",
+      "estagio": "pós-atendimento",
+      "pergunta": "sensibilidade depois do clareamento é normal?",
+      "regiao": null,
+      "localizada": false,
+      "observacao": ""
+    },
+    {
+      "id": "b26",
+      "grupo": "pos_atendimento",
+      "estagio": "pós-atendimento",
+      "pergunta": "quanto tempo dura uma restauração?",
+      "regiao": null,
+      "localizada": false,
+      "observacao": ""
+    }
+  ]
+}

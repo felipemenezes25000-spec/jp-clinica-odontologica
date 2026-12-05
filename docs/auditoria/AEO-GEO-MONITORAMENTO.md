@@ -1,6 +1,6 @@
 # Monitoramento AEO/GEO
 
-> Rodada de busca tradicional de 03/12/2026 (a tabela abaixo é dessa data e não foi refeita). Monitor de IA e cobertura revisados sobre `8bd1c50`, branch `claude/aeo-monitores`. Versões anteriores: `historico/`.
+> Rodada de busca tradicional de 03/12/2026 (a tabela abaixo é dessa data e não foi refeita). Monitor de IA (contratos dos provedores, esquema v3, benchmark, relatório) revisado em 04/12/2026 na trilha C do encerramento; cobertura revisada sobre `8bd1c50`. Versões anteriores: `historico/`.
 
 ## Busca tradicional — 03/12/2026, 30 consultas
 
@@ -45,7 +45,7 @@ Posição de verdade no Google vem do **Search Console**, fonte oficial (hoje bl
 
 ## IAs generativas: monitor via APIs oficiais
 
-Objetivo: medir, de forma **confiável, barata e auditável**, se a JP aparece em respostas de IA com busca. Só APIs oficiais com busca (OpenAI Responses com `web_search_preview`, Perplexity Sonar, Gemini com `google_search`); **nunca** interface de consumo, que muda por usuário, localização e histórico. Metodologia, comandos e protocolo operacional: `docs/monitoramento/README.md`.
+Objetivo: medir, de forma **confiável, barata e auditável**, se a JP aparece em respostas de IA com busca. Só APIs oficiais com busca (OpenAI Responses com `web_search`, Perplexity Sonar em `/v1/sonar`, Gemini com `google_search`); **nunca** interface de consumo, que muda por usuário, localização e histórico. Metodologia, comandos e protocolo operacional: `docs/monitoramento/README.md`.
 
 ### Comandos
 
@@ -56,33 +56,49 @@ node scripts/monitor-aeo.mjs
 # 2. Execução real: exige --executar E --limite N E --teto-usd X (os três).
 OPENAI_API_KEY=… PERPLEXITY_API_KEY=… GEMINI_API_KEY=… \
   node scripts/monitor-aeo.mjs --executar --limite 20 --teto-usd 1.50
+
+# 3. Benchmark (perguntas NÃO marcadas) por grupo e região, e retomada de rodada interrompida.
+node scripts/monitor-aeo.mjs --conjunto benchmark --grupo urgencia
+node scripts/monitor-aeo.mjs --conjunto benchmark --regiao "Freguesia do Ó" --concorrentes Sorridents,OdontoCompany
+node scripts/monitor-aeo.mjs --executar --limite 30 --teto-usd 1.50 --retomar <runId>
+
+# 4. Relatório temporal (somente leitura; "não medido" sem dados).
+node scripts/relatorio-aeo.mjs                        # Markdown
+node scripts/relatorio-aeo.mjs --formato csv --saida relatorio.csv
 ```
 
-| Flag             | O que faz                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------- |
-| `--executar`     | Liga a execução real. Sem ela é simulação, mesmo com chaves no ambiente.                          |
-| `--limite N`     | Total de consultas da rodada (todas as plataformas somadas). Obrigatório com `--executar`.        |
-| `--teto-usd X`   | Gasto máximo ESTIMADO. Obrigatório com `--executar`; o script para ao atingi-lo e grava o motivo. |
-| `--forcar`       | Necessário para `--limite` acima de 150 (teto rígido).                                            |
-| `--plataforma`   | Lista separada por vírgula: `openai`, `perplexity`, `gemini`.                                     |
-| `--estagio`      | Filtra por estágio da jornada (`descoberta`, `decisão`…).                                         |
-| `--tipo`         | `marca` ou `descoberta`.                                                                          |
-| `--concorrencia` | 1 (padrão) ou 2 consultas em paralelo.                                                            |
-| `--ajuda`        | Lista as flags.                                                                                   |
+| Flag             | O que faz                                                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `--executar`     | Liga a execução real. Sem ela é simulação, mesmo com chaves no ambiente.                                                               |
+| `--limite N`     | Total de consultas da rodada (todas as plataformas somadas). Obrigatório com `--executar`.                                             |
+| `--teto-usd X`   | Gasto máximo ESTIMADO. Obrigatório com `--executar`; o script para ao atingi-lo e grava o motivo.                                      |
+| `--forcar`       | Necessário para `--limite` acima de 150 (teto rígido).                                                                                 |
+| `--plataforma`   | Lista separada por vírgula: `openai`, `perplexity`, `gemini`.                                                                          |
+| `--estagio`      | Filtra por estágio da jornada (`descoberta`, `decisão`…).                                                                              |
+| `--tipo`         | `marca` ou `descoberta`.                                                                                                               |
+| `--conjunto`     | `101` (padrão, `aeo-perguntas.json`) ou `benchmark` (`aeo-conjuntos/benchmark.json`, só perguntas sem marca).                          |
+| `--grupo`        | Só no benchmark: `descoberta`, `decisao`, `servico`, `geografica`, `urgencia`, `pos_atendimento`.                                      |
+| `--regiao`       | Só no benchmark: filtra as perguntas dessa região (ex.: `"Freguesia do Ó"`); a região declarada no Gemini vem da pergunta.             |
+| `--concorrentes` | Lista separada por vírgula de nomes/apelidos do `monitor-concorrentes.json` a considerar na análise (os demais saem).                  |
+| `--retomar`      | `runId` de uma rodada interrompida: não repete (nem cobra) o par pergunta × plataforma já gravado; o teto vale para o gasto acumulado. |
+| `--concorrencia` | 1 (padrão) ou 2 consultas em paralelo.                                                                                                 |
+| `--ajuda`        | Lista as flags.                                                                                                                        |
 
 ### Tetos e custo
 
 - **Teto de consultas:** `--limite` conta o total, não por plataforma. O corte é pergunta a pergunta (todas as plataformas na mesma pergunta), para que um corte preserve a comparação entre plataformas. Sem `--forcar`, no máximo 150.
 - **Teto de gasto:** `--teto-usd` é **por tentativa HTTP**, não por consulta. O custo é reservado antes da 1ª tentativa e de novo a cada nova tentativa (`onTentativa`), inclusive com concorrência 2; ao estourar o teto no meio de uma consulta, ela vira linha de erro (`teto_usd_atingido`) e a rodada para. O gasto em `execucao.gastoEstimadoUsd` já conta cada tentativa.
-- **Custo é ESTIMATIVA.** A tabela de preços está em `src/lib/aeo/plataformas.ts`, com `conferidoEm: null` (nunca conferida). Confira na tabela de cada provedor antes de confiar; pela estimativa atual a bateria completa (303 consultas, 3 plataformas) custa cerca de US$ 8 por rodada, e uma rodada de 20 consultas, menos de US$ 1; por isso o padrão é simulação e o gasto exige teto.
+- **Custo é ESTIMATIVA.** A tabela de preços está em `src/lib/aeo/plataformas.ts`, com `conferidoEm` (data da leitura) e `fonteUrl` por plataforma, e `lacunas` dizendo o que a leitura NÃO confirmou. Confira na tabela de cada provedor antes de gastar; pela estimativa atual a bateria completa (303 consultas, 3 plataformas) custa cerca de US$ 8 por rodada, e uma rodada de 20 consultas, menos de US$ 1; por isso o padrão é simulação e o gasto exige teto.
 - **Chaves** só por variável de ambiente; o valor nunca é impresso nem gravado. Erros guardam só a causa curta (`HTTP 503`, `timeout`, `credencial_invalida`), nunca cabeçalho, corpo ou URL.
 - **Robustez:** timeout de 60 s e até 3 tentativas com backoff exponencial (respeitando `Retry-After`), mas, por serem APIs pagas, **só o 429 é repetido**: timeout, 5xx e erro de rede não repetem, pois a chamada pode já ter sido cobrada. **401/403 encerram a plataforma** naquela rodada, sem repetir; as consultas que sobrarem dela são contadas em `execucao.puladas` (por plataforma) no `resumo-<runId>.json`.
 
-### Registro por consulta (esquema v2)
+### Registro por consulta (esquema v3; leitores aceitam v2 e v3)
 
 Uma linha JSON por consulta **tentada** em `docs/monitoramento/aeo/AAAA-MM.jsonl` (append-only; nunca regravado):
 
 `esquema`, `runId`, `data` (ISO), `plataforma`, `modeloPedido`, `modeloRetornado`, `ferramentaBusca`, `idioma` (`pt-BR`), `localizacaoDeclarada` (`{pais, cidade, bairro, metodo: parametro_api|prompt}` ou `null`), `canal` (`api`), `pergunta` (exata), `tipo` (`marca`|`descoberta`), `estagio`, `promptEnviado`, `status` (`ok`|`erro`|`sem_credencial`), `erro`, `resposta`, `citacoes` (`{url, titulo, dominio}`), `marcaMencionada`, `marcaPorContato`, `recomendada`, `siteCitado`, `urlsDaJp`, `perfisOficiais`, `concorrentesMencionados`, `urlsConcorrentes`, `homonimoDetectado`.
+
+**Acrescentados na v3:** `conjunto` e `versaoConjunto` (hash do arquivo de perguntas), `grupo`, `regiao`, `versaoPrompt` (hash dos prefixos que o monitor acrescenta), `buscaAcionada` (a busca web realmente rodou? `null` = sem resposta) e `consultasDeBusca`, `citacoes[].urlNormalizada` (minúsculas, sem `www`, sem fragmento, sem `utm_*`, sem barra final), `marcaNomes` (formas do nome encontradas), `evidenciaMencao` (trecho de ~200 caracteres), `classeEvidencia`, `classesSecundarias`, `mencaoPorAlias` e `urlsDiretorio`. Linhas v2 não têm esses campos; o relatório as coloca num bloco `sem-versao`.
 
 - Plataforma sem chave gera **uma** linha `sem_credencial` (sem pergunta).
 - Localização só é declarada em pergunta **localizada** (que nomeia um lugar). OpenAI e Perplexity recebem parâmetro estruturado (`user_location`); o Gemini não tem, e recebe no prompt (`metodo: prompt`). Pergunta de saúde geral não leva cidade nem bairro, mas OpenAI e Perplexity continuam recebendo `country: BR`; por isso o registro grava `{pais: "BR", cidade: null, bairro: null, metodo: "parametro_api"}` sempre que o parâmetro é enviado (no Gemini, sem localizar, fica `null`). Citação cujo domínio não se resolve (Gemini: título que não parece domínio e URL de redirecionamento `vertexaisearch`) fica com `dominio: null`, sem requisição extra; `execucao.citacoesSemDominio` conta quantas houve na rodada.
@@ -96,6 +112,78 @@ Uma linha JSON por consulta **tentada** em `docs/monitoramento/aeo/AAAA-MM.jsonl
 - **`recomendada` é heurística:** a JP entre os 5 primeiros itens de uma lista, ou em frase com verbo de indicação (recomend*, indic*, sugir*, "boa opção", "opções") sem negação. Confira amostras à mão antes de decidir algo.
 - **Site citado:** só `jpclinicaodontologica.com.br` e `www.`; subdomínio não conta (decisão testada). Instagram/Facebook oficiais entram em `perfisOficiais`, à parte.
 - **Amostra pequena não é tendência.** Uma resposta de IA varia entre chamadas; compare rodadas com o mesmo conjunto de perguntas e olhe a variação antes de concluir.
+
+### Contratos dos provedores (conferidos em 04/12/2026)
+
+Modelo e ferramenta são os da tabela `PLATAFORMAS`; o modelo troca por variável de ambiente sem commit (`AEO_MODELO_OPENAI`, `AEO_MODELO_PERPLEXITY`, `AEO_MODELO_GEMINI`: só o NOME do modelo, nunca a chave). Modelo da lista de desligados (`MODELOS_DESLIGADOS`) é recusado com erro de uso. **Trocar o modelo muda a série histórica**: o relatório separa por modelo.
+
+| Plataforma | Endpoint / ferramenta                                                                                                                                           | Modelo padrão                                                              | Preço lido (US$)                                                                                                                | Fonte oficial                                                              | O que NÃO foi confirmado                                                                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OpenAI     | `POST /v1/responses`, `tools: [{type: "web_search", user_location}]`; citações em `annotations[].url_citation` (`url`, `title`); busca = item `web_search_call` | `gpt-5.4-mini` (a doc recomenda `gpt-6.2-astra`, sem preço lido)           | web_search 10/1.000 chamadas; tokens 0,75 entrada e 4,50 saída por 1M                                                           | developers.openai.com/api/docs/guides/tools-web-search e /api/docs/pricing | Nº de buscas por consulta e tokens de raciocínio são premissas (2 buscas). `gpt-4.1-mini` sai em 14/01/2027                                                                                                 |
+| Gemini     | `POST /v1beta/models/<modelo>:generateContent`, `tools: [{google_search: {}}]`; `groundingMetadata.groundingChunks` e `webSearchQueries`                        | `gemini-3.5-flash-lite` (o `gemini-2.5-flash` foi desligado em 01/12/2026) | busca 14/1.000 consultas (5.000/mês grátis ignoradas na estimativa; teto de 1.500/dia); tokens 0,30 entrada e 2,50 saída por 1M | aistudio.google.com/docs/google-search e /docs/pricing                     | A doc atual descreve a Interactions API (`type: google_search`, `url_citation`); o formato `groundingMetadata` no `generateContent` **não está nas páginas lidas**: o parser só se prova com 1 chamada real |
+| Perplexity | `POST https://api.perplexity.ai/v1/sonar` (o suporte ao Sonar Chat Completions terminou em 27/09/2026); `citations` e `search_results`                          | `sonar`                                                                    | Sem preço do Sonar nas páginas lidas (Agent API `web_search` 2,50/1.000; Search API 5/1.000): valores são ESTIMATIVA            | docs.perplexity.ai/docs/sonar/quickstart e /docs/getting-started/pricing   | `web_search_options.user_location` e o preço do Sonar; a Agent API (`/v1/agent`) é o destino recomendado e não foi adotada                                                                                  |
+
+Regressão corrigida: o monitor pedia `gemini-2.5-flash`, desligado em 01/12/2026, o que falsificaria `modeloPedido`.
+
+### Classe de evidência por resposta
+
+Cada resposta recebe **uma classe principal** (mutuamente exclusiva, por prioridade) e classes secundárias:
+
+| Classe               | Quando                                                                                                                                  |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `confusao_entidade`  | JP Odonto (outra empresa) citada no texto sem a marca JP Clínica, ou fonte `jpodonto.*` junto da marca sem o site oficial citado        |
+| `citacao_oficial`    | URL do domínio `jpclinicaodontologica.com.br` (host exato ou `www.`; subdomínios e domínios parecidos não contam)                       |
+| `citacao_diretorio`  | Diretório (`diretorios.json`: Dentmap, Doctoralia, Encontre um Dentista…) que fala da JP: a resposta menciona a marca ou o link é da JP |
+| `mencao_sem_citacao` | Marca no texto (ou telefone/CEP da clínica) sem fonte oficial nem diretório                                                             |
+| `mencao_por_alias`   | Só um alias aprovado (Dra. Juliana Pelisser Barbosa), sem o nome da clínica: contado à parte, **não** entra na taxa de menção           |
+| `ausencia`           | Nada disso                                                                                                                              |
+
+`Sempre Sorrindo` é alias **ambíguo** (nome também usado por outra rede em Pirituba): só marca `alias_ambiguo` como secundária, nunca conta como menção, até a clínica decidir. Diretório citado sem relação com a JP é ruído e não vira evidência. A lista de diretórios e de aliases fica em `docs/auditoria/aeo-conjuntos/diretorios.json`.
+
+### Conjuntos de perguntas
+
+- **`101`** (padrão): `docs/auditoria/aeo-perguntas.json`, a base da tabela de cobertura abaixo.
+- **`benchmark`**: `docs/auditoria/aeo-conjuntos/benchmark.json`, perguntas **sem a marca** (um teste proíbe JP, Juliana, Pelisser e Sempre Sorrindo) por grupo: descoberta, decisão, serviço, geográfica, urgência e pós-atendimento. Inclui "dentista na Freguesia do Ó", "clínica odontológica Vila Cruz das Almas", "dentista infantil Freguesia do Ó", "implante dentário na Freguesia do Ó" e "urgência odontológica na Zona Norte". Vila Cruz das Almas e Zona Norte **não foram confirmadas pela clínica como área de atendimento**: o monitor só pergunta, não afirma cobertura; por isso o regex de lugar de `classificar.ts` não foi alterado e a localização vem do campo `localizada`/`regiao` do próprio benchmark.
+- A **versão do conjunto** gravada em cada linha é o hash do arquivo inteiro: editar uma pergunta muda a versão e separa a série. As 10 primeiras perguntas do benchmark formam o piloto (ver abaixo).
+
+### Retomada, cancelamento e limites
+
+- **Ctrl+C** (SIGINT/SIGTERM): termina a consulta em curso, grava o resumo parcial (`paradaPor: "cancelado"`, `parcial: true`) e sai com código 130; um segundo Ctrl+C sai na hora. Exceção imprevista também grava resumo parcial (`paradaPor: "excecao"`).
+- **`--retomar <runId>`**: lê o `.jsonl`, pula pares `ok`/`erro` já gravados (um erro de `teto_usd_atingido` não foi cobrado e refaz), soma o gasto anterior ao teto e grava `resumo-<runId>-retomada-N.json` (o resumo original é `wx`). Recusa se o conjunto de perguntas mudou.
+- **Limitador por provedor**: intervalo mínimo entre chamadas (1 s) além do backoff em 429, e teto diário configurável (Gemini 3+ pago: 1.500 requisições/dia, contando o que já consta no `.jsonl` do dia).
+
+### Relatório temporal (`scripts/relatorio-aeo.mjs`)
+
+Lê todos os `.jsonl` e as amostras manuais (somente leitura) e imprime, por metodologia × plataforma × modelo × tipo × mês × região × etapa: consultas **tentadas**, **válidas**, **sem resposta** (texto vazio), **erros** (por causa), taxa de menção, taxa de citação oficial, taxa de recomendação **restrita à etapa decisão**, taxa de confusão com JP Odonto, participação entre marcas observadas e a distribuição de URLs por domínio e classe. Sempre com o denominador junto (`k/n`). Célula com menos de 5 válidas é **inconclusivo**; sem nenhuma, **não medido**. Descoberta e marca ficam em tabelas separadas. `--baseline AAAA-MM --mes AAAA-MM` compara dois meses e **recusa** quando a metodologia (conjunto, versão, prompt) ou o modelo difere. A participação entre marcas não é posição nem share of voice. Amostras manuais (Copilot/Bing, AI Overviews, interfaces de consumo) aparecem só como contagem, em seção à parte.
+
+### Retenção e conteúdo de terceiros
+
+Política proposta (12 meses para a resposta integral, depois só métricas; aprovação do dono; termos dos provedores a conferir) em `docs/monitoramento/aeo/README.md`, seção **Retenção**. O conteúdo retornado pelas IAs é tratado como **dado**: só é gravado e analisado, nunca executado nem usado como instrução (testado).
+
+### Piloto proposto (nenhuma execução feita)
+
+**10 perguntas não marcadas × 3 plataformas = 30 consultas.** São as 10 primeiras do benchmark: dentista na Freguesia do Ó; clínica odontológica Vila Cruz das Almas; dentista infantil Freguesia do Ó; implante dentário na Freguesia do Ó; urgência odontológica na Zona Norte; ortodontista na Freguesia do Ó; clareamento dental na Freguesia do Ó; dor de dente à noite: o que fazer?; implante ou prótese: qual a diferença?; contenção depois do aparelho é obrigatória?
+
+**Custo máximo estimado** (tabelas oficiais lidas em 04/12/2026, sem a franquia grátis do Gemini, 2 buscas por consulta em OpenAI e Gemini): OpenAI ~US$ 0,033 por consulta, Gemini ~US$ 0,031, Perplexity ~US$ 0,013 (**estimativa sem preço oficial**). Total do piloto: **~US$ 0,77**; teto sugerido **US$ 1,50** (folga para buscas extras e tokens de raciocínio). O gasto real tende a ser menor (franquia do Gemini). Só o piloto prova o parser do Gemini e do Perplexity.
+
+Comandos exatos para o dono (as chaves ficam só no ambiente; nada disto foi executado):
+
+```bash
+# 1. Simulação: confira modelos, chaves presentes e custo (não envia nada).
+node scripts/monitor-aeo.mjs --conjunto benchmark --limite 30
+
+# 2. Piloto real (PowerShell: $env:OPENAI_API_KEY="..." etc.; Bash: export).
+OPENAI_API_KEY=… PERPLEXITY_API_KEY=… GEMINI_API_KEY=… \
+  node scripts/monitor-aeo.mjs --executar --conjunto benchmark --limite 30 --teto-usd 1.50
+
+# 3. Se parar no meio (Ctrl+C, queda de rede), continue sem repetir nem cobrar o que já foi gravado.
+node scripts/monitor-aeo.mjs --executar --conjunto benchmark --limite 30 --teto-usd 1.50 --retomar <runId>
+
+# 4. Relatório (com n=10 por plataforma quase tudo sai 'inconclusivo' por regra: é esperado).
+node scripts/relatorio-aeo.mjs
+```
+
+Depois do piloto, conferir à mão 3 a 5 respostas por plataforma contra o `.jsonl` (parser, `buscaAcionada`, classe de evidência) antes de confiar em qualquer taxa.
 
 ### Homônimo: JP Odonto
 

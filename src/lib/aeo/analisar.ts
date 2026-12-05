@@ -40,7 +40,93 @@ export type Analise = {
   /** JP Odonto (outra empresa) apareceu no texto ou nas fontes. */
   homonimoDetectado: boolean;
   urlsCitadas: string[];
+  /** Versão normalizada (ver normalizarUrl) de cada URL citada, mesma ordem de `urlsCitadas`. */
+  urlsNormalizadas: (string | null)[];
+  /** Formas do nome da JP encontradas no texto (minúsculas), na ordem de aparição. */
+  marcaNomes: string[];
+  /** Trecho (até ~200 caracteres) ao redor da primeira menção; null sem menção. */
+  evidenciaMencao: string | null;
+  /** Alias aprovado (ex.: Dra. Juliana Pelisser) SEM o nome da clínica: contado à parte. */
+  mencaoPorAlias: boolean;
+  classeEvidencia: ClasseEvidencia;
+  /** Demais classes que também valem para a resposta (a principal não se repete). */
+  classesSecundarias: string[];
+  urlsDiretorio: string[];
 };
+
+/**
+ * Classe PRINCIPAL e mutuamente exclusiva da resposta, por prioridade:
+ * confusao_entidade > citacao_oficial > citacao_diretorio > mencao_sem_citacao
+ * > mencao_por_alias > ausencia. As demais que valem vão em `classesSecundarias`.
+ */
+export const CLASSES_EVIDENCIA = [
+  "confusao_entidade",
+  "citacao_oficial",
+  "citacao_diretorio",
+  "mencao_sem_citacao",
+  "mencao_por_alias",
+  "ausencia",
+] as const;
+export type ClasseEvidencia = (typeof CLASSES_EVIDENCIA)[number];
+
+export type OpcoesAnalise = {
+  /** Domínios de diretório/agregador (config em docs/auditoria/aeo-conjuntos/diretorios.json). */
+  diretorios?: readonly string[];
+  /** Apelidos APROVADOS pela clínica (contam como "por alias", nunca como menção à marca). */
+  aliasesAprovados?: readonly string[];
+  /** Apelidos ambíguos (usados por outra empresa): só marcados como secundária, nunca contados. */
+  aliasesAmbiguos?: readonly string[];
+};
+
+export const DIRETORIOS_PADRAO: readonly string[] = [
+  "dentmap.com.br",
+  "doctoralia.com.br",
+  "encontreumdentista.com.br",
+  "apontador.com.br",
+  "comerciosaopaulo.com.br",
+  "saopauloguiafacil.com.br",
+  "idealconsulta.com.br",
+  "guiamais.com.br",
+  "telelistas.net",
+  "casadosdados.com.br",
+  "consultasocio.com",
+  "empresas.serasaexperian.com.br",
+];
+
+export const ALIASES_APROVADOS_PADRAO: readonly string[] = [
+  "Dra. Juliana Pelisser Barbosa",
+  "Juliana Pelisser Barbosa",
+  "Dra. Juliana Pelisser",
+];
+/** "Sempre Sorrindo" também nomeia outra rede em Pirituba: decisão da clínica pendente. */
+export const ALIASES_AMBIGUOS_PADRAO: readonly string[] = ["Sempre Sorrindo"];
+
+/**
+ * URL canônica para contar/agrupar: esquema e host em minúsculas, sem `www.`,
+ * sem fragmento, sem utm_ (e gclid, fbclid), sem barra final. Inválida ou não
+ * http(s) = null (nunca lança).
+ */
+export function normalizarUrl(url: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(url.trim());
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+  const host = u.hostname.toLowerCase().replace(/^www\./u, "");
+  if (host === "") return null;
+  const params = [...u.searchParams.entries()].filter(
+    ([k]) => !/^utm_/iu.test(k) && !["gclid", "fbclid", "msclkid"].includes(k.toLowerCase()),
+  );
+  const consulta = new URLSearchParams(params).toString();
+  const caminho = u.pathname.replace(/\/+$/u, "");
+  return `${u.protocol}//${host}${u.port === "" ? "" : `:${u.port}`}${caminho}${consulta === "" ? "" : `?${consulta}`}`;
+}
+
+/** Host exato ou subdomínio de `dominio`; nunca por sufixo de texto ("evil-dominio.com" não casa). */
+export const hostPertence = (host: string, dominio: string): boolean =>
+  host === dominio || host.endsWith(`.${dominio}`);
 
 export const DOMINIO_JP = "jpclinicaodontologica.com.br";
 
@@ -86,8 +172,7 @@ function hostDe(url: string): string | null {
   }
 }
 
-const doDominio = (host: string, dominio: string) =>
-  host === dominio || host.endsWith(`.${dominio}`);
+const doDominio = (host: string, dominio: string) => hostPertence(host, dominio);
 
 function regexDeNomes(c: ConcorrenteAnalise): RegExp | null {
   const nomes = (c.apelidos ?? [c.nome]).filter((n) => n.trim() !== "");
@@ -138,6 +223,7 @@ export function analisarResposta(
   citacoesEntrada: readonly (string | Citacao)[],
   concorrentes: readonly (string | ConcorrenteAnalise)[],
   homonimos: readonly HomonimoAnalise[] = HOMONIMOS_PADRAO,
+  opcoes: OpcoesAnalise = {},
 ): Analise {
   const vistas = new Set<string>();
   const citacoes: Citacao[] = [];
@@ -150,6 +236,8 @@ export function analisarResposta(
   const urlsDaJp: string[] = [];
   const perfisOficiais: string[] = [];
   const urlsConcorrentes: { nome: string; url: string }[] = [];
+  const urlsDiretorio: string[] = [];
+  const diretorios = opcoes.diretorios ?? DIRETORIOS_PADRAO;
   let homonimoNasFontes = false;
   const cfgConcorrentes: ConcorrenteAnalise[] = concorrentes.map((c) =>
     typeof c === "string" ? { nome: c } : c,
@@ -174,6 +262,7 @@ export function analisarResposta(
     ) {
       perfisOficiais.push(c.url);
     }
+    if (diretorios.some((d) => doDominio(dom, d))) urlsDiretorio.push(c.url);
     for (const h of homonimos) {
       if ((h.dominios ?? []).some((d) => doDominio(dom, d))) homonimoNasFontes = true;
     }
@@ -194,11 +283,66 @@ export function analisarResposta(
   const homonimoNoTexto = homonimos.some((h) => regexDeNomes(h)?.test(texto) === true);
   const nome = MARCA.test(texto);
   const contato = TELEFONE.test(texto) || CEP.test(texto);
+  const aliases = regexDeNomes({
+    nome: "alias",
+    apelidos: opcoes.aliasesAprovados ?? ALIASES_APROVADOS_PADRAO,
+  });
+  const ambiguos = regexDeNomes({
+    nome: "ambiguo",
+    apelidos: opcoes.aliasesAmbiguos ?? ALIASES_AMBIGUOS_PADRAO,
+  });
+  const porAlias = !nome && aliases?.test(texto) === true;
+  const siteCitado = urlsDaJp.length > 0;
+  const marcaPresente = nome || contato || siteCitado;
+
+  const confusaoTexto = homonimoNoTexto && !marcaPresente;
+  const confusaoFonte = homonimoNasFontes && marcaPresente;
+  const confusao = confusaoTexto || confusaoFonte;
+  // Diretório só conta como evidência da JP quando a resposta menciona a marca
+  // ou o próprio link do diretório é da JP (jp-clinica…): diretório solto é ruído.
+  const diretorioDaJp = urlsDiretorio.filter((u) => nome || /jp-?clinica|jpclinica/iu.test(u));
+  const classes: ClasseEvidencia[] = [];
+  if (confusaoTexto || (confusaoFonte && !siteCitado)) classes.push("confusao_entidade");
+  if (siteCitado) classes.push("citacao_oficial");
+  if (diretorioDaJp.length > 0) classes.push("citacao_diretorio");
+  if ((nome || contato) && !siteCitado && diretorioDaJp.length === 0)
+    classes.push("mencao_sem_citacao");
+  if (porAlias) classes.push("mencao_por_alias");
+  const principal: ClasseEvidencia = classes[0] ?? "ausencia";
+  const secundarias: string[] = classes.slice(1);
+  if (confusao && principal !== "confusao_entidade") secundarias.push("confusao_entidade");
+  if (ambiguos?.test(texto) === true) secundarias.push("alias_ambiguo");
+
+  const nomes = new Set<string>();
+  const globalMarca = new RegExp(MARCA.source, "giu");
+  const achados: { indice: number; trecho: string }[] = [];
+  for (const m of texto.matchAll(globalMarca)) {
+    nomes.add(m[0].replace(/\s+/gu, " ").toLowerCase());
+    achados.push({ indice: m.index, trecho: m[0] });
+  }
+  if (!nome && aliases !== null) {
+    const m = aliases.exec(texto);
+    if (m !== null) {
+      nomes.add(m[0].replace(/\s+/gu, " ").toLowerCase());
+      achados.push({ indice: m.index, trecho: m[0] });
+    }
+  }
+  const tel = TELEFONE.exec(texto) ?? CEP.exec(texto);
+  if (achados.length === 0 && tel !== null) achados.push({ indice: tel.index, trecho: tel[0] });
+  achados.sort((x, y) => x.indice - y.indice);
+  const primeiro = achados[0];
+  const evidencia =
+    primeiro === undefined
+      ? null
+      : texto
+          .slice(Math.max(0, primeiro.indice - 100), primeiro.indice + primeiro.trecho.length + 100)
+          .replace(/\s+/gu, " ")
+          .trim();
 
   return {
     marcaMencionada: nome || contato,
     marcaPorContato: !nome && contato,
-    siteCitado: urlsDaJp.length > 0,
+    siteCitado,
     urlsDaJp,
     perfisOficiais,
     recomendada: nome && detectarRecomendacao(texto),
@@ -206,5 +350,12 @@ export function analisarResposta(
     urlsConcorrentes,
     homonimoDetectado: homonimoNoTexto || homonimoNasFontes,
     urlsCitadas: citacoes.map((c) => c.url),
+    urlsNormalizadas: citacoes.map((c) => normalizarUrl(c.url)),
+    marcaNomes: [...nomes],
+    evidenciaMencao: evidencia,
+    mencaoPorAlias: porAlias,
+    classeEvidencia: principal,
+    classesSecundarias: secundarias,
+    urlsDiretorio,
   };
 }

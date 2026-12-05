@@ -131,8 +131,11 @@ describe("plano e custo", () => {
     expect(planejado.itens).toHaveLength(20);
   });
 
-  it("todo preço é marcado como nunca conferido (estimativa)", () => {
-    for (const p of Object.values(PLATAFORMAS)) expect(p.preco.conferidoEm).toBeNull();
+  it("todo preço traz a data da conferência e a fonte (estimativa, não fatura)", () => {
+    for (const p of Object.values(PLATAFORMAS)) {
+      expect(p.preco.conferidoEm).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+      expect(p.preco.fonteUrl).toMatch(/^https:\/\//u);
+    }
   });
 });
 

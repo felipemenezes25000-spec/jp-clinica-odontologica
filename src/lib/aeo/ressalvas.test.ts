@@ -23,6 +23,8 @@ const ok = (citacoes: { url: string; dominio?: string | null }[] = []) => ({
   citacoes,
   modeloRetornado: "m",
   promptEnviado: "p",
+  buscaAcionada: true,
+  consultasDeBusca: [],
 });
 
 function rodar(plataformas: IdPlataforma[], over: Partial<DepsExecutor>) {
