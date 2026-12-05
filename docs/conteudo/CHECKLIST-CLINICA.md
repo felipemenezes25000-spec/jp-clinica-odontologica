@@ -38,7 +38,7 @@ Cada linha abaixo é uma pergunta do mapa com cobertura "BLOQUEADA PELA CLÍNICA
 ### 4. Atendimento no sábado
 
 - **Pergunta exata:** "A JP abre sábado?" Se abrir: em quais sábados e em que horário?
-- **Atenção:** a ficha do Perfil da Empresa registra, em 15/09/2026, a resposta "não atende aos sábados". O mapa mantém a pergunta bloqueada até a clínica reconfirmar por escrito, porque a resposta não está guardada com data e autoria.
+- **Atenção:** o repositório não guarda resposta da clínica sobre sábado, com data e autoria. O mapa mantém a pergunta bloqueada até a clínica responder por escrito.
 - **Onde entra:** `CLINICA.horario`, `HORARIO_ESTRUTURADO` (JSON-LD) e `/como-chegar`.
 - **Fica retido:** o site informa só segunda a sexta.
 
