@@ -48,8 +48,8 @@ export type OpcoesDoMonitor = {
   /** URL pública *.vercel.app do projeto: deve responder X-Robots-Tag: noindex. */
   aliasVercel?: string;
   /**
-   * @id soltos no JSON-LD: aviso por padrão (os artigos ainda referenciam o
-   * revisor sem defini-lo); `true` transforma em falha.
+   * @id soltos no JSON-LD: falha por padrão (o grafo está fechado desde que o
+   * revisor passou a ser definido nos artigos); `false` rebaixa a aviso.
    */
   grafoComoFalha?: boolean;
 };
@@ -154,7 +154,7 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
         `${caminho}: rota nova sem tipo de JSON-LD mapeado (acrescente em tiposEsperados, mesmo que seja "sem JSON-LD")`,
       );
     else problemas.push(...conferirJsonLd(pagina.corpo, caminho, tipos));
-    (op.grafoComoFalha === true ? problemas : avisos).push(
+    (op.grafoComoFalha === false ? avisos : problemas).push(
       ...conferirGrafoJsonLd(pagina.corpo, caminho),
     );
     problemas.push(

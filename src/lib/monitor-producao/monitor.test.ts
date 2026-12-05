@@ -467,21 +467,21 @@ describe("verificarProducao (contrato com o que o repositório publica)", () => 
     ).toBe(true);
   });
 
-  it("@id solto no JSON-LD vira aviso e, com grafoComoFalha, falha", async () => {
+  it("@id solto no JSON-LD reprova por padrão e, com grafoComoFalha: false, vira aviso", async () => {
+    const padrao = await verificarProducao({
+      base: SITE_URL,
+      buscar: siteFalso({ jsonLdSolto: true }).buscar,
+      ...rapido,
+    });
+    expect(padrao.problemas.some((p) => p.includes("#nao-definido"))).toBe(true);
     const aviso = await verificarProducao({
       base: SITE_URL,
       buscar: siteFalso({ jsonLdSolto: true }).buscar,
+      grafoComoFalha: false,
       ...rapido,
     });
     expect(aviso.problemas).toEqual([]);
     expect(aviso.avisos.some((a) => a.includes("#nao-definido"))).toBe(true);
-    const falha = await verificarProducao({
-      base: SITE_URL,
-      buscar: siteFalso({ jsonLdSolto: true }).buscar,
-      grafoComoFalha: true,
-      ...rapido,
-    });
-    expect(falha.problemas.some((p) => p.includes("#nao-definido"))).toBe(true);
   });
 
   it("build: sem cabeçalho só avisa; com --esperar-sha reprova se divergir ou faltar", async () => {

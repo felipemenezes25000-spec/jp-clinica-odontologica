@@ -5,7 +5,7 @@
  *
  *   node scripts/verificar-producao.mjs <URL base> [--corpo-issue <arquivo>] [--json]
  *        [--esperar-sha <sha|HEAD|origin/main>] [--alias-vercel <URL *.vercel.app>]
- *        [--grafo-como-falha]
+ *        [--grafo-como-aviso]
  *
  * Percorre TODAS as URLs do /sitemap.xml publicado e confere: 200, canonical,
  * JSON-LD parseável, do tipo esperado e sem @id solto, cache e X-Robots-Tag das
@@ -66,7 +66,7 @@ const { problemas, avisos, verificadas, build } = await verificarProducao({
   base,
   esperarSha,
   aliasVercel: valorDe("--alias-vercel"),
-  grafoComoFalha: args.includes("--grafo-como-falha"),
+  grafoComoFalha: !args.includes("--grafo-como-aviso"),
 });
 
 if (arquivoCorpo !== undefined && problemas.length > 0) {
