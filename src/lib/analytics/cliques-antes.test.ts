@@ -11,13 +11,13 @@ import { NOME_FILA_DE_CLIQUES, SCRIPT_CLIQUES_ANTES } from "./scripts";
 
 type Ouvinte = (e: { target: unknown }) => void;
 
-function ambiente() {
+function ambiente(pathname?: string) {
   const ouvintes = new Set<Ouvinte>();
   const documento = {
     addEventListener: (_tipo: string, f: Ouvinte) => ouvintes.add(f),
     removeEventListener: (_tipo: string, f: Ouvinte) => ouvintes.delete(f),
   };
-  const janela: Record<string, unknown> = {};
+  const janela: Record<string, unknown> = pathname === undefined ? {} : { location: { pathname } };
   vi.stubGlobal("document", documento);
   vi.stubGlobal("window", janela);
   // O script é texto: roda como rodaria no <head>.
@@ -59,4 +59,31 @@ describe("SCRIPT_CLIQUES_ANTES", () => {
     clicar(dentroDe({ href: "https://wa.me/1" }));
     expect(parar()).toEqual([]);
   });
+});
+
+describe("SCRIPT_CLIQUES_ANTES nas rotas internas", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each(["/rh", "/rh/candidaturas", "/crc", "/crc/inbox"])(
+    "em %s nem escuta cliques nem expõe a fila",
+    (pathname) => {
+      const { ouvintes } = ambiente(pathname);
+      expect(ouvintes.size).toBe(0);
+      expect(
+        (globalThis as unknown as { window: Record<string, unknown> }).window[NOME_FILA_DE_CLIQUES],
+      ).toBeUndefined();
+    },
+  );
+
+  it.each(["/rhum", "/crc-vitrine", "/", "/carreiras"])(
+    "em %s (pública) segue escutando",
+    (pathname) => {
+      const { ouvintes, clicar, parar } = ambiente(pathname);
+      expect(ouvintes.size).toBe(1);
+      clicar(dentroDe({ href: "https://wa.me/5511976165117" }));
+      expect(parar()).toHaveLength(1);
+    },
+  );
 });

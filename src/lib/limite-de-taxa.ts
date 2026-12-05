@@ -65,12 +65,34 @@ export function criarLimiteCompartilhado(opcoes: {
       const hash = segredo ? await hmacSha256(segredo, texto) : await sha256(texto);
       return await consumir(hash, opcoes.maximo, Math.max(1, Math.round(opcoes.janelaMs / 1000)));
     } catch {
+      // Falha aberta, mas NÃO muda: o formulário continua valendo. Só que agora
+      // alguém que opera consegue saber que o limite compartilhado caiu.
+      avisarFallbackEmMemoriaUmaVez(opcoes.nome);
       return local(chave);
     }
   };
 }
 
 let avisouSemSegredo = false;
+const nomesComFallbackAvisado = new Set<string>();
+
+/**
+ * Uma linha agregada por instância E por limite (`nome` é um rótulo fixo do
+ * código, como "lead"). NUNCA entram aqui a chave, o IP, o hash, o segredo nem
+ * a mensagem do erro: ela pode citar valores. Só o rótulo do limite.
+ */
+function avisarFallbackEmMemoriaUmaVez(nome: string): void {
+  if (nomesComFallbackAvisado.has(nome)) return;
+  nomesComFallbackAvisado.add(nome);
+  console.warn(
+    JSON.stringify({
+      nivel: "aviso",
+      escopo: "limite-de-taxa",
+      limite: nome,
+      msg: "limite compartilhado indisponível: usando o limite em memória desta instância (falha aberta).",
+    }),
+  );
+}
 
 /** Uma linha só, sem dado pessoal, para quem opera saber que falta configurar. */
 function avisarSemSegredoUmaVez(): void {
@@ -88,6 +110,7 @@ function avisarSemSegredoUmaVez(): void {
 /** Só para teste: permite verificar o aviso único em mais de um caso. */
 export function reiniciarAvisoDeSegredoParaTeste(): void {
   avisouSemSegredo = false;
+  nomesComFallbackAvisado.clear();
 }
 
 async function hmacSha256(segredo: string, texto: string): Promise<string> {

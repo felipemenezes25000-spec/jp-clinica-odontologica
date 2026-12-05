@@ -28,6 +28,10 @@ on:
   pull_request:
     branches: [main]
 
+# Menor privilégio: nenhum job aqui escreve no repositório nem em PR.
+permissions:
+  contents: read
+
 concurrency:
   group: crc-integracao-${{ github.ref }}
   cancel-in-progress: true

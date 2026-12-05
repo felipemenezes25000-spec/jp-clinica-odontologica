@@ -1,5 +1,5 @@
 import { atribuicaoDaSessao, camposDeAtribuicao } from "./atribuicao";
-import { ehPaginaSensivel, tratamentoDaRota } from "./rotas";
+import { ehPaginaSensivel, rotaInterna, tratamentoDaRota } from "./rotas";
 
 /**
  * A CAMADA DE EVENTOS — uma ação do usuário, um evento.
@@ -234,6 +234,9 @@ function novoEventId(): string {
 export function rastrear(evento: Evento, dados: DadosDeEvento = {}): void {
   try {
     if (typeof window === "undefined") return;
+    // Cinto de segurança: ferramenta interna (/rh, /crc) nunca emite evento de
+    // medição, mesmo que algum chamador esqueça de checar.
+    if (rotaInterna(window.location.pathname)) return;
 
     // Só a conversão leva a atribuição junto. Pendurá-la em `map_click` encheria
     // o relatório de colunas repetidas sem responder a pergunta nenhuma.

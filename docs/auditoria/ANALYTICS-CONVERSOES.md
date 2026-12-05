@@ -19,9 +19,29 @@ Conversões por clique não se perdem: os gatilhos do Ads no contêiner (`__awct
 
 Visualização (GA4) → treatment_view → clique (`generate_lead`, lead_stage=intencao / contact_click) → formulário (lead_stage=formulario_enviado) → conversa recebida (CRC) → agendamento → comparecimento → tratamento (CRC). As 4 últimas etapas só existem no CRC.
 
-## Conversões offline (arquitetura proposta, não implementada)
+## Conversões offline e CAPI: NÃO APLICÁVEL — POLÍTICA/PRIVACIDADE
 
-CRC guarda `gclid/gbraid/wbraid` (já capturados na atribuição) por conversa → job diário envia ao Google Ads só {click id, nome da etapa, data, valor opcional agregado}. Meta: CAPI com `event_id` + `fbclid`. Nada clínico, nome, telefone ou tratamento. Requer: base legal (jurídico), autorização, credenciais das contas.
+**Decisão (consulta às fontes oficiais em 2026-12-04):** o site **não envia** conversões offline ao Google Ads nem eventos à Conversions API (CAPI) da Meta, e não envia hash de e-mail ou telefone a nenhuma plataforma. Quem pede avaliação numa clínica odontológica declara, pelo próprio ato, interesse em um procedimento de saúde; o clique/lead com `gclid`/`fbclid` somado a etapa e tratamento seria dado de saúde ligado a identificador de anúncio.
+
+Fontes oficiais consultadas em 2026-12-04:
+
+- Google Ads, política de publicidade personalizada: [support.google.com/adspolicy/answer/143465](https://support.google.com/adspolicy/answer/143465). "Saúde" é categoria de interesse sensível; segmentos de dados do anunciante (remarketing), Customer Match, expansão de público e lookalike não são compatíveis com categorias sensíveis; não se compartilha PII com o Google por tags ou feeds.
+- Google Ads, conversões avançadas: [support.google.com/google-ads/answer/9888656](https://support.google.com/google-ads/answer/9888656). Enviam e-mail, telefone, nome e endereço com hash SHA-256 ao Google. A página não traz exceção para dado de saúde e remete às políticas de dados do cliente; sem parecer jurídico e base legal, não se liga.
+- Meta, Termos das Ferramentas de Negócios: [facebook.com/legal/terms/businesstools](https://www.facebook.com/legal/terms/businesstools). Proíbem enviar dados (inclusive pela Conversions API) baseados em informação de saúde ou financeira ou outras categorias sensíveis, e nomes de eventos/conversões que a sugiram; proíbem contato não criptografado e identificadores que a Meta não aceita.
+- Meta, Padrões de Publicidade, Saúde e bem-estar: [transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness](https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness). Restrições de faixa etária e de abordagem em saúde e procedimentos estéticos. A página não é a que trata de dado enviado; a base da decisão é a dos Termos acima.
+
+Estas são leituras de resumo das páginas, não parecer jurídico. Reavaliar se o jurídico autorizar por escrito e as políticas permitirem.
+
+**Alternativa agregada interna (o que fazer em vez disso):** medir o funil no CRC, sem enviar nada a plataforma: cliques e leads por canal e por campanha (UTM/`gclid` guardados só no CRC, nunca devolvidos), com etapas (conversa recebida, agendamento, comparecimento) e contagens agregadas por período. Otimização de lance continua pelas conversões por clique já no contêiner (`generate_lead`), que passam pelo Consent Mode.
+
+**Guarda:** `src/lib/analytics/sem-envio-offline.test.ts` reprova o build se o `src` ganhar chamada a upload de conversões do Ads, `/events` da Graph API (CAPI), carga `user_data`/`action_source` ou hash de e-mail/telefone/CPF. O `event_id` do `generate_lead` continua existindo só para deduplicação do Pixel (hoje desligado) e não alimenta nenhum envio de servidor.
+
+## Rotas internas, `elementUrl` e contrato de privacidade (04/12/2026)
+
+- **`/rh` e `/crc` não são medidas:** GTM, snippet de cliques anteriores à hidratação, `RastreioDeContato` e `rastrear()` calam-se nessas rotas (decisão pela URL em tempo de execução). `/rhum` e `/crc-vitrine` continuam medidas.
+- **`gtm.elementUrl` do snippet sintético vai sem query** (sem `?text=`, sem telefone, sem `#`). O gatilho `wa.me|whatsapp` / `tel:` do Ads continua casando. O ouvinte nativo do GTM, depois que o `gtm.js` carrega, ainda envia a URL completa: restringir no contêiner (ver `SEGURANCA-LGPD.md`).
+- **Contrato:** nenhum parâmetro de evento carrega nome, telefone, e-mail, CPF, texto de mensagem ou sintoma (`eventos-contrato.test.ts`, lista fechada). Os únicos parâmetros que revelam interesse em saúde são `treatment`, `pagina`, `utm_term` e `landing_page`. Decisão jurídica pendente sobre tirar `treatment` e `utm_term` do `generate_lead`; se tirar, remover de `DO_CLIQUE`/`ATRIBUICAO` em `eventos.ts`, de `atribuicao.ts`, da lista do teste e desta tabela.
+- **Anotação do snippet** (`gtm.elementUrl` agora sem query) não altera nenhum evento do dicionário abaixo.
 
 ## Dicionário de eventos (04/12/2026)
 
@@ -66,4 +86,4 @@ O container GTM (`GTM-TV9TN55M`) não está versionado. Portanto, daqui, não é
 
 ### Decisão do dono pendente: Lead da landing paga na Meta
 
-Com a regra acima, o `generate_lead` feito em URL de anúncio **não** vai ao Pixel, para não mandar a URL do tratamento à Meta. Se a Meta virar canal pago, o caminho correto é a Conversion API no servidor, sem URL, usando `event_id` + `fbclid`; exige conta, token e base legal.
+Com a regra acima, o `generate_lead` feito em URL de anúncio **não** vai ao Pixel, para não mandar a URL do tratamento à Meta. Se a Meta virar canal pago, **não** usar a Conversions API para contornar essa regra: pelos Termos das Ferramentas de Negócios (ver a seção acima), dado de saúde não pode ir por CAPI. A opção é aceitar a medição agregada interna.
