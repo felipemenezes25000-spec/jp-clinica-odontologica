@@ -76,6 +76,44 @@ export function noMinimoDaClinica() {
   };
 }
 
+/** O @id do WebSite: o mesmo em todo documento, para o grafo se fundir. */
+export const ID_SITE = `${SITE_URL}/#site`;
+
+/**
+ * O nó mínimo do WebSite, para o `isPartOf` das páginas.
+ *
+ * Mesma razão do nó mínimo da clínica: um `isPartOf: { "@id": "/#site" }` solto
+ * aponta para o vazio quando o documento é lido sozinho (o monitor media 28
+ * páginas com essa referência sem definição). Com o mesmo @id, o nó se funde ao
+ * WebSite completo da home. Só o que o site já declara: url, nome e idioma.
+ */
+export function noMinimoDoSite() {
+  return {
+    "@type": "WebSite",
+    "@id": ID_SITE,
+    url: SITE_URL,
+    name: CLINICA.nome,
+    inLanguage: "pt-BR",
+  };
+}
+
+/**
+ * A organização que contrata, no JobPosting de /carreiras/<vaga>.
+ *
+ * `sameAs` são os PERFIS oficiais da clínica (os mesmos do nó dela na home);
+ * antes ele apontava para o próprio site, que não é um perfil e sim a `url`.
+ * Sem avaliação, sem nota, sem nada que a clínica não publique.
+ */
+export function organizacaoContratante() {
+  return {
+    "@type": "Organization",
+    name: CLINICA.nome,
+    url: SITE_URL,
+    logo: `${SITE_URL}/og.png`,
+    sameAs: [CLINICA.instagram, CLINICA.facebook, PERFIL_GOOGLE.ficha],
+  };
+}
+
 /**
  * Logo: o ícone quadrado da marca (public/icon-512.png), e não o cartão social
  * 1200x630, que painéis de conhecimento cortariam ou deformariam.
@@ -114,7 +152,7 @@ export function slugPessoa(nome: string): string {
 export const idPessoa = (nome: string) => `${SITE_URL}/#pessoa-${slugPessoa(nome)}`;
 
 /** "CROSP 75.159" → conselho "CROSP", número "75.159". */
-function registroComoIdentificador(registro: string) {
+export function registroComoIdentificador(registro: string) {
   const [conselho = registro, ...resto] = registro.split(/\s+/u);
   return { "@type": "PropertyValue", propertyID: conselho, value: resto.join(" ") || registro };
 }
@@ -169,7 +207,7 @@ function paginaInicial() {
     url: `${SITE_URL}/`,
     name: CLINICA.nome,
     inLanguage: "pt-BR",
-    isPartOf: { "@id": `${SITE_URL}/#site` },
+    isPartOf: noMinimoDoSite(),
     about: { "@id": `${SITE_URL}/#clinica` },
     mainEntity: { "@id": `${SITE_URL}/#clinica` },
   };
@@ -277,11 +315,7 @@ function consultorio() {
 function site() {
   return {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${SITE_URL}/#site`,
-    url: SITE_URL,
-    name: CLINICA.nome,
-    inLanguage: "pt-BR",
+    ...noMinimoDoSite(),
     publisher: { "@id": `${SITE_URL}/#clinica` },
   };
 }
@@ -312,7 +346,7 @@ export function dadosDoTratamento(t: Tratamento) {
     name: t.titulo,
     description: t.desc,
     inLanguage: "pt-BR",
-    isPartOf: { "@id": `${SITE_URL}/#site` },
+    isPartOf: noMinimoDoSite(),
     about: { "@type": "MedicalProcedure", name: t.titulo, description: t.desc },
     provider: noMinimoDaClinica(),
     breadcrumb: {
@@ -355,7 +389,7 @@ export function dadosDoHubDeTratamentos() {
     url,
     name: `Tratamentos odontológicos da ${CLINICA.nome}`,
     inLanguage: "pt-BR",
-    isPartOf: { "@id": `${SITE_URL}/#site` },
+    isPartOf: noMinimoDoSite(),
     about: { "@id": ID_CLINICA },
     publisher: noMinimoDaClinica(),
     breadcrumb: {
@@ -392,7 +426,7 @@ export function dadosDoComoChegar() {
       url,
       name: `Como chegar à ${CLINICA.nome}`,
       inLanguage: "pt-BR",
-      isPartOf: { "@id": `${SITE_URL}/#site` },
+      isPartOf: noMinimoDoSite(),
       about: { "@id": ID_CLINICA },
       mainEntity: { "@id": ID_CLINICA },
       breadcrumb: {
@@ -422,7 +456,7 @@ export function dadosDaUrgencia() {
       url,
       name: `Urgência odontológica na ${CLINICA.nome}`,
       inLanguage: "pt-BR",
-      isPartOf: { "@id": `${SITE_URL}/#site` },
+      isPartOf: noMinimoDoSite(),
       about: { "@id": ID_CLINICA },
       mainEntity: { "@id": ID_CLINICA },
       breadcrumb: {
@@ -452,7 +486,7 @@ export function dadosDoSobre() {
       url,
       name: `Sobre a ${CLINICA.nome}`,
       inLanguage: "pt-BR",
-      isPartOf: { "@id": `${SITE_URL}/#site` },
+      isPartOf: noMinimoDoSite(),
       about: { "@id": ID_CLINICA },
       mainEntity: { "@id": ID_CLINICA },
       breadcrumb: {

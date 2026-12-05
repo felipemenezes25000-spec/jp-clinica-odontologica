@@ -17,6 +17,7 @@ import { SkipLink } from "@/components/site/SkipLink";
 import { LinhaDeVaga } from "@/components/site/carreiras/LinhaDeVaga";
 import { capaDaArea, segundaCapaDaArea } from "@/components/site/carreiras/capas";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
+import { organizacaoContratante } from "@/lib/dadosEstruturados";
 import { CLINICA, SITE_URL } from "@/lib/jp";
 import { jsonLdSeguro } from "@/lib/jsonLd";
 import { obterVagaPublica } from "@/lib/rh/api-portal";
@@ -173,12 +174,8 @@ function jsonLdVaga(vaga: Vaga, config: ConfiguracoesRh, url: string): string {
     description: descricaoSchema(vaga),
     identifier: { "@type": "PropertyValue", name: CLINICA.nome, value: vaga.slug },
     employmentType: EMPREGO_SCHEMA[vaga.vinculo] ?? "OTHER",
-    hiringOrganization: {
-      "@type": "Organization",
-      name: CLINICA.nome,
-      sameAs: SITE_URL,
-      logo: `${SITE_URL}/og.png`,
-    },
+    // Perfis oficiais em sameAs (e nao o proprio site): ver dadosEstruturados.ts.
+    hiringOrganization: organizacaoContratante(),
     jobLocation: {
       "@type": "Place",
       address: {

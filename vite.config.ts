@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
@@ -7,6 +8,35 @@ import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
 const srcDir = fileURLToPath(new URL("./src", import.meta.url));
+
+/**
+ * SHA CURTO DO BUILD, devolvido pelo servidor no cabeçalho X-JP-Build (ver
+ * src/server.ts) para provar, por HTTP, qual commit está no ar.
+ *
+ * O deploy é pela CLI da Vercel: VERCEL_GIT_COMMIT_SHA vem vazio e o build
+ * pode rodar nos servidores deles, sem pasta .git. Por isso a fonte preferida
+ * é JP_BUILD_SHA, passada no deploy:
+ *   vercel deploy --prod --build-env JP_BUILD_SHA=$(git rev-parse --short=12 HEAD)
+ * Depois vêm VERCEL_GIT_COMMIT_SHA e, em build local, `git rev-parse`. Sem
+ * nenhuma delas devolve vazio e o servidor simplesmente não envia o cabeçalho.
+ * É o SHA de um commit do repositório: sem dado pessoal nem segredo.
+ */
+function shaDoBuild(): string {
+  const ehSha = (v: string) => /^[0-9a-f]{7,40}$/u.test(v);
+  for (const c of [process.env["JP_BUILD_SHA"], process.env["VERCEL_GIT_COMMIT_SHA"]]) {
+    const v = (c ?? "").trim().toLowerCase();
+    if (ehSha(v)) return v.slice(0, 12);
+  }
+  try {
+    const v = execFileSync("git", ["rev-parse", "--short=12", "HEAD"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return ehSha(v) ? v : "";
+  } catch {
+    return "";
+  }
+}
 
 export default defineConfig({
   resolve: {
@@ -98,6 +128,8 @@ export default defineConfig({
   define: {
     "import.meta.env.VITE_GTM_ID": JSON.stringify(process.env["VITE_GTM_ID"] ?? ""),
     "import.meta.env.VITE_META_PIXEL_ID": JSON.stringify(process.env["VITE_META_PIXEL_ID"] ?? ""),
+    // Só o servidor lê (src/server.ts): o literal não entra no pacote do navegador.
+    "import.meta.env.VITE_JP_BUILD_SHA": JSON.stringify(shaDoBuild()),
   },
 
   // Plugin order matters: Tailwind must be registered before TanStack Start

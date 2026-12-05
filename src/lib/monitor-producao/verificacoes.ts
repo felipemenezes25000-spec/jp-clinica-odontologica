@@ -65,16 +65,173 @@ export function conferirRobots(txt: string): string[] {
   return problemas;
 }
 
-/** Todo tratamento e artigo do sitemap precisa estar listado no llms.txt. */
+/** Escapa texto para uso literal dentro de uma RegExp. */
+const escaparRe = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+
+/** A URL aparece no texto como link inteiro (e não como prefixo de outro caminho). */
+function citaUrl(txt: string, url: string): boolean {
+  return new RegExp(`${escaparRe(url)}(?![A-Za-z0-9/_-])`, "u").test(txt);
+}
+
+/**
+ * Todas as URLs públicas do sitemap (home, tratamentos, artigos E as
+ * institucionais: /sobre, /como-chegar, /urgencia-odontologica...) precisam
+ * estar listadas no llms.txt. A home aceita com ou sem a barra final.
+ */
 export function conferirLlms(txt: string, locs: readonly string[]): string[] {
   const problemas: string[] = [];
   if (txt.trim() === "") return ["llms.txt vazio"];
   for (const l of locs) {
     const c = caminhoDe(l);
-    if (!c.startsWith("/tratamentos/") && !c.startsWith("/conteudo/")) continue;
-    if (!txt.includes(l)) problemas.push(`llms.txt não lista ${c}`);
+    if (c === "") continue;
+    const achou = citaUrl(txt, l) || (c === "/" && citaUrl(txt, l.replace(/\/+$/u, "")));
+    if (!achou) problemas.push(`llms.txt não lista ${c}`);
   }
   return problemas;
+}
+
+/** Caminhos que nunca podem aparecer em sitemap, llms*.txt nem em índice público. */
+const CAMINHO_PRIVADO = /^\/(rh|crc[\w-]*|api|admin|login|trabalhe-conosco)(\/|$)/u;
+
+/**
+ * Nenhuma URL privada (/rh, /crc*, /api, /admin, /login, /trabalhe-conosco) e
+ * nenhum host *.vercel.app em sitemap.xml, llms.txt ou llms-full.txt: esses
+ * arquivos são o que robôs e LLMs leem como "lista do que é público".
+ */
+export function conferirUrlsPrivadas(texto: string, rotulo: string): string[] {
+  const problemas = new Set<string>();
+  for (const m of texto.matchAll(/https?:\/\/[^\s<>"')\]]+/gu)) {
+    let url: URL;
+    try {
+      url = new URL(m[0]);
+    } catch {
+      continue;
+    }
+    if (url.hostname === "vercel.app" || url.hostname.endsWith(".vercel.app"))
+      problemas.add(`${rotulo}: URL em host *.vercel.app (${url.hostname})`);
+    if (CAMINHO_PRIVADO.test(url.pathname))
+      problemas.add(`${rotulo}: URL privada listada (${url.pathname})`);
+  }
+  return [...problemas];
+}
+
+/**
+ * X-Robots-Tag: `noindex` esperado (llms-full.txt e *.vercel.app, de
+ * propósito) ou proibido (páginas do sitemap e llms.txt).
+ */
+export function conferirXRobots(
+  h: Cabecalhos,
+  opcoes: { rotulo: string; noindex: boolean },
+): string[] {
+  const tem = /\bnoindex\b/iu.test(h.get("x-robots-tag") ?? "");
+  if (opcoes.noindex && !tem) return [`${opcoes.rotulo}: sem X-Robots-Tag: noindex`];
+  if (!opcoes.noindex && tem)
+    return [`${opcoes.rotulo}: X-Robots-Tag com noindex numa URL que deve ser indexável`];
+  return [];
+}
+
+/**
+ * Rotas públicas que o servidor NÃO guarda na borda (vagas mudam). Todas as
+ * outras páginas do sitemap entram em ROTAS_CACHEAVEIS de src/server.ts (um
+ * teste amarra as duas listas).
+ */
+const SEM_CACHE_DE_BORDA = new Set(["/carreiras"]);
+
+export const ehRotaCacheavel = (caminho: string): boolean => !SEM_CACHE_DE_BORDA.has(caminho);
+
+/**
+ * Cache-Control das páginas públicas: `public`, sem private/no-store, e com
+ * s-maxage OU o cabeçalho X-Vercel-Cache (a Vercel remove o s-maxage ao
+ * responder ao visitante, mas deixa a marca da borda). Uma resposta que NÃO
+ * deve ir para a borda (404, /carreiras) não pode sair com s-maxage nem SWR.
+ */
+export function conferirCache(
+  h: Cabecalhos,
+  opcoes: { rotulo: string; cacheavel: boolean },
+): string[] {
+  const cc = (h.get("cache-control") ?? "").toLowerCase();
+  const borda = (h.get("x-vercel-cache") ?? "") !== "";
+  if (!opcoes.cacheavel) {
+    if (/s-maxage=\d*[1-9]|stale-while-revalidate/u.test(cc))
+      return [`${opcoes.rotulo}: resposta fora da borda saiu com Cache-Control: ${cc}`];
+    return [];
+  }
+  if (!/\bpublic\b/u.test(cc) || /\b(private|no-store|no-cache)\b/u.test(cc))
+    return [`${opcoes.rotulo}: Cache-Control não é público (${cc || "ausente"})`];
+  if (!/s-maxage=\d*[1-9]/u.test(cc) && !borda)
+    return [`${opcoes.rotulo}: sem s-maxage nem X-Vercel-Cache (página fora da borda)`];
+  return [];
+}
+
+/** Um salto da cadeia de redirecionamento. */
+export type SaltoHttp = { url: string; status: number; location: string | null };
+
+/**
+ * apex→www: a cadeia que começa no apex (http ou https) tem de terminar em
+ * `destino` (https://www...), com saltos permanentes (301/308) e `Location`
+ * absoluto.
+ */
+export function conferirCadeiaParaWww(
+  cadeia: readonly SaltoHttp[],
+  opcoes: { rotulo: string; destino: string },
+): string[] {
+  const { rotulo, destino } = opcoes;
+  const ultimo = cadeia.at(-1);
+  if (ultimo === undefined) return [`${rotulo}: sem resposta`];
+  const saltos = cadeia.filter((s) => s.location !== null);
+  if (saltos.length === 0)
+    return [`${rotulo}: HTTP ${String(ultimo.status)} sem redirecionamento para ${destino}`];
+  const problemas: string[] = [];
+  for (const s of saltos) {
+    if (![301, 308].includes(s.status))
+      problemas.push(
+        `${rotulo}: salto ${s.url} com HTTP ${String(s.status)} (esperado 301 ou 308)`,
+      );
+    if (!/^https?:\/\//iu.test(s.location ?? ""))
+      problemas.push(`${rotulo}: Location relativo em ${s.url} (${s.location ?? ""})`);
+  }
+  const fim = saltos.at(-1)?.location ?? "";
+  if (fim.replace(/\/+$/u, "") !== destino.replace(/\/+$/u, ""))
+    problemas.push(`${rotulo}: a cadeia termina em ${fim}, esperado ${destino}`);
+  return problemas;
+}
+
+/**
+ * Marcador de versão no ar (X-JP-Build, SHA curto). Sem `esperado` só informa;
+ * com `esperado`, divergência ou ausência reprova (não dá para provar a versão
+ * sem o marcador). Compara por prefixo: o cabeçalho leva o SHA curto e o
+ * esperado pode vir completo.
+ */
+export function conferirBuild(
+  valor: string | null,
+  esperado?: string,
+): { problemas: string[]; avisos: string[]; build: string | null } {
+  const build = (valor ?? "").trim().toLowerCase();
+  const alvo = (esperado ?? "").trim().toLowerCase();
+  if (alvo !== "" && !/^[0-9a-f]{7,40}$/u.test(alvo))
+    return { problemas: [`SHA esperado inválido: ${alvo}`], avisos: [], build: build || null };
+  if (build === "") {
+    if (alvo !== "")
+      return {
+        problemas: [
+          `build não identificado (sem X-JP-Build): não dá para confirmar ${alvo.slice(0, 7)}`,
+        ],
+        avisos: [],
+        build: null,
+      };
+    return {
+      problemas: [],
+      avisos: ["build não identificado (sem cabeçalho X-JP-Build)"],
+      build: null,
+    };
+  }
+  if (alvo !== "" && !build.startsWith(alvo) && !alvo.startsWith(build))
+    return {
+      problemas: [`build no ar é ${build}, esperado ${alvo.slice(0, 12)}`],
+      avisos: [],
+      build,
+    };
+  return { problemas: [], avisos: [], build };
 }
 
 export function conferirCabecalhos(
@@ -146,16 +303,33 @@ export function conferirJsonLd(
   return problemas;
 }
 
-/** Tipos de JSON-LD exigidos por rota (o que cada página publica hoje). */
-export function tiposEsperados(caminho: string): readonly string[] {
+/**
+ * Tipos de JSON-LD exigidos por rota (o que cada página publica hoje).
+ *
+ * - lista com tipos: a página precisa declarar pelo menos um deles;
+ * - lista VAZIA: rota mapeada de propósito SEM JSON-LD (política e vagas);
+ * - `undefined`: rota nova que ninguém mapeou. O monitor reprova com mensagem
+ *   clara, para que quem criar uma página decida o tipo (ou o "sem JSON-LD").
+ */
+export function tiposEsperados(caminho: string): readonly string[] | undefined {
   if (caminho === "/") return ["Dentist", "MedicalClinic"];
   if (/^\/conteudo\/[^/]+$/u.test(caminho)) return ["MedicalWebPage", "Article", "BlogPosting"];
   if (/^\/tratamentos\/[^/]+$/u.test(caminho)) return ["MedicalWebPage"];
   if (caminho === "/tratamentos" || caminho === "/conteudo") return ["CollectionPage"];
   if (caminho === "/sobre") return ["AboutPage"];
-  if (caminho === "/urgencia-odontologica") return ["WebPage"];
-  return [];
+  if (caminho === "/urgencia-odontologica" || caminho === "/como-chegar") return ["WebPage"];
+  // Sem JSON-LD por desenho: texto legal e listagem de vagas (a vaga em si
+  // publica JobPosting, mas /carreiras não).
+  if (caminho === "/politica-de-privacidade" || caminho === "/carreiras") return [];
+  return undefined;
 }
+
+/** Rotas do sitemap que NÃO têm BreadcrumbList: a home e as duas sem JSON-LD. */
+export const SEM_BREADCRUMB: ReadonlySet<string> = new Set([
+  "/",
+  "/politica-de-privacidade",
+  "/carreiras",
+]);
 
 /** Corpo da issue. Sem dado pessoal: só caminhos públicos e mensagens técnicas. */
 export function montarCorpoDaIssue(

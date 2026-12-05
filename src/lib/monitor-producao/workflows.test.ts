@@ -3,6 +3,8 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { ROTULO_ISSUE, TITULO_ISSUE } from "./verificacoes";
+
 const ler = (nome: string) =>
   readFileSync(join(process.cwd(), ".github/workflows", nome), "utf8").replaceAll("\r\n", "\n");
 
@@ -27,12 +29,30 @@ describe("workflows do GitHub Actions", () => {
     expect(codigo).not.toMatch(/(contents|pull-requests|actions|packages):\s*write/u);
   });
 
-  it("o monitor chama o verificador, deduplica a issue por título e fecha ao normalizar", () => {
+  it("o monitor chama o verificador e delega a decisão do alerta ao script testado", () => {
     const yml = ler("monitor-producao.yml");
     expect(yml).toContain("scripts/verificar-producao.mjs");
-    expect(yml).toContain("$ENV.TITULO_ISSUE");
+    expect(yml).toContain("scripts/alerta-issue.mjs");
+    // a decisão (criar/editar/fechar) mora em alerta.ts; o YAML só executa o gh
+    expect(yml).toContain("gh issue create");
     expect(yml).toContain("gh issue close");
     expect(yml).toContain("gh issue edit");
+    expect(yml).not.toMatch(/gh issue list[^\n]*--jq/u);
+  });
+
+  it("o monitor roda uma execução por vez, sem cancelar a que está em andamento", () => {
+    const codigo = ler("monitor-producao.yml").replace(/^\s*#.*$/gmu, "");
+    // bloco no topo (coluna 0), antes de jobs:
+    const topo = codigo.split(/^jobs:/mu)[0] ?? "";
+    expect(topo).toMatch(
+      /^concurrency:\n {2}group: monitor-producao\n {2}cancel-in-progress: false$/mu,
+    );
+  });
+
+  it("o título e o rótulo do workflow são os do código que decide o alerta", () => {
+    const yml = ler("monitor-producao.yml");
+    expect(yml).toContain(`TITULO_ISSUE: "${TITULO_ISSUE}"`);
+    expect(yml).toContain(`ROTULO_ISSUE: ${ROTULO_ISSUE}`);
   });
 
   it("quality.yml e supply-chain.yml usam a mesma versão de upload-artifact", () => {

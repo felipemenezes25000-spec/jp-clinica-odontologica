@@ -297,3 +297,27 @@ describe("canonical das landings pagas (SEO-08)", () => {
     }
   });
 });
+
+describe("escopo do sitemap (SEO-02, OPS-01)", () => {
+  it("só URLs absolutas https no domínio canônico, sem host de preview", () => {
+    expect(locs.length).toBeGreaterThan(0);
+    for (const l of locs) {
+      const u = new URL(l);
+      expect(u.protocol, l).toBe("https:");
+      expect(u.origin, l).toBe(SITE_URL);
+      expect(u.hostname, l).not.toMatch(/(^|\.)vercel\.app$/u);
+      expect(u.search + u.hash, l).toBe("");
+    }
+  });
+
+  it("nada de área privada, API, CRC, RH, candidatura nem landing de anúncio", () => {
+    const privado = /^\/(rh|crc[\w-]*|api|admin|login|trabalhe-conosco)(\/|$)/u;
+    // As landings de anúncio têm canonical para o tratamento orgânico (teste
+    // acima) e por isso não entram: só o canônico entra no sitemap.
+    const anuncio = ["/implante-dentario", "/clareamento-dental"];
+    for (const c of caminhos) {
+      expect(c, c).not.toMatch(privado);
+      expect(anuncio, c).not.toContain(c);
+    }
+  });
+});

@@ -6,16 +6,27 @@
  * LIMITE DE REQUISIÇÕES: sequencial, com pausa entre pedidos e teto de URLs.
  * Se o sitemap crescer além do teto o monitor REPROVA em vez de pular URLs em
  * silêncio: quem publicar o 60º artigo precisa subir o teto de propósito.
+ * Além das URLs do sitemap, o monitor faz ~7 pedidos fixos: 3 slugs 404,
+ * robots, llms.txt, llms-full.txt, http→https e (só em https com www) 2 do
+ * apex.
  */
+import { conferirGrafoJsonLd } from "./pagina.ts";
 import {
   caminhoDe,
+  conferirBuild,
   conferirCabecalhos,
+  conferirCache,
+  conferirCadeiaParaWww,
   conferirCanonical,
   conferirJsonLd,
   conferirLlms,
   conferirRobots,
   conferirSitemap,
+  conferirUrlsPrivadas,
+  conferirXRobots,
+  ehRotaCacheavel,
   tiposEsperados,
+  type SaltoHttp,
 } from "./verificacoes.ts";
 
 type Buscar = (url: string, init?: RequestInit) => Promise<Response>;
@@ -32,9 +43,26 @@ export type OpcoesDoMonitor = {
   tentativas?: number;
   /** Sufixo dos slugs inexistentes (o teste fixa para ficar determinístico). */
   sufixo?: string;
+  /** SHA (curto ou completo) que deve estar no ar; sem ele o build só é informado. */
+  esperarSha?: string;
+  /** URL pública *.vercel.app do projeto: deve responder X-Robots-Tag: noindex. */
+  aliasVercel?: string;
+  /**
+   * @id soltos no JSON-LD: aviso por padrão (os artigos ainda referenciam o
+   * revisor sem defini-lo); `true` transforma em falha.
+   */
+  grafoComoFalha?: boolean;
 };
 
-export type ResultadoDoMonitor = { problemas: string[]; verificadas: number };
+export type ResultadoDoMonitor = {
+  problemas: string[];
+  avisos: string[];
+  verificadas: number;
+  /** Valor do X-JP-Build da home, ou null se o cabeçalho não existe. */
+  build: string | null;
+};
+
+const SALTOS_MAX = 4;
 
 export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoDoMonitor> {
   const base = op.base.replace(/\/+$/u, "");
@@ -46,7 +74,9 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
   const sufixo = op.sufixo ?? Math.random().toString(36).slice(2, 8);
   const https = base.startsWith("https://");
   const problemas: string[] = [];
+  const avisos: string[] = [];
   let verificadas = 0;
+  let build: string | null = null;
 
   /** GET com retry em erro de rede e 5xx: um timeout isolado não derruba o dia. */
   async function pegar(url: string) {
@@ -78,18 +108,39 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
     return { corpo: await r.text(), headers: r.headers };
   }
 
+  /** Segue os redirecionamentos à mão (até SALTOS_MAX) e devolve a cadeia. */
+  async function cadeiaDe(inicio: string): Promise<{ cadeia: SaltoHttp[]; erro: string }> {
+    const cadeia: SaltoHttp[] = [];
+    let url = inicio;
+    for (let i = 0; i <= SALTOS_MAX; i++) {
+      const { r, erro } = await pegar(url);
+      verificadas++;
+      if (r === null) return { cadeia, erro };
+      const location = r.headers.get("location");
+      cadeia.push({ url, status: r.status, location });
+      if (location === null || ![301, 302, 303, 307, 308].includes(r.status)) break;
+      try {
+        url = new URL(location, url).href;
+      } catch {
+        break;
+      }
+    }
+    return { cadeia, erro: "" };
+  }
+
   // 1) sitemap: a lista de URLs que o resto do monitor percorre.
   const sitemap = await texto("/sitemap.xml");
-  if (sitemap === null) return { problemas, verificadas };
+  if (sitemap === null) return { problemas, avisos, verificadas, build };
   const { locs, problemas: pSitemap } = conferirSitemap(sitemap.corpo);
-  problemas.push(...pSitemap);
+  problemas.push(...pSitemap, ...conferirUrlsPrivadas(sitemap.corpo, "sitemap.xml"));
   if (locs.length > maxUrls)
     problemas.push(
       `sitemap.xml tem ${String(locs.length)} URLs e o monitor verifica no máximo ${String(maxUrls)}: suba o teto de propósito`,
     );
 
-  // 2) cada URL publicada: 200, canonical e JSON-LD; cabeçalhos na home e em
-  //    um artigo (as demais passam pelo mesmo código de server.ts).
+  // 2) cada URL publicada: 200, canonical, JSON-LD (tipo e grafo), cache e
+  //    X-Robots-Tag; cabeçalhos de segurança na home e em um artigo (as demais
+  //    passam pelo mesmo código de server.ts).
   let artigoJaConferido = false;
   for (const loc of locs.slice(0, maxUrls)) {
     const caminho = caminhoDe(loc);
@@ -97,15 +148,34 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
     const pagina = await texto(caminho);
     if (pagina === null) continue;
     problemas.push(...conferirCanonical(pagina.corpo, loc, caminho));
-    problemas.push(...conferirJsonLd(pagina.corpo, caminho, tiposEsperados(caminho)));
+    const tipos = tiposEsperados(caminho);
+    if (tipos === undefined)
+      problemas.push(
+        `${caminho}: rota nova sem tipo de JSON-LD mapeado (acrescente em tiposEsperados, mesmo que seja "sem JSON-LD")`,
+      );
+    else problemas.push(...conferirJsonLd(pagina.corpo, caminho, tipos));
+    (op.grafoComoFalha === true ? problemas : avisos).push(
+      ...conferirGrafoJsonLd(pagina.corpo, caminho),
+    );
+    problemas.push(
+      ...conferirXRobots(pagina.headers, { rotulo: caminho, noindex: false }),
+      ...conferirCache(pagina.headers, { rotulo: caminho, cacheavel: ehRotaCacheavel(caminho) }),
+    );
     const ehArtigo = caminho.startsWith("/conteudo/");
     if (caminho === "/" || (ehArtigo && !artigoJaConferido)) {
       if (ehArtigo) artigoJaConferido = true;
       problemas.push(...conferirCabecalhos(pagina.headers, { rotulo: caminho, exigirHsts: https }));
     }
+    if (caminho === "/") {
+      const b = conferirBuild(pagina.headers.get("x-jp-build"), op.esperarSha);
+      build = b.build;
+      problemas.push(...b.problemas);
+      avisos.push(...b.avisos);
+    }
   }
 
-  // 3) slug inexistente tem de ser 404 de verdade (soft-404 polui o índice).
+  // 3) slug inexistente tem de ser 404 de verdade (soft-404 polui o índice) e
+  //    o 404 nunca vai para a borda.
   for (const raiz of ["/conteudo", "/tratamentos", ""]) {
     const caminho = `${raiz}/nao-existe-${sufixo}`;
     const { r, erro } = await pegar(base + caminho);
@@ -113,13 +183,27 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
     if (r === null) problemas.push(`${caminho}: sem resposta (${erro})`);
     else if (r.status !== 404)
       problemas.push(`${caminho}: HTTP ${String(r.status)} (esperado 404)`);
+    else problemas.push(...conferirCache(r.headers, { rotulo: caminho, cacheavel: false }));
   }
 
-  // 4) robots.txt e llms.txt.
+  // 4) robots.txt, llms.txt (indexável) e llms-full.txt (noindex de propósito).
   const robots = await texto("/robots.txt");
   if (robots !== null) problemas.push(...conferirRobots(robots.corpo));
   const llms = await texto("/llms.txt");
-  if (llms !== null) problemas.push(...conferirLlms(llms.corpo, locs));
+  if (llms !== null) {
+    problemas.push(
+      ...conferirLlms(llms.corpo, locs),
+      ...conferirUrlsPrivadas(llms.corpo, "llms.txt"),
+      ...conferirXRobots(llms.headers, { rotulo: "/llms.txt", noindex: false }),
+    );
+  }
+  const llmsFull = await texto("/llms-full.txt");
+  if (llmsFull !== null) {
+    problemas.push(
+      ...conferirUrlsPrivadas(llmsFull.corpo, "llms-full.txt"),
+      ...conferirXRobots(llmsFull.headers, { rotulo: "/llms-full.txt", noindex: true }),
+    );
+  }
 
   // 5) http deve redirecionar para https (só faz sentido contra produção).
   if (https) {
@@ -131,7 +215,32 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
       !(r.headers.get("location") ?? "").startsWith("https://")
     )
       problemas.push(`http→https: HTTP ${String(r.status)} sem redirecionamento para https`);
+
+    // 5b) apex→www: http e https do apex terminam em https://www (308).
+    const host = base.slice("https://".length);
+    if (host.startsWith("www.")) {
+      const apex = host.slice("www.".length);
+      for (const esquema of ["http", "https"]) {
+        const rotulo = `${esquema}://${apex} → www`;
+        const { cadeia, erro: e } = await cadeiaDe(`${esquema}://${apex}/`);
+        if (cadeia.length === 0) problemas.push(`${rotulo}: sem resposta (${e})`);
+        else problemas.push(...conferirCadeiaParaWww(cadeia, { rotulo, destino: `${base}/` }));
+      }
+    }
   }
 
-  return { problemas, verificadas };
+  // 6) host *.vercel.app público (opcional): o app precisa mandar noindex.
+  if (op.aliasVercel !== undefined && op.aliasVercel !== "") {
+    const alias = op.aliasVercel.replace(/\/+$/u, "");
+    const { r, erro } = await pegar(`${alias}/`);
+    verificadas++;
+    if (r === null) problemas.push(`alias ${alias}: sem resposta (${erro})`);
+    else if (r.status !== 200)
+      avisos.push(
+        `alias ${alias}: HTTP ${String(r.status)} (protegido ou fora do ar): sem prova do noindex do app`,
+      );
+    else problemas.push(...conferirXRobots(r.headers, { rotulo: `alias ${alias}`, noindex: true }));
+  }
+
+  return { problemas, avisos, verificadas, build };
 }
