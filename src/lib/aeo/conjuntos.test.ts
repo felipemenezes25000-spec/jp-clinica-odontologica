@@ -7,6 +7,7 @@ import {
   carregarConjunto,
   filtrarPerguntas,
   hashConteudo,
+  recorteDaRodada,
   lerBenchmark,
 } from "./conjuntos";
 
@@ -92,5 +93,14 @@ describe("filtros", () => {
     expect(fo.length).toBeGreaterThan(0);
     expect(fo.every((p) => p.regiao === "Freguesia do Ó")).toBe(true);
     expect(filtrarPerguntas(bench.perguntas, { ...f, regiao: "Marte" })).toEqual([]);
+  });
+});
+
+describe("recorte da rodada", () => {
+  it("não depende da ordem e muda com qualquer pergunta ou concorrente", () => {
+    const base = recorteDaRodada(["a", "b"], ["X"]);
+    expect(recorteDaRodada(["b", "a", "a"], ["X"])).toBe(base);
+    expect(recorteDaRodada(["a"], ["X"])).not.toBe(base);
+    expect(recorteDaRodada(["a", "b"], ["X", "Y"])).not.toBe(base);
   });
 });

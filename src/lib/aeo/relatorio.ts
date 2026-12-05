@@ -40,6 +40,7 @@ export function metodologiaDe(l: LinhaConsulta): string {
   return [
     `conjunto=${l.conjunto ?? "?"}@${l.versaoConjunto ?? "sem-versao"}`,
     `prompt=${l.versaoPrompt ?? "sem-versao"}`,
+    `recorte=${l.recorte ?? "nao-registrado"}`,
   ].join(" ");
 }
 
@@ -467,8 +468,8 @@ export function relatorioMarkdown(r: Relatorio, baseline: ComparacaoBaseline[] =
       continue;
     }
     L.push(
-      "| Metodologia | Plataforma | Modelo | Mês | Região | Etapa | Tentadas | Válidas | Sem resposta | Erros | Menção | Citação oficial | Recomendação (só decisão) | Confusão JP Odonto | Participação entre marcas (n) | Situação |",
-      "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- |",
+      "| Metodologia | Plataforma | Modelo | Mês | Região | Etapa | Tentadas | Válidas | Sem resposta | Erros | Sem busca (k/n) | Menção | Citação oficial | Recomendação (só decisão) | Confusão JP Odonto | Participação entre marcas (n) | Situação |",
+      "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- |",
     );
     for (const l of doTipo) {
       const erros =
@@ -482,7 +483,7 @@ export function relatorioMarkdown(r: Relatorio, baseline: ComparacaoBaseline[] =
           ? "não medido (n=0)"
           : `${(l.shareEntreMarcas * 100).toFixed(1)}% (n=${String(l.mencoesJp + l.mencoesConcorrentes)})`;
       L.push(
-        `| ${l.metodologia} | ${l.plataforma} | ${l.modelo} | ${l.mes} | ${l.regiao} | ${l.etapa} | ${String(l.tentadas)} | ${String(l.validas)} | ${String(l.semResposta)} | ${erros} | ${formatarCelula(l.mencoes, l.validas, m)} | ${formatarCelula(l.citacoesOficiais, l.validas, m)} | ${l.validasDecisao === 0 ? "não medido (n=0)" : formatarCelula(l.recomendadasDecisao, l.validasDecisao, m)} | ${formatarCelula(l.confusoes, l.validas, m)} | ${share} | ${rotuloSituacao[l.situacao]} |`,
+        `| ${l.metodologia} | ${l.plataforma} | ${l.modelo} | ${l.mes} | ${l.regiao} | ${l.etapa} | ${String(l.tentadas)} | ${String(l.validas)} | ${String(l.semResposta)} | ${erros} | ${String(l.semBusca)}/${String(l.validas)} | ${formatarCelula(l.mencoes, l.validas, m)} | ${formatarCelula(l.citacoesOficiais, l.validas, m)} | ${l.validasDecisao === 0 ? "não medido (n=0)" : formatarCelula(l.recomendadasDecisao, l.validasDecisao, m)} | ${formatarCelula(l.confusoes, l.validas, m)} | ${share} | ${rotuloSituacao[l.situacao]} |`,
       );
     }
     L.push("");

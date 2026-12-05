@@ -53,7 +53,7 @@ export type DepsExecutor = {
   /** Modelos efetivos; padrão PLATAFORMAS. */
   configs?: Readonly<Record<IdPlataforma, PlataformaConfig>>;
   /** Conjunto de perguntas da rodada (gravado em cada linha). */
-  conjunto?: { nome: string; versaoConjunto: string };
+  conjunto?: { nome: string; versaoConjunto: string; recorte?: string };
   opcoesAnalise?: OpcoesAnalise;
   /** Retomada: pares `plataforma|pergunta` já gravados no runId (chaveDoPar). Não se repete (nem se cobra). */
   jaFeitos?: ReadonlySet<string>;
@@ -144,6 +144,7 @@ export async function executarPlano(
   const comum = {
     conjunto: d.conjunto?.nome ?? null,
     versaoConjunto: d.conjunto?.versaoConjunto ?? null,
+    recorte: d.conjunto?.recorte ?? null,
     versaoPrompt: VERSAO_PROMPT,
   };
   for (const id of d.semChave) {

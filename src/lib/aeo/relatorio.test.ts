@@ -232,6 +232,18 @@ describe("metodologia, modelo e baseline", () => {
     expect(JSON.stringify(c)).toContain("comparação recusada");
   });
 
+  it("baseline: o piloto (recorte de 10 perguntas) não compara com a bateria inteira", () => {
+    const r = montarRelatorio(
+      [
+        ...n(5, { data: "2026-12-04T00:00:00Z", recorte: "piloto-10" }),
+        ...n(5, { data: "2027-01-10T00:00:00Z", recorte: "bateria-26", marcaMencionada: true }),
+      ],
+      [],
+    );
+    expect(r.metodologias).toHaveLength(2);
+    expect(compararBaseline(r, "2026-12", "2027-01")[0]).toMatchObject({ recusada: true });
+  });
+
   it("baseline com amostra pequena é inconclusivo (sem delta)", () => {
     const r = montarRelatorio(
       [

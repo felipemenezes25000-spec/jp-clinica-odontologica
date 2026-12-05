@@ -43,6 +43,23 @@ export class ErroConjunto extends Error {
   }
 }
 
+/**
+ * Recorte efetivo de uma rodada: as perguntas que de fato entraram no plano
+ * (depois de --grupo, --regiao, --estagio, --tipo e --limite) e os concorrentes
+ * analisados. Duas séries só são comparáveis com o mesmo recorte: o piloto de
+ * 10 perguntas não vira baseline da bateria inteira.
+ */
+export function recorteDaRodada(
+  perguntas: readonly string[],
+  concorrentes: readonly string[],
+): string {
+  const ordenar = (l: readonly string[]) =>
+    [...new Set(l)].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  return hashConteudo(
+    JSON.stringify({ perguntas: ordenar(perguntas), concorrentes: ordenar(concorrentes) }),
+  );
+}
+
 export const hashConteudo = (texto: string): string =>
   createHash("sha256").update(texto.replace(/\r\n/gu, "\n")).digest("hex").slice(0, 12);
 

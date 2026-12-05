@@ -128,7 +128,8 @@ export const PLATAFORMAS: Readonly<Record<IdPlataforma, PlataformaConfig>> = {
     chaveEnv: "OPENAI_API_KEY",
     modeloEnv: "AEO_MODELO_OPENAI",
     // gpt-6.2-astra é o recomendado pela doc, mas sem preço lido; gpt-5.4-mini
-    // tem preço oficial lido e suporta a ferramenta `web_search`.
+    // tem preço oficial lido. O guia de web search (lido em 05/12/2026) NÃO cita
+    // o gpt-5.4-mini: o suporte à ferramenta não está confirmado, e o piloto prova.
     modelo: "gpt-5.4-mini",
     ferramentaBusca: "openai:web_search",
     metodoLocalizacao: "parametro_api",
@@ -143,7 +144,7 @@ export const PLATAFORMAS: Readonly<Record<IdPlataforma, PlataformaConfig>> = {
       conferidoEm: "2026-12-04",
       fonteUrl: "https://developers.openai.com/api/docs/pricing",
       lacunas:
-        "gpt-5.4-mini: US$ 0,75/1M entrada e US$ 4,50/1M saída lidos na tabela; nº de buscas por consulta e tokens de raciocínio são premissas.",
+        "gpt-5.4-mini: US$ 0,75/1M entrada e US$ 4,50/1M saída lidos na tabela; nº de buscas por consulta e tokens de raciocínio são premissas; suporte do gpt-5.4-mini à ferramenta web_search não citado no guia oficial (05/12/2026): o piloto prova.",
     },
     limites: { intervaloMinimoMs: 1000, maximoPorDia: null },
   },

@@ -32,4 +32,4 @@ Sem automação e sem raspagem: uma pessoa faz a pergunta e preenche um arquivo 
 
 ## Comparabilidade
 
-Cada linha v3 traz `conjunto`, `versaoConjunto` (hash do arquivo de perguntas), `versaoPrompt` (hash dos prefixos que o monitor acrescenta) e `modeloPedido`. O relatório só compara períodos com a mesma metodologia e o mesmo modelo; trocar de modelo (`AEO_MODELO_*`) muda a série e vira bloco separado.
+Cada linha v3 traz `conjunto`, `versaoConjunto` (hash do arquivo de perguntas), `versaoPrompt` (hash dos prefixos que o monitor acrescenta) e `modeloPedido`. O relatório só compara períodos com a mesma metodologia e o mesmo modelo; trocar de modelo (`AEO_MODELO_*`) muda a série e vira bloco separado. Desde 05/12/2026 a linha também traz `recorte` (hash das perguntas que de fato entraram na rodada, depois de `--grupo`, `--regiao`, `--estagio`, `--tipo` e `--limite`, e dos concorrentes analisados): o piloto de 10 perguntas e a bateria inteira são séries diferentes, e a comparação entre elas é recusada. A tabela em Markdown mostra "Sem busca (k/n)": respostas em que a busca web não foi acionada (vêm da memória do modelo) e entram na taxa de menção.

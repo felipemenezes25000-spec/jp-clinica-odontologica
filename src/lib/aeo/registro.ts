@@ -75,6 +75,8 @@ export type LinhaConsulta = {
   /** Nome do conjunto ("101" | "benchmark") e hash do conteúdo do arquivo. */
   conjunto?: string | null;
   versaoConjunto?: string | null;
+  /** Hash das perguntas efetivas e dos concorrentes da rodada (recorteDaRodada). */
+  recorte?: string | null;
   grupo?: string | null;
   regiao?: string | null;
   /** Hash dos prefixos que o monitor acrescenta à pergunta (VERSAO_PROMPT). */

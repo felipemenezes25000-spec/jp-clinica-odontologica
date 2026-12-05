@@ -56,7 +56,7 @@ import {
 import { executarPlano } from "../src/lib/aeo/executor.ts";
 import { PLATAFORMAS, VERSAO_PROMPT, perguntarPlataforma } from "../src/lib/aeo/plataformas.ts";
 import { HOMONIMOS_PADRAO } from "../src/lib/aeo/analisar.ts";
-import { carregarConjunto, filtrarPerguntas } from "../src/lib/aeo/conjuntos.ts";
+import { carregarConjunto, filtrarPerguntas, recorteDaRodada } from "../src/lib/aeo/conjuntos.ts";
 
 const RAIZ = join(import.meta.dirname, "..");
 
@@ -124,6 +124,11 @@ const plano = planejar(
   args.configs,
 );
 
+const recorte = recorteDaRodada(
+  plano.itens.map((i) => i.pergunta.pergunta),
+  concorrentes.map((c) => c.nome),
+);
+
 const agora = new Date();
 const pasta = join(RAIZ, "docs/monitoramento/aeo");
 const arquivo = arquivoDoMes(pasta, agora);
@@ -154,7 +159,8 @@ if (args.retomar !== null) {
   gastoAnteriorUsd =
     Math.round(
       anteriores
-        .filter((l) => l.status === "ok" || l.status === "erro")
+        // Linha parada pelo teto (erro teto_usd_atingido) não chegou a ser cobrada.
+        .filter((l) => l.status === "ok" || (l.status === "erro" && l.erro !== "teto_usd_atingido"))
         .reduce(
           (t, l) => t + custoPorConsulta(args.configs[l.plataforma] ?? PLATAFORMAS.openai),
           0,
@@ -206,7 +212,7 @@ try {
       aliasesAmbiguos: diretorios.aliasesAmbiguos,
     },
     configs: args.configs,
-    conjunto: { nome: conjunto.nome, versaoConjunto: conjunto.versaoConjunto },
+    conjunto: { nome: conjunto.nome, versaoConjunto: conjunto.versaoConjunto, recorte },
     jaFeitos,
     gastoAnteriorUsd,
     consultasHoje,
@@ -251,6 +257,7 @@ const arquivoResumo = gravarResumo(
       conjunto: conjunto.nome,
       versaoArquivo: conjunto.versaoArquivo,
       versaoConjunto: conjunto.versaoConjunto,
+      recorte,
       versaoPrompt: VERSAO_PROMPT,
       modelos: Object.fromEntries(args.plataformas.map((p) => [p, args.configs[p].modelo])),
     },
