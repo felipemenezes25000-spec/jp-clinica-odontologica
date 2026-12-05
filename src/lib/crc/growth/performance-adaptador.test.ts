@@ -53,14 +53,22 @@ describe("performance: o JSON REAL do repositório", () => {
     expect(new Set(bruto.medicoes.map((m) => m.id)).size).toBe(bruto.medicoes.length);
   });
 
-  it("traz os resultados já documentados em PERFORMANCE.md (home 99/99/97, LCP 1,7 s)", () => {
+  it("traz os resultados já documentados em PERFORMANCE.md (home 97/100/98 em 05/12, LCP 1,7 s)", () => {
     const r = lerLaboratorio(texto);
     if (!r.ok) throw new Error(r.motivo);
     const home = ultimaMedicaoPorPagina(r.medicoes).find((m) => m.pagina === "/");
-    expect(home?.desempenho).toEqual([99, 99, 97]);
+    expect(home?.desempenho).toEqual([97, 100, 98]);
     expect(home?.lcpSegundos).toBe(1.7);
-    expect(home?.deploy).toBe("dpl_GBxtfsKF3KZszSzcjbkPEdJZmn5S");
-    expect(home?.commit).toBe("0536ec9");
+    expect(home?.deploy).toBe("dpl_FmANjSNz9s1r6QUAPsgAtJKvHyEU");
+    expect(home?.commit).toBe("c7fa186");
+  });
+
+  it("a medição antiga continua no histórico (nunca é editada)", () => {
+    const r = lerLaboratorio(texto);
+    if (!r.ok) throw new Error(r.motivo);
+    const antiga = r.medicoes.find((m) => m.pagina === "/" && m.commit === "0536ec9");
+    expect(antiga?.desempenho).toEqual([99, 99, 97]);
+    expect(antiga?.deploy).toBe("dpl_GBxtfsKF3KZszSzcjbkPEdJZmn5S");
   });
 
   it("o carregador do build (import.meta.glob) entrega o mesmo arquivo", async () => {

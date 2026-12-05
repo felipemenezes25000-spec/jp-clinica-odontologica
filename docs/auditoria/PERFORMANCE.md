@@ -1,6 +1,6 @@
 # Performance
 
-> Atualizado em 05/12/2026 (rodada 9, índice editorial leve, branch `claude/enc-f`). A tabela abaixo é a de 03/12 em produção; a rodada 8 traz o PageSpeed mais recente e a rodada 9 os bytes por rota. Versões anteriores: `historico/`.
+> Atualizado em 05/12/2026 (missão de encerramento). **Estado vigente: seção "Encerramento" logo abaixo** (PageSpeed mobile em produção, código c7fa186, deployment `dpl_FmANjSNz9s1r6QUAPsgAtJKvHyEU`). As seções de rodada e a tabela de 03/12 são histórico. Laboratório e campo ficam sempre separados: nenhum número de laboratório substitui dado de campo.
 
 Lighthouse 12, mobile, produção, 03/12/2026 (laboratório, não dado de campo):
 
@@ -11,6 +11,56 @@ Lighthouse 12, mobile, produção, 03/12/2026 (laboratório, não dado de campo)
 | /implante-dentario               | 76                                      | 3,0 s | 640 ms | 0   | GTM 698 ms                               |
 
 A variação grande da home indica disputa de thread principal (JS próprio ~1,4–1,8 s de bootup + GTM). Ação desta rodada: GTM adiado. Próximas alavancas (não feitas, exigem teste visual): JS não usado ~280 KiB (Lenis/Embla/animações carregados sob demanda). Dado de campo (CrUX/PSI/Search Console): indisponível — API do PSI sem cota.
+
+## Encerramento — produção c7fa186 (05/12/2026)
+
+### Laboratório: PageSpeed mobile em produção
+
+pagespeed.web.dev, Lighthouse 13.6.0, Moto G Power emulado (412×823, DPR 1,75), CPU 1,2× (simulado), 4G lento simulado (150 ms RTT, 1.638,4 kb/s). Três execuções por rota, relatórios independentes (IDs e horários distintos), mediana. Medido em 05/12/2026, das 01:35 às 01:45 (Brasília), no deployment `dpl_FmANjSNz9s1r6QUAPsgAtJKvHyEU` (código c7fa186, cabeçalho `X-JP-Build: c7fa186c3152`). Comparação com a mesma medição de 04/12 (09:44–10:13, `dpl_GUxHuAv…`, código 824c8b3).
+
+| Rota                             | 05/12: notas | Mediana | LCP (med.) | TBT (med.) | CLS (máx.) | 04/12: notas | Mediana |
+| -------------------------------- | ------------ | ------- | ---------- | ---------- | ---------- | ------------ | ------- |
+| /                                | 97/100/98    | **98**  | 1,7 s      | 0 ms       | 0          | 97/97/99     | 97      |
+| /tratamentos/implantes-dentarios | 100/100/100  | **100** | 1,1 s      | 0 ms       | 0          | 96/95/96     | 96      |
+| /tratamentos/ortodontia          | 100/100/97   | **100** | 1,1 s      | 0 ms       | 0          | 97/100/96    | 97      |
+| /tratamentos/clareamento-dental  | 100/100/96   | **100** | 1,1 s      | 0 ms       | 0          | 100/100/100  | 100     |
+| /conteudo                        | 100/100/100  | **100** | 0,9 s      | 0 ms       | 0          | 100/100/100  | 100     |
+| /conteudo/tratamento-de-canal    | 97/100/100   | **100** | 0,9 s      | 0 ms       | 0          | 100/100/100  | 100     |
+| /urgencia-odontologica           | 100/100/100  | **100** | 0,9 s      | 0 ms       | 0          | 100/97/100   | 100     |
+| /implante-dentario               | 100/100/100  | **100** | 1,1 s      | 0 ms       | 0          | 100/100/99   | 100     |
+
+Ressalvas: a pior das 24 execuções foi a 3ª do clareamento (96; FCP e LCP de 1,9 s). Na home, a variação de 97 a 100 vem do Speed Index (2,3 a 4,4 s); LCP e FCP ficaram estáveis em 1,7 s e 1,1 s. Números iguais entre execuções da mesma rota têm IDs e horários diferentes (não é cache). Nenhuma execução falhou nem teve CAPTCHA. IDs dos relatórios (ordem das execuções):
+
+- `/`: kezyigct17ne7kt9mi6ktc, pz8nnc3r9haje03bqyshmp, piqehqla5akrunndqojc35
+- implantes: gmyghhkq0hhzqskrstabgg, pbge3hts8c5eeduj1qyp7n, 53vzbu6itho9rcabag5wye
+- ortodontia: nybbh4m1tyqvhv54e7la9g, dz5xzkejl87nr1adgj4qve, 7w5id6pv73b8s4b8r4tq36
+- clareamento: sbxvn15v72mqg4tppvxaol, 1tsqx8tqyc3tvdjaozxkvu, 2x5ru20n4sa9k49mkje2v5
+- `/conteudo`: ar0ryj5df4077iclaglxri, uvoqsjc8x7ag4i506b01mn, 9mwgxwczjrovf9qpjapqdc
+- canal: l0eiqtinb1ntf751625mft, e6jog8fanoi5u3nuosvpcw, oo0bhdwd2o5w7a2ib6asfc
+- urgência: k1jth0nkwef4b3j4o462td, i3gmef7bpe50onju23uequ, l8l01jb1x1qkly241lbsxy
+- `/implante-dentario`: zzju8y8h8xtr1vc1iid9pp, cwv7gzeqii5wuo49uwt3su, mhgtmrn2bhrch9sfs0qoz8
+
+Bytes transferidos em produção (gzip, `node scripts/medir-bundle.mjs --limites`, 05/12, depois do deploy; todos dentro do orçamento, nenhum teto subiu):
+
+| Rota                             | JS     | CSS   | HTML  |
+| -------------------------------- | ------ | ----- | ----- |
+| /                                | 177 KB | 29 KB | 31 KB |
+| /tratamentos/implantes-dentarios | 154 KB | 29 KB | 20 KB |
+| /tratamentos/ortodontia          | 154 KB | 29 KB | 14 KB |
+| /conteudo                        | 147 KB | 22 KB | 8 KB  |
+| /conteudo/tratamento-de-canal    | 167 KB | 22 KB | 9 KB  |
+| /implante-dentario               | 144 KB | 26 KB | 18 KB |
+| /urgencia-odontologica           | 153 KB | 22 KB | 9 KB  |
+| /tratamentos/clareamento-dental  | 154 KB | 29 KB | 18 KB |
+| /tratamentos                     | 150 KB | 22 KB | 7 KB  |
+
+Em 04/12 (824c8b3) a home transferia 190 KB de JS; o corte de 13 KB veio da rodada 9 (corpo dos artigos fora do JS de entrada).
+
+Achado de ambiente: um `node_modules` local divergente (mesmas versões no lockfile oculto) fazia o Rolldown fatiar o pacote de entrada em cerca de 19 pedaços, com ~5,7 KB gzip a mais em todas as páginas, sem mudança de código. O CI e a Vercel instalam com `npm ci` e geram o pacote único. Medir sempre com `node_modules` de `npm ci` limpo.
+
+### Campo (usuários reais)
+
+**Sem dados.** CrUX: "Nenhum dado" nas 8 rotas, na mesma leitura de 05/12 e na de 04/12. O site não tem tráfego suficiente para amostra de campo; o Search Console ainda não mostra Core Web Vitals. Nenhum número de laboratório acima deve ser lido como experiência de usuário real. Retomada: `PLANO-DE-MANUTENCAO.md`, seção "Retomada de dados de campo".
 
 ## Rodada 9 — índice editorial leve: corpo dos artigos fora do JS de entrada (05/12/2026, laboratório local)
 
