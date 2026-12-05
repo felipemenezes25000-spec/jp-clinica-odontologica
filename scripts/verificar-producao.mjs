@@ -29,6 +29,7 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 
+import { avisosDeReferencias } from "../src/lib/monitor-producao/referencias.ts";
 import { verificarProducao } from "../src/lib/monitor-producao/executar.ts";
 import { montarCorpoDaIssue } from "../src/lib/monitor-producao/verificacoes.ts";
 
@@ -62,12 +63,19 @@ try {
   process.exit(2);
 }
 
-const { problemas, avisos, verificadas, build } = await verificarProducao({
+const {
+  problemas,
+  avisos: avisosDoSite,
+  verificadas,
+  build,
+} = await verificarProducao({
   base,
   esperarSha,
   aliasVercel: valorDe("--alias-vercel"),
   grafoComoFalha: !args.includes("--grafo-como-aviso"),
 });
+// Referência perecível vencida (J) é aviso, não falha: não derruba o CI nem abre issue.
+const avisos = [...avisosDoSite, ...avisosDeReferencias(new Date().toISOString().slice(0, 10))];
 
 if (arquivoCorpo !== undefined && problemas.length > 0) {
   const execucao =

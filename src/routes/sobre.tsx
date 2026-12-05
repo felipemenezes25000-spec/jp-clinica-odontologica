@@ -12,6 +12,7 @@ import {
   CLINICA,
   DESAMBIGUACAO,
   EQUIPE,
+  HISTORIA,
   HISTORIA_EM_FRASES,
   MISSAO,
   RESPONSAVEL_TECNICA,
@@ -30,7 +31,7 @@ import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } f
  */
 const TITULO = tituloLocal("Sobre a clínica");
 const DESCRICAO = descricaoLocal(
-  `Quem é a ${CLINICA.nome}: história desde 2002, equipe, responsável técnica e registro no CRO-SP.`,
+  `Quem é a ${CLINICA.nome}: história desde ${String(HISTORIA.fundacao)}, equipe, responsável técnica e registro no CRO-SP.`,
   "Clínica independente na Vila Bruna, região da Freguesia do Ó.",
 );
 const URL = `${SITE_URL}/sobre`;

@@ -13,6 +13,7 @@ import {
   HORARIO_ESTRUTURADO,
   NAV_RODAPE,
 } from "./jp";
+import { REFERENCIAS_PERECIVEIS } from "./monitor-producao/referencias";
 import { descricaoLocal, tituloLocal } from "./seo";
 
 const ler = (caminho: string) => readFileSync(join(process.cwd(), caminho), "utf8");
@@ -67,25 +68,21 @@ describe("rodapé e home (SEOL-01, SEOL-09)", () => {
 describe("referência perecível de COMO_CHEGAR (SEOL-08)", () => {
   /*
    * "Próximo às obras da futura estação Penteado do metrô" vale enquanto a
-   * estação Itaberaba–Hospital Vila Penteado (Linha 6-Laranja) não abre:
-   * conferido em 04/12/2026 (87,7% das obras em 02/11/2026, entrega prevista
-   * para o fim de 2026). Quando abrir, "obras da futura estação" vira
-   * informação falsa na home, na FAQ, no JSON-LD, no llms.txt e em
-   * /como-chegar de uma vez. Este teste vence de propósito: reprova a partir
-   * de 01/02/2027 para alguém reconferir com a clínica e trocar o texto (por
-   * exemplo, "Perto da estação Itaberaba–Hospital Vila Penteado") ou empurrar
-   * a data com uma nova conferência.
+   * estação Itaberaba–Hospital Vila Penteado (Linha 6-Laranja) não abre.
+   * O VENCIMENTO não é mais teste com `new Date()` (deixava o CI vermelho de
+   * surpresa): é dado em src/lib/monitor-producao/referencias.ts e vira AVISO
+   * no monitor diário. Aqui só se prova que o dado acompanha o texto publicado.
    */
-  const REVISAR_ATE = "2027-02-01";
-  it(`a referência às obras do metrô foi reconferida antes de ${REVISAR_ATE}`, () => {
-    const temObra = COMO_CHEGAR.some((r) =>
-      /futura estação|obras/iu.test(`${r.prefixo} ${r.referencia}`),
-    );
-    if (!temObra) return;
-    const hoje = new Date().toISOString().slice(0, 10);
-    expect(
-      hoje < REVISAR_ATE,
-      "Reconferir com a clínica se a estação Itaberaba–Hospital Vila Penteado já abriu (COMO_CHEGAR em src/lib/jp.ts).",
-    ).toBe(true);
+  it("toda referência perecível registrada existe no texto de COMO_CHEGAR", () => {
+    const publicado = COMO_CHEGAR.map((r) => `${r.prefixo} ${r.referencia}`).join(" | ");
+    for (const r of REFERENCIAS_PERECIVEIS) expect(publicado, r.id).toContain(r.trecho);
+  });
+
+  it("a referência às obras do metrô tem conferência e revisão registradas", () => {
+    const metro = REFERENCIAS_PERECIVEIS.find((r) => r.id === "metro-penteado");
+    expect(metro).toBeDefined();
+    expect(metro?.conferidoEm).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+    expect(metro?.revisarAte).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+    expect((metro?.revisarAte ?? "") > (metro?.conferidoEm ?? "")).toBe(true);
   });
 });

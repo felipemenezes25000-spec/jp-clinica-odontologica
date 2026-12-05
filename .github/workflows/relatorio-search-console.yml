@@ -1,0 +1,49 @@
+name: Relatório do Search Console
+
+# Só leitura: consulta a API oficial do Search Console (escopo
+# webmasters.readonly) e guarda o relatório como ARTEFATO da execução. Não faz
+# commit, não faz deploy, não escreve em conta nenhuma.
+#
+# Sem o secret GSC_CREDENCIAIS_JSON o job NÃO falha: o script grava um resumo
+# "sem_credenciais" (nenhum número) e sai com 0. Para ativar, siga o passo a
+# passo em docs/auditoria/SEO-LOCAL.md ("Relatório semanal do Search Console").
+on:
+  schedule:
+    - cron: "43 11 * * 1" # segunda, 08:43 em Brasília (dados da semana anterior)
+  workflow_dispatch:
+    inputs:
+      inspecionar:
+        description: "Quantas URLs prioritárias inspecionar (0 a 25; 0 = nenhuma)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Vazio quando o secret não existe; o script trata como "sem credenciais".
+      GSC_CREDENCIAIS_JSON: ${{ secrets.GSC_CREDENCIAIS_JSON }}
+      # Entrada manual vai por env, nunca interpolada dentro de `run:`.
+      INSPECIONAR: ${{ inputs.inspecionar || '0' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # O script carrega .ts direto (type stripping), como o monitor-aeo.
+          node-version: 24
+
+      - name: Gerar o relatório
+        run: node scripts/relatorio-search-console.mjs --executar --inspecionar "$INSPECIONAR"
+
+      - name: Guardar o relatório
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: relatorio-search-console
+          path: docs/monitoramento/search-console/
+          if-no-files-found: ignore
+          retention-days: 90
