@@ -7318,23 +7318,15 @@ export const carregarGrowth = createServerFn({ method: "GET" })
       data,
     }): Promise<Resposta<{ painel: import("./aplicacao/growth-painel").PainelGrowth }>> =>
       comContexto("ver_analytics_gerencial", async (ctx) => {
-        const { validarPeriodo, PERIODO_PADRAO } = await import("./dominio/growth-funil");
+        const { decidirAcessoGrowth } = await import("./dominio/growth-acesso");
 
-        const periodo = data.periodo === null ? PERIODO_PADRAO : validarPeriodo(data.periodo);
-        if (periodo === null) {
-          return {
-            ok: false as const,
-            code: "PERIODO_INVALIDO",
-            message: "Escolha 7, 30 ou 90 dias.",
-          };
-        }
-
-        if (data.clinica !== null && !ctx.alcanca(data.clinica)) {
-          return {
-            ok: false as const,
-            code: "SEM_PERMISSAO",
-            message: "Você não tem acesso a esta unidade.",
-          };
+        const decisao = decidirAcessoGrowth(
+          ctx.usuario.papel,
+          { periodo: data.periodo, clinica: data.clinica },
+          (id) => ctx.alcanca(id),
+        );
+        if (!decisao.ok) {
+          return { ok: false as const, code: decisao.code, message: decisao.message };
         }
 
         const { montarPainelGrowth } = await import("./aplicacao/growth-painel");
@@ -7352,9 +7344,9 @@ export const carregarGrowth = createServerFn({ method: "GET" })
           clinicIds: ctx.clinicIds,
           totalDeClinicas,
           clinicas,
-          clinicaId: data.clinica,
-          podeVerFinanceiro: ctx.pode("ver_financeiro"),
-          periodo,
+          clinicaId: decisao.clinica,
+          podeVerFinanceiro: decisao.podeVerFinanceiro,
+          periodo: decisao.periodo,
           agora: new Date(agoraIso()),
         });
 

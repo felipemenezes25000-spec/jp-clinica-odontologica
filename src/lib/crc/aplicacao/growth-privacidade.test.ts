@@ -19,6 +19,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { adaptadorCrc } from "../growth/adaptadores/crc";
 import { janelaAnterior, janelaDosUltimosDias } from "../dominio/growth-funil";
+import { decidirAcessoGrowth, PERMISSAO_GROWTH } from "../dominio/growth-acesso";
 import { pode } from "../dominio/rbac";
 import type { Papel } from "../dominio/tipos";
 
@@ -262,15 +263,50 @@ describe("permissão: financeiro só com ver_financeiro", () => {
     }
   });
 
-  it("a server function exige ver_analytics_gerencial e passa a permissão financeira ao painel", () => {
+  it("a decisão de acesso, por papel: recepção, dentista e crc recebem SEM_PERMISSAO; marketing entra sem financeiro", () => {
+    const todas = () => true;
+    const pedido = { periodo: 30, clinica: null };
+
+    for (const p of ["recepcao", "dentista", "crc"] as const) {
+      const d = decidirAcessoGrowth(p, pedido, todas);
+      expect(d.ok, `${p} não deveria abrir o painel`).toBe(false);
+      if (!d.ok) expect(d.code).toBe("SEM_PERMISSAO");
+    }
+
+    const marketing = decidirAcessoGrowth("marketing", pedido, todas);
+    expect(marketing.ok && marketing.podeVerFinanceiro).toBe(false);
+    for (const p of ["admin", "gestor"] as const) {
+      const d = decidirAcessoGrowth(p, pedido, todas);
+      expect(d.ok && d.podeVerFinanceiro, `${p} deveria ver financeiro`).toBe(true);
+    }
+  });
+
+  it("a decisão valida período e unidade: período fora de 7/30/90 e unidade inalcançável são recusados", () => {
+    expect(
+      decidirAcessoGrowth("admin", { periodo: null, clinica: null }, () => true),
+    ).toMatchObject({ ok: true, periodo: 30 });
+    const invalido = decidirAcessoGrowth("admin", { periodo: 45, clinica: null }, () => true);
+    expect(invalido).toMatchObject({ ok: false, code: "PERIODO_INVALIDO" });
+
+    const alheia = decidirAcessoGrowth("gestor", { periodo: 7, clinica: "outra" }, () => false);
+    expect(alheia).toMatchObject({ ok: false, code: "SEM_PERMISSAO" });
+    const propria = decidirAcessoGrowth(
+      "gestor",
+      { periodo: 7, clinica: "minha" },
+      (id) => id === "minha",
+    );
+    expect(propria).toMatchObject({ ok: true, clinica: "minha" });
+  });
+
+  it("a server function usa a decisão e a permissão compartilhada (guarda contra desvio do fonte)", () => {
     const fonte = readFileSync("src/lib/crc/api.ts", "utf8");
     const bloco = fonte.slice(fonte.indexOf("export const carregarGrowth"));
     expect(bloco).toMatch(/comContexto\(\s*"ver_analytics_gerencial"/u);
-    expect(bloco).toContain('podeVerFinanceiro: ctx.pode("ver_financeiro")');
+    expect(PERMISSAO_GROWTH).toBe("ver_analytics_gerencial");
+    expect(bloco).toContain("decidirAcessoGrowth(");
+    expect(bloco).toContain("podeVerFinanceiro: decisao.podeVerFinanceiro");
     expect(bloco).toContain("organizationId: ctx.organizationId");
     expect(bloco).toContain("clinicIds: ctx.clinicIds");
-    expect(bloco).toContain("ctx.alcanca(data.clinica)");
-    expect(bloco).toContain("validarPeriodo");
   });
 
   it("marketing: o bloco de custos não existe, e nenhum campo financeiro vai no JSON", async () => {
