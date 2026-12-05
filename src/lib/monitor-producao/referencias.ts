@@ -26,6 +26,8 @@ export type ReferenciaPerecivel = {
   fonteOficialUrl: string | null;
   /** O que conferir, em uma frase. */
   conferir: string;
+  /** Evidência datada que sustentava o texto na última conferência (não é fonte oficial). */
+  evidencia: string;
 };
 
 export const REFERENCIAS_PERECIVEIS: readonly ReferenciaPerecivel[] = [
@@ -40,6 +42,9 @@ export const REFERENCIAS_PERECIVEIS: readonly ReferenciaPerecivel[] = [
       "Se a estação Itaberaba–Hospital Vila Penteado (Linha 6-Laranja) já abriu; se abriu, " +
       "'obras da futura estação' é informação falsa. Registrar a URL oficial do Metrô ou do " +
       "Governo de SP e a nova data de conferência. Não mudar o texto sem a clínica.",
+    evidencia:
+      "Conferido em 04/12/2026: 87,7% das obras em 02/11/2026, entrega prevista para o fim de 2026. " +
+      "Matérias de 01/2026 e 04/2026 falam em operação da 1ª fase em out/2026. Nenhuma fonte oficial atual achada.",
   },
 ];
 

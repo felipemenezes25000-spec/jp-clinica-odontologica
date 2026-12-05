@@ -15,6 +15,7 @@ const REF: ReferenciaPerecivel = {
   revisarAte: "2027-02-01",
   fonteOficialUrl: null,
   conferir: "conferir tal coisa.",
+  evidencia: "evidência qualquer.",
 };
 
 describe("referências perecíveis: vencimento vira aviso, não falha", () => {
@@ -36,6 +37,12 @@ describe("referências perecíveis: vencimento vira aviso, não falha", () => {
     expect(referenciasVencidas("2026-12-05", [{ ...REF, revisarAte: "01/02/2027" }])).toHaveLength(
       1,
     );
+  });
+
+  it("a evidência datada da conferência fica registrada nos dados reais", () => {
+    const metro = REFERENCIAS_PERECIVEIS.find((r) => r.id === "metro-penteado");
+    expect(metro?.evidencia).toContain("87,7%");
+    expect(metro?.evidencia).toContain("fim de 2026");
   });
 
   it("os dados reais não vencem hoje (se vencerem, o monitor avisa; o CI não cai)", () => {
