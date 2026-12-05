@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Growth — painel de aquisição, funil e visibilidade.
+   Usa os tokens do CRC (--crc-*). Nada de cor fixa fora da paleta.
+   ========================================================================== */
+
+.crc-app .crc-growth {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crc-e6);
+  min-width: 0;
+}
+
+.crc-app .crc-growth-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--crc-e4);
+}
+
+.crc-app .crc-growth-periodos {
+  display: inline-flex;
+  gap: var(--crc-e1);
+  flex-wrap: wrap;
+}
+
+.crc-app .crc-growth-periodos button[aria-pressed="true"] {
+  background: var(--crc-primaria);
+  color: var(--crc-sobre-primaria);
+  border-color: var(--crc-primaria);
+}
+
+.crc-app .crc-growth-kpis {
+  display: grid;
+  gap: var(--crc-e3);
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+}
+
+.crc-app .crc-growth-fonte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crc-e2);
+  padding: var(--crc-e3);
+  border: 1px solid var(--crc-borda);
+  border-radius: var(--crc-r-campo);
+  background: var(--crc-superficie-2);
+  min-width: 0;
+}
+
+.crc-app .crc-growth-fonte p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.crc-app .crc-growth-defs {
+  margin: 0;
+  display: grid;
+  gap: var(--crc-e2);
+}
+
+.crc-app .crc-growth-defs dt {
+  font-weight: 600;
+}
+
+.crc-app .crc-growth-defs dd {
+  margin: 0;
+  color: var(--crc-texto-2);
+  overflow-wrap: anywhere;
+}
+
+.crc-app .crc-growth-motivo {
+  color: var(--crc-texto-2);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.crc-app .crc-growth-suprimida {
+  color: var(--crc-texto-3);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .crc-app .crc-growth-filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

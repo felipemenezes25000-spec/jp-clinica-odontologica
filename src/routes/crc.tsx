@@ -43,6 +43,7 @@ import {
   Wrench,
   Target,
   Gauge,
+  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 
@@ -173,6 +174,8 @@ export const Route = createFileRoute("/crc")({
     tipo?: string;
     etapa?: string;
     minhas?: boolean;
+    periodo?: number;
+    clinica?: string;
   } => {
     const texto = (v: unknown): string | null =>
       typeof v === "string" && v.trim().length > 0 ? v.trim() : null;
@@ -199,6 +202,13 @@ export const Route = createFileRoute("/crc")({
     const cru = busca["minhas"];
     const minhas = cru === true || cru === "1" || cru === "true";
 
+    // Growth: o período só aceita os três valores que a tela oferece, e a
+    // unidade é só um identificador (o servidor confere se o usuário a alcança).
+    const periodoBruto = Number(busca["periodo"]);
+    const periodo = [7, 30, 90].includes(periodoBruto) ? periodoBruto : null;
+    const clinicaBruta = texto(busca["clinica"]);
+    const clinica = clinicaBruta !== null && clinicaBruta.length <= 64 ? clinicaBruta : null;
+
     return {
       ...(paciente !== null ? { paciente } : {}),
       ...(conversa !== null ? { conversa } : {}),
@@ -208,6 +218,8 @@ export const Route = createFileRoute("/crc")({
       ...(tipo !== null ? { tipo } : {}),
       ...(etapa !== null ? { etapa } : {}),
       ...(minhas ? { minhas } : {}),
+      ...(periodo !== null ? { periodo } : {}),
+      ...(clinica !== null ? { clinica } : {}),
     };
   },
   head: () => ({
@@ -299,6 +311,7 @@ const GRUPOS_NAVEGACAO: readonly GrupoNav[] = [
     rotulo: "Performance",
     itens: [
       { aba: "gestao", rotulo: "Gestão", permissao: "ver_analytics_gerencial", icone: BarChart3 },
+      { aba: "growth", rotulo: "Growth", permissao: "ver_analytics_gerencial", icone: TrendingUp },
       { aba: "metas", rotulo: "Metas", permissao: "ver_analytics_gerencial", icone: Target },
       {
         aba: "autonomia",
@@ -813,6 +826,39 @@ const GUIA_ABAS: Record<Aba, GuiaAba> = {
       { rotulo: "Resultado", tom: "positiva" },
       { rotulo: "Potencial", tom: "info" },
       { rotulo: "Requer atenção", tom: "alerta" },
+    ],
+  },
+  growth: {
+    sobretitulo: "Aquisição, funil e visibilidade",
+    paraQue: "de onde vêm os contatos e o que falta medir",
+    descricao:
+      "Uma leitura só de quantos contatos chegam, de onde vêm e o que acontece depois, mais SEO, busca por IA, concorrência e velocidade do site. Todo número diz de onde vem; o que ainda não tem fonte aparece como “Indisponível” com o motivo, e não como zero. São eventos no período, e não coorte.",
+    acoes: [
+      {
+        faca: "Trocar o período ou a unidade",
+        efeito:
+          "Recalcula os números para 7, 30 ou 90 dias, ou só para uma unidade. Com uma unidade escolhida, campanhas, gasto e receita somem: esses dados só existem para a organização inteira.",
+      },
+      {
+        faca: "Ler “menos de 5”",
+        efeito:
+          "Grupos com poucos casos não mostram o número, para ninguém ser reconhecido. O total também pode ser omitido quando mostrá-lo revelaria o grupo pequeno.",
+      },
+      {
+        faca: "Ler o bloco de custos",
+        efeito:
+          "Só aparece para quem vê financeiro, e sempre sobre o último mês fechado, porque o gasto é lançado por mês. Sem gasto lançado ou sem atribuição, o custo é “Indisponível”: nunca R$ 0,00.",
+      },
+      {
+        faca: "Abrir “Operação”",
+        efeito:
+          "Mostra o estado de cada fonte (conectada, sem credenciais, sem dados…), o próximo passo e quem é o responsável. Não liga nem desliga nada.",
+      },
+    ],
+    legendas: [
+      { rotulo: "Conectado", tom: "positiva" },
+      { rotulo: "Sem credenciais", tom: "alerta" },
+      { rotulo: "Indisponível", tom: "info" },
     ],
   },
   importar: {
