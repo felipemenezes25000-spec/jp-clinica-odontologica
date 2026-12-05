@@ -6,6 +6,7 @@ import { CLINICA, COMO_CHEGAR, HISTORIA, TRATAMENTOS, URGENCIA } from "@/lib/jp"
 
 import {
   BAIRROS_PROXIMOS,
+  MEDICAO_DISTANCIAS,
   LINK_DA_ROTA,
   ROTA_DE_TRANSPORTE_PUBLICO,
   SITE_DA_SPTRANS,
@@ -149,7 +150,8 @@ export function ComoChegar() {
               ))}
             </ul>
             <p className="text-pequeno mt-2 text-tinta-suave">
-              Distância aproximada de carro, medida no mapa (OpenStreetMap), sem contar o trânsito.
+              Distância aproximada de carro, medida no mapa (OpenStreetMap) em{" "}
+              {MEDICAO_DISTANCIAS.medidoEmTexto}, sem contar o trânsito.
             </p>
           </section>
 

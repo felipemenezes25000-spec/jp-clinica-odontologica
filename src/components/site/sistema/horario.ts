@@ -1,17 +1,26 @@
 import { useEffect, useState } from "react";
 
+import { HORARIO_ESTRUTURADO } from "@/lib/jp";
+
 /**
  * "Aberto agora" — o horário da clínica lido no relógio de São Paulo.
  *
  * O horário é o de CLINICA.horario: segunda a sexta, 08:00 às 18:00. Mora aqui
- * em números porque o texto de CLINICA é para gente ler; se a clínica mudar o
- * horário, os dois mudam juntos (horario.test.ts amarra os dois).
+ * em números, lidos de HORARIO_ESTRUTURADO (jp.ts, a mesma fonte do JSON-LD),
+ * e não digitados de novo; horario.test.ts ainda confere contra o texto.
  *
  * O servidor não sabe a hora de quem visita e uma diferença entre o HTML e a
  * hidratação vira aviso de React: por isso o hook devolve `null` no primeiro
  * desenho e só calcula depois de montar. Quem usa mostra o horário fixo até lá.
  */
-export const EXPEDIENTE = { abre: 8, fecha: 18, dias: [1, 2, 3, 4, 5] } as const;
+/** "HH:MM" em hora cheia (a clínica não abre nem fecha em meia hora). */
+const horaCheia = (hhmm: string) => Number(hhmm.split(":")[0]);
+
+export const EXPEDIENTE = {
+  abre: horaCheia(HORARIO_ESTRUTURADO.abre),
+  fecha: horaCheia(HORARIO_ESTRUTURADO.fecha),
+  dias: [1, 2, 3, 4, 5],
+} as const;
 
 /** O expediente por escrito, para os cartões que mostram o horário fixo. */
 export const DIAS_DO_EXPEDIENTE = "Segunda a sexta";

@@ -8,6 +8,7 @@ import { ComoChegar } from "./ComoChegar";
 import {
   BAIRROS_PROXIMOS,
   LINK_DA_ROTA,
+  MEDICAO_DISTANCIAS,
   ROTA_DE_TRANSPORTE_PUBLICO,
   SITE_DA_SPTRANS,
   listaNatural,
@@ -54,6 +55,9 @@ describe("/como-chegar — conteúdo visível", () => {
   it("bairros próximos com a distância medida no mapa, sem tempo de viagem", () => {
     for (const b of BAIRROS_PROXIMOS) expect(texto).toContain(`${b.nome}: cerca de ${b.km} km`);
     expect(texto).toContain("OpenStreetMap");
+    expect(texto).toContain(`em ${MEDICAO_DISTANCIAS.medidoEmTexto}`);
+    expect(MEDICAO_DISTANCIAS.medidoEm).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+    expect(MEDICAO_DISTANCIAS.metodo).toContain("OpenStreetMap");
     expect(texto).not.toMatch(/\d+\s?min/iu);
   });
 

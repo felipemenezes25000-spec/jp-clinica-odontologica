@@ -31,6 +31,19 @@ export const LINK_DA_ROTA = `https://www.google.com/maps/dir/?api=1&destination=
  * R. Rio Verde, 1029. É distância de rota, sem trânsito: o tempo de viagem muda
  * com o trânsito e por isso não é publicado.
  */
+export const MEDICAO_DISTANCIAS = {
+  medidoEm: "2026-12-04",
+  medidoEmTexto: "04/12/2026",
+  metodo: "OSRM sobre o OpenStreetMap, de carro, sem trânsito",
+  destino: CLINICA.local.logradouro,
+  /**
+   * As coordenadas de partida usadas na medição de 04/12/2026 NÃO foram
+   * guardadas; por isso não há script que reproduza o número. Registrar os
+   * pontos (e criar scripts/medir-distancias.mjs) é o próximo passo.
+   */
+  coordenadasDePartida: "não registradas",
+} as const;
+
 export const BAIRROS_PROXIMOS = [
   { nome: "Vila Penteado", km: "1,9" },
   { nome: "Freguesia do Ó (Largo da Matriz)", km: "3,0" },

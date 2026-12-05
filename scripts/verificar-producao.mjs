@@ -17,6 +17,7 @@
  */
 import { writeFileSync } from "node:fs";
 
+import { avisosDeReferencias } from "../src/lib/monitor-producao/referencias.ts";
 import { verificarProducao } from "../src/lib/monitor-producao/executar.ts";
 import { montarCorpoDaIssue } from "../src/lib/monitor-producao/verificacoes.ts";
 
@@ -28,6 +29,8 @@ const iCorpo = args.indexOf("--corpo-issue");
 const arquivoCorpo = iCorpo >= 0 ? args[iCorpo + 1] : undefined;
 
 const { problemas, verificadas } = await verificarProducao({ base });
+// Aviso, não falha: referência perecível vencida não derruba o CI nem abre issue.
+const avisos = avisosDeReferencias(new Date().toISOString().slice(0, 10));
 
 if (arquivoCorpo !== undefined && problemas.length > 0) {
   const execucao =
@@ -37,10 +40,12 @@ if (arquivoCorpo !== undefined && problemas.length > 0) {
   writeFileSync(arquivoCorpo, montarCorpoDaIssue(problemas, { site: base, execucao, verificadas }));
 }
 
-if (args.includes("--json")) console.log(JSON.stringify({ base, verificadas, problemas }, null, 2));
+if (args.includes("--json"))
+  console.log(JSON.stringify({ base, verificadas, problemas, avisos }, null, 2));
 else {
   console.log(`${String(verificadas)} URLs verificadas em ${base}`);
   for (const p of problemas) console.error(`  ✗ ${p}`);
+  for (const a of avisos) console.warn(`  ! aviso: ${a}`);
   console.log(
     problemas.length === 0 ? "✓ nenhum problema" : `✗ ${String(problemas.length)} problema(s)`,
   );
