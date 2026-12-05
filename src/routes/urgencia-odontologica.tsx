@@ -103,7 +103,7 @@ function Urgencia() {
           {URGENCIA_TEXTO.respostaDireta}
         </p>
 
-        <div className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
+        <div className="mt-[var(--ritmo-3)] grid grid-cols-1 gap-4 md:grid-cols-2">
           <section className="cartao p-5" aria-labelledby="urg-horario">
             <h2 id="urg-horario" className="text-frase flex items-center gap-2">
               <Clock aria-hidden="true" className="size-5" />
@@ -151,7 +151,10 @@ function Urgencia() {
               >
                 Traçar rota
               </a>
-              <a href="/como-chegar" className="botao botao-chao">
+              <a
+                href="/como-chegar"
+                className="botao botao-chao max-w-full !whitespace-normal text-center"
+              >
                 Como chegar e pontos de referência
               </a>
             </div>

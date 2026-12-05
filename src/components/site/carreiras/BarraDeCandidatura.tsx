@@ -59,7 +59,7 @@ export function BarraDeCandidatura({
           </div>
         )}
 
-        <a href="/carreiras" className="botao botao-chao cand-voltar">
+        <a href="/carreiras" className="botao botao-chao cand-voltar" aria-label="Ver vagas">
           <ArrowLeft aria-hidden="true" />
           <span className="cand-voltar-texto">Ver vagas</span>
         </a>

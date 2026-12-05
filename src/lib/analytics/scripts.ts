@@ -96,11 +96,24 @@ export const NOME_FILA_DE_CLIQUES = "__jpPararCliquesAntes";
  */
 const E_ROTA_INTERNA = `var q=(window.location&&window.location.pathname)||'';var I=/${REGEX_ROTA_INTERNA.source}/.test(q);`;
 
+/**
+ * O toque no botão "Menu" antes da hidratação (PERF-01.f). O botão sai no HTML
+ * sem `onClick`; sem isto o primeiro toque se perdia. A escuta só guarda a
+ * PARIDADE dos toques (dois toques = abriu e fechou) e NÃO entra na fila de
+ * links: o rastreio de contato continua vendo só `<a>`. O `Header` consome o
+ * valor uma única vez ao montar (e tolera a função ausente nas rotas internas,
+ * onde o snippet inteiro sai cedo).
+ */
+export const NOME_TOQUE_NO_MENU_ANTES = "__jpToqueNoMenuAntes";
+
 export const SCRIPT_CLIQUES_ANTES = [
-  `(function(){${E_ROTA_INTERNA}if(I)return;var f=[];`,
-  "function o(e){var t=e.target,a=t&&t.closest&&t.closest('a[href]');if(a)f.push(a);}",
+  `(function(){${E_ROTA_INTERNA}if(I)return;var f=[],m=false;`,
+  "function o(e){var t=e.target;if(!t||!t.closest)return;",
+  "if(t.closest('button[aria-controls=\"menu-mobile\"]')){m=!m;return;}",
+  "var a=t.closest('a[href]');if(a)f.push(a);}",
   "document.addEventListener('click',o,true);",
   `window.${NOME_FILA_DE_CLIQUES}=function(){document.removeEventListener('click',o,true);var r=f.slice();f.length=0;return r;};`,
+  `window.${NOME_TOQUE_NO_MENU_ANTES}=function(){var r=m;m=false;return r;};`,
   "})();",
 ].join("");
 
