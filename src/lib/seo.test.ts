@@ -13,6 +13,7 @@ import { Route as RotaHubTratamentos } from "@/routes/tratamentos/index";
 import { Route as RotaUrgencia } from "@/routes/urgencia-odontologica";
 import { Route as RotaTratamento } from "@/routes/tratamentos/$slug";
 
+import { DESCRICAO_FAIXA, TITULO_MAX } from "./monitor-producao/pagina";
 import {
   DESCRICAO_MAX,
   DESCRICAO_MIN,
@@ -204,5 +205,19 @@ describe("imagem social", () => {
   it("página de tratamento é og:type website, não article", () => {
     for (const t of TRATAMENTOS)
       expect(meta(cabecalho(RotaTratamento, { slug: t.slug }), "og:type"), t.slug).toBe("website");
+  });
+});
+
+describe("limites que o auditor de produção cobra (scripts/auditar-seo.mjs)", () => {
+  it("o teto de description é o de seo.ts e o piso do auditor não é mais rígido que o do código", () => {
+    expect(DESCRICAO_FAIXA.max).toBe(DESCRICAO_MAX);
+    expect(DESCRICAO_FAIXA.min).toBeLessThanOrEqual(DESCRICAO_MIN);
+  });
+
+  it("o teto de title do auditor é o que tituloLocal e tituloDeArtigo respeitam", () => {
+    expect(TITULO_MAX).toBe(60);
+    for (const a of ARTIGOS)
+      expect(tituloDeArtigo(a.pergunta).length, a.slug).toBeLessThanOrEqual(TITULO_MAX);
+    expect(tituloLocal("Dentista", true).length).toBeLessThanOrEqual(TITULO_MAX);
   });
 });

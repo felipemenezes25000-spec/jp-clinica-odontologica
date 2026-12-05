@@ -15,6 +15,13 @@ on:
         required: false
         default: ""
 
+# Uma execução do monitor por vez: schedule e workflow_dispatch simultâneos abriam
+# duas issues (ambas viam "nenhuma aberta" antes de criar). Sem cancelar a que
+# está rodando: a segunda espera e já encontra a issue da primeira.
+concurrency:
+  group: monitor-producao
+  cancel-in-progress: false
+
 # Mínimo no topo; o job acrescenta issues: write porque precisa abrir a issue.
 permissions:
   contents: read
@@ -57,6 +64,11 @@ jobs:
         continue-on-error: true
         run: node scripts/medir-bundle.mjs "$SITE" --limites
 
+      # A DECISÃO mora em scripts/alerta-issue.mjs (src/lib/monitor-producao/
+      # alerta.ts, com testes por cenário): este passo só lista as issues, chama
+      # o script e executa as ações com `gh`. Só fecha com os três passos em
+      # "success"; "skipped" (checkout ou setup-node caiu) quer dizer que o
+      # monitor nem rodou, e isso não é "voltou ao normal".
       - name: Abrir, atualizar ou fechar a issue
         if: always()
         env:
@@ -66,36 +78,54 @@ jobs:
           RESULTADOS: ${{ steps.verificar.outcome }} ${{ steps.seo.outcome }} ${{ steps.orcamento.outcome }}
           EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          set -eu
-          aberta=$(gh issue list --label "$ROTULO_ISSUE" --state open --limit 20 \
-            --json number,title --jq '[.[] | select(.title == $ENV.TITULO_ISSUE)][0].number // empty')
+          set -euo pipefail
+          gh issue list --label "$ROTULO_ISSUE" --state open --limit 100 \
+            --json number,title > "$RUNNER_TEMP/issues.json"
 
-          # So fecha com os tres passos em "success". Um passo "skipped" (checkout
-          # ou setup-node caiu) quer dizer que o monitor nem rodou: isso nao e
-          # "voltou ao normal", e a issue fica aberta (ou abre).
-          if [ "$RESULTADOS" != "success success success" ]; then
-            corpo="$RUNNER_TEMP/corpo-final.md"
-            if [ -s "$RUNNER_TEMP/corpo-issue.md" ]; then
-              cat "$RUNNER_TEMP/corpo-issue.md" > "$corpo"
+          if [ -f scripts/alerta-issue.mjs ] && node scripts/alerta-issue.mjs \
+            --issues "$RUNNER_TEMP/issues.json" \
+            --corpo-base "$RUNNER_TEMP/corpo-issue.md" \
+            --saida-corpo "$RUNNER_TEMP/corpo-final.md" > "$RUNNER_TEMP/acoes.json"; then
+            :
+          else
+            # Sem checkout (ou sem node) o script não existe: o monitor nem rodou,
+            # o que é falha. Cai no mínimo: editar a issue mais antiga ou criar uma.
+            echo "alerta-issue.mjs indisponível: usando o alerta mínimo"
+            printf 'O monitor não chegou a rodar em %s.\nPassos: %s\nExecução: %s\n' \
+              "$SITE" "$RESULTADOS" "$EXECUCAO" > "$RUNNER_TEMP/corpo-final.md"
+            numero=$(jq -r --arg t "$TITULO_ISSUE" \
+              '[.[] | select(.title == $t)] | sort_by(.number) | .[0].number // empty' \
+              "$RUNNER_TEMP/issues.json")
+            if [ "$RESULTADOS" = "success success success" ]; then
+              echo '[]' > "$RUNNER_TEMP/acoes.json" # tudo certo: não abre nem fecha nada às cegas
+            elif [ -n "$numero" ]; then
+              jq -cn --argjson n "$numero" --arg e "$EXECUCAO" \
+                '[{tipo: "editar", numero: $n, comentario: ("Ainda com falha. " + $e)}]' > "$RUNNER_TEMP/acoes.json"
             else
-              echo "O monitor falhou em $SITE." > "$corpo"
+              echo '[{"tipo":"criar"}]' > "$RUNNER_TEMP/acoes.json"
             fi
-            {
-              echo
-              echo "Passos (verificador / auditor de SEO / orçamento): $RESULTADOS"
-              echo "Detalhes de cada passo no log da execução: $EXECUCAO"
-            } >> "$corpo"
-            if [ -n "$aberta" ]; then
-              gh issue edit "$aberta" --body-file "$corpo"
-              gh issue comment "$aberta" --body "Ainda com falha em $(date -u +%Y-%m-%d). $EXECUCAO"
-            else
-              gh label create "$ROTULO_ISSUE" --color B60205 \
-                --description "Alerta do monitor diário de produção" 2>/dev/null || true
-              gh issue create --title "$TITULO_ISSUE" --label "$ROTULO_ISSUE" --body-file "$corpo"
-            fi
-          elif [ -n "$aberta" ]; then
-            gh issue close "$aberta" --comment "Voltou ao normal em $(date -u +%Y-%m-%d). $EXECUCAO"
           fi
+
+          while IFS= read -r acao; do
+            tipo=$(jq -r '.tipo' <<< "$acao")
+            numero=$(jq -r '.numero // empty' <<< "$acao")
+            comentario=$(jq -r '.comentario // empty' <<< "$acao")
+            case "$tipo" in
+              criar)
+                gh label create "$ROTULO_ISSUE" --color B60205 \
+                  --description "Alerta do monitor diário de produção" 2>/dev/null || true
+                gh issue create --title "$TITULO_ISSUE" --label "$ROTULO_ISSUE" \
+                  --body-file "$RUNNER_TEMP/corpo-final.md" < /dev/null
+                ;;
+              editar)
+                gh issue edit "$numero" --body-file "$RUNNER_TEMP/corpo-final.md" < /dev/null
+                gh issue comment "$numero" --body "$comentario" < /dev/null
+                ;;
+              fechar)
+                gh issue close "$numero" --comment "$comentario" < /dev/null
+                ;;
+            esac
+          done < <(jq -c '.[]' "$RUNNER_TEMP/acoes.json")
 
       - name: Reprovar o job se algum passo falhou
         if: always()

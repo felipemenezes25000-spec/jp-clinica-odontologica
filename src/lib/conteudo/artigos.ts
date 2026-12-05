@@ -1,4 +1,10 @@
-import { idPessoa, noMinimoDaClinica } from "@/lib/dadosEstruturados";
+import {
+  ID_CLINICA,
+  idPessoa,
+  noMinimoDaClinica,
+  noMinimoDoSite,
+  registroComoIdentificador,
+} from "@/lib/dadosEstruturados";
 import { EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS, ehDentista } from "@/lib/jp";
 
 import { APROVACOES, type Aprovacao } from "./aprovacoes";
@@ -204,7 +210,21 @@ function pessoaDoArtigo(a: Artigo, nome: string) {
       identifier: { "@type": "PropertyValue", propertyID: conselho, value: resto.join(" ") },
     };
   }
-  return { "@id": idPessoa(nome) };
+  /*
+   * Revisor/autor interno: o mesmo @id da home, e o nó mínimo definido AQUI
+   * (nome, papel, registro e a clínica), porque quem lê só esta URL não tem a
+   * home para resolver um "@id" solto. Os dados vêm da mesma fonte da home
+   * (RESPONSAVEL_TECNICA / EQUIPE); nada de sameAs, foto ou credencial.
+   */
+  const pessoa = PESSOAS.find((p) => p.nome === nome);
+  return {
+    "@type": "Person",
+    "@id": idPessoa(nome),
+    name: nome,
+    ...(pessoa?.papel ? { jobTitle: pessoa.papel } : {}),
+    ...(pessoa?.registro ? { identifier: registroComoIdentificador(pessoa.registro) } : {}),
+    worksFor: { "@id": ID_CLINICA },
+  };
 }
 
 /** JSON-LD do artigo: só existe para artigo válido, e o revisor é um #pessoa-*. */
@@ -218,7 +238,7 @@ export function dadosDoArtigo(a: Artigo) {
     name: a.pergunta,
     description: a.respostaDireta,
     inLanguage: "pt-BR",
-    isPartOf: { "@id": `${SITE_URL}/#site` },
+    isPartOf: noMinimoDoSite(),
     /*
      * A clínica entra como nó (nome, telefone, endereço), e não só como
      * referência "@id": a página do artigo não carrega o nó completo da home,
@@ -262,7 +282,7 @@ export function dadosDoIndice(artigos: readonly Artigo[] = ARTIGOS) {
     url,
     name: NOME_DO_INDICE,
     inLanguage: "pt-BR",
-    isPartOf: { "@id": `${SITE_URL}/#site` },
+    isPartOf: noMinimoDoSite(),
     publisher: noMinimoDaClinica(),
     breadcrumb: {
       "@type": "BreadcrumbList",

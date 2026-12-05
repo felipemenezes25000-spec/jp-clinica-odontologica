@@ -34,6 +34,16 @@ O workflow `Monitor de produção` roda todo dia às 07:17 (Brasília) e por `wo
 
 **Provar o alerta.** `workflow_dispatch` com `site = http://127.0.0.1:1` deve abrir a issue; uma nova execução com o campo vazio (produção) deve fechá-la. Ainda não foi executado no GitHub (o workflow só roda depois do merge).
 
+## Versão no ar (cabeçalho `X-JP-Build`)
+
+O servidor devolve `X-JP-Build: <sha curto>` (só o SHA do commit, sem dado pessoal). Como o deploy é pela CLI e `VERCEL_GIT_COMMIT_SHA` vem vazio, o SHA entra pelo comando de deploy (só com autorização do dono):
+
+```
+vercel deploy --prod --build-env JP_BUILD_SHA=$(git rev-parse --short=12 HEAD)
+```
+
+Sem a variável o build tenta `git rev-parse` e, se não houver `.git`, o cabeçalho some e o monitor só informa "não identificado" (não reprova). Conferir depois do deploy: `node scripts/verificar-producao.mjs https://www.jpclinicaodontologica.com.br --esperar-sha HEAD` (aceita um SHA ou `origin/main`); divergência ou ausência reprova. O cabeçalho acompanha o HTML em cache, o que é o certo: identifica o deploy que gerou a resposta.
+
 ## Incidente e rollback (runbook curto)
 
 1. **Ler a issue** `monitor-producao` e o log da execução citada nela. Reproduzir com `node scripts/verificar-producao.mjs https://www.jpclinicaodontologica.com.br`.
@@ -47,5 +57,5 @@ O workflow `Monitor de produção` roda todo dia às 07:17 (Brasília) e por `wo
 
 - **Cache de borda e `gclid`/`fbclid`/`utm_*`.** `/conteudo` e os artigos já entram no cache de CDN (commit `e92908b`). A chave de cache da Vercel inclui a query string, então `/?gclid=…` é sempre MISS e o tráfego de anúncio não ganha o HIT da home. O HTML não depende desses parâmetros (o rastreio é no navegador), mas ignorar a query na chave exigiria configuração de roteamento na Vercel que só se valida com deploy autorizado pelo dono. Fica registrado como experimento, sem promessa de HIT para anúncio.
 - O cache de borda (`comCacheDePaginaPublica`) não reescreve `Cache-Control` `private`/`no-store`/`no-cache`, nem resposta com `Vary: Cookie`/`Authorization`, nem pedido com `Authorization`.
-- O monitor não verifica o redirecionamento do domínio sem `www`, porque a configuração de DNS/domínio é da Vercel e não está no repositório.
+- O redirecionamento do domínio sem `www` é conferido por fora (a configuração de DNS/domínio é da Vercel e não está no repositório): o monitor segue a cadeia http/https do apex e exige 308 para `https://www`.
 - Os workflows `crc-*.yml` ainda não declaram `permissions:` no topo (ver PLANO-DE-MANUTENCAO.md).

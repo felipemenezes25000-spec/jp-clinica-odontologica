@@ -9,6 +9,7 @@ import {
   dadosDoHubDeTratamentos,
   dadosDoTratamento,
   noMinimoDaClinica,
+  noMinimoDoSite,
 } from "./dadosEstruturados";
 import { idPessoa, slugPessoa } from "./dadosEstruturados";
 import {
@@ -121,7 +122,9 @@ describe("JSON-LD de tratamento", () => {
       expect(p["url"]).toBe(`${SITE_URL}/tratamentos/${slug}`);
       // O provider agora define o nó mínimo da clínica (SEOL-03), com o mesmo @id.
       expect((p["provider"] as No)["@id"]).toBe(`${SITE_URL}/#clinica`);
-      expect(p["isPartOf"]).toEqual({ "@id": `${SITE_URL}/#site` });
+      // o nó mínimo do WebSite (mesmo @id da home), e não um @id solto
+      expect(p["isPartOf"]).toEqual(noMinimoDoSite());
+      expect((p["isPartOf"] as No)["@id"]).toBe(`${SITE_URL}/#site`);
       const trilha = (p["breadcrumb"] as { itemListElement: No[] }).itemListElement;
       expect(trilha.at(-1)?.["item"]).toBe(p["url"]);
     },

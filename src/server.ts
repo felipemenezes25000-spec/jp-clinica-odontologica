@@ -266,37 +266,82 @@ export function comNoindexEmVercelApp(request: Request, response: Response): Res
   }
 }
 
+/**
+ * MARCADOR DE VERSÃO: `X-JP-Build: <sha curto>` em toda resposta deste servidor.
+ *
+ * O deploy é pela CLI e a API de deployments do GitHub está parada, então nada
+ * observável dizia qual commit estava no ar. O SHA entra no build (`define` de
+ * vite.config.ts, vindo de JP_BUILD_SHA, da Vercel ou de `git rev-parse`) e
+ * volta aqui. Sem SHA conhecido, o cabeçalho NÃO é enviado: o monitor trata a
+ * ausência como "build não identificado" e não reprova.
+ *
+ * O cabeçalho acompanha o HTML guardado na borda, e isso é o correto: ele
+ * identifica o deploy que GEROU aquela resposta. Só 7 a 40 hex minúsculos
+ * passam; qualquer outra coisa é descartada (nada de texto livre num header).
+ */
+export const CABECALHO_DE_BUILD = "X-JP-Build";
+
+export function shaCurtoDoBuild(valor: unknown): string | null {
+  const v = typeof valor === "string" ? valor.trim().toLowerCase() : "";
+  return /^[0-9a-f]{7,40}$/u.test(v) ? v.slice(0, 12) : null;
+}
+
+/** Lido na carga do módulo: `import.meta.env.VITE_JP_BUILD_SHA` vira literal no build. */
+const SHA_DO_BUILD = shaCurtoDoBuild(import.meta.env["VITE_JP_BUILD_SHA"] as unknown);
+
+export function comMarcadorDeBuild(
+  response: Response,
+  sha: string | null = SHA_DO_BUILD,
+): Response {
+  if (sha === null) return response;
+  try {
+    response.headers.set(CABECALHO_DE_BUILD, sha);
+    return response;
+  } catch {
+    const headers = new Headers(response.headers);
+    headers.set(CABECALHO_DE_BUILD, sha);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       // Antes de qualquer coisa: recusar o corpo grande demais sem lê-lo.
       if (corpoGrandeDemais(request)) {
-        return comNoindexEmVercelApp(
-          request,
-          comCabecalhosDeSeguranca(respostaCorpoGrandeDemais()),
+        return comMarcadorDeBuild(
+          comNoindexEmVercelApp(request, comCabecalhosDeSeguranca(respostaCorpoGrandeDemais())),
         );
       }
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return comNoindexEmVercelApp(
-        request,
-        comCabecalhosDeSeguranca(
-          comCacheDePaginaPublica(
-            request,
-            comJsDepoisDaPintura(request, await normalizeCatastrophicSsrResponse(response)),
+      return comMarcadorDeBuild(
+        comNoindexEmVercelApp(
+          request,
+          comCabecalhosDeSeguranca(
+            comCacheDePaginaPublica(
+              request,
+              comJsDepoisDaPintura(request, await normalizeCatastrophicSsrResponse(response)),
+            ),
           ),
         ),
       );
     } catch (error) {
       console.error(error);
-      return comNoindexEmVercelApp(
-        request,
-        comCabecalhosDeSeguranca(
-          new Response(renderErrorPage(), {
-            status: 500,
-            headers: { "content-type": "text/html; charset=utf-8" },
-          }),
+      return comMarcadorDeBuild(
+        comNoindexEmVercelApp(
+          request,
+          comCabecalhosDeSeguranca(
+            new Response(renderErrorPage(), {
+              status: 500,
+              headers: { "content-type": "text/html; charset=utf-8" },
+            }),
+          ),
         ),
       );
     }
