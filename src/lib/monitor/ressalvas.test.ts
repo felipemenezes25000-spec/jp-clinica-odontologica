@@ -80,9 +80,11 @@ describe("API paga: onTentativa e somente429", () => {
 });
 
 describe("robots.txt: 429 e redirecionamento", () => {
-  it("429 é indisponível (bloqueado), não 'permitido'; 403 segue permitido", () => {
+  it("401, 403 e 429 são indisponíveis (bloqueado); 404 segue permitido", () => {
     expect(politicaPorStatus(429)).toBe("bloqueado");
-    expect(politicaPorStatus(403)).toBe("permitido");
+    expect(politicaPorStatus(403)).toBe("bloqueado");
+    expect(politicaPorStatus(401)).toBe("bloqueado");
+    expect(politicaPorStatus(404)).toBe("permitido");
   });
 
   it("apex <-> www do mesmo domínio é o mesmo site; outro domínio não", () => {
