@@ -22,7 +22,7 @@ import { Topo } from "@/components/site/lp/Topo";
 import { SkipLink } from "@/components/site/SkipLink";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { fotoDoTratamento } from "@/components/site/tratamento/fotos-dos-tratamentos";
-import { DEPOIMENTOS_NO_SITE, PUBLICAR_DEPOIMENTOS } from "@/lib/jp";
+import { DEPOIMENTOS_NO_SITE, PUBLICAR_DEPOIMENTOS, TRATAMENTOS } from "@/lib/jp";
 
 /**
  * LANDING PAGE DE ANÚNCIO — clareamento dental.
@@ -71,33 +71,21 @@ const ETAPAS = [
   },
 ] as const;
 
-const FAQ = [
-  {
-    pergunta: "Todo mundo pode fazer clareamento dental?",
-    resposta:
-      "Não necessariamente. A indicação depende da avaliação clínica, da saúde bucal e das características individuais de cada paciente.",
-  },
-  {
-    pergunta: "E se eu tiver sensibilidade nos dentes?",
-    resposta:
-      "A sensibilidade precisa ser considerada no planejamento. Na avaliação, a equipe verifica seu caso e orienta a abordagem adequada.",
-  },
-  {
-    pergunta: "Quantas sessões são necessárias?",
-    resposta:
-      "Não existe um número único para todas as pessoas. O protocolo e o acompanhamento são definidos de acordo com o caso e com a resposta ao tratamento.",
-  },
-  {
-    pergunta: "O clareamento funciona igual para todo mundo?",
-    resposta:
-      "Não. A resposta ao clareamento varia. O objetivo é trabalhar dentro do que é possível e indicado para cada sorriso, sem prometer um tom específico.",
-  },
-  {
-    pergunta: "Quanto custa o clareamento?",
-    resposta:
-      "O valor depende do protocolo indicado para o seu caso. Pelo WhatsApp, a recepção explica como funciona a avaliação e pode orientar as condições atuais antes do agendamento.",
-  },
-] as const;
+/*
+ * As dúvidas são as do tratamento em `TRATAMENTOS` (jp.ts), as mesmas que o
+ * JSON-LD `FAQPage` da página publica, como faz a landing de implante. Até
+ * 05/12/2026 esta página mostrava uma lista própria, escrita à mão, enquanto o
+ * dado estruturado trazia as perguntas aprovadas pela RT, que não apareciam na
+ * tela: o Google exige que a marcação de FAQ reflita o conteúdo visível, e o
+ * texto aprovado ficava escondido. `e2e/publico/faq-visivel.spec.ts` trava isso.
+ */
+const FAQ = (() => {
+  const tratamento = TRATAMENTOS.find((item) => item.slug === "clareamento-dental");
+  if (!tratamento) {
+    throw new Error("Tratamento de clareamento não encontrado em TRATAMENTOS.");
+  }
+  return tratamento.faq.map((item) => ({ pergunta: item.q, resposta: item.a }));
+})();
 
 /** Depoimento real da ficha do Google, curto e sobre o atendimento, para o cartão do topo. */
 const DEPOIMENTO_PRINCIPAL = DEPOIMENTOS_NO_SITE[4];

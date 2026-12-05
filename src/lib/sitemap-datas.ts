@@ -17,7 +17,7 @@ export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assina
   "/": { lastmod: "2026-12-04", assinatura: "1f6938e8342c56" },
   "/tratamentos": { lastmod: "2026-12-04", assinatura: "06546a37888755" },
   "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-04", assinatura: "115fcada05227e" },
-  "/tratamentos/clareamento-dental": { lastmod: "2026-12-04", assinatura: "0b6bfe8fd5342d" },
+  "/tratamentos/clareamento-dental": { lastmod: "2026-12-05", assinatura: "00cef80d10d0da" },
   "/tratamentos/restauracoes": { lastmod: "2026-12-04", assinatura: "18691ccac63c0e" },
   "/tratamentos/implantes-dentarios": { lastmod: "2026-12-04", assinatura: "1b44b62abbee50" },
   "/tratamentos/proteses-dentarias": { lastmod: "2026-12-04", assinatura: "088bda70484679" },
