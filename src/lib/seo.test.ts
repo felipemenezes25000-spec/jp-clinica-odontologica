@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import { ARTIGOS } from "@/lib/conteudo/artigos";
 import { CLINICA, FAQ_SITE, SITE_URL, TRATAMENTOS, URGENCIA } from "@/lib/jp";
@@ -27,11 +27,33 @@ import {
 type Meta = Record<string, string>;
 type Cabecalho = { meta?: Meta[] };
 
+/*
+ * A rota do artigo monta o head a partir do que o loader devolve (o corpo dos
+ * artigos só entra por import() no loader). Roda-se o loader de cada artigo uma
+ * vez, como o TanStack faz no servidor, e o head recebe o loaderData.
+ */
+const DADOS_DO_ARTIGO = new Map<string, unknown>();
+beforeAll(async () => {
+  const loader = (
+    RotaArtigo as unknown as {
+      options: { loader: (c: { params: { slug: string } }) => Promise<unknown> };
+    }
+  ).options.loader;
+  for (const a of ARTIGOS) DADOS_DO_ARTIGO.set(a.slug, await loader({ params: { slug: a.slug } }));
+});
+
 /** O `head()` da rota, como o TanStack o chama no servidor. */
 const cabecalho = (rota: unknown, params: Record<string, string>): Meta[] =>
   (
-    rota as { options: { head: (c: { params: Record<string, string> }) => Cabecalho } }
-  ).options.head({ params }).meta ?? [];
+    rota as {
+      options: {
+        head: (c: { params: Record<string, string>; loaderData?: unknown }) => Cabecalho;
+      };
+    }
+  ).options.head({
+    params,
+    loaderData: rota === RotaArtigo ? DADOS_DO_ARTIGO.get(params["slug"] ?? "") : undefined,
+  }).meta ?? [];
 
 const meta = (lista: Meta[], chave: string) =>
   lista.find((m) => m["property"] === chave || m["name"] === chave)?.["content"];

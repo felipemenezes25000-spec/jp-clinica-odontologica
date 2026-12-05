@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { ARTIGOS, type Artigo } from "./artigos";
+import { ARTIGOS } from "./artigos";
+import type { ResumoDeArtigo } from "./indice";
 import { artigosDoTratamento, outrosArtigos, tratamentoDoArtigo } from "./relacionados";
 import { TRATAMENTOS } from "@/lib/jp";
 
-const falso = (slug: string, tratamentoRelacionado?: string): Artigo => ({
-  ...(ARTIGOS[0] as Artigo),
+const falso = (slug: string, tratamentoRelacionado?: string): ResumoDeArtigo => ({
+  pergunta: `Pergunta de ${slug}?`,
+  resumo: `Resumo de ${slug}.`,
   slug,
   ...(tratamentoRelacionado === undefined ? {} : { tratamentoRelacionado }),
 });

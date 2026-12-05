@@ -9,6 +9,11 @@
  * --limites compara com os tetos desse arquivo e sai com 1 se alguma página
  * passar do teto, não responder 200 ou não tiver teto. Serve contra produção
  * ou contra o servidor local do E2E (node scripts/servidor-site-e2e.mjs).
+ *
+ * Duas travas contra medição que passa em silêncio: a página precisa listar ao
+ * menos um .js e um .css (se a regex deixar de casar, jsKbGz viraria 0 e
+ * passaria em qualquer teto), e nenhum JS pedido por página que não seja a de
+ * um artigo pode conter o corpo dos artigos (marcas abaixo).
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -24,12 +29,24 @@ const limites = JSON.parse(
 const ROTAS = Object.keys(limites).filter((k) => k.startsWith("/"));
 const problemas = [];
 
+/**
+ * Nomes de propriedade do corpo de um artigo (a minificação os preserva): só o
+ * pacote de /conteudo/<slug> pode tê-los. Se um import estático devolver o
+ * corpo ao JS de entrada, todas as outras páginas pagam ~14 KB gzip a mais.
+ */
+const MARCAS_DO_CORPO = ["quandoProcurarAvaliacao", "perguntasRelacionadas"];
+const ehArtigo = (rota) => /^\/conteudo\/[^/]+$/u.test(rota);
+
 const cache = new Map();
 async function tamanho(url) {
   if (!cache.has(url)) {
     const r = await fetch(url);
     const corpo = Buffer.from(await r.arrayBuffer());
-    cache.set(url, gzipSync(corpo).length);
+    const texto = corpo.toString("utf8");
+    cache.set(url, {
+      gz: gzipSync(corpo).length,
+      marcas: MARCAS_DO_CORPO.filter((m) => texto.includes(m)),
+    });
   }
   return cache.get(url);
 }
@@ -59,10 +76,20 @@ for (const rota of ROTAS) {
       [...html.matchAll(/<link rel="stylesheet" href="(\/assets\/[^"]+\.css)"/gu)].map((m) => m[1]),
     ),
   ];
+  // Lista vazia = a regex parou de casar (ou a página saiu sem script/estilo): não é "0 KB".
+  if (js.length === 0) problemas.push(`${rota}: nenhum .js achado no HTML (medição zerada)`);
+  if (css.length === 0) problemas.push(`${rota}: nenhum .css achado no HTML (medição zerada)`);
   let jsGz = 0;
-  for (const a of js) jsGz += await tamanho(base + a);
+  for (const a of js) {
+    const t = await tamanho(base + a);
+    jsGz += t.gz;
+    if (!ehArtigo(rota) && t.marcas.length > 0)
+      problemas.push(
+        `${rota}: ${a} contém o corpo dos artigos (${t.marcas.join(", ")}); só o pacote de /conteudo/<slug> pode tê-lo`,
+      );
+  }
   let cssGz = 0;
-  for (const a of css) cssGz += await tamanho(base + a);
+  for (const a of css) cssGz += (await tamanho(base + a)).gz;
   resultado[rota] = {
     arquivosJs: js.length,
     jsKbGz: Math.round(jsGz / 1024),

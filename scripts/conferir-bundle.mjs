@@ -125,6 +125,48 @@ for (const caminho of doNavegador) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* O corpo dos artigos fica fora do JavaScript de entrada (PERF-01)            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * O texto dos 14 artigos pesa ~14 KB gzip. Ele só pode estar no pacote da rota
+ * /conteudo/<slug>, carregado por import() no loader. Um import estático
+ * esquecido (Organico, urgência, /conteudo, rotas) devolve esse peso a "/", a
+ * "/tratamentos/*" e a "/conteudo" sem nenhum teste vermelho. Os nomes de
+ * propriedade abaixo são do corpo e a minificação os preserva.
+ *
+ * Duas travas: nenhum JS de ENTRADA (index-*.js, o que toda página baixa) pode
+ * ter a marca, e ao menos um pacote precisa tê-la (senão a marca foi renomeada
+ * e a guarda passaria em silêncio).
+ */
+const MARCAS_DO_CORPO = ["quandoProcurarAvaliacao", "perguntasRelacionadas"];
+{
+  const js = doNavegador.filter((c) => /\.js$/u.test(c));
+  const comMarca = js.filter((c) => {
+    const texto = readFileSync(c, "utf8");
+    return MARCAS_DO_CORPO.some((m) => texto.includes(m));
+  });
+  const nome = (c) => c.split(/[/\\]/u).pop() ?? c;
+  const naEntrada = comMarca.filter((c) => /^index-/u.test(nome(c)));
+  for (const c of naEntrada) {
+    problemas.push(
+      `${c}: o corpo dos artigos está no JavaScript de entrada (toda página o baixa). ` +
+        `Algum módulo importa artigos.ts/rascunhos.ts de forma estática; use o índice leve (indice.ts) ou import().`,
+    );
+  }
+  if (comMarca.length === 0) {
+    problemas.push(
+      `Nenhum pacote tem as marcas do corpo dos artigos (${MARCAS_DO_CORPO.join(", ")}): ` +
+        "elas foram renomeadas ou o corpo saiu do build; atualize MARCAS_DO_CORPO.",
+    );
+  } else if (naEntrada.length === 0) {
+    console.log(
+      `✓ O corpo dos artigos está só em ${comMarca.map(nome).join(", ")}, fora do JavaScript de entrada.`,
+    );
+  }
+}
+
+/* -------------------------------------------------------------------------- */
 /* O CSS global do CRC chega ANTES de alguém abrir uma aba                     */
 /* -------------------------------------------------------------------------- */
 
@@ -265,6 +307,10 @@ console.error(
     "",
     "SE FOR MÓDULO DE SERVIDOR: alguém importou `servidor/` estaticamente numa",
     "tela. Troque por `await import()` dentro do handler.",
+    "",
+    "SE FOR O CORPO DOS ARTIGOS NO JS DE ENTRADA: alguém importou artigos.ts,",
+    "rascunhos.ts, aprovacoes.ts ou versao.ts de forma estática fora da rota do",
+    "artigo. Use o índice leve (src/lib/conteudo/indice.ts) ou `await import()`.",
   ].join("\n"),
 );
 process.exit(1);

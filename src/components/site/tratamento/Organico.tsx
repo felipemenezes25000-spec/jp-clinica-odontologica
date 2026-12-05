@@ -9,7 +9,9 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { Trilha } from "@/components/site/conteudo/Trilha";
-import { resumoDoArtigo } from "@/lib/conteudo/artigos";
+// Alias de propósito: o corpo do componente segue chamando resumoDoArtigo(a) (a assinatura
+// do sitemap lê o corpo), mas o resumo vem pronto do índice leve, sem o texto do artigo.
+import { resumoDoIndice as resumoDoArtigo } from "@/lib/conteudo/indice";
 import { artigosDoTratamento } from "@/lib/conteudo/relacionados";
 import { TRATAMENTOS, type Tratamento } from "@/lib/jp";
 import { OutrosCaminhos } from "./Secoes";

@@ -1,6 +1,6 @@
 # Performance
 
-> Atualizado em 04/12/2026 (missão final, branch `claude/missao-final`). A tabela abaixo é a de 03/12 em produção; a rodada 8 traz a medição mais recente. Versões anteriores: `historico/`.
+> Atualizado em 05/12/2026 (rodada 9, índice editorial leve, branch `claude/enc-f`). A tabela abaixo é a de 03/12 em produção; a rodada 8 traz o PageSpeed mais recente e a rodada 9 os bytes por rota. Versões anteriores: `historico/`.
 
 Lighthouse 12, mobile, produção, 03/12/2026 (laboratório, não dado de campo):
 
@@ -11,6 +11,39 @@ Lighthouse 12, mobile, produção, 03/12/2026 (laboratório, não dado de campo)
 | /implante-dentario               | 76                                      | 3,0 s | 640 ms | 0   | GTM 698 ms                               |
 
 A variação grande da home indica disputa de thread principal (JS próprio ~1,4–1,8 s de bootup + GTM). Ação desta rodada: GTM adiado. Próximas alavancas (não feitas, exigem teste visual): JS não usado ~280 KiB (Lenis/Embla/animações carregados sob demanda). Dado de campo (CrUX/PSI/Search Console): indisponível — API do PSI sem cota.
+
+## Rodada 9 — índice editorial leve: corpo dos artigos fora do JS de entrada (05/12/2026, laboratório local)
+
+**Causa (PERF-01.b).** `artigos.ts` importava `rascunhos.ts` e `aprovacoes.ts` de forma estática, e os módulos de rota (head/loader de `/conteudo` e de `/conteudo/$slug`), `Organico.tsx` (todas as páginas de tratamento e landings) e `urgencia-odontologica.tsx` o alcançavam. O texto dos 14 artigos (~38 KB brutos, ~14 KB gzip) ia no `index-*.js` que toda página baixa, home inclusa.
+
+**O que mudou.**
+
+- `src/lib/conteudo/indice.ts` (gerado por `scripts/gerar-indice-editorial.mjs`, regra de publicação idêntica à de `artigosPublicaveis`): slug, pergunta, resumo e tratamento relacionado, só `import type`. `resumo.ts` (`NOME_DO_INDICE`, `resumoDoArtigo`) e `dados-do-indice.ts` (JSON-LD de `/conteudo`) são módulos leves; `artigos.ts` reexporta.
+- `relacionados.ts`, `Organico.tsx`, `urgencia-odontologica.tsx`, `/conteudo` e `PaginaDeArtigo.tsx` leem o índice. Em `Organico.tsx` e na urgência só as linhas de `import` mudaram (alias), então a assinatura do sitemap e o `lastmod` não mudam.
+- `/conteudo/$slug`: o loader valida o slug no índice (404 igual), faz `import()` de `artigos.ts` e devolve só título, descrição, URL, datas e JSON-LD já serializado; o componente da rota é o único import estático do corpo (chunk próprio).
+- Travas: teste de deriva do índice (`indice.test.ts`), teste estático de imports (rotas e componentes não importam `artigos`/`rascunhos`/`aprovacoes`/`versao`), guarda de `em-revisao.ts`/`tratamentos-em-revisao.ts` e de `{{` cru no código público (`guarda-em-revisao.test.ts`), `conferir-bundle.mjs` (reprova se um `index-*.js` tiver as marcas do corpo, ou se nenhum pacote as tiver), `medir-bundle.mjs` e `orcamento.spec.ts` (reprovam se uma página listar zero `.js` ou zero `.css` e se o JS de qualquer página que não seja artigo tiver o corpo).
+
+**Medição** (mesmo servidor `scripts/servidor-site-e2e.mjs`, build de produção sem GTM, KB gzip com `medir-bundle.mjs`; antes = `HEAD` `3783ed0`, depois = esta branch; laboratório local, nada em produção):
+
+| Rota                             | JS antes | JS depois | HTML antes | HTML depois |
+| -------------------------------- | -------- | --------- | ---------- | ----------- |
+| /                                | 190      | 177       | 31         | 31          |
+| /tratamentos/implantes-dentarios | 167      | 154       | 19         | 19          |
+| /tratamentos/ortodontia          | 167      | 154       | 13         | 13          |
+| /tratamentos/clareamento-dental  | 167      | 154       | 17         | 17          |
+| /tratamentos                     | 163      | 150       | 7          | 7           |
+| /conteudo                        | 160      | 147       | 7          | 7           |
+| /urgencia-odontologica           | 166      | 153       | 8          | 8           |
+| /implante-dentario               | 157      | 144       | 17         | 17          |
+| /conteudo/tratamento-de-canal    | 165      | 167       | 8          | 8           |
+
+- O ganho é de ~13 KB gzip em todas as rotas fora do artigo (esperado 14–18 KB; o índice leve e a validação ficam no chunk de entrada). O artigo sobe 2 KB: continua pagando o corpo, agora em pacote próprio (`artigos-*.js`, 15 KB gzip) mais o `import()`.
+- `grep` no build: `quandoProcurarAvaliacao` só em `artigos-*.js` e no chunk da rota `_slug-*.js`; `perguntasRelacionadas` só em `artigos-*.js`. A pergunta e o começo da resposta continuam no índice, por desenho.
+- HTML do artigo: +404 B gzip (7.752 para 8.156 B) porque o `loaderData` hidratável leva título, descrição e JSON-LD. `<title>`, descrição, canonical e JSON-LD saem byte a byte iguais (md5 do bloco `ld+json` igual, antes e depois); `/conteudo`, o 404 e `/urgencia-odontologica` só diferem pelos nomes dos pacotes.
+- A guarda nova falha de propósito no build de `HEAD`: `conferir-bundle.mjs` reprova `index-BmYJPn9t.js` com o corpo dos artigos.
+- Tetos (`scripts/orcamento-de-bundle.json`): JS de volta a medição + ~3% (desfaz a alta de d6ccde3); entram `/urgencia-odontologica`, `/tratamentos/clareamento-dental` e `/tratamentos`. HTML de `/conteudo` sobe de 7 para 8: produção mede 7.803 B (7,62 KB) e o build local 7.273 B (diferença de ~530 B do snippet do GTM), e o monitor diário reprovava com 7. O HTML do artigo sobe de 8 para 9 (estimativa de produção 8,48 KB). Detalhe no `_leia` do JSON.
+
+**Não feito aqui:** Lighthouse mobile simulado antes/depois e PageSpeed de produção das 8 rotas (PERF-01.a) dependem do deploy e da medição pelo Felipe; este bloco é só laboratório de bytes.
 
 ## Rodada 8 — home acima de 90 no modo do PageSpeed (04/12/2026, manhã)
 

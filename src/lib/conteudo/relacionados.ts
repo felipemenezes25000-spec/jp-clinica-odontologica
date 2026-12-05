@@ -1,6 +1,6 @@
 import { TRATAMENTOS, type Tratamento } from "@/lib/jp";
 
-import { ARTIGOS, type Artigo } from "./artigos";
+import { INDICE_DE_ARTIGOS, type ResumoDeArtigo } from "./indice";
 
 /**
  * RELAÇÕES REAIS ENTRE TRATAMENTO E ARTIGO — e só elas.
@@ -15,15 +15,22 @@ import { ARTIGOS, type Artigo } from "./artigos";
  * conteúdo de hoje não tem (um tratamento com dois artigos, por exemplo).
  */
 
-/** Artigos publicados que a RT ligou àquele tratamento, na ordem de `ARTIGOS`. */
-export function artigosDoTratamento(slug: string, artigos: readonly Artigo[] = ARTIGOS): Artigo[] {
+/**
+ * Artigos publicados que a RT ligou àquele tratamento, na ordem de `ARTIGOS`.
+ * Trabalha sobre o índice leve (INDICE_DE_ARTIGOS, derivado de `ARTIGOS`), para
+ * não carregar o corpo dos artigos no JavaScript das páginas de tratamento.
+ */
+export function artigosDoTratamento(
+  slug: string,
+  artigos: readonly ResumoDeArtigo[] = INDICE_DE_ARTIGOS,
+): ResumoDeArtigo[] {
   return artigos.filter((a) => a.tratamentoRelacionado === slug);
 }
 
 /** O tratamento com página a que o artigo leva; `undefined` quando não há relação aprovada. */
 export function tratamentoDoArtigo(
   slugDoArtigo: string,
-  artigos: readonly Artigo[] = ARTIGOS,
+  artigos: readonly ResumoDeArtigo[] = INDICE_DE_ARTIGOS,
 ): Tratamento | undefined {
   const alvo = artigos.find((a) => a.slug === slugDoArtigo)?.tratamentoRelacionado;
   return alvo === undefined ? undefined : TRATAMENTOS.find((t) => t.slug === alvo);
@@ -40,8 +47,8 @@ export function tratamentoDoArtigo(
 export function outrosArtigos(
   slugDoArtigo: string,
   max = 3,
-  artigos: readonly Artigo[] = ARTIGOS,
-): Artigo[] {
+  artigos: readonly ResumoDeArtigo[] = INDICE_DE_ARTIGOS,
+): ResumoDeArtigo[] {
   const i = artigos.findIndex((a) => a.slug === slugDoArtigo);
   if (i < 0) return artigos.slice(0, max);
   return [...artigos.slice(i + 1), ...artigos.slice(0, i)].slice(0, max);

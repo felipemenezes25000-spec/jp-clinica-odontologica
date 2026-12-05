@@ -3,7 +3,17 @@ import { EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS, ehDentista } from "
 
 import { APROVACOES, type Aprovacao } from "./aprovacoes";
 import { RASCUNHOS, type Rascunho } from "./rascunhos";
+import { dadosDoIndice } from "./dados-do-indice";
+import { NOME_DO_INDICE, resumoDoArtigo } from "./resumo";
 import { versaoDoTexto } from "./versao";
+
+/*
+ * Compatibilidade: o nome do índice, o resumo e o JSON-LD do índice moram em
+ * módulos leves (resumo.ts, dados-do-indice.ts) para o JavaScript de todas as
+ * páginas não carregar o corpo dos artigos. Quem já importava daqui continua
+ * funcionando (servidor, testes, scripts).
+ */
+export { NOME_DO_INDICE, dadosDoIndice, resumoDoArtigo };
 
 /**
  * BIBLIOTECA EDITORIAL — o contrato de um artigo clínico.
@@ -98,24 +108,6 @@ export function artigosPublicaveis(
 
 /** PUBLICADOS — e nada além deles chega a rota, sitemap, llms.txt ou JSON-LD. */
 export const ARTIGOS: readonly Artigo[] = artigosPublicaveis(RASCUNHOS);
-
-/** Começo da resposta direta com pelo menos 60 caracteres ("Não." sozinho não resume nada), até 150. */
-export function resumoDoArtigo(a: Artigo): string {
-  let r = "";
-  for (const fr of a.respostaDireta.split(/(?<=\.)\s+/u)) {
-    r = r ? `${r} ${fr}` : fr;
-    if (r.length >= 60) break;
-  }
-  return r.length <= 150 ? r : `${r.slice(0, r.lastIndexOf(" ", 147))}…`;
-}
-
-/**
- * O nome do índice, UM só: o H1 de /conteudo, a trilha visível, o breadcrumb do
- * artigo e o do índice leem esta constante. Antes o JSON-LD dizia "Dúvidas sobre
- * saúde bucal" e a tela "Dúvidas de saúde bucal" — marcação que não bate com o
- * que o leitor vê.
- */
-export const NOME_DO_INDICE = "Dúvidas de saúde bucal";
 
 export const artigoPorSlug = (slug: string) => ARTIGOS.find((a) => a.slug === slug);
 
@@ -246,40 +238,5 @@ export function dadosDoArtigo(a: Artigo) {
       ],
     },
     citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, url: r.url })),
-  };
-}
-
-/**
- * JSON-LD do índice /conteudo: CollectionPage com a lista dos artigos
- * PUBLICADOS (a mesma `ARTIGOS` do sitemap) e o breadcrumb.
- */
-export function dadosDoIndice(artigos: readonly Artigo[] = ARTIGOS) {
-  const url = `${SITE_URL}/conteudo`;
-  return {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": `${url}#pagina`,
-    url,
-    name: NOME_DO_INDICE,
-    inLanguage: "pt-BR",
-    isPartOf: { "@id": `${SITE_URL}/#site` },
-    publisher: noMinimoDaClinica(),
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: NOME_DO_INDICE, item: url },
-      ],
-    },
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: artigos.length,
-      itemListElement: artigos.map((a, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: a.pergunta,
-        url: `${SITE_URL}/conteudo/${a.slug}`,
-      })),
-    },
   };
 }

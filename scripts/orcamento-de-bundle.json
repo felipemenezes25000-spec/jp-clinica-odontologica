@@ -1,33 +1,48 @@
 {
-  "_leia": "Teto em KB gzip do que cada página pede no carregamento (HTML + scripts/modulepreload + CSS). Rebaixado em 04/12/2026 para a medição do build local + ~8% (só desce: onde a medição + 8% passava do teto anterior, ficou o anterior). Rota nova entra aqui com teto = medição + ~8%; rota daqui que não responde 200 ou não tem teto reprova. Subir o teto exige justificar no commit. Subido em 04/12/2026 (tarde) o JS de 5 rotas, para a medição + ~3%: os 8 artigos aprovados pela RT e o FAQ novo entraram no chunk principal (rascunhos.ts +7,8 KB gzip na fonte, jp.ts +2,9 KB); tirar o corpo dos artigos do chunk principal é a pendência para voltar a descer.",
+  "_leia": "Teto em KB gzip do que cada página pede no carregamento (HTML + scripts/modulepreload + CSS). Rota nova entra aqui com teto = medição + ~8% (CSS) ou + ~3% (JS); rota daqui que não responde 200, não tem teto ou mede 0 (nenhum .js/.css achado no HTML) reprova. Subir o teto exige justificar no commit. 05/12/2026 (PERF-01, índice editorial leve): o corpo dos 14 artigos saiu do JavaScript de entrada e foi para o pacote da rota /conteudo/<slug> (carregado por import() no loader); o JS desceu ~13 KB gzip em todas as páginas e os tetos de JS voltaram a medição + ~3% (medição no build local servido por servidor-site-e2e.mjs: /=177, implantes=154, ortodontia=154, /conteudo=147, artigo=167, /implante-dentario=144, urgência=153, clareamento=154, hub=150), desfazendo a alta de d6ccde3. O artigo não desce porque agora paga o pacote com o corpo (15 KB gz) além do resto. Entraram /urgencia-odontologica, /tratamentos/clareamento-dental e /tratamentos. HTML: o build local não tem o snippet do GTM de produção (+~530 B gzip medidos em /conteudo: 7.273 local x 7.803 produção), então os tetos de HTML são a medição local + 530 B arredondada para cima: /conteudo sobe de 7 para 8 (produção mede 7,62 KB e o monitor diário reprovava), o artigo sobe de 8 para 9 (o loaderData agora leva título, descrição e JSON-LD do artigo para o HTML hidratável: +~0,4 KB gzip medido, 7.752 para 8.156 B local; produção estimada 8,48 KB). Os tetos de CSS ficam como estavam.",
   "/": {
-    "jsKbGz": 190,
+    "jsKbGz": 182,
     "cssKbGz": 33,
     "htmlKbGz": 32
   },
   "/tratamentos/implantes-dentarios": {
-    "jsKbGz": 171,
+    "jsKbGz": 159,
     "cssKbGz": 33,
     "htmlKbGz": 20
   },
   "/tratamentos/ortodontia": {
-    "jsKbGz": 171,
+    "jsKbGz": 159,
     "cssKbGz": 33,
     "htmlKbGz": 14
   },
   "/conteudo": {
-    "jsKbGz": 163,
-    "cssKbGz": 24,
-    "htmlKbGz": 7
-  },
-  "/conteudo/tratamento-de-canal": {
-    "jsKbGz": 168,
+    "jsKbGz": 152,
     "cssKbGz": 24,
     "htmlKbGz": 8
   },
+  "/conteudo/tratamento-de-canal": {
+    "jsKbGz": 172,
+    "cssKbGz": 24,
+    "htmlKbGz": 9
+  },
   "/implante-dentario": {
-    "jsKbGz": 160,
+    "jsKbGz": 149,
     "cssKbGz": 29,
     "htmlKbGz": 18
+  },
+  "/urgencia-odontologica": {
+    "jsKbGz": 158,
+    "cssKbGz": 24,
+    "htmlKbGz": 9
+  },
+  "/tratamentos/clareamento-dental": {
+    "jsKbGz": 159,
+    "cssKbGz": 31,
+    "htmlKbGz": 18
+  },
+  "/tratamentos": {
+    "jsKbGz": 155,
+    "cssKbGz": 24,
+    "htmlKbGz": 8
   }
 }
