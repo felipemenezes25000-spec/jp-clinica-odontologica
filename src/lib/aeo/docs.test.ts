@@ -87,4 +87,10 @@ describe("documentação do monitoramento", () => {
       expect(readme.toLowerCase(), trecho).toContain(trecho.toLowerCase());
     }
   });
+
+  it("o checklist da clínica não atribui à clínica resposta sem fonte no repositório", () => {
+    const checklist = readFileSync(join(raiz, "docs/conteudo/CHECKLIST-CLINICA.md"), "utf8");
+    expect(checklist).not.toMatch(/não atende aos sábados/iu);
+    expect(checklist).not.toMatch(/ficha do Perfil da Empresa registra/iu);
+  });
 });
