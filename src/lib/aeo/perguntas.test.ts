@@ -3,19 +3,28 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { ARTIGOS } from "../conteudo/artigos";
 import { perguntaLocalizada, tipoDaPergunta } from "./classificar";
 import {
   COBERTURAS,
   ESTAGIOS,
   resumirCobertura,
   tabelaCobertura,
+  type Cobertura,
   type PerguntaAeo,
 } from "./cobertura";
 
 const raiz = process.cwd();
+/** Campos acrescentados ao mapa (prioridade, URL proposta, evidência e aprovador). */
+type Linha = PerguntaAeo & {
+  prioridade: "comercial" | "informativa";
+  urlProposta: string | null;
+  evidencia: { tipo: string; trecho: string } | null;
+  aprovador: string | null;
+};
 const perguntas = JSON.parse(
   readFileSync(join(raiz, "docs/auditoria/aeo-perguntas.json"), "utf8"),
-) as PerguntaAeo[];
+) as Linha[];
 const urlsDoSitemap = new Set(
   [...readFileSync(join(raiz, "public/sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/gu)].map(
     (m) => m[1],
@@ -32,13 +41,17 @@ describe("docs/auditoria/aeo-perguntas.json", () => {
     for (const p of perguntas) {
       expect(Object.keys(p).sort()).toEqual(
         [
+          "aprovador",
           "cobertura",
           "estagio",
+          "evidencia",
           "localizada",
           "observacao",
           "paginaAlvo",
           "pergunta",
+          "prioridade",
           "tipo",
+          "urlProposta",
         ].sort(),
       );
       expect(ESTAGIOS as readonly string[]).toContain(p.estagio);
@@ -78,17 +91,45 @@ describe("docs/auditoria/aeo-perguntas.json", () => {
     expect(perguntas.filter((p) => p.tipo === "descoberta").length).toBeGreaterThanOrEqual(70);
   });
 
-  it("perguntas de localização são LACUNA e apontam o SEOL-01", () => {
-    for (const q of [
-      "Clínica odontológica na Vila Bruna",
-      "Dentista perto da Av. Edgar Facó",
-      "Dentista em Pirituba",
-      "Dentista na Cachoeirinha",
-    ]) {
+  it("/como-chegar existe: as perguntas de localização apontam para ela e ninguém cita o SEOL-01", () => {
+    const comoChegar = "https://www.jpclinicaodontologica.com.br/como-chegar";
+    expect(urlsDoSitemap).toContain(comoChegar);
+    const esperado: Record<string, Cobertura> = {
+      "Clínica odontológica na Vila Bruna": "RESPONDIDA",
+      "Dentista perto da Av. Edgar Facó": "RESPONDIDA",
+      // Pirituba e Cachoeirinha são regiões atendidas, não o endereço: PARCIAL.
+      "Dentista em Pirituba": "PARCIAL",
+      "Dentista na Cachoeirinha": "PARCIAL",
+      "Onde fica a JP Clínica?": "RESPONDIDA",
+    };
+    for (const [q, cobertura] of Object.entries(esperado)) {
       const p = perguntas.find((x) => x.pergunta === q);
-      expect(p?.cobertura, q).toBe("LACUNA");
-      expect(p?.observacao, q).toContain("SEOL-01 cria /como-chegar");
+      expect(p?.cobertura, q).toBe(cobertura);
+      expect(p?.paginaAlvo, q).toBe(comoChegar);
     }
+    // SEOL-01 (criar /como-chegar) já foi atendido: nenhuma linha o cita.
+    for (const p of perguntas) expect(p.observacao, p.pergunta).not.toContain("SEOL-01");
+  });
+
+  it("prioridade segue a regra do estágio e urlProposta só existe onde falta resposta", () => {
+    const comerciais = new Set(["comparação", "consideração", "decisão", "agendamento"]);
+    for (const p of perguntas) {
+      expect(p.prioridade, p.pergunta).toBe(
+        comerciais.has(p.estagio) ? "comercial" : "informativa",
+      );
+      if (p.cobertura === "RESPONDIDA" || p.cobertura === "NÃO APLICÁVEL") {
+        expect(p.urlProposta, p.pergunta).toBeNull();
+      } else {
+        expect(p.urlProposta, p.pergunta).toMatch(/^\/[a-z0-9\-/]*$/u);
+      }
+      // O aprovador só vem do registro (aprovacoes.ts), conferido em visibilidade.test.ts.
+      if (p.cobertura !== "RESPONDIDA") expect(p.aprovador, p.pergunta).toBeNull();
+    }
+  });
+
+  it("a observação não afirma que Facetas 'não constam' enquanto jp.ts as lista", () => {
+    for (const p of perguntas.filter((x) => /faceta/iu.test(x.pergunta)))
+      expect(p.observacao, p.pergunta).not.toMatch(/não constam/iu);
   });
 
   it("perguntas que dependem da clínica ficam BLOQUEADAS e nunca RESPONDIDAS", () => {
@@ -99,7 +140,8 @@ describe("docs/auditoria/aeo-perguntas.json", () => {
       "Dá para parcelar o tratamento?",
       "Tem estacionamento?",
       "A JP abre sábado?",
-      "A JP Clínica é a mesma coisa que a JP Odonto?",
+      "Quais as formas de pagamento?",
+      "Resina ou faceta de porcelana?",
       "A clínica tem acessibilidade para cadeirantes?",
       "Como chegar à JP Clínica de transporte público?",
     ]) {
@@ -107,16 +149,19 @@ describe("docs/auditoria/aeo-perguntas.json", () => {
     }
   });
 
-  it("os 5 artigos publicados em /conteudo/<slug> estão mapeados nas perguntas que respondem", () => {
+  it("os 14 artigos publicados em /conteudo/<slug> estão mapeados nas perguntas que respondem", () => {
+    expect(ARTIGOS).toHaveLength(14);
+    // Estes dois não têm pergunta própria no mapa: o primeiro responde a uma
+    // pergunta de preço (BLOQUEADA, o site não publica valores) e o segundo é
+    // uma pergunta de confiança que o mapa não traz.
+    const semPergunta = new Set([
+      "quanto-custa-implante-dentario",
+      "como-saber-se-um-dentista-e-bom",
+    ]);
     const alvos = new Set(perguntas.map((p) => p.paginaAlvo));
-    for (const slug of [
-      "tratamento-de-canal",
-      "gengiva-sangrando",
-      "siso-precisa-extrair",
-      "dentadura-ou-protocolo",
-      "dor-na-mandibula-dtm",
-    ]) {
-      expect(alvos).toContain(`https://www.jpclinicaodontologica.com.br/conteudo/${slug}`);
+    for (const { slug } of ARTIGOS) {
+      if (semPergunta.has(slug)) continue;
+      expect(alvos, slug).toContain(`https://www.jpclinicaodontologica.com.br/conteudo/${slug}`);
     }
   });
 

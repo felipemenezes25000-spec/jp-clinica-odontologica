@@ -5,7 +5,11 @@
     "pergunta": "Quando procurar um dentista?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": "/conteudo/quando-procurar-um-dentista",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "FAQ do check-up; sinais de alerta não estão descritos"
   },
   {
@@ -14,7 +18,14 @@
     "pergunta": "Gengiva sangrando é normal?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/gengiva-sangrando",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Gengiva sangrando ao escovar é normal?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-03",
     "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
@@ -23,7 +34,11 @@
     "pergunta": "Dente sensível ao gelado: o que pode ser?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
+    "urlProposta": "/conteudo/dente-sensivel-ao-gelado",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Sensibilidade não é tema próprio da página"
   },
   {
@@ -32,7 +47,14 @@
     "pergunta": "Dor de dente à noite: o que fazer?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dor-de-dente-a-noite",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Dor de dente à noite: o que pode ser e o que fazer?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
@@ -41,7 +63,14 @@
     "pergunta": "Mau hálito pode ser problema na gengiva?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/mau-halito-gengiva",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Mau hálito pode ser problema na gengiva?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
@@ -50,7 +79,11 @@
     "pergunta": "Dente amarelado tem solução?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "urlProposta": "/conteudo/dente-amarelado-tem-solucao",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Trata clareamento; não discute causas do amarelado"
   },
   {
@@ -59,7 +92,11 @@
     "pergunta": "Perdi um dente, o que fazer?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "urlProposta": "/conteudo/perdi-um-dente-o-que-fazer",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Página de implante; a pergunta é mais ampla (opções de reposição)"
   },
   {
@@ -68,7 +105,14 @@
     "pergunta": "Dor na mandíbula pode ser DTM?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dor-na-mandibula-dtm",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Dor na mandíbula pode ser DTM?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-03",
     "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
@@ -77,7 +121,14 @@
     "pergunta": "Ranger os dentes à noite faz mal?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/ranger-os-dentes-bruxismo",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Ranger ou apertar os dentes faz mal?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
@@ -86,7 +137,14 @@
     "pergunta": "Com que idade levar a criança ao dentista?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Quando levar a criança ao dentista?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Quando levar a criança ao dentista?'"
   },
   {
@@ -95,7 +153,14 @@
     "pergunta": "Dente de leite com cárie precisa tratar?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/carie-no-dente-de-leite",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Dente de leite com cárie precisa tratar?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
@@ -104,7 +169,11 @@
     "pergunta": "Siso nascendo dói: precisa tirar?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/siso-precisa-extrair",
+    "urlProposta": "/conteudo/siso-precisa-extrair",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Artigo cobre indicações de extração; 'dói' é pergunta relacionada"
   },
   {
@@ -113,7 +182,14 @@
     "pergunta": "Boca seca aumenta o risco de cárie?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/boca-seca-carie",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Boca seca aumenta o risco de cárie?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
@@ -122,7 +198,14 @@
     "pergunta": "Tártaro sai com escovação?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Escovar bem em casa substitui a limpeza profissional?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "FAQ 'Escovar bem em casa substitui a limpeza profissional?' (aprovada pela RT em 04/12/2026)"
   },
   {
@@ -131,7 +214,14 @@
     "pergunta": "Dentes tortos em adulto têm tratamento?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Adulto pode usar aparelho?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Adulto pode usar aparelho?'"
   },
   {
@@ -140,7 +230,11 @@
     "pergunta": "Como funciona um implante dentário?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "urlProposta": "/conteudo/como-funciona-o-implante-dentario",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Página de implante; etapas não detalhadas como resposta direta"
   },
   {
@@ -149,7 +243,11 @@
     "pergunta": "Implante dói?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "urlProposta": "/conteudo/como-funciona-o-implante-dentario",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Dor não é tratada na página; resposta clínica exige revisão da RT"
   },
   {
@@ -158,7 +256,14 @@
     "pergunta": "Quanto tempo leva um implante do início ao fim?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Quanto tempo leva o tratamento?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Quanto tempo leva o tratamento?'"
   },
   {
@@ -167,7 +272,14 @@
     "pergunta": "O que é prótese protocolo?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Qual a diferença entre dentadura e prótese protocolo?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-03",
     "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
@@ -176,7 +288,11 @@
     "pergunta": "Como funciona o tratamento de canal?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal",
+    "urlProposta": "/conteudo/tratamento-de-canal",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Artigo trata quando é indicado; 'como funciona' parcialmente"
   },
   {
@@ -185,7 +301,11 @@
     "pergunta": "Tratamento de canal dói?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal",
+    "urlProposta": "/conteudo/tratamento-de-canal",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "'Tratamento de canal dói?' é pergunta relacionada do artigo"
   },
   {
@@ -194,7 +314,14 @@
     "pergunta": "Como funciona o clareamento de consultório?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/clareamento-caseiro-ou-no-consultorio",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Clareamento no consultório"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "Seção 'Clareamento no consultório' do artigo aprovado (04/12/2026)"
   },
   {
@@ -203,7 +330,11 @@
     "pergunta": "Clareamento enfraquece os dentes?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "urlProposta": "/conteudo/clareamento-e-esmalte",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Não afirmar efeito sobre o esmalte sem revisão da RT"
   },
   {
@@ -212,7 +343,14 @@
     "pergunta": "De quanto em quanto tempo fazer limpeza?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Qual é o intervalo ideal?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Qual é o intervalo ideal?'"
   },
   {
@@ -221,7 +359,11 @@
     "pergunta": "Restauração de resina dura quanto tempo?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
+    "urlProposta": "/tratamentos/restauracoes",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "FAQ diz que restauração pode precisar de troca; sem prazo (e sem prometer duração)"
   },
   {
@@ -230,7 +372,11 @@
     "pergunta": "O que é harmonização orofacial?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/harmonizacao-orofacial",
+    "urlProposta": "/tratamentos/harmonizacao-orofacial",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Página de harmonização orofacial"
   },
   {
@@ -239,7 +385,14 @@
     "pergunta": "Quanto tempo dura um tratamento ortodôntico?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Quanto tempo dura?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Quanto tempo dura?'"
   },
   {
@@ -248,7 +401,11 @@
     "pergunta": "O que é periodontite?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/gengiva-sangrando",
+    "urlProposta": "/conteudo/periodontite-o-que-e",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Artigo de gengivite; periodontite não é tema próprio"
   },
   {
@@ -257,7 +414,11 @@
     "pergunta": "Retração gengival tem tratamento?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/gengiva-sangrando",
+    "urlProposta": "/conteudo/retracao-gengival-tem-tratamento",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Retração gengival é pergunta relacionada do artigo de gengiva"
   },
   {
@@ -266,7 +427,11 @@
     "pergunta": "Como é feita a extração do siso?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/siso-precisa-extrair",
+    "urlProposta": "/conteudo/siso-precisa-extrair",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "'Como é feita a extração' é pergunta relacionada do artigo"
   },
   {
@@ -275,7 +440,11 @@
     "pergunta": "O que é óxido nitroso na odontopediatria?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria",
+    "urlProposta": "/tratamentos/odontopediatria",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Sedação com óxido nitroso só no atendimento infantil (jp.ts); sem texto dedicado"
   },
   {
@@ -284,7 +453,11 @@
     "pergunta": "Fisioterapia ajuda na DTM?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dor-na-mandibula-dtm",
+    "urlProposta": "/conteudo/dor-na-mandibula-dtm",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "'Fisioterapia ajuda na DTM?' é pergunta relacionada do artigo"
   },
   {
@@ -292,9 +465,13 @@
     "tipo": "descoberta",
     "pergunta": "Faceta dental é a mesma coisa que lente de contato?",
     "localizada": false,
-    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "cobertura": "LACUNA",
+    "prioridade": "informativa",
     "paginaAlvo": null,
-    "observacao": "Facetas não constam entre os serviços da clínica (jp.ts); só responder se a clínica confirmar que oferece"
+    "urlProposta": "/conteudo/faceta-dental-ou-lente-de-contato",
+    "evidencia": null,
+    "aprovador": null,
+    "observacao": "Facetas constam nas áreas atendidas (clínica, 15/09/2026); falta texto, a RT redige e a clínica confirma"
   },
   {
     "estagio": "comparação",
@@ -302,7 +479,14 @@
     "pergunta": "Implante ou prótese: qual a diferença?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Qual é a diferença entre implante e prótese?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "FAQ 'Qual é a diferença entre implante e prótese?' (aprovada pela RT em 04/12/2026)"
   },
   {
@@ -311,7 +495,14 @@
     "pergunta": "Dentadura ou protocolo?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Qual a diferença entre dentadura e prótese protocolo?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-03",
     "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
@@ -320,7 +511,11 @@
     "pergunta": "Aparelho fixo ou alinhador transparente?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "urlProposta": "/tratamentos/ortodontia",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Site fala em alinhadores transparentes sem credenciamento citado; sem comparação direta"
   },
   {
@@ -329,7 +524,14 @@
     "pergunta": "Clareamento caseiro ou de consultório?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/clareamento-caseiro-ou-no-consultorio",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Clareamento caseiro ou no consultório: qual a diferença?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "Artigo aprovado pela RT (04/12/2026) compara caseiro supervisionado e consultório"
   },
   {
@@ -338,7 +540,14 @@
     "pergunta": "Restauração ou coroa?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Qual é a diferença entre restauração e coroa?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "FAQ 'Qual é a diferença entre restauração e coroa?' (aprovada pela RT em 04/12/2026)"
   },
   {
@@ -347,7 +556,11 @@
     "pergunta": "Canal ou extração?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal",
+    "urlProposta": "/conteudo/tratamento-de-canal",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "'Canal ou extração: qual escolher?' é pergunta relacionada do artigo"
   },
   {
@@ -356,7 +569,11 @@
     "pergunta": "Ponte fixa ou implante?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/proteses-dentarias",
+    "urlProposta": "/tratamentos/proteses-dentarias",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Página de próteses; comparação com implante não está explícita"
   },
   {
@@ -365,8 +582,12 @@
     "pergunta": "Resina ou faceta de porcelana?",
     "localizada": false,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
-    "observacao": "Facetas de porcelana não constam entre os serviços (jp.ts); depende de confirmação da clínica"
+    "urlProposta": "/conteudo/resina-ou-faceta-de-porcelana",
+    "evidencia": null,
+    "aprovador": null,
+    "observacao": "Facetas constam nas áreas atendidas (15/09/2026); o material (porcelana ou resina) depende da clínica"
   },
   {
     "estagio": "comparação",
@@ -374,7 +595,11 @@
     "pergunta": "Limpeza comum ou raspagem?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "urlProposta": "/tratamentos/limpeza-profilaxia",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "FAQ trata limpeza e tártaro; raspagem não é explicada"
   },
   {
@@ -383,7 +608,11 @@
     "pergunta": "Plano odontológico ou particular?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": "/",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Seção de convênios na home; sem comparação com atendimento particular"
   },
   {
@@ -392,7 +621,11 @@
     "pergunta": "Quanto custa um implante dentário?",
     "localizada": false,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
+    "urlProposta": "/conteudo/quanto-custa-implante-dentario",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Decisão registrada de não publicar valores; depende da clínica"
   },
   {
@@ -401,7 +634,11 @@
     "pergunta": "Quanto custa um aparelho ortodôntico?",
     "localizada": false,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
+    "urlProposta": "/tratamentos/ortodontia",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Decisão registrada de não publicar valores; depende da clínica"
   },
   {
@@ -410,7 +647,11 @@
     "pergunta": "Quanto custa clareamento dental?",
     "localizada": false,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
+    "urlProposta": "/tratamentos/clareamento-dental",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Decisão registrada de não publicar valores; depende da clínica"
   },
   {
@@ -419,7 +660,14 @@
     "pergunta": "Quem pode fazer implante?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Implante serve para qualquer pessoa?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Implante serve para qualquer pessoa?'"
   },
   {
@@ -428,7 +676,14 @@
     "pergunta": "Diabético pode fazer implante?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Diabetes ou cigarro impedem o implante?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "FAQ 'Diabetes ou cigarro impedem o implante?' (aprovada pela RT em 04/12/2026)"
   },
   {
@@ -437,7 +692,11 @@
     "pergunta": "Idoso pode fazer implante?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
+    "urlProposta": "/conteudo/implante-em-idosos",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Home atende idosos (FAQ); implante em idoso não tem texto dedicado"
   },
   {
@@ -446,7 +705,14 @@
     "pergunta": "Gestante pode ir ao dentista?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/gestante-no-dentista",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Gestante pode ir ao dentista?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "Artigo publicado (aprovado pela RT em 04/12/2026)"
   },
   {
@@ -455,7 +721,14 @@
     "pergunta": "Adulto pode usar aparelho?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Adulto pode usar aparelho?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Adulto pode usar aparelho?'"
   },
   {
@@ -464,7 +737,14 @@
     "pergunta": "Clareamento serve para quem tem restauração?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Clareamento funciona em coroa, faceta ou restauração?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "FAQ 'Clareamento funciona em coroa, faceta ou restauração?' (RT, 04/12/2026)"
   },
   {
@@ -473,7 +753,11 @@
     "pergunta": "Harmonização orofacial é feita por dentista?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/harmonizacao-orofacial",
+    "urlProposta": "/tratamentos/harmonizacao-orofacial",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "FAQ 'Quem pode fazer harmonização orofacial?' cita a Res. CFO 198/2019; quem atende na JP não é nomeado"
   },
   {
@@ -482,7 +766,14 @@
     "pergunta": "Atendem pacientes com necessidades especiais?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-site",
+      "trecho": "Vocês atendem pacientes com necessidades especiais?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Vocês atendem pacientes com necessidades especiais?'"
   },
   {
@@ -491,7 +782,11 @@
     "pergunta": "A clínica tem acessibilidade para cadeirantes?",
     "localizada": false,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
+    "urlProposta": "/como-chegar",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Detalhes (transferência da cadeira, banheiro adaptado, degraus) estão A_CONFIRMAR em jp.ts"
   },
   {
@@ -500,7 +795,14 @@
     "pergunta": "Quais convênios a JP aceita?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-site",
+      "trecho": "Vocês atendem convênio?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Vocês atendem convênio?' e lista de convênios"
   },
   {
@@ -509,7 +811,14 @@
     "pergunta": "A JP aceita OdontoPrev?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "OdontoPrev"
+    },
+    "aprovador": null,
     "observacao": "OdontoPrev consta na lista de convênios (jp.ts)"
   },
   {
@@ -518,7 +827,14 @@
     "pergunta": "A JP aceita SulAmérica?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "SulAmérica"
+    },
+    "aprovador": null,
     "observacao": "SulAmérica consta na lista de convênios (jp.ts)"
   },
   {
@@ -526,9 +842,13 @@
     "tipo": "descoberta",
     "pergunta": "Quais as formas de pagamento?",
     "localizada": false,
-    "cobertura": "RESPONDIDA",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
-    "observacao": "FAQ 'Quais são as formas de pagamento?'"
+    "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
+    "paginaAlvo": null,
+    "urlProposta": "/",
+    "evidencia": null,
+    "aprovador": null,
+    "observacao": "Formas de pagamento fora do site desde 04/12/2026 (item 2.4); o site diz só 'Informações sobre pagamento na recepção.'"
   },
   {
     "estagio": "consideração",
@@ -536,7 +856,11 @@
     "pergunta": "Dá para parcelar o tratamento?",
     "localizada": false,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
+    "urlProposta": "/",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Condições de parcelamento não publicadas por decisão da clínica (PAGAMENTO.publicarCondicoes=false)"
   },
   {
@@ -545,7 +869,14 @@
     "pergunta": "Dentista na Freguesia do Ó",
     "localizada": true,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "Freguesia do Ó"
+    },
+    "aprovador": null,
     "observacao": "Home é a página local da clínica"
   },
   {
@@ -553,9 +884,16 @@
     "tipo": "descoberta",
     "pergunta": "Clínica odontológica na Vila Bruna",
     "localizada": true,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "SEOL-01 cria /como-chegar"
+    "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/como-chegar",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "Vila Bruna"
+    },
+    "aprovador": null,
+    "observacao": "/como-chegar traz o endereço único na Vila Bruna, região da Freguesia do Ó"
   },
   {
     "estagio": "decisão",
@@ -563,7 +901,14 @@
     "pergunta": "Implante dentário na Freguesia do Ó",
     "localizada": true,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "pagina-de-tratamento",
+      "trecho": "Implantes dentários"
+    },
+    "aprovador": null,
     "observacao": "Página de implantes com localização da clínica"
   },
   {
@@ -572,7 +917,14 @@
     "pergunta": "Prótese dentária na Freguesia do Ó",
     "localizada": true,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/proteses-dentarias",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "pagina-de-tratamento",
+      "trecho": "Próteses dentárias"
+    },
+    "aprovador": null,
     "observacao": "Página de próteses com localização da clínica"
   },
   {
@@ -581,7 +933,14 @@
     "pergunta": "Ortodontista na Freguesia do Ó",
     "localizada": true,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "pagina-de-tratamento",
+      "trecho": "Aparelhos e ortodontia"
+    },
+    "aprovador": null,
     "observacao": "Página de ortodontia com localização da clínica"
   },
   {
@@ -590,7 +949,14 @@
     "pergunta": "Odontopediatra na Freguesia do Ó",
     "localizada": true,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "pagina-de-tratamento",
+      "trecho": "Odontopediatria"
+    },
+    "aprovador": null,
     "observacao": "Página de odontopediatria com localização da clínica"
   },
   {
@@ -599,7 +965,14 @@
     "pergunta": "Clareamento dental na Freguesia do Ó",
     "localizada": true,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "pagina-de-tratamento",
+      "trecho": "Clareamento dental"
+    },
+    "aprovador": null,
     "observacao": "Página de clareamento com localização da clínica"
   },
   {
@@ -608,7 +981,14 @@
     "pergunta": "Limpeza dental na Freguesia do Ó",
     "localizada": true,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "pagina-de-tratamento",
+      "trecho": "Limpeza e profilaxia"
+    },
+    "aprovador": null,
     "observacao": "Página de limpeza com localização da clínica"
   },
   {
@@ -617,7 +997,11 @@
     "pergunta": "Tratamento de canal na Freguesia do Ó",
     "localizada": true,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal",
+    "urlProposta": "/tratamentos/endodontia",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Há artigo sobre canal; não há página de serviço de endodontia"
   },
   {
@@ -625,27 +1009,42 @@
     "tipo": "descoberta",
     "pergunta": "Dentista perto da Av. Edgar Facó",
     "localizada": true,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "SEOL-01 cria /como-chegar"
+    "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/como-chegar",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "Av. Edgar Facó"
+    },
+    "aprovador": null,
+    "observacao": "/como-chegar cita a Av. Edgar Facó, o supermercado Violeta e o Hospital de Vila Penteado"
   },
   {
     "estagio": "decisão",
     "tipo": "descoberta",
     "pergunta": "Dentista em Pirituba",
     "localizada": true,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "SEOL-01 cria /como-chegar"
+    "cobertura": "PARCIAL",
+    "prioridade": "comercial",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/como-chegar",
+    "urlProposta": "/como-chegar",
+    "evidencia": null,
+    "aprovador": null,
+    "observacao": "Pirituba consta como região atendida e a 3,8 km; a clínica fica na Vila Bruna"
   },
   {
     "estagio": "decisão",
     "tipo": "descoberta",
     "pergunta": "Dentista na Cachoeirinha",
     "localizada": true,
-    "cobertura": "LACUNA",
-    "paginaAlvo": null,
-    "observacao": "SEOL-01 cria /como-chegar"
+    "cobertura": "PARCIAL",
+    "prioridade": "comercial",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/como-chegar",
+    "urlProposta": "/como-chegar",
+    "evidencia": null,
+    "aprovador": null,
+    "observacao": "Cachoeirinha consta como região atendida e a 7,8 km; a clínica fica na Vila Bruna"
   },
   {
     "estagio": "decisão",
@@ -653,7 +1052,14 @@
     "pergunta": "Quem é a JP Clínica Integrada Odontológica?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "JP Clínica Integrada Odontológica"
+    },
+    "aprovador": null,
     "observacao": "Home e llms.txt descrevem a clínica"
   },
   {
@@ -661,9 +1067,16 @@
     "tipo": "marca",
     "pergunta": "A JP Clínica é a mesma coisa que a JP Odonto?",
     "localizada": false,
-    "cobertura": "BLOQUEADA PELA CLÍNICA",
-    "paginaAlvo": null,
-    "observacao": "JP Odonto (CNPJ 33.241.158/0001-02) é outra empresa; falta o texto de desambiguação da clínica"
+    "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/sobre",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "A JP Clínica Integrada Odontológica é uma clínica independente da Freguesia do Ó e não tem relação com a rede JP Odonto."
+    },
+    "aprovador": null,
+    "observacao": "Frase de desambiguação confirmada em 04/12/2026, em /sobre, na FAQ e no llms.txt"
   },
   {
     "estagio": "decisão",
@@ -671,7 +1084,11 @@
     "pergunta": "JP Clínica Odontológica é boa?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": "/",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Avaliações do Google na home; sem promessa de resultado"
   },
   {
@@ -680,7 +1097,14 @@
     "pergunta": "Quantas avaliações a JP tem no Google?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "4,6"
+    },
+    "aprovador": null,
     "observacao": "AVALIACOES em jp.ts; conferir a contagem antes de citá-la"
   },
   {
@@ -689,7 +1113,14 @@
     "pergunta": "Há quanto tempo a JP existe?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "17/08/2002"
+    },
+    "aprovador": null,
     "observacao": "Seção de história; atenção à nota do CNPJ em jp.ts"
   },
   {
@@ -698,7 +1129,14 @@
     "pergunta": "Quem é a responsável técnica da JP?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "Dra. Juliana Pelisser Barbosa"
+    },
+    "aprovador": null,
     "observacao": "Seção de história e JSON-LD"
   },
   {
@@ -707,7 +1145,14 @@
     "pergunta": "Quais dentistas atendem na JP?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "Dra. Ana Beatriz"
+    },
+    "aprovador": null,
     "observacao": "Seção de equipe e JSON-LD"
   },
   {
@@ -716,7 +1161,14 @@
     "pergunta": "A JP tem fisioterapeuta para ATM?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "Fisioterapeuta (não é cirurgiã-dentista)"
+    },
+    "aprovador": null,
     "observacao": "Equipe inclui fisioterapeuta (CREFITO)"
   },
   {
@@ -725,7 +1177,14 @@
     "pergunta": "A JP se chamava Sempre Sorrindo?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "Sempre Sorrindo"
+    },
+    "aprovador": null,
     "observacao": "Seção de história cita o nome anterior"
   },
   {
@@ -734,7 +1193,14 @@
     "pergunta": "Como agendar na JP Clínica?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-site",
+      "trecho": "Como faço para agendar uma avaliação?"
+    },
+    "aprovador": null,
     "observacao": "FAQ 'Como faço para agendar uma avaliação?'"
   },
   {
@@ -743,7 +1209,14 @@
     "pergunta": "Qual o WhatsApp da JP Clínica?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "(11) 97616-5117"
+    },
+    "aprovador": null,
     "observacao": "Contato na home e llms.txt"
   },
   {
@@ -752,7 +1225,14 @@
     "pergunta": "Qual o telefone da JP Clínica?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "(11) 3975-9902"
+    },
+    "aprovador": null,
     "observacao": "Contato na home e llms.txt"
   },
   {
@@ -761,7 +1241,14 @@
     "pergunta": "Qual o horário da JP Clínica?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "Segunda a sexta, 08:00 às 18:00"
+    },
+    "aprovador": null,
     "observacao": "Horário na home e llms.txt"
   },
   {
@@ -770,7 +1257,11 @@
     "pergunta": "A JP abre sábado?",
     "localizada": false,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
+    "urlProposta": "/como-chegar",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Site informa só segunda a sexta; sábado ou horário especial depende da clínica"
   },
   {
@@ -778,9 +1269,16 @@
     "tipo": "marca",
     "pergunta": "Onde fica a JP Clínica?",
     "localizada": true,
-    "cobertura": "PARCIAL",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
-    "observacao": "FAQ 'Onde fica a clínica' na home; SEOL-01 cria /como-chegar para página dedicada"
+    "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/como-chegar",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "dados-do-site",
+      "trecho": "Rio Verde, 1029"
+    },
+    "aprovador": null,
+    "observacao": "/como-chegar traz endereço, mapa e referências; a FAQ da home também responde"
   },
   {
     "estagio": "agendamento",
@@ -788,8 +1286,12 @@
     "pergunta": "Como chegar à JP Clínica de transporte público?",
     "localizada": true,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
-    "observacao": "Linhas de ônibus e estação de referência dependem da clínica; SEOL-01 cria /como-chegar"
+    "urlProposta": "/como-chegar",
+    "evidencia": null,
+    "aprovador": null,
+    "observacao": "Linhas de ônibus dependem da clínica; /como-chegar só leva ao Maps e à SPTrans"
   },
   {
     "estagio": "agendamento",
@@ -797,7 +1299,11 @@
     "pergunta": "Tem estacionamento?",
     "localizada": false,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
+    "urlProposta": "/como-chegar",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Estacionamento não declarado; perguntar à clínica"
   },
   {
@@ -806,7 +1312,11 @@
     "pergunta": "Como é a primeira consulta/avaliação?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/",
+    "urlProposta": "/conteudo/como-e-a-primeira-consulta",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "FAQ 'Como sei qual tratamento eu preciso?'; avaliação detalhada só na página de implantes"
   },
   {
@@ -815,7 +1325,11 @@
     "pergunta": "Preciso levar exames na avaliação?",
     "localizada": false,
     "cobertura": "BLOQUEADA PELA CLÍNICA",
+    "prioridade": "comercial",
     "paginaAlvo": null,
+    "urlProposta": "/conteudo/como-e-a-primeira-consulta",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Regra geral de exames depende da clínica; a página de implantes cobre só esse caso"
   },
   {
@@ -824,7 +1338,14 @@
     "pergunta": "Atende urgência odontológica?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "comercial",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/urgencia-odontologica",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "urgencia",
+      "trecho": "segunda a sexta, das 9h às 18h"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "Página de urgência com horário (seg–sex, 9h–18h) e texto aprovado pela RT em 04/12/2026"
   },
   {
@@ -833,7 +1354,11 @@
     "pergunta": "Cuidados depois do implante",
     "localizada": false,
     "cobertura": "LACUNA",
+    "prioridade": "informativa",
     "paginaAlvo": null,
+    "urlProposta": "/conteudo/cuidados-depois-do-implante",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT (orientação pós-operatória)"
   },
   {
@@ -842,7 +1367,11 @@
     "pergunta": "Posso comer depois do clareamento?",
     "localizada": false,
     "cobertura": "LACUNA",
+    "prioridade": "informativa",
     "paginaAlvo": null,
+    "urlProposta": "/conteudo/comer-depois-do-clareamento",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT (orientação pós-clareamento)"
   },
   {
@@ -851,7 +1380,14 @@
     "pergunta": "Sensibilidade depois da restauração é normal?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "É normal sentir sensibilidade depois da restauração?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "FAQ 'É normal sentir sensibilidade depois da restauração?' (aprovada pela RT em 04/12/2026)"
   },
   {
@@ -860,7 +1396,11 @@
     "pergunta": "Como higienizar prótese protocolo?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dentadura-ou-protocolo",
+    "urlProposta": "/conteudo/dentadura-ou-protocolo",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "'Como higienizar prótese protocolo?' é pergunta relacionada do artigo"
   },
   {
@@ -869,7 +1409,11 @@
     "pergunta": "Cuidados depois de extrair o siso",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/siso-precisa-extrair",
+    "urlProposta": "/conteudo/siso-precisa-extrair",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "'Cuidados depois de extrair o siso' é pergunta relacionada do artigo"
   },
   {
@@ -878,7 +1422,14 @@
     "pergunta": "Como limpar aparelho fixo?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Como cuidar dos dentes com aparelho?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "FAQ 'Como cuidar dos dentes com aparelho?' (aprovada pela RT em 04/12/2026)"
   },
   {
@@ -887,7 +1438,14 @@
     "pergunta": "Contenção depois do aparelho é obrigatória?",
     "localizada": false,
     "cobertura": "RESPONDIDA",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "faq-tratamento",
+      "trecho": "Preciso usar contenção depois de tirar o aparelho?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-04",
     "observacao": "FAQ 'Preciso usar contenção depois de tirar o aparelho?' (aprovada pela RT em 04/12/2026)"
   },
   {
@@ -896,7 +1454,11 @@
     "pergunta": "Com que frequência voltar para revisão?",
     "localizada": false,
     "cobertura": "PARCIAL",
+    "prioridade": "informativa",
     "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia",
+    "urlProposta": "/tratamentos/limpeza-profilaxia",
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "FAQ trata o intervalo ideal de limpeza; revisão geral não é tema próprio"
   },
   {
@@ -905,7 +1467,11 @@
     "pergunta": "Como pedir segunda via de orçamento?",
     "localizada": false,
     "cobertura": "NÃO APLICÁVEL",
+    "prioridade": "informativa",
     "paginaAlvo": null,
+    "urlProposta": null,
+    "evidencia": null,
+    "aprovador": null,
     "observacao": "Segunda via de orçamento é do CRC (área interna); fora do site público"
   }
 ]
