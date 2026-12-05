@@ -1,6 +1,6 @@
 # Analytics e conversões
 
-> Rodada de 03/12/2026 sobre a `main` em `0b81749` (PR #14), branch `claude/finalizacao-360`. Versões anteriores: `historico/`.
+> Atualizado em 05/12/2026 (missão de encerramento). Estado de produção vigente: `STATUS-IMPLEMENTACAO.md`. Estado de cada item: `MATRIZ-ENCERRAMENTO.md`; pendências humanas: quadro único em `ENCERRAMENTO-FINAL.md`. A seção "Medido em produção" é de 03/12/2026 e não foi refeita aqui; o estado atual da medição está em `STATUS-IMPLEMENTACAO.md`. Versões anteriores: `historico/`.
 
 ## Medido em produção (03/12)
 

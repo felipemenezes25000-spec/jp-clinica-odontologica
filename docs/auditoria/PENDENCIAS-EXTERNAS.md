@@ -1,6 +1,27 @@
 # Pendências externas
 
-> Atualizado em 04/12/2026 (missão final). O que depende de alguém fora do repositório: acesso, autorização, informação da clínica ou aprovação profissional.
+> Atualizado em 05/12/2026 (missão de encerramento). **A lista vigente é o quadro único de pendências humanas em `ENCERRAMENTO-FINAL.md` (H01–H22).** Este arquivo virou índice: guarda o histórico do que foi resolvido e o registro de 04/12, que não deve mais ser usado como lista de trabalho.
+
+## Onde está cada coisa
+
+| O quê                                   | Onde                                                 |
+| --------------------------------------- | ---------------------------------------------------- |
+| Ações humanas pendentes (uma tabela só) | `ENCERRAMENTO-FINAL.md`, seção 12                    |
+| Estado de cada item da missão           | `MATRIZ-ENCERRAMENTO.md`                             |
+| Perguntas para a clínica                | `docs/conteudo/CHECKLIST-CLINICA.md` (H15 do quadro) |
+| Textos aguardando a RT                  | `docs/conteudo/RASCUNHOS-PARA-REVISAO.md` (H16)      |
+| O que está no ar                        | `STATUS-IMPLEMENTACAO.md`, bloco Estado vigente      |
+
+## Resolvido em 05/12/2026
+
+| Item                                   | Resultado                                                                                                                                                                                                                             |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deploy do código da missão             | Autorizado pelo dono no chat em 05/12. Publicados `c7fa186` (`dpl_FmANjSNz9s1r6QUAPsgAtJKvHyEU`), `2403517` (`dpl_6keUCMHUFMMmXcjwAHo68arLHHvJ`) e `b961fbc` (`dpl_77dLWSSBUkF1QCyRS1puYWULdSvL`), com smoke de produção sem problema |
+| IndexNow                               | Enviado em 05/12 só para a URL com `lastmod` novo desde 04/12 (`/como-chegar`): HTTP 200                                                                                                                                              |
+| Ciclo do alerta do monitor de produção | Testado no GitHub Actions em 05/12: issue #20 aberta pela falha forçada e fechada pela execução seguinte (#19, de 04/12, fechada pela primeira execução verde)                                                                        |
+| `test:integracao` (Postgres/PostgREST) | Roda no CI (CRC Integração, banco isolado) e passou nos commits publicados                                                                                                                                                            |
+| Medir o bundle depois do build         | Medido em produção em 05/12 (`medir-bundle --limites`): dentro do orçamento, sem subir teto                                                                                                                                           |
+| Dashboard de aquisição                 | Painel `/crc/growth` no ar; as fontes externas seguem sem credencial (H09 do quadro)                                                                                                                                                  |
 
 ## Resolvido em 04/12/2026 (navegador liberado pelo Felipe)
 
@@ -11,7 +32,7 @@
 | Perfil da Empresa (GBP) | Conferido ao vivo, sem alterar nada. IDs registrados em `PERFIL_GOOGLE` (jp.ts) e ligados ao JSON-LD. Detalhes e divergências em `GOOGLE-BUSINESS-PROFILE.md`.                                                                                                           |
 | GTM                     | Contêiner auditado: 7 tags (Google tag do Ads AW-18460943154, Google tag do GA4 G-523WBTJLEP, vinculador e 3 conversões do Ads). As duas Google tags carregam dois gtag.js separados.                                                                                    |
 
-## Pendências
+## Registro de 04/12/2026 (superado pelo quadro único; não usar como lista de trabalho)
 
 | Pendência                                                                                                                                                                                                                                                                                                                                                                                                                  | Depende de                    | Tipo                   |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------- |

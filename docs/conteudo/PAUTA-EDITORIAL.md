@@ -2,9 +2,11 @@
 
 > Pauta E-05 da auditoria de SEO/AEO. Base: `docs/auditoria/aeo-perguntas.json` (perguntas reais do paciente, por estágio). Os textos aguardando revisão estão em `src/lib/conteudo/em-revisao.ts` (o site não carrega esse arquivo), os já aprovados em `rascunhos.ts`, e o documento de revisão em `docs/conteudo/RASCUNHOS-PARA-REVISAO.md` (gerado por `node scripts/exportar-rascunhos.mjs`).
 >
-> **Nada aqui está no ar.** Só vai ao site o texto cuja versão exata foi aprovada por escrito pela responsável técnica (Dra. Juliana Pelisser Barbosa, CROSP 75.159) e registrada em `src/lib/conteudo/aprovacoes.ts`. Os seis rascunhos novos estão **AGUARDANDO REVISÃO**.
+> Atualizado em 05/12/2026. **Só está no ar o texto cuja versão exata foi aprovada por escrito pela responsável técnica (Dra. Juliana Pelisser Barbosa, CROSP 75.159) e registrada em `src/lib/conteudo/aprovacoes.ts`.** Hoje são 14 artigos publicados (contagem de `rascunhos.ts` e `aprovacoes.ts`) e 5 aguardando revisão em `em-revisao.ts`. Estado de produção vigente: `docs/auditoria/STATUS-IMPLEMENTACAO.md`.
 
-## Textos já publicados (aprovados em 03/12/2026)
+## Textos já publicados
+
+Aprovados em 03/12/2026 (5):
 
 | Pergunta                                              | Slug                     |
 | ----------------------------------------------------- | ------------------------ |
@@ -14,20 +16,39 @@
 | Qual a diferença entre dentadura e prótese protocolo? | `dentadura-ou-protocolo` |
 | Dor na mandíbula pode ser DTM?                        | `dor-na-mandibula-dtm`   |
 
-## Rascunhos novos para revisão
+Aprovados em 04/12/2026 (9):
 
-| Pergunta(s) do mapa                                                                                           | Rascunho                    | URL futura (só após aprovação)        | Status             |
-| ------------------------------------------------------------------------------------------------------------- | --------------------------- | ------------------------------------- | ------------------ |
-| Dor de dente à noite: o que fazer? (descoberta)                                                               | `dor-de-dente-a-noite`      | `/conteudo/dor-de-dente-a-noite`      | Aguardando revisão |
-| Mau hálito pode ser problema na gengiva? (descoberta)                                                         | `mau-halito-gengiva`        | `/conteudo/mau-halito-gengiva`        | Aguardando revisão |
-| Ranger os dentes à noite faz mal? (descoberta); Bruxismo acontece só dormindo? (relacionada ao artigo de DTM) | `ranger-os-dentes-bruxismo` | `/conteudo/ranger-os-dentes-bruxismo` | Aguardando revisão |
-| Boca seca aumenta o risco de cárie? (descoberta)                                                              | `boca-seca-carie`           | `/conteudo/boca-seca-carie`           | Aguardando revisão |
-| Gestante pode ir ao dentista? (consideração)                                                                  | `gestante-no-dentista`      | `/conteudo/gestante-no-dentista`      | Aguardando revisão |
-| Dente de leite com cárie precisa tratar? (descoberta; a página de odontopediatria não responde)               | `carie-no-dente-de-leite`   | `/conteudo/carie-no-dente-de-leite`   | Aguardando revisão |
+| Pergunta(s) do mapa                                                                                           | Slug                                    |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Dor de dente à noite: o que fazer? (descoberta)                                                               | `dor-de-dente-a-noite`                  |
+| Mau hálito pode ser problema na gengiva? (descoberta)                                                         | `mau-halito-gengiva`                    |
+| Ranger os dentes à noite faz mal? (descoberta); Bruxismo acontece só dormindo? (relacionada ao artigo de DTM) | `ranger-os-dentes-bruxismo`             |
+| Boca seca aumenta o risco de cárie? (descoberta)                                                              | `boca-seca-carie`                       |
+| Gestante pode ir ao dentista? (consideração)                                                                  | `gestante-no-dentista`                  |
+| Dente de leite com cárie precisa tratar? (descoberta)                                                         | `carie-no-dente-de-leite`               |
+| O que muda o orçamento de um implante dentário?                                                               | `quanto-custa-implante-dentario`        |
+| Como saber se um dentista é bom?                                                                              | `como-saber-se-um-dentista-e-bom`       |
+| Clareamento caseiro ou no consultório: qual a diferença?                                                      | `clareamento-caseiro-ou-no-consultorio` |
 
-Critérios de escolha: pergunta sem resposta pública no mapa, sem repetir os cinco artigos nem as páginas de tratamento, e com fonte oficial ou científica que sustente o texto. URLs abertas em 04/12/2026 (NHS, MedlinePlus, NIDCR/NIH, ADA, Ministério da Saúde, BVS APS, Manual MSD); a correspondência de cada frase com a fonte deve ser conferida pela revisora. Frases sensíveis, com a origem verificada nesta rodada: quantidade de creme dental infantil, posição da gestante na cadeira, função da placa no bruxismo e prazo de 2 dias para a dor de dente (ver pontos abaixo).
+O de clareamento foi aprovado junto com a confirmação das respostas da clínica (ver `RT_E_CLINICA_04_12_2026` em `aprovacoes.ts`).
 
-### Pontos para a revisora olhar com atenção
+## Aguardando revisão da RT (5, em `em-revisao.ts`)
+
+Sem aprovação registrada; o site não importa esse arquivo. URLs só existem após aprovação.
+
+| Pergunta                                                           | Rascunho                                | Status             |
+| ------------------------------------------------------------------ | --------------------------------------- | ------------------ |
+| Como funciona o implante dentário e a cirurgia dói?                | `implante-dentario-como-funciona-e-dor` | Aguardando revisão |
+| Quais cuidados tomar depois de colocar um implante dentário?       | `cuidados-depois-do-implante-dentario`  | Aguardando revisão |
+| Por que o dente fica sensível ao gelado?                           | `dente-sensivel-ao-gelado`              | Aguardando revisão |
+| Por que o dente fica amarelado e o clareamento enfraquece o dente? | `dente-amarelado-e-clareamento`         | Aguardando revisão |
+| Retração gengival tem tratamento?                                  | `retracao-gengival-tem-tratamento`      | Aguardando revisão |
+
+Critérios de escolha: pergunta sem resposta pública no mapa, sem repetir os artigos nem as páginas de tratamento, e com fonte oficial ou científica que sustente o texto. A correspondência de cada frase com a fonte deve ser conferida pela revisora (`FONTES-DOS-RASCUNHOS.md`).
+
+### Pontos de atenção dos 6 rascunhos de 04/12/2026 (hoje aprovados; histórico)
+
+Os seis textos abaixo constam como aprovados em 04/12/2026 (`aprovacoes.ts`). Os pontos ficam registrados porque explicam a origem de frases sensíveis; se a RT mudou algo ao aprovar, vale a versão aprovada, não esta nota. Nenhum texto aprovado foi alterado nesta atualização.
 
 - **`dor-de-dente-a-noite`**: o prazo "mais de 2 dias" segue o NHS (toothache); a seção "Por que parece pior à noite?" é deliberadamente genérica (nenhuma das fontes explica o mecanismo); corte se preferir. Não há indicação de medicamento nem de dose. Os sinais de alerta (inchaço, febre, dificuldade para engolir ou respirar) vêm do NHS e do Manual MSD.
 - **`gestante-no-dentista`**: a base é a diretriz do Ministério da Saúde (2022) e a ADA; a frase sobre radiografia é da ADA, não da diretriz brasileira. A frase sobre a posição na cadeira (decúbito lateral esquerdo ou almofada no lado direito; decúbito dorsal a 90 graus não recomendado no terceiro trimestre) NÃO está na página da ADA: vem da própria diretriz do Ministério da Saúde (2022, versão resumida, seção "Posicionamento da gestante na cadeira odontológica"), conferida abrindo o PDF. Pode-se citar a página exata ao aprovar. A pergunta relacionada "Gestante pode fazer radiografia?" e a de cuidados com o bebê ainda não têm texto próprio.
@@ -37,11 +58,11 @@ Critérios de escolha: pergunta sem resposta pública no mapa, sem repetir os ci
 
 ## Backlog: perguntas ainda sem texto
 
-Ainda sem rascunho por falta de espaço neste lote, mas viáveis só com fonte oficial: retração gengival (tem tratamento?), periodontite (o que é), tratamento de canal dói?, como é feita a extração do siso e cuidados depois, clareamento enfraquece os dentes?, contenção depois do aparelho, como limpar aparelho fixo, faceta e lente de contato dental.
+Ainda sem rascunho por falta de espaço neste lote, mas viáveis só com fonte oficial: periodontite (o que é), tratamento de canal dói?, como é feita a extração do siso e cuidados depois, contenção depois do aparelho, como limpar aparelho fixo, faceta e lente de contato dental.
 
 ## Lacunas que dependem de informação da clínica (não foram escritas)
 
-Estas perguntas só podem ser respondidas com um fato da clínica que não consta em `src/lib/jp.ts`. Escrever sobre elas sem confirmação seria inventar.
+Tabela de 04/12/2026; o estado vigente de cada pergunta está em `aeo-perguntas.json` (por exemplo, urgência já tem página própria, `/urgencia-odontologica`, com texto aprovado). Estas perguntas só podem ser respondidas com um fato da clínica que não consta em `src/lib/jp.ts`. Escrever sobre elas sem confirmação seria inventar.
 
 | Pergunta do mapa                                               | O que falta saber                                                                    |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------ |

@@ -105,9 +105,9 @@ Cota diária do Search Console acabou na 6ª URL em 04/12/2026. Registrar data e
 
 ### IndexNow
 
-Último envio registrado: 14 URLs, HTTP 200, em 04/12/2026 (`STATUS-IMPLEMENTACAO.md`). O deploy do commit 824c8b3 (artigo de clareamento e respostas aprovadas) **não tem envio registrado**. Para ver o que mudou: `node scripts/indexnow.mjs --desde 824c8b3~1` (simulação) e, com autorização, `--enviar`. A cada envio, anotar aqui a data e a lista de URLs enviadas por deploy:
+Último envio registrado: 24 URLs, HTTP 200, em 05/12/2026 02:27, depois do deploy de `b961fbc` (todas as URLs com `lastmod` desde 04/12, o que cobre `824c8b3` e os deploys de 05/12). Para ver o que mudou: `node scripts/indexnow.mjs --desde <data ou commit>` (simulação) e, com autorização, `--enviar`. A cada envio, anotar aqui a data e a lista de URLs enviadas por deploy:
 
-| Deploy / commit       | Data do envio | URLs enviadas | Resposta    |
-| --------------------- | ------------- | ------------- | ----------- |
-| rodada 8 (04/12/2026) | 04/12/2026    | 14 URLs       | HTTP 200    |
-| 824c8b3               | a registrar   | a registrar   | a registrar |
+| Deploy / commit       | Data do envio | URLs enviadas                                                                             | Resposta |
+| --------------------- | ------------- | ----------------------------------------------------------------------------------------- | -------- |
+| rodada 8 (04/12/2026) | 04/12/2026    | 14 URLs                                                                                   | HTTP 200 |
+| 824c8b3 a b961fbc     | 05/12/2026    | `/como-chegar` (05/12); clareamento e `/como-chegar` (02:24); 24 URLs desde 04/12 (02:27) | HTTP 200 |

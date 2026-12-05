@@ -69,10 +69,14 @@ npx vercel promote <dpl do deploy anterior> --yes
 
 Deploys de referência (os IDs mudam a cada publicação; a tabela vigente fica em `STATUS-IMPLEMENTACAO.md`):
 
-| Deploy                             | Código    | Situação em 05/12/2026                                      |
-| ---------------------------------- | --------- | ----------------------------------------------------------- |
-| `dpl_GUxHuAv369eAWf1UoSH7noT3QYLt` | `824c8b3` | produção vigente (04/12, 08:05)                             |
-| `dpl_GBxtfsKF3KZszSzcjbkPEdJZmn5S` | `0536ec9` | anterior; alvo de rollback enquanto o vigente for o de cima |
+| Deploy                             | Código    | Situação em 05/12/2026                                                 |
+| ---------------------------------- | --------- | ---------------------------------------------------------------------- |
+| `dpl_77dLWSSBUkF1QCyRS1puYWULdSvL` | `b961fbc` | produção vigente (05/12/2026 02:22)                                    |
+| `dpl_6keUCMHUFMMmXcjwAHo68arLHHvJ` | `2403517` | anterior; **alvo de rollback** enquanto o vigente for o de cima        |
+| `dpl_FmANjSNz9s1r6QUAPsgAtJKvHyEU` | `c7fa186` | superado (primeiro deploy da missão, 05/12 01:3x); 2º alvo, se preciso |
+| `dpl_GUxHuAv369eAWf1UoSH7noT3QYLt` | `824c8b3` | superado (vigente no início da missão, 04/12 08:05)                    |
+
+Rollback para o anterior: `npx vercel promote dpl_6keUCMHUFMMmXcjwAHo68arLHHvJ --yes` e depois `node scripts/verificar-producao.mjs https://www.jpclinicaodontologica.com.br --esperar-sha 2403517`. Atenção: no `2403517` o FAQ visível da página de clareamento diverge do JSON-LD (corrigido em `b961fbc`); aceitável por pouco tempo, até republicar a correção.
 
 ## 5. Incidentes por tipo
 

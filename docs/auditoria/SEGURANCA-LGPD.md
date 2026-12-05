@@ -1,6 +1,6 @@
 # Segurança e LGPD
 
-> Rodada de 03/12/2026 sobre a `main` em `0b81749` (PR #14), branch `claude/finalizacao-360`. Versões anteriores: `historico/`.
+> Atualizado em 05/12/2026 (missão de encerramento). Estado de produção vigente: `STATUS-IMPLEMENTACAO.md`. Estado de cada item: `MATRIZ-ENCERRAMENTO.md`; pendências humanas: quadro único em `ENCERRAMENTO-FINAL.md`. O conteúdo abaixo vem da rodada de 03/12/2026, com acréscimos de 04/12/2026; onde divergir de `STATUS-IMPLEMENTACAO.md`, vale o status. Versões anteriores: `historico/`.
 
 - **RLS:** schema versionado aplicado do zero em Postgres local: 98/98 tabelas com RLS, 0 policies; anon via PostgREST lê `[]`. Teste de integração novo impede regressão.
 - **Funções:** `rh_proximo_protocolo` (SECURITY DEFINER) era executável por anon via PUBLIC → correção na migração 47 (**execução informada pelo responsável; verificação independente pendente**, ver abaixo); teste de integração exige zero SECURITY DEFINER executável por anon num Postgres local, o que prova o schema versionado e não o banco de produção.

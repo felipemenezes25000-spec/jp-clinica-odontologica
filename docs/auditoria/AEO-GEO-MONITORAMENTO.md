@@ -1,6 +1,6 @@
 # Monitoramento AEO/GEO
 
-> Rodada de busca tradicional de 03/12/2026 (a tabela abaixo é dessa data e não foi refeita). Monitor de IA (contratos dos provedores, esquema v3, benchmark, relatório) revisado em 04/12/2026 na trilha C do encerramento; cobertura revisada sobre `8bd1c50`. Versões anteriores: `historico/`.
+> Atualizado em 05/12/2026 (missão de encerramento). Estado de produção vigente: `STATUS-IMPLEMENTACAO.md`. Estado de cada item: `MATRIZ-ENCERRAMENTO.md`; pendências humanas: quadro único em `ENCERRAMENTO-FINAL.md`. A tabela de busca tradicional abaixo é de 03/12/2026 e não foi refeita. O monitor de IA (contratos dos provedores, esquema v3, benchmark, relatório) foi revisado em 04/12/2026. Versões anteriores: `historico/`.
 
 ## Busca tradicional — 03/12/2026, 30 consultas
 
@@ -41,7 +41,7 @@ Ferramenta: busca web deste agente (índice próprio; **não** é a SERP do Goog
 
 **Leitura:** JP só aparece pela home; 14 de 30 consultas sem a JP; marca forte; JP Odonto disputa as buscas de marca.
 
-Posição de verdade no Google vem do **Search Console**, fonte oficial (hoje bloqueado por acesso: ver GSC em `PENDENCIAS-EXTERNAS.md`). Esta tabela serve de pista, não de métrica.
+Posição de verdade no Google vem do **Search Console**, fonte oficial (propriedade criada e verificada em 04/12/2026, por verificação via GTM; esta tabela de busca não foi cruzada com os dados dela. Pendências do GSC: `PENDENCIAS-EXTERNAS.md`). Esta tabela serve de pista, não de métrica.
 
 ## IAs generativas: monitor via APIs oficiais
 
@@ -191,7 +191,7 @@ Depois do piloto, conferir à mão 3 a 5 respostas por plataforma contra o `.jso
 
 ### O que é indisponível
 
-Nada foi executado de verdade ainda: **não há chaves** nesta etapa, então nenhuma consulta real foi feita e **nenhuma taxa existe**. Toda taxa é "indisponível" até a primeira rodada autorizada. As posições da tabela de busca tradicional acima não substituem isto.
+Nada foi executado de verdade ainda: **não há chaves nem orçamento aprovado** nesta etapa, então nenhuma consulta real foi feita e **nenhuma taxa existe**. O AEO segue **não medido**; toda taxa é "indisponível" até a primeira rodada autorizada. As posições da tabela de busca tradicional acima não substituem isto.
 
 ## Cobertura das 101 perguntas
 
@@ -199,8 +199,8 @@ Nada foi executado de verdade ainda: **não há chaves** nesta etapa, então nen
 
 - **RESPONDIDA:** uma página existente responde (artigo ou FAQ equivalente).
 - **PARCIAL:** a página trata o tema sem responder exatamente.
-- **LACUNA:** não há página; insumo de conteúdo, sujeito à revisão da responsável técnica. Perguntas de localização aguardam o SEOL-01 (`/como-chegar`).
-- **AGUARDA REVISÃO:** há rascunho sem aprovação da RT (nenhum hoje).
+- **LACUNA:** não há página; insumo de conteúdo, sujeito à revisão da responsável técnica. Perguntas de localização são tratadas em `/como-chegar` (no ar desde 04/12/2026); o que ainda falta está nas linhas PARCIAL e BLOQUEADA da tabela.
+- **AGUARDA REVISÃO:** há rascunho sem aprovação da RT (nenhuma pergunta está marcada assim no JSON hoje; os 5 textos de `src/lib/conteudo/em-revisao.ts` só mudam a cobertura depois da aprovação).
 - **BLOQUEADA PELA CLÍNICA:** depende de informação ou decisão da clínica (preço, parcelamento, horário especial, estacionamento, acessibilidade, transporte, JP Odonto, serviços não listados). **Não responder nem inventar.**
 - **NÃO APLICÁVEL:** não é do site público.
 
