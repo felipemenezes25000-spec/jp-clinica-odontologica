@@ -8,7 +8,9 @@
  */
 import type { TipoConsulta } from "./classificar.ts";
 import type { PerguntaAeo } from "./cobertura.ts";
-import { IDS_PLATAFORMAS, PLATAFORMAS } from "./plataformas.ts";
+import { NOMES_CONJUNTO, GRUPOS_BENCHMARK } from "./conjuntos.ts";
+import type { NomeConjunto } from "./conjuntos.ts";
+import { IDS_PLATAFORMAS, PLATAFORMAS, configsEfetivas, ErroModelo } from "./plataformas.ts";
 import type { IdPlataforma, PlataformaConfig } from "./plataformas.ts";
 
 /** Toda flag aceita aqui; o teste de docs confere que a doc cita cada uma. */
@@ -19,6 +21,11 @@ export const FLAGS_AEO = [
   "--plataforma",
   "--estagio",
   "--tipo",
+  "--conjunto",
+  "--grupo",
+  "--regiao",
+  "--concorrentes",
+  "--retomar",
   "--concorrencia",
   "--forcar",
   "--ajuda",
@@ -44,6 +51,16 @@ export type ArgsAeo = {
   plataformas: IdPlataforma[];
   estagio: string | null;
   tipo: TipoConsulta | null;
+  /** 101 = aeo-perguntas.json (padrão); benchmark = aeo-conjuntos/benchmark.json. */
+  conjunto: NomeConjunto;
+  grupo: string | null;
+  regiao: string | null;
+  /** Nomes (ou apelidos) dos concorrentes a considerar; null = todos do JSON. */
+  concorrentes: string[] | null;
+  /** runId de uma rodada interrompida a continuar. */
+  retomar: string | null;
+  /** Modelos efetivos (AEO_MODELO_* do ambiente ou o padrão). */
+  configs: Record<IdPlataforma, PlataformaConfig>;
   concorrencia: number;
   forcar: boolean;
   ajuda: boolean;
@@ -57,6 +74,11 @@ const COM_VALOR = new Set([
   "--plataforma",
   "--estagio",
   "--tipo",
+  "--conjunto",
+  "--grupo",
+  "--regiao",
+  "--concorrentes",
+  "--retomar",
   "--concorrencia",
 ]);
 
@@ -123,6 +145,41 @@ export function parsearArgs(
     throw new ErroDeUso("--tipo é marca ou descoberta");
   }
 
+  const conjunto = texto("--conjunto") ?? "101";
+  if (!(NOMES_CONJUNTO as readonly string[]).includes(conjunto))
+    throw new ErroDeUso(`--conjunto é ${NOMES_CONJUNTO.join(" ou ")}`);
+  const grupo = texto("--grupo");
+  if (grupo !== null) {
+    if (conjunto !== "benchmark") throw new ErroDeUso("--grupo só existe no --conjunto benchmark");
+    if (!(GRUPOS_BENCHMARK as readonly string[]).includes(grupo))
+      throw new ErroDeUso(`--grupo é um de: ${GRUPOS_BENCHMARK.join(", ")}`);
+  }
+  const regiao = texto("--regiao");
+  if (regiao !== null && conjunto !== "benchmark")
+    throw new ErroDeUso("--regiao só existe no --conjunto benchmark");
+  const retomar = texto("--retomar");
+  if (retomar !== null && !/^[0-9A-Za-z-]{8,40}$/u.test(retomar))
+    throw new ErroDeUso("--retomar espera um runId (ex.: 20261204T153012Z-a1b2c3)");
+  if (retomar !== null && !executar) throw new ErroDeUso("--retomar exige --executar");
+  const listaConcorrentes = texto("--concorrentes");
+  const concorrentes =
+    listaConcorrentes === null
+      ? null
+      : listaConcorrentes
+          .split(",")
+          .map((c) => c.trim())
+          .filter((c) => c !== "");
+  if (concorrentes !== null && concorrentes.length === 0)
+    throw new ErroDeUso("--concorrentes exige ao menos um nome");
+
+  let configs: Record<IdPlataforma, PlataformaConfig>;
+  try {
+    configs = configsEfetivas(env);
+  } catch (e) {
+    if (e instanceof ErroModelo) throw new ErroDeUso(e.message);
+    throw e;
+  }
+
   return {
     executar,
     limite,
@@ -130,6 +187,12 @@ export function parsearArgs(
     plataformas,
     estagio: texto("--estagio"),
     tipo,
+    conjunto: conjunto as NomeConjunto,
+    grupo,
+    regiao,
+    concorrentes,
+    retomar,
+    configs,
     concorrencia,
     forcar,
     ajuda: flags.has("--ajuda"),
@@ -143,7 +206,7 @@ const micro = (usd: number) => Math.round(usd * 1e6) / 1e6;
 export function custoPorConsulta(p: PlataformaConfig): number {
   const c = p.preco;
   return micro(
-    c.usdPorChamadaBusca +
+    c.usdPorChamadaBusca * c.chamadasBuscaMedias +
       (c.tokensEntradaMedios / 1000) * c.usdPorMilTokensEntrada +
       (c.tokensSaidaMedios / 1000) * c.usdPorMilTokensSaida,
   );
@@ -167,6 +230,7 @@ export function planejar(
   perguntas: readonly PerguntaAeo[],
   plataformas: readonly IdPlataforma[],
   corte: { limite: number | null; tetoUsd: number | null },
+  configs: Readonly<Record<IdPlataforma, PlataformaConfig>> = PLATAFORMAS,
 ): Planejado {
   const todos: ItemPlano[] = perguntas.flatMap((pergunta) =>
     plataformas.map((plataforma) => ({ plataforma, pergunta })),
@@ -179,7 +243,7 @@ export function planejar(
       cortadoPor = "limite";
       break;
     }
-    const c = custoPorConsulta(PLATAFORMAS[item.plataforma]);
+    const c = custoPorConsulta(configs[item.plataforma]);
     if (corte.tetoUsd !== null && micro(custo + c) > corte.tetoUsd) {
       cortadoPor = "teto_usd";
       break;
@@ -197,21 +261,28 @@ export function descreverSimulacao(
 ): { linhas: string[]; planejado: Planejado } {
   const limite = args.limite ?? LIMITE_PADRAO_SIMULACAO;
   const comChave = args.plataformas.filter((p) => args.chavesPresentes.includes(p));
-  const planejado = planejar(perguntas, comChave, { limite, tetoUsd: args.tetoUsd });
-  const cheio = planejar(perguntas, args.plataformas, { limite: null, tetoUsd: null });
+  const planejado = planejar(perguntas, comChave, { limite, tetoUsd: args.tetoUsd }, args.configs);
+  const cheio = planejar(
+    perguntas,
+    args.plataformas,
+    { limite: null, tetoUsd: null },
+    args.configs,
+  );
   // Sugestão de teto: custo de `limite` consultas em TODAS as plataformas pedidas, com folga.
   const sugestaoTeto =
     Math.ceil(
-      planejar(perguntas, args.plataformas, { limite, tetoUsd: null }).custoEstimadoUsd * 120,
+      planejar(perguntas, args.plataformas, { limite, tetoUsd: null }, args.configs)
+        .custoEstimadoUsd * 120,
     ) / 100;
   const linhas = [
     "SIMULAÇÃO (nada foi enviado; nenhuma chave foi usada).",
+    `Conjunto: ${args.conjunto}${args.grupo === null ? "" : ` (grupo ${args.grupo})`}${args.regiao === null ? "" : ` (região ${args.regiao})`}`,
     `Perguntas selecionadas: ${String(perguntas.length)}`,
     "",
     "plataforma   modelo              chave        consultas  custo estimado (US$)",
   ];
   for (const id of args.plataformas) {
-    const p = PLATAFORMAS[id];
+    const p = args.configs[id];
     const tem = args.chavesPresentes.includes(id);
     const n = planejado.itens.filter((i) => i.plataforma === id).length;
     linhas.push(
@@ -222,9 +293,9 @@ export function descreverSimulacao(
     "",
     `Esta rodada: ${String(planejado.itens.length)} consultas, ~US$ ${planejado.custoEstimadoUsd.toFixed(4)}${planejado.cortadoPor === null ? "" : ` (cortada por ${planejado.cortadoPor})`}`,
     `Bateria completa (todas as plataformas, sem corte): ${String(cheio.totalSemCorte)} consultas, ~US$ ${cheio.custoEstimadoUsd.toFixed(2)}`,
-    "Preços são ESTIMATIVA (conferidoEm: nunca); confira na tabela do provedor.",
+    `Preços são ESTIMATIVA (tabelas oficiais lidas em ${[...new Set(args.plataformas.map((i) => args.configs[i].preco.conferidoEm))].join(", ")}; confira antes de gastar).`,
     "",
-    `Para executar (com as chaves no ambiente): --executar --limite ${String(limite)} --teto-usd ${String(args.tetoUsd ?? sugestaoTeto)}`,
+    `Para executar (com as chaves no ambiente): --executar --limite ${String(limite)} --teto-usd ${String(args.tetoUsd ?? sugestaoTeto)}${args.conjunto === "101" ? "" : ` --conjunto ${args.conjunto}`}`,
   );
   return { linhas, planejado };
 }

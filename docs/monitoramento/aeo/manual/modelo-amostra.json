@@ -1,0 +1,14 @@
+{
+  "esquema": 1,
+  "canal": "manual",
+  "observador": "Nome de quem fez a pergunta (sem dados de paciente)",
+  "data": "AAAA-MM-DD",
+  "local": "Cidade/bairro e rede (ex.: Freguesia do Ó, Wi-Fi do consultório)",
+  "logado": false,
+  "plataforma": "copilot-bing | ai-overviews | chatgpt-app | gemini-app | perplexity-app",
+  "pergunta": "Texto exato da pergunta",
+  "resumo": "O que a resposta disse, em 1 a 3 frases próprias (não copie a resposta inteira)",
+  "urlsCitadas": ["https://exemplo.com/pagina"],
+  "jpMencionada": false,
+  "siteOficialCitado": false
+}
