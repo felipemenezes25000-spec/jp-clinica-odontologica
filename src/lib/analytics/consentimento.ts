@@ -45,14 +45,20 @@ export function lerConsentimento(): EstadoConsentimento {
   }
 }
 
-/** Os quatro sinais do Consent Mode v2, nos dois estados possíveis. */
+/**
+ * Os quatro sinais do Consent Mode v2. `ad_personalization` fica SEMPRE
+ * negado, mesmo com o aceite: o site é de saúde, e o interesse por um
+ * tratamento não pode virar público de remarketing nem anúncio personalizado
+ * (LGPD, dado sensível; política de anúncios do Google para saúde). A medição
+ * de conversão (ad_storage, ad_user_data) e a análise seguem o aceite.
+ */
 function sinais(concedido: boolean): Record<string, "granted" | "denied"> {
   const v = concedido ? "granted" : "denied";
   return {
     analytics_storage: v,
     ad_storage: v,
     ad_user_data: v,
-    ad_personalization: v,
+    ad_personalization: "denied",
   };
 }
 

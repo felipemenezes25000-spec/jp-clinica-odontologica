@@ -318,6 +318,16 @@ describe("consentimento no <head>", () => {
     expect(u?.slice(0, 2)).toEqual(["consent", "update"]);
     expect(u?.[2]).toMatchObject({ analytics_storage: "granted", ad_storage: "granted" });
   });
+
+  it("ad_personalization nunca é concedido, nem com o aceite (site de saúde)", () => {
+    for (const escolha of ["aceito", "recusado", null]) {
+      for (const comando of rodar(escolha)) {
+        const sinaisDoComando = comando[2] as Record<string, unknown> | undefined;
+        expect(sinaisDoComando?.["ad_personalization"]).toBe("denied");
+      }
+    }
+    expect(SCRIPT_CONSENTIMENTO).not.toMatch(/ad_personalization:'granted'/u);
+  });
 });
 
 describe("documento ANALYTICS-CONVERSOES.md espelha o código", () => {

@@ -14,7 +14,8 @@ const ehArguments = (m: unknown): m is IArguments =>
   Object.prototype.toString.call(m) === "[object Arguments]";
 
 function sinais(v: "granted" | "denied") {
-  return { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: v };
+  // ad_personalization nunca é concedido (site de saúde; ver consentimento.ts).
+  return { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: "denied" };
 }
 
 describe("consentimento → Google", () => {

@@ -71,7 +71,9 @@ export const SCRIPT_CONSENTIMENTO = [
   // atualização chega tarde demais para ela.
   "gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});",
   "try{var c=localStorage.getItem('jp:consentimento');",
-  "if(c==='aceito'){gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});}",
+  // ad_personalization fica negado mesmo com o aceite (site de saúde: nada de
+  // remarketing por interesse em tratamento). Ver `sinais()` em consentimento.ts.
+  "if(c==='aceito'){gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'});}",
   "}catch(e){}",
 ].join("");
 
