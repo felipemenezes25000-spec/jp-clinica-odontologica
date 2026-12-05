@@ -27,6 +27,7 @@ import { EQUIPE, GESTOR, RESPONSAVEL_TECNICA } from "@/lib/jp";
  */
 const DIA_03_12 = new Date("2026-12-03T15:00:00Z");
 const DIA_04_12 = new Date("2026-12-04T15:00:00Z");
+const DIA_05_12 = new Date("2026-12-05T15:00:00Z");
 
 const exemplo = (parcial: Partial<Artigo> = {}): Artigo => ({
   slug: "exemplo",
@@ -109,7 +110,7 @@ describe("revisora externa e rascunhos", () => {
     expect(e).toMatch(/registro/u);
   });
 
-  it("os catorze textos aprovados pela RT (5 em 03/12/2026 e 9 em 04/12/2026) estão publicados com a RT como revisora e data real", () => {
+  it("os dezenove textos aprovados pela RT (5 em 03/12, 9 em 04/12 e 5 em 05/12/2026) estão publicados com a RT como revisora e data real", () => {
     const antigos = [
       "dentadura-ou-protocolo",
       "dor-na-mandibula-dtm",
@@ -129,11 +130,26 @@ describe("revisora externa e rascunhos", () => {
       // Retido até a clínica responder; publicado depois, no mesmo dia.
       "clareamento-caseiro-ou-no-consultorio",
     ];
-    expect(ARTIGOS.map((a) => a.slug).sort()).toEqual([...antigos, ...novos].sort());
+    // Lote de 04/12 que esperava a RT em em-revisao.ts; aprovado em 05/12/2026.
+    const lote05 = [
+      "implante-dentario-como-funciona-e-dor",
+      "cuidados-depois-do-implante-dentario",
+      "dente-sensivel-ao-gelado",
+      "dente-amarelado-e-clareamento",
+      "retracao-gengival-tem-tratamento",
+    ];
+    expect(ARTIGOS.map((a) => a.slug).sort()).toEqual([...antigos, ...novos, ...lote05].sort());
     for (const a of ARTIGOS) {
       expect(a.revisor).toBe(RESPONSAVEL_TECNICA.nome);
       expect(a.autor).toBeUndefined();
-      expect(validarArtigo(a, novos.includes(a.slug) ? DIA_04_12 : DIA_03_12)).toEqual([]);
+      const dia = lote05.includes(a.slug)
+        ? DIA_05_12
+        : novos.includes(a.slug)
+          ? DIA_04_12
+          : DIA_03_12;
+      expect(validarArtigo(a, dia)).toEqual([]);
+      if (lote05.includes(a.slug))
+        expect([a.publicadoEm, a.revisadoEm]).toEqual(["2026-12-05", "2026-12-05"]);
       expect(dadosDoArtigo(a).author).toMatchObject({
         "@id": "https://www.jpclinicaodontologica.com.br/#clinica",
         name: expect.any(String),

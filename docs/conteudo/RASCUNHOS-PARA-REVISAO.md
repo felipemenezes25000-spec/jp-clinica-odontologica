@@ -637,7 +637,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0d954
 
 ## Como funciona o implante dentário e a cirurgia dói?
 
-`/conteudo/implante-dentario-como-funciona-e-dor` · versão `071040cf1fe065` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/implante-dentario-como-funciona-e-dor` · versão `071040cf1fe065` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-05**
 
 **Resposta direta.** O implante é um pino, em geral de titânio, colocado no osso da mandíbula ou da maxila para servir de raiz a uma coroa, ponte ou prótese. A colocação costuma ser feita com anestesia local, e a pessoa não sente dor durante o procedimento; o incômodo vem depois e, em geral, é controlado com a orientação do dentista.
 
@@ -682,7 +682,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 07104
 
 ## Quais cuidados tomar depois de colocar um implante dentário?
 
-`/conteudo/cuidados-depois-do-implante-dentario` · versão `03a7c8f49ae04f` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/cuidados-depois-do-implante-dentario` · versão `03a7c8f49ae04f` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-05**
 
 **Resposta direta.** Nos primeiros dias, a regra geral é seguir a orientação escrita do dentista que fez a cirurgia: controlar o inchaço, manter a higiene sem machucar a região, comer alimentos adequados e comparecer ao retorno para retirar os pontos e conferir a cicatrização. Os detalhes mudam conforme o caso, por isso a orientação da sua clínica vale mais que qualquer lista geral.
 
@@ -726,7 +726,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 03a7c
 
 ## Por que o dente fica sensível ao gelado?
 
-`/conteudo/dente-sensivel-ao-gelado` · versão `078c837461b35a` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/dente-sensivel-ao-gelado` · versão `078c837461b35a` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-05**
 
 **Resposta direta.** Em geral, porque a dentina, camada mais mole que fica sob o esmalte ou a gengiva, ficou exposta, e o frio chega mais fácil ao nervo do dente. Isso pode ter causas simples, como desgaste do esmalte ou gengiva retraída, ou problemas que precisam de tratamento, como cárie, trinca ou restauração desgastada. Só o exame mostra qual é o caso.
 
@@ -770,7 +770,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 078c8
 
 ## Por que o dente fica amarelado e o clareamento enfraquece o dente?
 
-`/conteudo/dente-amarelado-e-clareamento` · versão `0481c54299d314` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/dente-amarelado-e-clareamento` · versão `0481c54299d314` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-05**
 
 **Resposta direta.** O dente pode amarelar por manchas na superfície (café, chá, vinho, tabaco), por mudanças dentro do dente (alguns medicamentos usados na infância, trauma, cárie) e pelo envelhecimento, quando o esmalte afina e a dentina, mais amarelada, aparece mais. As fontes consultadas descrevem como efeitos mais comuns do clareamento a sensibilidade e a irritação da gengiva, em geral temporárias; ainda assim, ele exige avaliação antes.
 
@@ -814,7 +814,7 @@ Nome: ____________________ CRO: ____________ Data: _**/**_/______ Versão: 0481c
 
 ## Retração gengival tem tratamento?
 
-`/conteudo/retracao-gengival-tem-tratamento` · versão `0df737e81a5a6b` · **AGUARDANDO REVISÃO — não publicado**
+`/conteudo/retracao-gengival-tem-tratamento` · versão `0df737e81a5a6b` · **PUBLICADO — versão aprovada por Dra. Juliana Pelisser Barbosa (CROSP 75.159) em 2026-12-05**
 
 **Resposta direta.** Tem, mas o tratamento depende da causa e do quanto a gengiva recuou. A retração deixa a raiz do dente à mostra e pode ser sinal de doença da gengiva (periodontite), que precisa ser controlada. A gengiva que já recuou não costuma voltar sozinha; em alguns casos, o dentista pode indicar enxerto de gengiva para proteger a raiz.
 

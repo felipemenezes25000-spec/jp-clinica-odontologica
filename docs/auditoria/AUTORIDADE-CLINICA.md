@@ -4,7 +4,7 @@
 
 ## Infraestrutura (implementada)
 
-`src/lib/conteudo/artigos.ts`: tipo `Artigo` (pergunta, resposta direta, seções, quando procurar avaliação, limitações, perguntas relacionadas, referências, autor, revisor, publicadoEm, revisadoEm) e `validarArtigo`, que reprova: revisor que não seja dentista com CRO da equipe de `jp.ts`; autor fora da equipe; menos de 2 referências https; datas inválidas/futuras (comparadas no fuso de São Paulo); `revisadoEm` anterior a `publicadoEm`; `tratamentoRelacionado` fora de `TRATAMENTOS`; linguagem vedada pela Res. CFO 196/2019. `ARTIGOS` tem **14 artigos publicados** (5 desde o PR #18, em 03/12/2026; 9 aprovados em 04/12/2026; contagem conferida em `rascunhos.ts` e `aprovacoes.ts` em 05/12/2026), servidos em `/conteudo/$slug`, no sitemap e no llms.txt.
+`src/lib/conteudo/artigos.ts`: tipo `Artigo` (pergunta, resposta direta, seções, quando procurar avaliação, limitações, perguntas relacionadas, referências, autor, revisor, publicadoEm, revisadoEm) e `validarArtigo`, que reprova: revisor que não seja dentista com CRO da equipe de `jp.ts`; autor fora da equipe; menos de 2 referências https; datas inválidas/futuras (comparadas no fuso de São Paulo); `revisadoEm` anterior a `publicadoEm`; `tratamentoRelacionado` fora de `TRATAMENTOS`; linguagem vedada pela Res. CFO 196/2019. `ARTIGOS` tem **19 artigos publicados** (5 desde o PR #18, em 03/12/2026; 9 aprovados em 04/12/2026; 5 aprovados em 05/12/2026; contagem conferida em `rascunhos.ts` e `aprovacoes.ts` em 05/12/2026). Cada texto fica em `src/lib/conteudo/textos/<slug>.ts` e chega ao navegador num pacote próprio (`carregar-artigo.ts`), servidos em `/conteudo/$slug`, no sitemap e no llms.txt.
 
 ## Fluxo de aprovação — POR VERSÃO (desde 03/12/2026, commit cf1c3d5)
 

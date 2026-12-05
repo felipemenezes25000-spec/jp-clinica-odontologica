@@ -1,8 +1,8 @@
 # Pauta editorial — textos clínicos
 
-> Pauta E-05 da auditoria de SEO/AEO. Base: `docs/auditoria/aeo-perguntas.json` (perguntas reais do paciente, por estágio). Os textos aguardando revisão estão em `src/lib/conteudo/em-revisao.ts` (o site não carrega esse arquivo), os já aprovados em `rascunhos.ts`, e o documento de revisão em `docs/conteudo/RASCUNHOS-PARA-REVISAO.md` (gerado por `node scripts/exportar-rascunhos.mjs`).
+> Pauta E-05 da auditoria de SEO/AEO. Base: `docs/auditoria/aeo-perguntas.json` (perguntas reais do paciente, por estágio). Os textos aguardando revisão ficam em `src/lib/conteudo/em-revisao.ts` (o site não carrega esse arquivo; vazio desde 05/12/2026), os já aprovados em `src/lib/conteudo/textos/<slug>.ts` (listados em `rascunhos.ts`), e o documento de revisão em `docs/conteudo/RASCUNHOS-PARA-REVISAO.md` (gerado por `node scripts/exportar-rascunhos.mjs`).
 >
-> Atualizado em 05/12/2026. **Só está no ar o texto cuja versão exata foi aprovada por escrito pela responsável técnica (Dra. Juliana Pelisser Barbosa, CROSP 75.159) e registrada em `src/lib/conteudo/aprovacoes.ts`.** Hoje são 14 artigos publicados (contagem de `rascunhos.ts` e `aprovacoes.ts`) e 5 aguardando revisão em `em-revisao.ts`. Estado de produção vigente: `docs/auditoria/STATUS-IMPLEMENTACAO.md`.
+> Atualizado em 05/12/2026. **Só está no ar o texto cuja versão exata foi aprovada por escrito pela responsável técnica (Dra. Juliana Pelisser Barbosa, CROSP 75.159) e registrada em `src/lib/conteudo/aprovacoes.ts`.** Hoje são 19 artigos publicados (contagem de `rascunhos.ts` e `aprovacoes.ts`) e nenhum aguardando revisão em `em-revisao.ts` (os 5 foram aprovados em 05/12/2026). Estado de produção vigente: `docs/auditoria/STATUS-IMPLEMENTACAO.md`.
 
 ## Textos já publicados
 
@@ -32,17 +32,17 @@ Aprovados em 04/12/2026 (9):
 
 O de clareamento foi aprovado junto com a confirmação das respostas da clínica (ver `RT_E_CLINICA_04_12_2026` em `aprovacoes.ts`).
 
-## Aguardando revisão da RT (5, em `em-revisao.ts`)
+## Aprovados pela RT em 05/12/2026 e publicados (antes em `em-revisao.ts`)
 
-Sem aprovação registrada; o site não importa esse arquivo. URLs só existem após aprovação.
+Aprovados sem alterações pela RT em 05/12/2026 (`RT_05_12_2026` em `aprovacoes.ts`); cada texto está em `src/lib/conteudo/textos/<slug>.ts` e no ar em `/conteudo/<slug>`.
 
 | Pergunta                                                           | Rascunho                                | Status             |
 | ------------------------------------------------------------------ | --------------------------------------- | ------------------ |
-| Como funciona o implante dentário e a cirurgia dói?                | `implante-dentario-como-funciona-e-dor` | Aguardando revisão |
-| Quais cuidados tomar depois de colocar um implante dentário?       | `cuidados-depois-do-implante-dentario`  | Aguardando revisão |
-| Por que o dente fica sensível ao gelado?                           | `dente-sensivel-ao-gelado`              | Aguardando revisão |
-| Por que o dente fica amarelado e o clareamento enfraquece o dente? | `dente-amarelado-e-clareamento`         | Aguardando revisão |
-| Retração gengival tem tratamento?                                  | `retracao-gengival-tem-tratamento`      | Aguardando revisão |
+| Como funciona o implante dentário e a cirurgia dói?                | `implante-dentario-como-funciona-e-dor` | Publicado em 05/12 |
+| Quais cuidados tomar depois de colocar um implante dentário?       | `cuidados-depois-do-implante-dentario`  | Publicado em 05/12 |
+| Por que o dente fica sensível ao gelado?                           | `dente-sensivel-ao-gelado`              | Publicado em 05/12 |
+| Por que o dente fica amarelado e o clareamento enfraquece o dente? | `dente-amarelado-e-clareamento`         | Publicado em 05/12 |
+| Retração gengival tem tratamento?                                  | `retracao-gengival-tem-tratamento`      | Publicado em 05/12 |
 
 Critérios de escolha: pergunta sem resposta pública no mapa, sem repetir os artigos nem as páginas de tratamento, e com fonte oficial ou científica que sustente o texto. A correspondência de cada frase com a fonte deve ser conferida pela revisora (`FONTES-DOS-RASCUNHOS.md`).
 

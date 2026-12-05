@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { ARTIGOS, resumoDoArtigo as resumoDeArtigos } from "./artigos";
 import { dadosDoIndice } from "./dados-do-indice";
 import { INDICE_DE_ARTIGOS, resumoDoIndice, type ResumoDeArtigo } from "./indice";
+import { RASCUNHOS } from "./rascunhos";
 import { NOME_DO_INDICE, resumoDoArtigo } from "./resumo";
 
 const RAIZ = join(import.meta.dirname, "..", "..", "..");
@@ -84,14 +85,15 @@ describe("índice editorial leve (indice.ts)", () => {
 });
 
 describe("o corpo dos artigos fica fora do JavaScript das páginas", () => {
-  // Só artigos.ts, o script, o llms (handler de servidor) e testes podem importar o corpo.
-  // O cliente (rotas e componentes) só o toca por import() no loader da rota do artigo,
-  // e pelo import estático do COMPONENTE dessa mesma rota (pacote separado pelo TanStack).
+  // Só artigos.ts, rascunhos.ts, o script, o llms (handler de servidor) e testes podem
+  // importar o corpo. O cliente (rotas e componentes) só o toca por carregar-artigo.ts,
+  // que baixa o pacote de UM texto (import.meta.glob de textos/), no loader e no
+  // componente da rota do artigo.
   const IMPORT_ESTATICO = /(?:^|\n)\s*(?:import|export)\s[^;]*?from\s+["']([^"']+)["']/gu;
   const ALVO =
     /(?:^|\/)conteudo\/(artigos|rascunhos|aprovacoes|versao)$|^\.\/(artigos|rascunhos|aprovacoes|versao)$/u;
 
-  it("rotas e componentes não importam artigos/rascunhos/aprovacoes/versao de forma estática (exceto a rota do artigo)", () => {
+  it("rotas e componentes não importam artigos/rascunhos/aprovacoes/versao de forma estática", () => {
     const culpados: string[] = [];
     for (const f of [...fontes(join(SRC, "routes")), ...fontes(join(SRC, "components"))]) {
       const texto = readFileSync(f, "utf8");
@@ -103,8 +105,9 @@ describe("o corpo dos artigos fica fora do JavaScript das páginas", () => {
         culpados.push(`${rel(f)} → ${alvo}`);
       }
     }
-    // A única exceção é o componente da rota do artigo (src/routes/conteudo/$slug.tsx).
-    expect(culpados).toEqual(["src/routes/conteudo/$slug.tsx → @/lib/conteudo/artigos"]);
+    // Até 05/12/2026 o componente da rota do artigo importava artigos.ts (todos os
+    // textos num pacote só). Agora ele usa carregar-artigo.ts e não há exceção.
+    expect(culpados).toEqual([]);
   });
 
   it("em src/lib só artigos.ts, o llms (servidor) e o dado do próprio conteúdo importam o corpo", () => {
@@ -112,6 +115,8 @@ describe("o corpo dos artigos fica fora do JavaScript das páginas", () => {
       "src/lib/llms.ts",
       "src/lib/conteudo/artigos.ts",
       "src/lib/conteudo/rascunhos.ts",
+      // A regra de publicação: lê aprovacoes.ts e versao.ts, nunca rascunhos.ts.
+      "src/lib/conteudo/publicacao.ts",
     ]);
     const culpados = fontes(join(SRC, "lib"))
       .map(rel)
@@ -123,5 +128,37 @@ describe("o corpo dos artigos fica fora do JavaScript das páginas", () => {
         );
       });
     expect(culpados).toEqual([]);
+  });
+
+  it("cada texto de textos/ só entra por rascunhos.ts (servidor) e por carregar-artigo.ts (um pacote por texto)", () => {
+    const culpados: string[] = [];
+    for (const f of [...fontes(SRC)].map(rel)) {
+      if (f === "src/lib/conteudo/rascunhos.ts" || /\.test\.tsx?$/u.test(f)) continue;
+      const texto = readFileSync(join(RAIZ, f), "utf8");
+      for (const m of texto.matchAll(IMPORT_ESTATICO))
+        if (/(?:^|\/)textos\//u.test(m[1] ?? "") && !/^\s*import\s+type\s/u.test(m[0].trimStart()))
+          culpados.push(`${f} → ${m[1] ?? ""}`);
+    }
+    expect(culpados).toEqual([]);
+    const carregador = readFileSync(join(SRC, "lib/conteudo/carregar-artigo.ts"), "utf8");
+    expect(carregador).toMatch(/import\.meta\.glob<Rascunho>\("\.\/textos\/\*\.ts"/u);
+    // Só `import type` de artigos/rascunhos: um import de valor traria todos os textos.
+    expect(carregador).not.toMatch(
+      /^import\s+(?!type\s)[^;]*from\s+["']\.\/(?:artigos|rascunhos)["']/mu,
+    );
+    // publicacao.ts está em `permitidos` (lê aprovacoes/versao), mas carregar-artigo
+    // o importa: um import de valor de artigos/rascunhos ali juntaria os textos.
+    const publicacao = readFileSync(join(SRC, "lib/conteudo/publicacao.ts"), "utf8");
+    expect(publicacao).not.toMatch(
+      /^import\s+(?!type\s)[^;]*from\s+["'](?:\.\/|@\/lib\/conteudo\/)(?:artigos|rascunhos|textos\/[^"']*)["']/mu,
+    );
+  });
+
+  it("textos/ tem um arquivo por texto de RASCUNHOS, com o slug no nome", () => {
+    const arquivos = readdirSync(join(SRC, "lib/conteudo/textos"))
+      .filter((n) => n.endsWith(".ts"))
+      .map((n) => n.replace(/\.ts$/u, ""))
+      .sort();
+    expect(arquivos).toEqual(RASCUNHOS.map((r) => r.slug).sort());
   });
 });

@@ -62,6 +62,21 @@ Achado de ambiente: um `node_modules` local divergente (mesmas versões no lockf
 
 **Sem dados.** CrUX: "Nenhum dado" nas 8 rotas, na mesma leitura de 05/12 e na de 04/12. O site não tem tráfego suficiente para amostra de campo; o Search Console ainda não mostra Core Web Vitals. Nenhum número de laboratório acima deve ser lido como experiência de usuário real. Retomada: `PLANO-DE-MANUTENCAO.md`, seção "Retomada de dados de campo".
 
+## Rodada 10 — um pacote por texto de artigo (05/12/2026)
+
+**Causa.** Com os 5 artigos aprovados em 05/12 (19 no total), o pacote único `artigos-*.js` da rodada 9 passaria a levar todos os textos a cada página de artigo e estouraria o teto de JS do artigo (168 KB). A decisão foi não subir o teto.
+
+**O que mudou.**
+
+- Cada texto está em `src/lib/conteudo/textos/<slug>.ts`. `rascunhos.ts` importa todos, para o servidor, o sitemap, o llms, os scripts e os testes.
+- `carregar-artigo.ts` usa `import.meta.glob("./textos/*.ts")` e aplica a regra de publicação (`publicacao.ts`). O loader e o componente da rota (`useArtigo`, com `use()` e `Suspense`; a hidratação mantém o HTML do servidor) baixam só o texto da página aberta.
+- `dadosDoArtigo` foi para `dados-do-artigo.ts`, para a rota não puxar `artigos.ts`.
+- Travas novas:
+  - `indice.test.ts`: `textos/` só entra por `rascunhos.ts` e pelo glob; nem o carregador nem `publicacao.ts` importam `artigos`/`rascunhos` como valor; um arquivo por slug.
+  - `conferir-bundle.mjs`: cada pacote tem no máximo um literal de texto, e o número de pacotes com texto é igual ao de arquivos em `textos/`.
+
+**Medição local** (`scripts/servidor-site-e2e.mjs`, sem GTM): o artigo cai de 167 KB (produção, rodada 9, 14 artigos) para 155 KB de JS, com 19 artigos. Cada texto pesa ~1,4–1,5 KB gzip e `carregar-artigo` 2,0 KB gzip. As outras páginas sobem ~1 KB porque o índice leve tem 19 entradas, e todas seguem dentro do orçamento. Os números de produção ficam no bloco Estado vigente de `STATUS-IMPLEMENTACAO.md`.
+
 ## Rodada 9 — índice editorial leve: corpo dos artigos fora do JS de entrada (05/12/2026, laboratório local)
 
 **Causa (PERF-01.b).** `artigos.ts` importava `rascunhos.ts` e `aprovacoes.ts` de forma estática, e os módulos de rota (head/loader de `/conteudo` e de `/conteudo/$slug`), `Organico.tsx` (todas as páginas de tratamento e landings) e `urgencia-odontologica.tsx` o alcançavam. O texto dos 14 artigos (~38 KB brutos, ~14 KB gzip) ia no `index-*.js` que toda página baixa, home inclusa.

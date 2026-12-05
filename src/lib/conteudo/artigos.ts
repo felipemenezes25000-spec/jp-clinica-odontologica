@@ -1,25 +1,28 @@
-import {
-  ID_CLINICA,
-  idPessoa,
-  noMinimoDaClinica,
-  noMinimoDoSite,
-  registroComoIdentificador,
-} from "@/lib/dadosEstruturados";
-import { EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS, ehDentista } from "@/lib/jp";
+import { EQUIPE, RESPONSAVEL_TECNICA, TRATAMENTOS, ehDentista } from "@/lib/jp";
 
-import { APROVACOES, type Aprovacao } from "./aprovacoes";
-import { RASCUNHOS, type Rascunho } from "./rascunhos";
+import { dadosDoArtigo } from "./dados-do-artigo";
 import { dadosDoIndice } from "./dados-do-indice";
+import { aprovacaoVigente, artigosPublicaveis, publicarTexto } from "./publicacao";
+import { RASCUNHOS } from "./rascunhos";
 import { NOME_DO_INDICE, resumoDoArtigo } from "./resumo";
-import { versaoDoTexto } from "./versao";
 
 /*
- * Compatibilidade: o nome do índice, o resumo e o JSON-LD do índice moram em
- * módulos leves (resumo.ts, dados-do-indice.ts) para o JavaScript de todas as
- * páginas não carregar o corpo dos artigos. Quem já importava daqui continua
- * funcionando (servidor, testes, scripts).
+ * Compatibilidade: o nome do índice, o resumo, a regra de publicação e o
+ * JSON-LD moram em módulos leves (resumo.ts, publicacao.ts, dados-do-indice.ts,
+ * dados-do-artigo.ts) para o JavaScript das páginas não carregar o corpo dos
+ * artigos; a página de um artigo baixa só o texto dela (carregar-artigo.ts).
+ * Este arquivo importa TODOS os textos: fica para o servidor, os testes e os
+ * scripts. Quem já importava daqui continua funcionando.
  */
-export { NOME_DO_INDICE, dadosDoIndice, resumoDoArtigo };
+export {
+  NOME_DO_INDICE,
+  aprovacaoVigente,
+  artigosPublicaveis,
+  dadosDoArtigo,
+  dadosDoIndice,
+  publicarTexto,
+  resumoDoArtigo,
+};
 
 /**
  * BIBLIOTECA EDITORIAL — o contrato de um artigo clínico.
@@ -73,44 +76,6 @@ export type Artigo = {
   /** Tratamento com página a que o artigo leva. */
   tratamentoRelacionado?: string;
 };
-
-/**
- * Aprovação cuja versão confere com o texto ATUAL do rascunho, ou nada.
- * Linhas antigas do registro (versões anteriores) não publicam o texto novo.
- */
-export function aprovacaoVigente(
-  r: Rascunho,
-  aprovacoes: readonly Aprovacao[] = APROVACOES,
-): Aprovacao | undefined {
-  const versao = versaoDoTexto(r);
-  return aprovacoes
-    .filter((a) => a.slug === r.slug && a.versao === versao)
-    .sort((a, b) => b.aprovadoEm.localeCompare(a.aprovadoEm))[0];
-}
-
-/**
- * O cruzamento que publica: só rascunho com aprovação da versão atual. O
- * texto foi redigido pela clínica; por isso não há `autor` pessoa — a autoria
- * é da organização e a dentista que aprovou consta como revisora.
- */
-export function artigosPublicaveis(
-  rascunhos: readonly Rascunho[],
-  aprovacoes: readonly Aprovacao[] = APROVACOES,
-): Artigo[] {
-  return rascunhos.flatMap((r) => {
-    const ap = aprovacaoVigente(r, aprovacoes);
-    if (ap === undefined) return [];
-    return [
-      {
-        ...r,
-        revisor: ap.revisor,
-        ...(ap.externa ? { revisorExterno: { nome: ap.revisor, registro: ap.registro } } : {}),
-        publicadoEm: ap.publicadoEm,
-        revisadoEm: ap.aprovadoEm,
-      },
-    ];
-  });
-}
 
 /** PUBLICADOS — e nada além deles chega a rota, sitemap, llms.txt ou JSON-LD. */
 export const ARTIGOS: readonly Artigo[] = artigosPublicaveis(RASCUNHOS);
@@ -188,75 +153,4 @@ export function validarArtigo(a: Artigo, hoje = new Date()): string[] {
   const achado = PROIBIDO.exec(corpo);
   if (achado) erros.push(`linguagem vedada (Res. CFO 196/2019): "${achado[0]}"`);
   return erros;
-}
-
-function pessoaDoArtigo(a: Artigo, nome: string) {
-  const externo = a.revisorExterno;
-  if (externo !== undefined && externo.nome === nome) {
-    const [conselho = externo.registro, ...resto] = externo.registro.split(/\s+/u);
-    return {
-      "@type": "Person",
-      "@id": idPessoa(nome),
-      name: nome,
-      jobTitle: "Cirurgiã-dentista",
-      identifier: { "@type": "PropertyValue", propertyID: conselho, value: resto.join(" ") },
-    };
-  }
-  /*
-   * Revisor/autor interno: o mesmo @id da home, e o nó mínimo definido AQUI
-   * (nome, papel, registro e a clínica), porque quem lê só esta URL não tem a
-   * home para resolver um "@id" solto. Os dados vêm da mesma fonte da home
-   * (RESPONSAVEL_TECNICA / EQUIPE); nada de sameAs, foto ou credencial.
-   */
-  const pessoa = PESSOAS.find((p) => p.nome === nome);
-  return {
-    "@type": "Person",
-    "@id": idPessoa(nome),
-    name: nome,
-    ...(pessoa?.papel ? { jobTitle: pessoa.papel } : {}),
-    ...(pessoa?.registro ? { identifier: registroComoIdentificador(pessoa.registro) } : {}),
-    worksFor: { "@id": ID_CLINICA },
-  };
-}
-
-/** JSON-LD do artigo: só existe para artigo válido, e o revisor é um #pessoa-*. */
-export function dadosDoArtigo(a: Artigo) {
-  const url = `${SITE_URL}/conteudo/${a.slug}`;
-  return {
-    "@context": "https://schema.org",
-    "@type": "MedicalWebPage",
-    "@id": `${url}#pagina`,
-    url,
-    name: a.pergunta,
-    description: a.respostaDireta,
-    inLanguage: "pt-BR",
-    isPartOf: noMinimoDoSite(),
-    /*
-     * A clínica entra como nó (nome, telefone, endereço), e não só como
-     * referência "@id": a página do artigo não carrega o nó completo da home,
-     * e um "@id" solto não resolve para quem lê só esta URL (SEOL-03).
-     */
-    publisher: noMinimoDaClinica(),
-    author: a.autor !== undefined ? pessoaDoArtigo(a, a.autor) : noMinimoDaClinica(),
-    reviewedBy: pessoaDoArtigo(a, a.revisor),
-    datePublished: a.publicadoEm,
-    // dateModified é o campo de frescor que buscadores e IAs mais leem; aqui
-    // ele é a data da última revisão aprovada pela RT, nunca "hoje".
-    dateModified: a.revisadoEm,
-    lastReviewed: a.revisadoEm,
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: NOME_DO_INDICE,
-          item: `${SITE_URL}/conteudo`,
-        },
-        { "@type": "ListItem", position: 3, name: a.pergunta, item: url },
-      ],
-    },
-    citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, url: r.url })),
-  };
 }

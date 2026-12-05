@@ -149,8 +149,8 @@ describe("docs/auditoria/aeo-perguntas.json", () => {
     }
   });
 
-  it("os 14 artigos publicados em /conteudo/<slug> estão mapeados nas perguntas que respondem", () => {
-    expect(ARTIGOS).toHaveLength(14);
+  it("os 19 artigos publicados em /conteudo/<slug> estão mapeados nas perguntas que respondem", () => {
+    expect(ARTIGOS).toHaveLength(19);
     // Estes dois não têm pergunta própria no mapa: o primeiro responde a uma
     // pergunta de preço (BLOQUEADA, o site não publica valores) e o segundo é
     // uma pergunta de confiança que o mapa não traz.

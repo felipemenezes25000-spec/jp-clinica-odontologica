@@ -29,6 +29,7 @@ describe("relações reais entre tratamento e artigo", () => {
       "mau-halito-gengiva",
       "boca-seca-carie",
       "gestante-no-dentista",
+      "retracao-gengival-tem-tratamento",
     ]);
     expect(artigosDoTratamento("proteses-dentarias").map((a) => a.slug)).toEqual([
       "dentadura-ou-protocolo",
@@ -36,12 +37,19 @@ describe("relações reais entre tratamento e artigo", () => {
     expect(artigosDoTratamento("restauracoes").map((a) => a.slug)).toEqual([
       "tratamento-de-canal",
       "dor-de-dente-a-noite",
+      "dente-sensivel-ao-gelado",
     ]);
     expect(artigosDoTratamento("implantes-dentarios").map((a) => a.slug)).toEqual([
       "quanto-custa-implante-dentario",
+      "implante-dentario-como-funciona-e-dor",
+      "cuidados-depois-do-implante-dentario",
     ]);
     expect(artigosDoTratamento("odontopediatria").map((a) => a.slug)).toEqual([
       "carie-no-dente-de-leite",
+    ]);
+    expect(artigosDoTratamento("clareamento-dental").map((a) => a.slug)).toEqual([
+      "clareamento-caseiro-ou-no-consultorio",
+      "dente-amarelado-e-clareamento",
     ]);
   });
 

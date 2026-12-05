@@ -1,6 +1,6 @@
 # Fontes dos rascunhos em revisão
 
-> Cada afirmação clínica dos cinco rascunhos de `src/lib/conteudo/em-revisao.ts` e a fonte em que foi conferida. Páginas consultadas em **2026-12-04**. Todos os textos estão **AGUARDANDO REVISÃO** da responsável técnica: nenhuma aprovação foi registrada e nada aqui está no ar. A revisora deve conferir cada frase com a fonte; onde o texto generaliza, está marcado como "redação da clínica".
+> Cada afirmação clínica dos cinco textos que estavam em `src/lib/conteudo/em-revisao.ts` (hoje em `src/lib/conteudo/textos/<slug>.ts`) e a fonte em que foi conferida. Páginas consultadas em **2026-12-04**. Os cinco textos foram **aprovados pela responsável técnica em 05/12/2026**, sem alterações, e estão publicados (linhas `RT_05_12_2026` em `aprovacoes.ts`). A revisora deve conferir cada frase com a fonte; onde o texto generaliza, está marcado como "redação da clínica".
 
 Fontes principais (todas com data de consulta 2026-12-04):
 

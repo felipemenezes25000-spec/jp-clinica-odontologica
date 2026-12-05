@@ -104,7 +104,8 @@ export function cortarNaPalavra(texto: string, limite: number): string {
  * e prótese protocolo?" chegava a 66 caracteres: o Google cortava justo a
  * marca. A região entra quando sobra espaço (é o que quem busca digita), e a
  * marca encolhe antes de a pergunta ser mexida. A pergunta nunca é reescrita —
- * só se ela sozinha passar do limite é que se corta, e então numa palavra.
+ * só se ela sozinha passar do limite é que se corta, e então numa palavra (sem
+ * deixar artigo ou preposição solta antes das reticências: "enfraquece o…").
  */
 export function tituloDeArtigo(pergunta: string): string {
   const base = pergunta.trim();
@@ -112,8 +113,23 @@ export function tituloDeArtigo(pergunta: string): string {
     const t = `${base} | ${fecho}`;
     if (t.length <= LIMITE_TITULO) return t;
   }
-  return cortarNaPalavra(base, LIMITE_TITULO);
+  const cortado = cortarNaPalavra(base, LIMITE_TITULO);
+  // Coube sem marca nenhuma: a pergunta vai inteira, sem reticências.
+  if (!cortado.endsWith("…")) return cortado;
+  let corpo = cortado.slice(0, -1);
+  // Tira artigo/preposição/conjunção solta no fim ("para a", "dente, o") e a
+  // pontuação que ficar exposta; palavra curta de conteúdo ("pH") fica.
+  for (;;) {
+    const sem = corpo.replace(PALAVRA_SOLTA_NO_FIM, "").replace(/[\s,;:.-]+$/u, "");
+    if (sem === corpo || sem.length === 0) break;
+    corpo = sem;
+  }
+  return `${corpo}…`;
 }
+
+/** Palavras que não fecham um título cortado: artigos, preposições e conjunções curtas. */
+const PALAVRA_SOLTA_NO_FIM =
+  /\s+(?:o|a|os|as|um|uma|e|é|ou|de|do|da|dos|das|em|no|na|nos|nas|ao|aos|à|às|por|para|pra|com|sem|que|se)$/iu;
 
 /** Faixa que o Google costuma exibir inteira: abaixo disso desperdiça espaço, acima corta. */
 export const DESCRICAO_MIN = 120;

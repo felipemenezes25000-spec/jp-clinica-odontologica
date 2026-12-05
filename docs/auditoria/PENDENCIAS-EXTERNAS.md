@@ -9,7 +9,7 @@
 | Ações humanas pendentes (uma tabela só) | `ENCERRAMENTO-FINAL.md`, seção 12                    |
 | Estado de cada item da missão           | `MATRIZ-ENCERRAMENTO.md`                             |
 | Perguntas para a clínica                | `docs/conteudo/CHECKLIST-CLINICA.md` (H15 do quadro) |
-| Textos aguardando a RT                  | `docs/conteudo/RASCUNHOS-PARA-REVISAO.md` (H16)      |
+| Frases sem fonte primária para a RT     | `docs/conteudo/FONTES-DOS-RASCUNHOS.md` (H16)        |
 | O que está no ar                        | `STATUS-IMPLEMENTACAO.md`, bloco Estado vigente      |
 
 ## Resolvido em 05/12/2026

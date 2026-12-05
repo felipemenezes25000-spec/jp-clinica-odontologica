@@ -5,7 +5,7 @@
 ## Estado vigente (05/12/2026)
 
 - **No ar:** deploy `dpl_77dLWSSBUkF1QCyRS1puYWULdSvL`, código `b961fbc`, publicado em 05/12 com autorização do dono. Smoke de produção sem problema (verificador com o SHA esperado, auditor de SEO, orçamento de carregamento, FAQ do JSON-LD visível). Rollback pronto para o deploy anterior (`dpl_6keUCMHUFMMmXcjwAHo68arLHHvJ`, `2403517`).
-- **Site público:** 30 URLs no sitemap, 14 artigos aprovados pela RT, `/como-chegar`, `/sobre`, `/urgencia-odontologica`, índice `/tratamentos`, JSON-LD com entidades resolvidas em cada página, sem nota de avaliação, e toda pergunta do `FAQPage` visível na tela (a de clareamento não estava; corrigido em 05/12).
+- **Site público:** 35 URLs no sitemap, 19 artigos aprovados pela RT (os 5 últimos em 05/12), `/como-chegar`, `/sobre`, `/urgencia-odontologica`, índice `/tratamentos`, JSON-LD com entidades resolvidas em cada página, sem nota de avaliação, e toda pergunta do `FAQPage` visível na tela (a de clareamento não estava; corrigido em 05/12).
 - **Velocidade (laboratório, PageSpeed mobile, 05/12):** home 98 de mediana, outras 7 rotas 100. **Usuários reais:** sem dados no CrUX ainda.
 - **Operação:** monitor diário de produção com alerta que abre e fecha issue sozinho (testado em 05/12), relatório semanal do Search Console agendado, CI com 7 workflows de permissões mínimas, runbook e plano de manutenção atualizados.
 - **Painel Growth (`/crc/growth`):** no ar para admin, gestor e marketing; fontes externas sem credencial aparecem como "Sem credenciais", sem número inventado.

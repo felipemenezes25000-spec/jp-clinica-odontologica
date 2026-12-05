@@ -112,6 +112,40 @@ export const INDICE_DE_ARTIGOS: readonly ResumoDeArtigo[] = [
       "No clareamento caseiro supervisionado, o dentista prepara moldeiras e orienta o uso do gel em casa por um período combinado.",
     tratamentoRelacionado: "clareamento-dental",
   },
+  {
+    slug: "implante-dentario-como-funciona-e-dor",
+    pergunta: "Como funciona o implante dentário e a cirurgia dói?",
+    resumo:
+      "O implante é um pino, em geral de titânio, colocado no osso da mandíbula ou da maxila para servir de raiz a uma coroa, ponte ou prótese.",
+    tratamentoRelacionado: "implantes-dentarios",
+  },
+  {
+    slug: "cuidados-depois-do-implante-dentario",
+    pergunta: "Quais cuidados tomar depois de colocar um implante dentário?",
+    resumo:
+      "Nos primeiros dias, a regra geral é seguir a orientação escrita do dentista que fez a cirurgia: controlar o inchaço, manter a higiene sem machucar…",
+    tratamentoRelacionado: "implantes-dentarios",
+  },
+  {
+    slug: "dente-sensivel-ao-gelado",
+    pergunta: "Por que o dente fica sensível ao gelado?",
+    resumo:
+      "Em geral, porque a dentina, camada mais mole que fica sob o esmalte ou a gengiva, ficou exposta, e o frio chega mais fácil ao nervo do dente.",
+    tratamentoRelacionado: "restauracoes",
+  },
+  {
+    slug: "dente-amarelado-e-clareamento",
+    pergunta: "Por que o dente fica amarelado e o clareamento enfraquece o dente?",
+    resumo:
+      "O dente pode amarelar por manchas na superfície (café, chá, vinho, tabaco), por mudanças dentro do dente (alguns medicamentos usados na infância,…",
+    tratamentoRelacionado: "clareamento-dental",
+  },
+  {
+    slug: "retracao-gengival-tem-tratamento",
+    pergunta: "Retração gengival tem tratamento?",
+    resumo: "Tem, mas o tratamento depende da causa e do quanto a gengiva recuou.",
+    tratamentoRelacionado: "limpeza-profilaxia",
+  },
 ];
 
 /** O resumo já está no índice; mesmo papel de resumoDoArtigo(artigo), sem o corpo. */

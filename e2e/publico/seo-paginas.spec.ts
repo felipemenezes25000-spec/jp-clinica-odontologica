@@ -30,6 +30,12 @@ const ARTIGOS = [
   "quanto-custa-implante-dentario",
   "como-saber-se-um-dentista-e-bom",
   "clareamento-caseiro-ou-no-consultorio",
+  // Aprovados pela RT em 05/12/2026.
+  "implante-dentario-como-funciona-e-dor",
+  "cuidados-depois-do-implante-dentario",
+  "dente-sensivel-ao-gelado",
+  "dente-amarelado-e-clareamento",
+  "retracao-gengival-tem-tratamento",
 ];
 
 const pegar = (html: string, re: RegExp) => [...html.matchAll(re)].map((m) => m[1] ?? "");

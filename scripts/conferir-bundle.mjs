@@ -129,8 +129,8 @@ for (const caminho of doNavegador) {
 /* -------------------------------------------------------------------------- */
 
 /**
- * O texto dos 14 artigos pesa ~14 KB gzip. Ele só pode estar no pacote da rota
- * /conteudo/<slug>, carregado por import() no loader. Um import estático
+ * O texto dos artigos pesa ~1,5 KB gzip por artigo. Ele só pode estar nos pacotes
+ * de cada texto, carregados por import() (carregar-artigo.ts) na rota /conteudo/<slug>. Um import estático
  * esquecido (Organico, urgência, /conteudo, rotas) devolve esse peso a "/", a
  * "/tratamentos/*" e a "/conteudo" sem nenhum teste vermelho. Os nomes de
  * propriedade abaixo são do corpo e a minificação os preserva.
@@ -164,6 +164,42 @@ const MARCAS_DO_CORPO = ["quandoProcurarAvaliacao", "perguntasRelacionadas"];
       `✓ O corpo dos artigos está só em ${comMarca.map(nome).join(", ")}, fora do JavaScript de entrada.`,
     );
   }
+
+  /*
+   * Um texto por pacote (05/12/2026): a página de um artigo baixa só o texto
+   * dela (src/lib/conteudo/carregar-artigo.ts). A chave do objeto do texto,
+   * seguida de aspas, só existe no literal de um texto; o código que só LÊ a
+   * propriedade (versao.ts) usa ".quandoProcurarAvaliacao" e não conta. Dois
+   * literais no mesmo pacote = algum import estático juntou os textos de novo.
+   */
+  const LITERAL = /quandoProcurarAvaliacao\s*:\s*["'`]/gu;
+  let pacotesComTexto = 0;
+  for (const c of js) {
+    const n = (readFileSync(c, "utf8").match(LITERAL) ?? []).length;
+    if (n > 0) pacotesComTexto += 1;
+    if (n > 1)
+      problemas.push(
+        `${c}: ${String(n)} textos de artigo no mesmo pacote; cada texto de src/lib/conteudo/textos/ ` +
+          "deve chegar ao navegador sozinho (só por carregar-artigo.ts, com import.meta.glob).",
+      );
+  }
+  // Cada arquivo de textos/ precisa virar o próprio pacote: menos pacotes que
+  // arquivos = textos fora do build (glob que não casa) ou juntos sem marca.
+  const pastaDosTextos = join(process.cwd(), "src", "lib", "conteudo", "textos");
+  const esperados = existsSync(pastaDosTextos)
+    ? readdirSync(pastaDosTextos).filter((n) => n.endsWith(".ts")).length
+    : 0;
+  if (pacotesComTexto === 0)
+    problemas.push(
+      'Nenhum pacote tem o literal de um texto de artigo (quandoProcurarAvaliacao: "…"): ' +
+        "a minificação mudou a forma ou os textos saíram do build; atualize esta verificação.",
+    );
+  else if (pacotesComTexto !== esperados)
+    problemas.push(
+      `${String(pacotesComTexto)} pacotes com texto de artigo, mas src/lib/conteudo/textos/ tem ` +
+        `${String(esperados)} arquivos: cada texto deve sair num pacote próprio.`,
+    );
+  else console.log(`✓ ${String(pacotesComTexto)} textos de artigo, cada um no próprio pacote.`);
 }
 
 /* -------------------------------------------------------------------------- */

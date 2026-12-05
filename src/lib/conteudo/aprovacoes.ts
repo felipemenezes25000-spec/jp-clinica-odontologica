@@ -64,6 +64,19 @@ const RT_E_CLINICA_04_12_2026 = {
     "Texto aprovado pela responsável técnica e respostas da clínica aprovadas, informado pelo Felipe no chat em 04/12/2026.",
 } as const;
 
+/**
+ * Lote de 04/12/2026 (trilha K, AEO-03): os cinco textos que estavam em
+ * em-revisao.ts, aprovados sem alterações nas versões do documento de revisão.
+ */
+const RT_05_12_2026 = {
+  revisor: "Dra. Juliana Pelisser Barbosa",
+  registro: "CROSP 75.159",
+  aprovadoEm: "2026-12-05",
+  publicadoEm: "2026-12-05",
+  origem:
+    "Aprovação dos cinco rascunhos pela responsável técnica, informada pelo Felipe no chat em 05/12/2026.",
+} as const;
+
 export const APROVACOES: readonly Aprovacao[] = [
   { slug: "tratamento-de-canal", versao: "1355e256ba727f", ...RT_03_12_2026 },
   { slug: "gengiva-sangrando", versao: "1bb10f14993a76", ...RT_03_12_2026 },
@@ -83,6 +96,11 @@ export const APROVACOES: readonly Aprovacao[] = [
     versao: "0d954d74ae6a0d",
     ...RT_E_CLINICA_04_12_2026,
   },
+  { slug: "implante-dentario-como-funciona-e-dor", versao: "071040cf1fe065", ...RT_05_12_2026 },
+  { slug: "cuidados-depois-do-implante-dentario", versao: "03a7c8f49ae04f", ...RT_05_12_2026 },
+  { slug: "dente-sensivel-ao-gelado", versao: "078c837461b35a", ...RT_05_12_2026 },
+  { slug: "dente-amarelado-e-clareamento", versao: "0481c54299d314", ...RT_05_12_2026 },
+  { slug: "retracao-gengival-tem-tratamento", versao: "0df737e81a5a6b", ...RT_05_12_2026 },
 ];
 
 /**

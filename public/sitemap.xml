@@ -3,10 +3,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.jpclinicaodontologica.com.br/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/proteses-dentarias</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -22,7 +22,7 @@
        deixaria de fora as publicadas depois do último deploy. Quem leva o robô até
        elas são os links da própria /carreiras. -->
   <url><loc>https://www.jpclinicaodontologica.com.br/carreiras</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/tratamento-de-canal</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/gengiva-sangrando</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/siso-precisa-extrair</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -37,4 +37,9 @@
   <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/quanto-custa-implante-dentario</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/como-saber-se-um-dentista-e-bom</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/clareamento-caseiro-ou-no-consultorio</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/implante-dentario-como-funciona-e-dor</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/cuidados-depois-do-implante-dentario</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/dente-sensivel-ao-gelado</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/dente-amarelado-e-clareamento</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/conteudo/retracao-gengival-tem-tratamento</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

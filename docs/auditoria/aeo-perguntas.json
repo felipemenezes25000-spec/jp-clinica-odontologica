@@ -33,13 +33,16 @@
     "tipo": "descoberta",
     "pergunta": "Dente sensível ao gelado: o que pode ser?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "prioridade": "informativa",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes",
-    "urlProposta": "/conteudo/dente-sensivel-ao-gelado",
-    "evidencia": null,
-    "aprovador": null,
-    "observacao": "Sensibilidade não é tema próprio da página"
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dente-sensivel-ao-gelado",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Por que o dente fica sensível ao gelado?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-05",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "descoberta",
@@ -80,11 +83,11 @@
     "localizada": false,
     "cobertura": "PARCIAL",
     "prioridade": "informativa",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dente-amarelado-e-clareamento",
     "urlProposta": "/conteudo/dente-amarelado-tem-solucao",
     "evidencia": null,
     "aprovador": null,
-    "observacao": "Trata clareamento; não discute causas do amarelado"
+    "observacao": "O artigo publicado explica as causas e o clareamento com avaliação; não descreve as outras opções (facetas, coroas), por isso segue parcial"
   },
   {
     "estagio": "descoberta",
@@ -229,26 +232,32 @@
     "tipo": "descoberta",
     "pergunta": "Como funciona um implante dentário?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "prioridade": "informativa",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
-    "urlProposta": "/conteudo/como-funciona-o-implante-dentario",
-    "evidencia": null,
-    "aprovador": null,
-    "observacao": "Página de implante; etapas não detalhadas como resposta direta"
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/implante-dentario-como-funciona-e-dor",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Como funciona o implante dentário e a cirurgia dói?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-05",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "informação",
     "tipo": "descoberta",
     "pergunta": "Implante dói?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "prioridade": "informativa",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
-    "urlProposta": "/conteudo/como-funciona-o-implante-dentario",
-    "evidencia": null,
-    "aprovador": null,
-    "observacao": "Dor não é tratada na página; resposta clínica exige revisão da RT"
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/implante-dentario-como-funciona-e-dor",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Como funciona o implante dentário e a cirurgia dói?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-05",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "informação",
@@ -329,13 +338,16 @@
     "tipo": "descoberta",
     "pergunta": "Clareamento enfraquece os dentes?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "prioridade": "informativa",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
-    "urlProposta": "/conteudo/clareamento-e-esmalte",
-    "evidencia": null,
-    "aprovador": null,
-    "observacao": "Não afirmar efeito sobre o esmalte sem revisão da RT"
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/dente-amarelado-e-clareamento",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Por que o dente fica amarelado e o clareamento enfraquece o dente?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-05",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "informação",
@@ -413,13 +425,16 @@
     "tipo": "descoberta",
     "pergunta": "Retração gengival tem tratamento?",
     "localizada": false,
-    "cobertura": "PARCIAL",
+    "cobertura": "RESPONDIDA",
     "prioridade": "informativa",
-    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/gengiva-sangrando",
-    "urlProposta": "/conteudo/retracao-gengival-tem-tratamento",
-    "evidencia": null,
-    "aprovador": null,
-    "observacao": "Retração gengival é pergunta relacionada do artigo de gengiva"
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/retracao-gengival-tem-tratamento",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Retração gengival tem tratamento?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-05",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "informação",
@@ -1353,13 +1368,16 @@
     "tipo": "descoberta",
     "pergunta": "Cuidados depois do implante",
     "localizada": false,
-    "cobertura": "LACUNA",
+    "cobertura": "RESPONDIDA",
     "prioridade": "informativa",
-    "paginaAlvo": null,
-    "urlProposta": "/conteudo/cuidados-depois-do-implante",
-    "evidencia": null,
-    "aprovador": null,
-    "observacao": "Sem página; insumo de conteúdo sujeito à revisão da RT (orientação pós-operatória)"
+    "paginaAlvo": "https://www.jpclinicaodontologica.com.br/conteudo/cuidados-depois-do-implante-dentario",
+    "urlProposta": null,
+    "evidencia": {
+      "tipo": "artigo",
+      "trecho": "Quais cuidados tomar depois de colocar um implante dentário?"
+    },
+    "aprovador": "Dra. Juliana Pelisser Barbosa (CROSP 75.159), 2026-12-05",
+    "observacao": "Artigo publicado (aprovado pela RT)"
   },
   {
     "estagio": "pós-atendimento",

@@ -232,17 +232,22 @@ const FONTES: Record<string, () => string> = {
       [CLINICA, DESAMBIGUACAO, HISTORIA_EM_FRASES, MISSAO, RESPONSAVEL_TECNICA, EQUIPE],
       ["src/routes/sobre.tsx"],
     ),
-  "/urgencia-odontologica": () =>
-    assinar(
+  // Só os artigos que a página mostra (SLUGS_RELACIONADOS, no corpo da rota): publicar
+  // um artigo que ela não cita não muda a página e não pode mudar o lastmod dela.
+  "/urgencia-odontologica": () => {
+    const rota = "src/routes/urgencia-odontologica.tsx";
+    const fonte = textoDaFonte(rota);
+    return assinar(
       [
         CLINICA,
         URGENCIA,
         URGENCIA_TEXTO,
         RESPONSAVEL_TECNICA,
-        ARTIGOS.map((a) => [a.slug, a.pergunta]),
+        ARTIGOS.filter((a) => fonte.includes(`"${a.slug}"`)).map((a) => [a.slug, a.pergunta]),
       ],
-      ["src/routes/urgencia-odontologica.tsx"],
-    ),
+      [rota],
+    );
+  },
 };
 
 describe("lastmod das páginas fixas: trava por assinatura (sitemap-datas.ts)", () => {

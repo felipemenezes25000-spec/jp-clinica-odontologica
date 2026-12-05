@@ -61,12 +61,34 @@ const meta = (lista: Meta[], chave: string) =>
 const titulo = (lista: Meta[]) => lista.find((m) => "title" in m)?.["title"];
 
 describe("títulos", () => {
-  it("tituloDeArtigo: nunca passa de 60 e a pergunta aparece inteira", () => {
+  it("tituloDeArtigo: nunca passa de 60 e a pergunta aparece inteira quando cabe", () => {
     for (const a of ARTIGOS) {
       const t = tituloDeArtigo(a.pergunta);
       expect(t.length, t).toBeLessThanOrEqual(60);
-      expect(t.startsWith(a.pergunta), t).toBe(true);
+      if (a.pergunta.length <= 60) {
+        expect(t.startsWith(a.pergunta), t).toBe(true);
+      } else {
+        // Pergunta aprovada mais longa que o limite (desde 05/12/2026, a do dente
+        // amarelado): corta numa palavra, sem reescrever o texto aprovado.
+        expect(t.endsWith("…"), t).toBe(true);
+        expect(a.pergunta.startsWith(t.slice(0, -1)), t).toBe(true);
+      }
     }
+  });
+
+  it("tituloDeArtigo: pergunta longa não termina em artigo ou preposição solta", () => {
+    expect(
+      tituloDeArtigo("Por que o dente fica amarelado e o clareamento enfraquece o dente?"),
+    ).toBe("Por que o dente fica amarelado e o clareamento enfraquece…");
+    // Várias palavras soltas seguidas e vírgula exposta depois de tirá-las.
+    expect(
+      tituloDeArtigo(
+        "Por que a gengiva sangra quando eu escovo os dentes, e o que fazer quando isso acontece?",
+      ),
+    ).toBe("Por que a gengiva sangra quando eu escovo os dentes…");
+    expect(
+      tituloDeArtigo("Como fica a boca depois de tratar a acidez da saliva e o pH dela em casa?"),
+    ).toBe("Como fica a boca depois de tratar a acidez da saliva e o pH…");
   });
 
   it("tituloDeArtigo: a marca encolhe antes de a pergunta ser mexida", () => {
