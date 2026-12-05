@@ -4,6 +4,8 @@ import {
   classificarRetrato,
   cobertura,
   compararRetratos,
+  detectarIntencoes,
+  extrairSinaisLocais,
   hashCampo,
   lacunasPersistentes,
   normalizarCorpo,
@@ -93,5 +95,94 @@ describe("normalização e hash", () => {
     expect(hashCampo("  Olá   mundo ")).toBe(hashCampo("Olá mundo"));
     expect(hashCampo("x")).toMatch(/^[0-9a-f]{16}$/u);
     expect(hashCampo("x")).not.toBe(hashCampo("y"));
+  });
+});
+
+const PAGINA_V2 = `<!doctype html><html><head>
+<title>Clínica Exemplo - Freguesia do Ó</title>
+<meta name="description" content="Implantes e ortodontia na Freguesia do Ó">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://exemplo.test/unidade/freguesia">
+<script type="application/ld+json">{"@type":"Dentist","address":{"@type":"PostalAddress","streetAddress":"Av. Exemplo, 100","addressLocality":"São Paulo","postalCode":"02734-000"}}</script>
+</head><body>
+<h1>Dentista na Freguesia do Ó</h1>
+<h2>Odontopediatria</h2><h3>Atendimento de urgência</h3>
+<a href="/implantes">Implantes dentários</a>
+<a href="https://exemplo.test/ortodontia">Aparelho</a>
+<a href="https://rede.test/outra">Outra</a>
+<a href="tel:+551133334444">Ligar</a>
+<p>Ligue (11) 3333-4444. CEP 02734-000.</p></body></html>`;
+
+describe("retrato esquema 2 (observável)", () => {
+  const r = classificarRetrato({
+    url: "https://exemplo.test/unidade/freguesia",
+    status: 200,
+    html: PAGINA_V2,
+    urlsNoSitemap: 2,
+    sitemapLocs: ["https://exemplo.test/estetica/clareamento", "https://exemplo.test/sobre"],
+    sitemapLastmodMax: "2026-11-01",
+  });
+
+  it("extrai canonical, meta robots, links, schema e sitemap", () => {
+    if (r.estado !== "ok") throw new Error("esperava ok");
+    expect(r.origem).toBe("observado");
+    expect(r.canonical).toBe("https://exemplo.test/unidade/freguesia");
+    expect(r.metaRobots).toBe("index,follow");
+    expect(r.linksInternos).toBe(2);
+    expect(r.linksExternos).toBe(1);
+    expect(r.tiposJsonLd).toEqual(["Dentist", "PostalAddress"]);
+    expect(r.sitemapLastmodMax).toBe("2026-11-01");
+    expect(r.servicosNoSitemap).toEqual(["estetica"]);
+  });
+
+  it("serviços por vocabulário controlado, sinais locais e endereço público", () => {
+    if (r.estado !== "ok") throw new Error("esperava ok");
+    expect(r.servicos).toEqual(["odontopediatria", "implantes", "ortodontia", "urgencia"]);
+    expect(r.sinaisLocais).toEqual({ telefone: true, endereco: true, cep: true, bairro: true });
+    expect(r.enderecoPublico).toEqual({
+      texto: "Av. Exemplo, 100, São Paulo, 02734-000",
+      fonte: "json-ld",
+    });
+  });
+
+  it("CEP do JSON-LD: normaliza espaço e descarta o que não for CEP", () => {
+    const com = (cep: string) =>
+      extrairSinaisLocais(
+        `<script type="application/ld+json">{"address":{"streetAddress":"Rua A, 1","addressLocality":"SP","postalCode":"${cep}"}}</script>`,
+        "",
+      ).endereco?.texto;
+    expect(com("02 831-000")).toBe("Rua A, 1, SP, 02831-000");
+    expect(com("02831000")).toBe("Rua A, 1, SP, 02831000");
+    expect(com("sem cep aqui")).toBe("Rua A, 1, SP");
+  });
+
+  it("o JSON gravado não contém texto de terceiros (títulos, headings, corpo)", () => {
+    const s = JSON.stringify(r);
+    expect(s).not.toContain("Dentista na Freguesia");
+    expect(s).not.toContain("Atendimento de urgência");
+    expect(s).not.toContain("Implantes e ortodontia");
+  });
+
+  it("'sorriso' e 'protocolo' sozinhos não viram intenção", () => {
+    expect(detectarIntencoes("seu sorriso, nosso protocolo")).toEqual([]);
+    expect(detectarIntencoes("clareamento e lentes de contato")).toEqual(["estetica"]);
+  });
+
+  it("v1 x v2: campos novos ausentes de um lado não viram 'mudou'", () => {
+    const v1 = ok(PAGINA_V2);
+    if (v1.estado !== "ok") throw new Error("esperava ok");
+    const { origem: _o, canonical: _c, servicos: _s, ...legado } = v1;
+    const comoV1 = { ...legado } as typeof v1;
+    expect(compararRetratos(comoV1, v1).map((m) => m.campo)).toEqual([]);
+  });
+
+  it("v2 x v2: serviço novo e troca de canonical aparecem como mudança", () => {
+    const outra = PAGINA_V2.replace("</body>", "<h2>Harmonização</h2></body>").replace(
+      "unidade/freguesia",
+      "unidade/novo",
+    );
+    const campos = compararRetratos(ok(PAGINA_V2), ok(outra)).map((m) => m.campo);
+    expect(campos).toContain("canonical");
+    expect(campos).toContain("servicos");
   });
 });

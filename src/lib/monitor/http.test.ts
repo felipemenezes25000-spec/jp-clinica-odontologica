@@ -7,6 +7,7 @@ import {
   buscarComRetry,
   esperaDoBackoff,
   lerRetryAfter,
+  lerTextoLimitado,
 } from "./http";
 
 const resp = (status: number, headers: Record<string, string> = {}) =>
@@ -116,5 +117,27 @@ describe("auxiliares", () => {
     expect(lerRetryAfter("lixo")).toBeNull();
     const agora = Date.parse("2026-12-04T10:00:00Z");
     expect(lerRetryAfter("Fri, 04 Dec 2026 10:00:10 GMT", agora)).toBe(10000);
+  });
+});
+
+describe("lerTextoLimitado", () => {
+  it("corpo menor que o teto vem inteiro", async () => {
+    const r = await lerTextoLimitado(new Response("olá"), 100);
+    expect(r).toEqual({ texto: "olá", truncado: false });
+  });
+
+  it("corpo gigante é cortado no teto e para de ler", async () => {
+    let lidos = 0;
+    const corpo = new ReadableStream<Uint8Array>({
+      pull(ctl) {
+        lidos++;
+        ctl.enqueue(new Uint8Array(1024).fill(97));
+        if (lidos > 100_000) ctl.close();
+      },
+    });
+    const r = await lerTextoLimitado(new Response(corpo), 4096);
+    expect(r.texto).toHaveLength(4096);
+    expect(r.truncado).toBe(true);
+    expect(lidos).toBeLessThan(100);
   });
 });

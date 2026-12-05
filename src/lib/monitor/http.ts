@@ -178,3 +178,41 @@ export async function buscarComRetry(
   }
   throw ultimo;
 }
+
+/** Teto de bytes do HTML de uma página de concorrente. */
+export const MAX_BYTES_HTML = 2 * 1024 * 1024;
+
+/**
+ * Lê o corpo até `maxBytes` e para (cancela o stream): corpo gigante não
+ * estoura a memória do monitor. `truncado` avisa que havia mais bytes.
+ */
+export async function lerTextoLimitado(
+  r: Response,
+  maxBytes: number,
+): Promise<{ texto: string; truncado: boolean }> {
+  if (r.body === null) return { texto: "", truncado: false };
+  const leitor = r.body.getReader();
+  const partes: Uint8Array[] = [];
+  let total = 0;
+  let truncado = false;
+  for (;;) {
+    const { done, value } = await leitor.read();
+    if (done) break;
+    if (total + value.byteLength > maxBytes) {
+      partes.push(value.subarray(0, maxBytes - total));
+      total = maxBytes;
+      truncado = true;
+      await leitor.cancel().catch(() => undefined);
+      break;
+    }
+    partes.push(value);
+    total += value.byteLength;
+  }
+  const buf = new Uint8Array(total);
+  let pos = 0;
+  for (const p of partes) {
+    buf.set(p, pos);
+    pos += p.byteLength;
+  }
+  return { texto: new TextDecoder("utf-8").decode(buf), truncado };
+}

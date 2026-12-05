@@ -1,0 +1,153 @@
+{
+  "esquema": 2,
+  "data": "2026-12-04T14:03:43.201Z",
+  "retratos": {
+    "OdontoCompany Freguesia do Ó": {
+      "estado": "ok",
+      "url": "https://odontocompany.com/spfreguesiadoo",
+      "status": 200,
+      "hashTitulo": "78352d8432ea4325",
+      "hashDescricao": "98229e2e481836c9",
+      "hashH1": "1f8ec35c8419c1f2",
+      "hashH2": "f725219497f58703",
+      "nH1": 1,
+      "nH2": 4,
+      "tiposJsonLd": [],
+      "urlsNoSitemap": null,
+      "hashCorpo": "ed0408fb7c545d51",
+      "origem": "observado",
+      "canonical": null,
+      "metaRobots": "index,follow",
+      "linksInternos": 32,
+      "linksExternos": 26,
+      "servicos": [
+        "familiar",
+        "odontopediatria",
+        "implantes",
+        "protese",
+        "ortodontia",
+        "estetica"
+      ],
+      "servicosNoSitemap": [],
+      "sinaisLocais": {
+        "telefone": true,
+        "endereco": true,
+        "cep": true,
+        "bairro": true
+      },
+      "enderecoPublico": {
+        "texto": "Av. Itaberaba, 1862",
+        "fonte": "texto"
+      },
+      "sitemapLastmodMax": null
+    },
+    "Sorridents Freguesia do Ó": {
+      "estado": "ok",
+      "url": "https://sorridents.com.br/unidade/freguesia-do-o",
+      "status": 200,
+      "hashTitulo": "06c79c27fbed605b",
+      "hashDescricao": "55399d1b5bf6fec9",
+      "hashH1": null,
+      "hashH2": "e0835e117d018d7a",
+      "nH1": 0,
+      "nH2": 13,
+      "tiposJsonLd": [
+        "BreadcrumbList",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "ReadAction",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "urlsNoSitemap": 1060,
+      "hashCorpo": "d3843c23ca1c2468",
+      "origem": "observado",
+      "canonical": "https://sorridents.com.br/unidade/",
+      "metaRobots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+      "linksInternos": 29,
+      "linksExternos": 16,
+      "servicos": [
+        "implantes",
+        "ortodontia",
+        "estetica"
+      ],
+      "servicosNoSitemap": [],
+      "sinaisLocais": {
+        "telefone": true,
+        "endereco": true,
+        "cep": true,
+        "bairro": true
+      },
+      "enderecoPublico": {
+        "texto": "Av. Itaberaba, 831",
+        "fonte": "texto"
+      },
+      "sitemapLastmodMax": "2026-11-11"
+    },
+    "Oral Unic Freguesia do Ó": {
+      "estado": "ok",
+      "url": "https://www.oralunic.com.br/freguesia-do-o-sp",
+      "status": 200,
+      "hashTitulo": "0f19c790474f025a",
+      "hashDescricao": null,
+      "hashH1": "72b1fdca6970c138",
+      "hashH2": "dfe2659b19b521e9",
+      "nH1": 5,
+      "nH2": 6,
+      "tiposJsonLd": [
+        "Dentist",
+        "PostalAddress"
+      ],
+      "urlsNoSitemap": 1,
+      "hashCorpo": "065ae5772c2ac67b",
+      "origem": "observado",
+      "canonical": "https://www.oralunic.com.br/freguesia-do-o-sp",
+      "metaRobots": null,
+      "linksInternos": 18,
+      "linksExternos": 5,
+      "servicos": [
+        "implantes",
+        "protese",
+        "ortodontia",
+        "estetica"
+      ],
+      "servicosNoSitemap": [],
+      "sinaisLocais": {
+        "telefone": true,
+        "endereco": true,
+        "cep": false,
+        "bairro": true
+      },
+      "enderecoPublico": {
+        "texto": "Rua Parapuã, 197 - Itaberaba, Freguesia do Ó, 02 831-000",
+        "fonte": "json-ld"
+      },
+      "sitemapLastmodMax": null
+    }
+  },
+  "mudancas": [],
+  "cobertura": {
+    "lidos": 3,
+    "total": 3,
+    "texto": "3/3"
+  },
+  "pendentesDeIdentificacao": [
+    "Clínica Passioli",
+    "OIT Odontologia",
+    "Ridere",
+    "Sensitive Odonto",
+    "Odontomais",
+    "C&P Odontologia",
+    "Gisela Borin"
+  ],
+  "limitacoes": [
+    "Só HTML público permitido pelo robots.txt; sem Google Maps, sem área logada.",
+    "Hash diz QUE algo mudou, não o quê; o texto de terceiros não é guardado.",
+    "Páginas renderizadas só no navegador (JavaScript) aparecem vazias ou pobres: ausência de termo não prova ausência do serviço.",
+    "Lacuna (403, timeout, robots) não é retrato e não permite concluir nada sobre o SEO do concorrente.",
+    "Mudança de página não é estratégia nem resultado: nenhuma métrica de tráfego, receita ou posição é estimada."
+  ]
+}

@@ -4,12 +4,14 @@ Esta pasta guarda as **medições** de presença da JP em respostas de IA e a le
 
 ## O que fica aqui
 
-| Caminho                                  | O que é                                                        | Regra de escrita                                           |
-| ---------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------- |
-| `aeo/AAAA-MM.jsonl`                      | Uma linha por consulta de IA tentada (esquema v2)              | Só anexa (`append`); linha existente nunca é alterada      |
-| `aeo/resumo-<runId>.json`                | Resumo imutável de cada rodada (plano, teto, gasto, métricas)  | Gravado com `wx`: se existir, falha em vez de sobrescrever |
-| `concorrentes/AAAA-MM-DD.json` (e `-2`…) | Snapshot de cada rodada do monitor de concorrentes             | Gravado com `wx`; segunda rodada no dia vira `-2`          |
-| `concorrentes.json`                      | **Legado** do primeiro retrato (texto integral, com 403 falso) | Não é mais lido nem escrito; ver "Legado"                  |
+| Caminho                                  | O que é                                                         | Regra de escrita                                           |
+| ---------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------- |
+| `aeo/AAAA-MM.jsonl`                      | Uma linha por consulta de IA tentada (esquema v2)               | Só anexa (`append`); linha existente nunca é alterada      |
+| `aeo/resumo-<runId>.json`                | Resumo imutável de cada rodada (plano, teto, gasto, métricas)   | Gravado com `wx`: se existir, falha em vez de sobrescrever |
+| `concorrentes/AAAA-MM-DD.json` (e `-2`…) | Snapshot de cada rodada do monitor de concorrentes (esquema 2)  | Gravado com `wx`; segunda rodada no dia vira `-2`          |
+| `concorrentes/mudancas-AAAA-MM.md`       | Relatório de mudanças e limitações, uma seção por rodada        | Só anexa; nunca reescreve rodada anterior                  |
+| `concorrentes/comparativo-AAAA-MM-DD.md` | Matriz de intenção JP × concorrentes (`--comparativo --gravar`) | Gravado com `wx`                                           |
+| `concorrentes.json`                      | **Legado** do primeiro retrato (texto integral, com 403 falso)  | Não é mais lido nem escrito; ver "Legado"                  |
 
 ## Protocolo de uma rodada de IA
 
@@ -23,13 +25,17 @@ Compare rodadas com o mesmo conjunto de perguntas e a mesma versão do esquema. 
 
 ## Protocolo de concorrentes
 
-`node scripts/monitor-concorrentes.mjs` imprime; `--gravar` cria o snapshot do dia; `--texto` mostra títulos/H1/H2 só no console.
+`node scripts/monitor-concorrentes.mjs` imprime; `--gravar` cria o snapshot do dia e anexa a rodada em `concorrentes/mudancas-AAAA-MM.md`; `--texto` mostra títulos/H1/H2 só no console; `--comparativo` é só **leitor** de snapshots (não coleta) e imprime a matriz de intenção JP × concorrentes (com `--gravar`, grava `concorrentes/comparativo-AAAA-MM-DD.md`).
 
-- Só **HTML público**, uma requisição por vez, com pausa. Respeita `robots.txt` (RFC 9309: `Allow`, curingas, grupo do nosso agente). `robots.txt` fora do ar (5xx, **429** ou rede) significa **não coletar**, e o motivo fica gravado na lacuna. O redirecionamento do `robots.txt` é seguido até 5 saltos dentro do mesmo site (inclusive apex <-> www do mesmo domínio); para outro domínio vira lacuna.
-- Guarda **só metadados e hashes** (título, descrição, H1, H2, tipos de JSON-LD, nº de URLs do sitemap, hash do corpo normalizado). Não guarda texto de terceiros.
-- **403, erro de rede, robots negado e corpo vazio são lacuna**, não retrato. Lacuna não gera "mudou" (nem `urlsNoSitemap` com `null` de um dos lados) e aparece em `cobertura` (por exemplo `3/4`).
+- **Catálogo** (`scripts/monitor-concorrentes.json`): por concorrente `nome`, `unidade`, `endereco` público, `url`/`url_oficial` (página da UNIDADE, nunca da rede), `tipo_fonte` (`site_oficial`, `ficha_diretorio` ou `nenhuma`), `fonte`, `data_da_verificacao` e `observacao`. URL sem fonte e data é rejeitada; sem URL achada, fica `null` e aparece como "pendente de identificação" (nunca se inventa URL). Os campos `apelidos` e `dominios` continuam, porque o monitor de IA os usa. Detalhes e estado em `docs/auditoria/CONCORRENCIA.md`.
+- Só **HTML público**, uma requisição por vez, com pausa mínima de 1 s (ou o `Crawl-delay` do grupo, até 60 s; acima disso é lacuna). Nunca consulta Google Maps.
+- **robots.txt (RFC 9309)**: `Allow`, curingas, `$`, grupo do nosso agente (`JPClinicaMonitor`) com precedência sobre `*`, regra mais longa vence, percent-encoding normalizado. Qualquer diretiva que não seja `User-agent` fecha a lista de agentes do grupo. **Não coletar** quando o robots.txt está indisponível: 5xx, erro de rede, **401, 403 e 429** (escolha conservadora; 404/410 = sem regras). O redirecionamento do `robots.txt` é seguido até 5 saltos dentro do mesmo site (apex <-> www); outro domínio vira lacuna. Cada redirecionamento da **página** (até 3, mesmo host) é reconferido contra o robots, e destino em outro caminho vira lacuna (escopo da unidade).
+- **Limites de leitura**: robots.txt até 500 KiB e HTML até 2 MiB (leitura em stream; o excedente é descartado e anotado).
+- **Retrato (esquema 2)**, só observável: hashes de título, descrição, H1 e H2; canonical; meta robots; nº de links internos e externos (sem listar texto); tipos de JSON-LD; serviços por **vocabulário controlado** (familiar, odontopediatria, implantes, prótese, ortodontia, urgência, estética) detectados em título, descrição, headings e links; sinais locais como booleanos (telefone, endereço, CEP, bairro) e o endereço comercial público; nº de URLs e maior `lastmod` do sitemap; hash do corpo normalizado; `origem: "observado"`. Não guarda texto de terceiros. O esquema 1 (só hashes) continua legível; campos novos ausentes de um lado nunca viram "mudou".
+- **403, erro de rede, robots negado e corpo vazio são lacuna**, não retrato. Lacuna não gera "mudou" e aparece em `cobertura` (por exemplo `3/4`). Lacuna não permite concluir nada sobre o SEO do concorrente.
 - Três lacunas seguidas do mesmo concorrente viram **pendência manual**: alguém abre no navegador e confere. **Nunca** contornar bloqueio, trocar User-Agent ou usar proxy.
-- Concorrente sem URL em `scripts/monitor-concorrentes.json` aparece como "pendente de identificação"; a URL é coletada por uma pessoa, da página oficial da unidade da região.
+- **Diff entre execuções**: compara ok × ok com o último retrato ok do mesmo concorrente; o relatório `mudancas-AAAA-MM.md` lista campo, de e para (hashes), lacunas, pendentes e as **limitações** (hash diz que mudou, não o quê; página renderizada só por JavaScript parece pobre; nenhuma métrica de tráfego).
+- **Matriz de intenção** (`--comparativo`): por intenção, `observado` (com URL e data), `não observado` (página lida sem o termo; não prova que o serviço não existe) ou `sem leitura` (lacuna, sem URL ou esquema 1). `Inferência` é seção separada, escrita por pessoa, e nunca conta como observado. Não afirma superioridade clínica nem mede posição: rank local depende de ponto geográfico, consulta, dispositivo e horário. Painéis de Search Console, SERP/Maps licenciado e AEO ficam em arquivos próprios, fora desta matriz.
 
 ## IndexNow
 
@@ -48,4 +54,4 @@ Compare rodadas com o mesmo conjunto de perguntas e a mesma versão do esquema. 
 
 ## Legado
 
-`concorrentes.json` é o formato antigo: guarda texto integral de terceiros e registra o 403 do Sorridents como retrato. O monitor atual não o lê. Pode ser removido do repositório quando o dono aprovar; enquanto isso, não use como base de comparação.
+`concorrentes.json` é o formato antigo: guardava texto integral de terceiros e registrava o 403 do Sorridents como retrato. O monitor atual não o lê. O que tinha de útil (títulos e endereços das unidades) foi movido para a `observacao` do catálogo; o arquivo fica **aposentado e só será removido com aprovação do dono** (o histórico do Git guarda o conteúdo). Não use como base de comparação; a primeira rodada do esquema 2 está em `concorrentes/`.

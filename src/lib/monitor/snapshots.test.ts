@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 
@@ -6,8 +6,10 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { classificarRetrato } from "./retrato";
 import {
+  gravarRelatorioDeMudancas,
   gravarSnapshot,
   lerSnapshots,
+  relatorioDeMudancas,
   ultimoOkPorConcorrente,
   type SnapshotConcorrentes,
 } from "./snapshots";
@@ -74,5 +76,42 @@ describe("snapshots datados", () => {
 
   it("pasta inexistente = sem histórico", () => {
     expect(lerSnapshots(join(dir, "nao-existe"))).toEqual([]);
+  });
+
+  it("lê esquema 1 e 2 na mesma pasta, e preenche o que faltar no 1", () => {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, "2026-12-03.json"),
+      JSON.stringify({ esquema: 1, data: "2026-12-03", retratos: { a: ok } }),
+    );
+    gravarSnapshot(dir, new Date("2026-12-04T12:00:00Z"), { ...snap({ a: ok }), esquema: 2 });
+    const lidos = lerSnapshots(dir);
+    expect(lidos.map((s) => s.esquema)).toEqual([1, 2]);
+    expect(lidos[0]?.mudancas).toEqual([]);
+    expect(lidos[0]?.cobertura.texto).toBe("1/1");
+  });
+
+  it("relatório de mudanças: tabela, lacunas, limitações e nenhum texto de terceiros", () => {
+    const md = relatorioDeMudancas({
+      ...snap({ a: lacuna }),
+      esquema: 2,
+      pendentesDeIdentificacao: ["Sem Url"],
+    });
+    expect(md).toContain("| a | h1 | 1 | 2 |");
+    expect(md).toContain("a: HTTP 403");
+    expect(md).toContain("Sem Url");
+    expect(md).toContain("Limitações");
+    const vazio = relatorioDeMudancas({ ...snap({}), mudancas: [] });
+    expect(vazio).toContain("Nenhuma mudança significativa");
+  });
+
+  it("mudancas-AAAA-MM.md é anexado, não sobrescrito, e não polui a leitura de snapshots", () => {
+    const d = new Date("2026-12-04T12:00:00Z");
+    gravarSnapshot(dir, d, snap({ a: ok }));
+    const a = gravarRelatorioDeMudancas(dir, d, snap({ a: ok }));
+    gravarRelatorioDeMudancas(dir, d, snap({ a: ok }));
+    expect(basename(a)).toBe("mudancas-2026-12.md");
+    expect(readFileSync(a, "utf8").match(/## Rodada/gu)).toHaveLength(2);
+    expect(lerSnapshots(dir)).toHaveLength(1);
   });
 });

@@ -14,6 +14,29 @@
  */
 import { createHash } from "node:crypto";
 
+/** Intenções de busca observáveis (vocabulário controlado; também usado na matriz). */
+export const INTENCOES = [
+  "familiar",
+  "odontopediatria",
+  "implantes",
+  "protese",
+  "ortodontia",
+  "urgencia",
+  "estetica",
+] as const;
+export type Intencao = (typeof INTENCOES)[number];
+
+/** Sinais locais da página, só booleanos: não guardam o texto de terceiros. */
+export type SinaisLocais = {
+  telefone: boolean;
+  endereco: boolean;
+  cep: boolean;
+  bairro: boolean;
+};
+
+/** Endereço comercial público lido da página (dado profissional, não de paciente). */
+export type EnderecoPublico = { texto: string; fonte: "json-ld" | "texto" };
+
 export type RetratoOk = {
   estado: "ok";
   url: string;
@@ -28,6 +51,21 @@ export type RetratoOk = {
   tiposJsonLd: string[];
   urlsNoSitemap: number | null;
   hashCorpo: string;
+  // ---- Esquema 2 (ausente em retratos do esquema 1; leitura tolerante) ----
+  /** Tudo aqui é OBSERVADO na página; inferência mora só na matriz, rotulada. */
+  origem?: "observado";
+  canonical?: string | null;
+  metaRobots?: string | null;
+  linksInternos?: number;
+  linksExternos?: number;
+  /** Intenções com termo no título, descrição, headings ou links da página. */
+  servicos?: Intencao[];
+  /** Intenções com URL no sitemap (pelo caminho da URL). */
+  servicosNoSitemap?: Intencao[];
+  sinaisLocais?: SinaisLocais;
+  enderecoPublico?: EnderecoPublico | null;
+  /** Maior <lastmod> do sitemap (AAAA-MM-DD). */
+  sitemapLastmodMax?: string | null;
 };
 
 export type RetratoLacuna = {
@@ -88,7 +126,83 @@ export type EntradaRetrato = {
   lacuna?: string;
   html?: string;
   urlsNoSitemap?: number | null;
+  /** URLs <loc> do sitemap (para serviços e lastmod); opcional. */
+  sitemapLocs?: string[];
+  sitemapLastmodMax?: string | null;
 };
+
+const semAcento = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/gu, "")
+    .toLowerCase();
+
+const TERMOS: Record<Intencao, RegExp> = {
+  familiar: /clinico geral|clinica geral|familia|familiar|check-?up/u,
+  odontopediatria: /odontopediatri|infantil|crianca|pediatric/u,
+  implantes: /implante/u,
+  protese: /protese|dentadura|coroa dentaria|ponte fixa/u,
+  ortodontia: /ortodonti|aparelho|alinhador|invisalign/u,
+  urgencia: /urgencia|emergencia|24 ?h|plantao|pronto.?atendimento/u,
+  estetica: /estetic|clareamento|lentes? de contato|faceta|harmonizacao/u,
+};
+
+/** Intenções cujo termo aparece no texto (já sem acento e minúsculo). */
+export function detectarIntencoes(textoNormalizado: string): Intencao[] {
+  return INTENCOES.filter((i) => TERMOS[i].test(textoNormalizado));
+}
+
+const BAIRROS_REGIAO =
+  /freguesia do o\b|brasilandia|casa verde|cachoeirinha|limao|pirituba|vila ramos|itaberaba|vila santa maria|lauzane|santana/u;
+
+function hostSemWww(u: string, base: string): string | null {
+  try {
+    return new URL(u, base).hostname.replace(/^www\./u, "").toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+function enderecoDoJsonLd(html: string): string | null {
+  for (const bloco of html.matchAll(
+    /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script[^>]*>/giu,
+  )) {
+    const rua = /"streetAddress"\s*:\s*"([^"]{3,120})"/u.exec(bloco[1] ?? "")?.[1];
+    if (rua === undefined) continue;
+    const cidade = /"addressLocality"\s*:\s*"([^"]{2,60})"/u.exec(bloco[1] ?? "")?.[1];
+    const cepBruto = /"postalCode"\s*:\s*"([^"]{5,12})"/u.exec(bloco[1] ?? "")?.[1];
+    // CEP de terceiro: tira espaços e só aceita o formato brasileiro; senão descarta.
+    const cepLimpo = cepBruto?.replace(/\s+/gu, "");
+    const cep = cepLimpo !== undefined && /^\d{5}-?\d{3}$/u.test(cepLimpo) ? cepLimpo : undefined;
+    return [rua, cidade, cep].filter((x) => x !== undefined).join(", ");
+  }
+  return null;
+}
+
+const RE_ENDERECO_TEXTO =
+  /\b(?:Av\.?|Avenida|Rua|R\.|Alameda|Travessa|Pra[çc]a)\s+[^<>\n,]{3,60},?\s*(?:n[º°o.]*\s*)?\d{1,5}\b/u;
+
+/** Sinais locais e endereço públicos; nada de texto livre além do endereço. */
+export function extrairSinaisLocais(html: string, visivel: string) {
+  const texto = `${visivel} ${html.replace(/<[^>]+>/gu, " ")}`;
+  const normal = semAcento(texto);
+  const viaJson = enderecoDoJsonLd(html);
+  const viaTexto = RE_ENDERECO_TEXTO.exec(visivel)?.[0]?.replace(/\s+/gu, " ").trim() ?? null;
+  const sinais: SinaisLocais = {
+    telefone:
+      /href="tel:/iu.test(html) || /\(?\b\d{2}\)?[\s.-]?9?\d{4}[\s.-]?\d{4}\b/u.test(visivel),
+    endereco: viaJson !== null || viaTexto !== null,
+    cep: /\b\d{5}-\d{3}\b/u.test(texto),
+    bairro: BAIRROS_REGIAO.test(normal),
+  };
+  const endereco: EnderecoPublico | null =
+    viaJson !== null
+      ? { texto: viaJson, fonte: "json-ld" }
+      : viaTexto !== null
+        ? { texto: viaTexto, fonte: "texto" }
+        : null;
+  return { sinais, endereco };
+}
 
 export function classificarRetrato(e: EntradaRetrato): Retrato {
   const lacuna = (motivoLacuna: string): RetratoLacuna => ({
@@ -125,6 +239,48 @@ export function classificarRetrato(e: EntradaRetrato): Retrato {
     return lacuna("corpo sem texto visível");
   }
 
+  const { sinais, endereco } = extrairSinaisLocais(html, visivel);
+  const hrefs = [...html.matchAll(/<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/giu)];
+  let internos = 0;
+  let externos = 0;
+  const hostBase = hostSemWww(e.url, e.url);
+  for (const m of hrefs) {
+    const h = m[1] ?? "";
+    if (/^(#|mailto:|tel:|javascript:|whatsapp:)/iu.test(h)) continue;
+    const alvo = hostSemWww(h, e.url);
+    if (alvo === null) continue;
+    if (alvo === hostBase) internos++;
+    else externos++;
+  }
+  const canonical =
+    /<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/iu.exec(html)?.[1] ??
+    /<link[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["']/iu.exec(html)?.[1] ??
+    null;
+  const metaRobots =
+    /<meta[^>]*name=["']robots["'][^>]*content=["']([^"']*)["']/iu.exec(html)?.[1] ?? null;
+  // Termos só de título, descrição, headings e links (âncora e caminho).
+  const baseServicos = semAcento(
+    [
+      t.titulo ?? "",
+      t.descricao ?? "",
+      ...t.h1,
+      ...t.h2,
+      ...[...html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/giu)].map((m) => limpar(m[1] ?? "")),
+      ...hrefs.map((m) => `${m[1] ?? ""} ${limpar(m[2] ?? "")}`),
+    ].join(" | "),
+  );
+  const locs = e.sitemapLocs ?? [];
+  const noSitemap = new Set<Intencao>();
+  for (const loc of locs) {
+    let caminho = loc;
+    try {
+      caminho = new URL(loc).pathname;
+    } catch {
+      /* usa o texto cru */
+    }
+    for (const i of detectarIntencoes(semAcento(caminho))) noSitemap.add(i);
+  }
+
   return {
     estado: "ok",
     url: e.url,
@@ -138,6 +294,16 @@ export function classificarRetrato(e: EntradaRetrato): Retrato {
     tiposJsonLd: [...tipos].sort(),
     urlsNoSitemap: e.urlsNoSitemap ?? null,
     hashCorpo: hashCorpo(visivel),
+    origem: "observado",
+    canonical,
+    metaRobots,
+    linksInternos: internos,
+    linksExternos: externos,
+    servicos: detectarIntencoes(baseServicos),
+    servicosNoSitemap: INTENCOES.filter((i) => noSitemap.has(i)),
+    sinaisLocais: sinais,
+    enderecoPublico: endereco,
+    sitemapLastmodMax: e.sitemapLastmodMax ?? null,
   };
 }
 
@@ -152,7 +318,36 @@ const CAMPOS: readonly { campo: string; ler: (r: RetratoOk) => string | null }[]
     ler: (r) => (r.urlsNoSitemap === null ? null : String(r.urlsNoSitemap)),
   },
   { campo: "corpo", ler: (r) => r.hashCorpo },
+  // Esquema 2: só compara quando os DOIS lados têm o campo (v1 não tem).
+  { campo: "canonical", ler: (r) => r.canonical ?? null },
+  { campo: "metaRobots", ler: (r) => r.metaRobots ?? null },
+  { campo: "servicos", ler: (r) => (r.servicos === undefined ? null : r.servicos.join(",")) },
+  {
+    campo: "servicosNoSitemap",
+    ler: (r) => (r.servicosNoSitemap === undefined ? null : r.servicosNoSitemap.join(",")),
+  },
+  { campo: "enderecoPublico", ler: (r) => r.enderecoPublico?.texto ?? null },
+  {
+    campo: "sinaisLocais",
+    ler: (r) =>
+      r.sinaisLocais === undefined
+        ? null
+        : Object.entries(r.sinaisLocais)
+            .filter(([, v]) => v)
+            .map(([k]) => k)
+            .join(","),
+  },
 ];
+
+/** Campos do esquema 2: ausência em um dos lados = "não lida", nunca "mudou". */
+const CAMPOS_V2 = new Set([
+  "canonical",
+  "metaRobots",
+  "servicos",
+  "servicosNoSitemap",
+  "enderecoPublico",
+  "sinaisLocais",
+]);
 
 /**
  * Só compara ok × ok. Lacuna de qualquer lado não gera "mudou"; urlsNoSitemap
@@ -166,6 +361,11 @@ export function compararRetratos(anterior: Retrato | null, atual: Retrato): Muda
     const para = ler(atual);
     // Contagem do sitemap: null = não lida nesta rodada, e "não lida" não é mudança.
     if (campo === "urlsNoSitemap" && (de === null || para === null)) continue;
+    // Retrato v1 não tem os campos v2; v2 sem canonical/endereço também não vira "mudou"
+    // quando o outro lado nunca lia o campo.
+    if (CAMPOS_V2.has(campo) && (anterior.origem === undefined || atual.origem === undefined)) {
+      continue;
+    }
     if (de !== para) saida.push({ campo, de, para });
   }
   return saida;
