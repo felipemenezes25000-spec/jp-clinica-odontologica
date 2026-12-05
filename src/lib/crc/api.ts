@@ -7287,3 +7287,77 @@ export const carregarLeadsDaMeta = createServerFn({ method: "GET" }).handler(
       return { ok: true as const, leads };
     }),
 );
+
+/* -------------------------------------------------------------------------- */
+/* Growth Intelligence                                                        */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * O painel de Growth: funil, aquisição, SEO, AEO, concorrência, performance.
+ *
+ * A permissão é a MAIS RESTRITA que já existe para análise gerencial
+ * (`ver_analytics_gerencial`: admin, gestor, marketing). Custo, gasto e receita
+ * só saem com `ver_financeiro` (admin, gestor, crc) — marketing vê funil e
+ * aquisição, e o bloco financeiro nem é lido para quem não pode vê-lo.
+ *
+ * O período é validado (7, 30 ou 90 dias) e a unidade escolhida precisa estar
+ * entre as que o usuário alcança; a organização vem SEMPRE do contexto. O que
+ * volta é o `PainelGrowth`: contagens e somas com supressão de células < 5, sem
+ * nenhum dado de paciente. Credenciais de fontes externas ficam no servidor.
+ */
+export const carregarGrowth = createServerFn({ method: "GET" })
+  .validator((e: { periodo?: unknown; clinica?: unknown }) => ({
+    periodo: e.periodo ?? null,
+    clinica:
+      typeof e.clinica === "string" && e.clinica.length > 0 && e.clinica.length <= 64
+        ? e.clinica
+        : null,
+  }))
+  .handler(
+    async ({
+      data,
+    }): Promise<Resposta<{ painel: import("./aplicacao/growth-painel").PainelGrowth }>> =>
+      comContexto("ver_analytics_gerencial", async (ctx) => {
+        const { validarPeriodo, PERIODO_PADRAO } = await import("./dominio/growth-funil");
+
+        const periodo = data.periodo === null ? PERIODO_PADRAO : validarPeriodo(data.periodo);
+        if (periodo === null) {
+          return {
+            ok: false as const,
+            code: "PERIODO_INVALIDO",
+            message: "Escolha 7, 30 ou 90 dias.",
+          };
+        }
+
+        if (data.clinica !== null && !ctx.alcanca(data.clinica)) {
+          return {
+            ok: false as const,
+            code: "SEM_PERMISSAO",
+            message: "Você não tem acesso a esta unidade.",
+          };
+        }
+
+        const { montarPainelGrowth } = await import("./aplicacao/growth-painel");
+        const { clinicasDoEscopo, contarClinicasDaOrganizacao } =
+          await import("./aplicacao/growth-funil");
+        const { agoraIso } = await import("./servidor/banco");
+
+        const [clinicas, totalDeClinicas] = await Promise.all([
+          clinicasDoEscopo(ctx.organizationId, ctx.clinicIds),
+          contarClinicasDaOrganizacao(ctx.organizationId),
+        ]);
+
+        const painel = await montarPainelGrowth({
+          organizationId: ctx.organizationId,
+          clinicIds: ctx.clinicIds,
+          totalDeClinicas,
+          clinicas,
+          clinicaId: data.clinica,
+          podeVerFinanceiro: ctx.pode("ver_financeiro"),
+          periodo,
+          agora: new Date(agoraIso()),
+        });
+
+        return { ok: true as const, painel };
+      }),
+  );

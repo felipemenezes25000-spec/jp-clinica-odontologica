@@ -64,6 +64,7 @@ const Estudio = tela(() => import("@/components/crc/Estudio"), "Estudio");
 const Ferramentas = tela(() => import("@/components/crc/Ferramentas"), "Ferramentas");
 const Funil = tela(() => import("@/components/crc/Funil"), "Funil");
 const Gestao = tela(() => import("@/components/crc/Gestao"), "Gestao");
+const Growth = tela(() => import("@/components/crc/Growth"), "Growth");
 const Importar = tela(() => import("@/components/crc/Importar"), "Importar");
 const Inbox = tela(() => import("@/components/crc/Inbox"), "Inbox");
 const Integracoes = tela(() => import("@/components/crc/Integracoes"), "Integracoes");
@@ -223,6 +224,21 @@ function TelaDoCrc(): ReactElement {
         <Gestao
           podeExportar={usuario.permissoes.includes("exportar_dados")}
           podeVerFinanceiro={usuario.permissoes.includes("ver_financeiro")}
+        />
+      );
+
+    case "growth":
+      return (
+        <Growth
+          podeVerFinanceiro={usuario.permissoes.includes("ver_financeiro")}
+          periodo={busca.periodo ?? 30}
+          clinica={busca.clinica ?? null}
+          aoTrocarFiltro={(f) => {
+            ajustarBusca({
+              periodo: f.periodo === 30 ? undefined : f.periodo,
+              clinica: f.clinica ?? undefined,
+            });
+          }}
         />
       );
 

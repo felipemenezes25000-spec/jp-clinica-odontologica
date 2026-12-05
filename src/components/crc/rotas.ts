@@ -33,6 +33,7 @@ export type Aba =
   | "funil"
   | "pacientes"
   | "gestao"
+  | "growth"
   | "metas"
   | "autonomia"
   | "importar"
@@ -74,6 +75,7 @@ export const ABAS = [
   "funil",
   "pacientes",
   "gestao",
+  "growth",
   "metas",
   "autonomia",
   "importar",
@@ -143,6 +145,7 @@ export const PERMISSAO_DA_TELA: Record<Exclude<Aba, "home">, Permissao> = {
   funil: "ver_oportunidade",
   pacientes: "ver_paciente",
   gestao: "ver_analytics_gerencial",
+  growth: "ver_analytics_gerencial",
   metas: "ver_analytics_gerencial",
   autonomia: "gerenciar_autopilot",
   importar: "importar_dados",

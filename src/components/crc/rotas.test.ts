@@ -45,6 +45,7 @@ describe("a lista de abas cobre o tipo inteiro", () => {
       funil: true,
       pacientes: true,
       gestao: true,
+      growth: true,
       metas: true,
       autonomia: true,
       importar: true,
