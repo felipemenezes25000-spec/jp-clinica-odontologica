@@ -31,6 +31,15 @@ const ROTAS = [
   "/conteudo",
   "/conteudo/tratamento-de-canal",
   "/politica-de-privacidade",
+  // Ampliação de 04/12/2026 (UX-01.a): as rotas que ficavam de fora.
+  "/urgencia-odontologica",
+  "/como-chegar",
+  "/sobre",
+  "/tratamentos",
+  "/tratamentos/clareamento-dental",
+  "/clareamento-dental",
+  "/carreiras",
+  "/trabalhe-conosco",
 ] as const;
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -122,6 +131,41 @@ for (const rota of ROTAS) {
     ).toEqual([]);
   });
 }
+
+/** Roda o axe e falha só em critical/serious, como nas rotas acima. */
+async function exigirSemGraves(page: Page, onde: string): Promise<void> {
+  const resultado = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  const graves = resultado.violations.filter(
+    (v) => v.impact === "critical" || v.impact === "serious",
+  );
+  const relato = relatar(graves);
+  expect(graves, `${onde}: ${String(graves.length)} violação(ões):\n${relato}`).toEqual([]);
+}
+
+test.describe("estados abertos (UX-01.a)", () => {
+  test("home com a faixa de cookies visível: axe sem critical/serious", async ({ page }) => {
+    await prepararParaMedir(page, "/");
+    const faixa = page.locator("#aviso-cookies");
+    await expect(faixa).toBeVisible();
+    await expect(faixa).toHaveAttribute("role", "dialog");
+    await exigirSemGraves(page, "/ com a faixa de cookies");
+  });
+
+  for (const rota of ["/", "/tratamentos/ortodontia", "/conteudo"]) {
+    test(`${rota}: menu móvel aberto, axe sem critical/serious`, async ({ page, isMobile }) => {
+      test.skip(!isMobile, "O painel só existe abaixo de 1280 px.");
+      await prepararParaMedir(page, rota);
+      await page.getByRole("button", { name: "Abrir menu" }).click();
+      await expect(page.getByRole("button", { name: "Fechar menu" })).toBeVisible();
+      // Espera a cortina do painel terminar: o axe lê a cor computada.
+      await expect(page.locator("#menu-mobile")).toHaveCSS(
+        "clip-path",
+        /inset\(0(px)? 0(px)? 0%?\)/u,
+      );
+      await exigirSemGraves(page, `${rota} com o menu aberto`);
+    });
+  }
+});
 
 test.describe("atalho para o aviso de cookies (CA-10)", () => {
   test("com a pergunta aberta, o segundo Tab leva à faixa; depois da escolha, o atalho some", async ({

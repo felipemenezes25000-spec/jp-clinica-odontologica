@@ -18,12 +18,12 @@ test.describe("menu móvel abre de verdade", () => {
       await page.goto(rota);
       const abrir = page.getByRole("button", { name: "Abrir menu" });
       const fechar = page.getByRole("button", { name: "Fechar menu" });
-      // O botão sai no HTML servido antes de o React ligar o onClick: um toque
-      // antes da hidratação não faz nada. Repete o toque até o menu responder.
-      await expect(async () => {
-        if (await abrir.isVisible()) await abrir.click();
-        await expect(fechar).toBeVisible({ timeout: 1_000 });
-      }).toPass({ timeout: 15_000 });
+      // O botão sai no HTML servido antes de o React ligar o onClick. UM toque,
+      // sem repetir: o toque dado antes da hidratação precisa ser lembrado e
+      // aplicado quando o React chegar (SCRIPT_CLIQUES_ANTES). Repetir o toque
+      // até funcionar mascarava justamente essa perda.
+      await abrir.click();
+      await expect(fechar).toBeVisible({ timeout: 15_000 });
 
       const painel = page.locator("#menu-mobile");
       // Espera a cortina (clip-path) terminar antes de medir.
@@ -54,4 +54,64 @@ test.describe("menu móvel abre de verdade", () => {
       await expect(painel).toHaveCSS("visibility", "hidden");
     });
   }
+});
+
+test.describe("menu móvel: o primeiro toque antes da hidratação", () => {
+  test.skip(({ isMobile }) => !isMobile, "O painel só existe abaixo de 1280 px.");
+
+  test("com o JS retido, o toque em Menu abre o painel UMA vez quando o React chega", async ({
+    page,
+  }) => {
+    let abrirPorta = () => undefined as void;
+    const porta = new Promise<void>((r) => {
+      abrirPorta = r;
+    });
+    const trava = setTimeout(abrirPorta, 25_000);
+    trava.unref();
+    await page.route("**/assets/*.js", async (route) => {
+      await porta;
+      await route.continue();
+    });
+
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const abrir = page.getByRole("button", { name: "Abrir menu" });
+    await expect(abrir).toBeVisible();
+    // Antes do React: o aviso de cookies ainda não existe.
+    await expect(page.locator("#aviso-cookies")).toHaveCount(0);
+    await abrir.click();
+    await expect(abrir).toHaveAttribute("aria-expanded", "false");
+
+    abrirPorta();
+    await expect(page.getByRole("button", { name: "Fechar menu" })).toBeVisible({
+      timeout: 20_000,
+    });
+    // Aberto UMA vez, e continua aberto: não abre e fecha sozinho.
+    await page.waitForTimeout(600);
+    await expect(page.getByRole("button", { name: "Fechar menu" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await expect(page.locator("#menu-mobile")).toHaveCSS("visibility", "visible");
+  });
+
+  test("dois toques antes da hidratação se anulam (abrir e fechar)", async ({ page }) => {
+    let abrirPorta = () => undefined as void;
+    const porta = new Promise<void>((r) => {
+      abrirPorta = r;
+    });
+    const trava = setTimeout(abrirPorta, 25_000);
+    trava.unref();
+    await page.route("**/assets/*.js", async (route) => {
+      await porta;
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const abrir = page.getByRole("button", { name: "Abrir menu" });
+    await abrir.click();
+    await abrir.click();
+    abrirPorta();
+    await expect(page.locator("#aviso-cookies")).toBeVisible({ timeout: 20_000 });
+    await page.waitForTimeout(600);
+    await expect(abrir).toHaveAttribute("aria-expanded", "false");
+  });
 });

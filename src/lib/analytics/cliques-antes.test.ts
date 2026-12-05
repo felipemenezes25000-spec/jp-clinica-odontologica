@@ -7,7 +7,7 @@
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { NOME_FILA_DE_CLIQUES, SCRIPT_CLIQUES_ANTES } from "./scripts";
+import { NOME_FILA_DE_CLIQUES, NOME_TOQUE_NO_MENU_ANTES, SCRIPT_CLIQUES_ANTES } from "./scripts";
 
 type Ouvinte = (e: { target: unknown }) => void;
 
@@ -26,11 +26,19 @@ function ambiente() {
     for (const f of ouvintes) f({ target: alvo });
   };
   const parar = janela[NOME_FILA_DE_CLIQUES] as () => unknown[];
-  return { ouvintes, clicar, parar };
+  const toqueNoMenu = janela[NOME_TOQUE_NO_MENU_ANTES] as () => boolean;
+  return { ouvintes, clicar, parar, toqueNoMenu };
 }
 
-/** Um "elemento" cujo `closest` acha (ou não) um link. */
-const dentroDe = (link: object | null) => ({ closest: () => link });
+/** Um "elemento" cujo `closest` acha (ou não) um link; botão de menu nunca. */
+const dentroDe = (link: object | null) => ({
+  closest: (seletor: string) => (seletor.startsWith("a[") ? link : null),
+});
+
+/** O botão "Menu" do cabeçalho: `closest` só reconhece o seletor do botão. */
+const botaoDoMenu = () => ({
+  closest: (seletor: string) => (seletor.includes("menu-mobile") ? {} : null),
+});
 
 describe("SCRIPT_CLIQUES_ANTES", () => {
   afterEach(() => {
@@ -58,5 +66,36 @@ describe("SCRIPT_CLIQUES_ANTES", () => {
     expect(ouvintes.size).toBe(0);
     clicar(dentroDe({ href: "https://wa.me/1" }));
     expect(parar()).toEqual([]);
+  });
+
+  it("toque no botão do menu não entra na fila de links (não vira evento de contato)", () => {
+    const { clicar, parar } = ambiente();
+    clicar(botaoDoMenu());
+    expect(parar()).toEqual([]);
+  });
+
+  it("expõe o toque no menu à parte, uma única vez", () => {
+    const { clicar, toqueNoMenu } = ambiente();
+    expect(toqueNoMenu()).toBe(false);
+    clicar(botaoDoMenu());
+    expect(toqueNoMenu()).toBe(true);
+    // Consumido: o Header não reabre o menu uma segunda vez.
+    expect(toqueNoMenu()).toBe(false);
+  });
+
+  it("dois toques no menu antes de hidratar se anulam (abriu e fechou)", () => {
+    const { clicar, toqueNoMenu } = ambiente();
+    clicar(botaoDoMenu());
+    clicar(botaoDoMenu());
+    expect(toqueNoMenu()).toBe(false);
+  });
+
+  it("link e toque no menu convivem: a fila só tem o link", () => {
+    const { clicar, parar, toqueNoMenu } = ambiente();
+    const tel = { href: "tel:+551139759902" };
+    clicar(dentroDe(tel));
+    clicar(botaoDoMenu());
+    expect(parar()).toEqual([tel]);
+    expect(toqueNoMenu()).toBe(true);
   });
 });

@@ -6,6 +6,7 @@ import { Logo } from "@/components/site/Logo";
 import { CLINICA, NAV } from "@/lib/jp";
 import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
 import { tituloDaRota } from "@/lib/analytics/rotas";
+import { NOME_TOQUE_NO_MENU_ANTES } from "@/lib/analytics/scripts";
 import { Movimento } from "@/components/site/sistema/movimento";
 import { MarcaCoroa } from "@/components/site/sistema/Coroa";
 import { pausarRolagem } from "@/components/site/sistema/ambiente";
@@ -59,6 +60,17 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
       window.removeEventListener("scroll", aoRolar);
       if (quadro) cancelAnimationFrame(quadro);
     };
+  }, []);
+
+  // O toque em "Menu" dado antes de o React chegar (o botão vem no HTML sem
+  // onClick): o script do <head> guardou e aqui aplicamos UMA vez. Só abre se
+  // o painel existir (abaixo de 1280 px); dois toques já chegam anulados.
+  useEffect(() => {
+    const consumir = (window as unknown as Record<string, unknown>)[NOME_TOQUE_NO_MENU_ANTES];
+    if (typeof consumir !== "function") return;
+    if ((consumir as () => boolean)() && !window.matchMedia("(min-width: 1280px)").matches) {
+      setAberto(true);
+    }
   }, []);
 
   useEffect(() => {
