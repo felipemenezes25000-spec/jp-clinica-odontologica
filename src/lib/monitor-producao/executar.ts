@@ -153,7 +153,7 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
       problemas.push(
         `${caminho}: rota nova sem tipo de JSON-LD mapeado (acrescente em tiposEsperados, mesmo que seja "sem JSON-LD")`,
       );
-    else problemas.push(...conferirJsonLd(pagina.corpo, caminho, tipos));
+    else problemas.push(...conferirJsonLd(pagina.corpo, caminho, tipos, loc));
     (op.grafoComoFalha === false ? avisos : problemas).push(
       ...conferirGrafoJsonLd(pagina.corpo, caminho),
     );
