@@ -111,7 +111,10 @@ export function PaginaDeTratamento({
         <Entenda tratamento={tratamento} foto={fotos.entenda} />
         {!anuncio && tratamento.slug === "ortodontia" && (
           <div className="quadro pb-[var(--ritmo-3)]">
-            <a href="/tratamentos/alinhadores-transparentes" className="botao botao-chao">
+            <a
+              href="/tratamentos/alinhadores-transparentes"
+              className="botao botao-chao max-w-full text-center whitespace-normal"
+            >
               Como funciona o tratamento com alinhadores Invisalign{" "}
               <ArrowUpRight aria-hidden="true" />
             </a>
