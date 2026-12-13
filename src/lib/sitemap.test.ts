@@ -36,7 +36,7 @@ import {
   URGENCIA,
 } from "./jp";
 import { URGENCIA_TEXTO } from "./conteudo/urgencia";
-import { DATAS_DO_SITEMAP } from "./sitemap-datas";
+import { ATUALIZACAO_VISUAL_DOS_GUIAS, DATAS_DO_SITEMAP } from "./sitemap-datas";
 
 /**
  * O sitemap é estático (public/sitemap.xml). Este teste é o que o mantém
@@ -162,10 +162,21 @@ describe("lastmod do sitemap (SEOL-07, SEO-09)", () => {
         (d) => d.revisadoEm,
       ),
       bibliotecaPublicada["/conteudo"]?.revisadoEm ?? "",
+      ...Object.entries(ATUALIZACAO_VISUAL_DOS_GUIAS)
+        .filter(([caminho]) => caminho.startsWith("/conteudo/"))
+        .map(([, data]) => data),
     ]
       .sort()
       .at(-1);
     expect(lastmodDe(`${SITE_URL}/conteudo`)).toBe(maior);
+  });
+
+  it("registra a data de uma mídia nova sem alterar a data da revisão clínica", () => {
+    for (const [caminho, data] of Object.entries(ATUALIZACAO_VISUAL_DOS_GUIAS)) {
+      expect(lastmodDe(SITE_URL + caminho)).toBe(
+        [data, bibliotecaPublicada[caminho]?.revisadoEm ?? ""].sort().at(-1),
+      );
+    }
   });
 
   it("só /carreiras fica sem lastmod (vagas dinâmicas, ver sitemap-datas.ts)", () => {

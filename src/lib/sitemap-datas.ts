@@ -16,10 +16,10 @@
  */
 export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assinatura: string }>> = {
   "/": { lastmod: "2026-12-12", assinatura: "183e60eef59d04" },
-  "/tratamentos": { lastmod: "2026-12-12", assinatura: "1da3c56c596dea" },
+  "/tratamentos": { lastmod: "2026-12-13", assinatura: "1da3c56c596dea" },
   "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-12", assinatura: "0bab90f6943acf" },
   "/tratamentos/clareamento-dental": { lastmod: "2026-12-12", assinatura: "0647db9549986e" },
-  "/tratamentos/restauracoes": { lastmod: "2026-12-12", assinatura: "02963c218bef16" },
+  "/tratamentos/restauracoes": { lastmod: "2026-12-13", assinatura: "02963c218bef16" },
   "/tratamentos/implantes-dentarios": { lastmod: "2026-12-12", assinatura: "1a87c3f807e30c" },
   "/tratamentos/proteses-dentarias": { lastmod: "2026-12-12", assinatura: "0e659c46a1c155" },
   "/tratamentos/ortodontia": { lastmod: "2026-12-12", assinatura: "156f5078f6c1fd" },
@@ -30,3 +30,11 @@ export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assina
   "/urgencia-odontologica": { lastmod: "2026-12-12", assinatura: "01123d7dcb9432" },
   "/politica-de-privacidade": { lastmod: "2026-12-12", assinatura: "1b2b3aff8656ae" },
 };
+
+/** Data de inclusão das mídias, separada da data da revisão clínica do guia. */
+export const ATUALIZACAO_VISUAL_DOS_GUIAS = {
+  "/tratamentos/alinhadores-transparentes": "2026-12-13",
+  "/conteudo/avaliacao-e-planejamento-digital": "2026-12-13",
+  "/conteudo/alimentacao-e-bebidas-com-alinhadores": "2026-12-13",
+  "/conteudo/confeccao-e-acessorios": "2026-12-13",
+} as const;
