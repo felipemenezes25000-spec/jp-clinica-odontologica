@@ -36,6 +36,7 @@ export function headDoGuia(caminho: string, conteudo: ConteudoPublicado) {
       ? "A JP oferece Invisalign na Freguesia do Ó. Veja como planejar o uso dos alinhadores transparentes e quando falar com a equipe sobre o encaixe das placas."
       : descricaoEntre([texto.introducao]);
   const pagina = {
+    "@context": "https://schema.org",
     "@type":
       caminho.startsWith("/conteudo/") || caminho.startsWith("/tratamentos/")
         ? "MedicalWebPage"
