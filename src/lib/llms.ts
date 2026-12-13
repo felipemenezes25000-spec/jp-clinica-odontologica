@@ -32,7 +32,7 @@ import { bibliotecaPublicada } from "@/lib/biblioteca-descoberta";
  * (o número muda toda semana e a fonte é a ficha do Google).
  */
 /**
- * As áreas atendidas sem página de tratamento que já têm uma resposta
+ * As áreas atendidas que já têm uma resposta
  * publicada. Só vale se o artigo estiver em `ARTIGOS` (aprovado): rascunho não
  * vira link. O mapa mora aqui, e não em jp.ts, para não mexer no tipo de
  * CUIDADOS_COMPLEMENTARES, que o CRC e o JSON-LD também leem.
@@ -103,7 +103,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   for (const t of TRATAMENTOS)
     l.push(`- [${t.titulo}](${SITE_URL}/tratamentos/${t.slug}): ${t.desc}`);
   l.push("");
-  l.push("## Outras áreas atendidas (sem página de tratamento)");
+  l.push("## Outras áreas e públicos atendidos");
   for (const c of CUIDADOS_COMPLEMENTARES) l.push(`- ${linhaDaArea(c, artigos)}`);
   l.push("");
   l.push("## Equipe");
