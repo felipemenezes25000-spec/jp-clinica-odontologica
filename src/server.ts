@@ -1,5 +1,6 @@
 import "./lib/error-capture";
 import { paginaOlympus } from "./lib/olympus";
+import { redirecionamentoPermanente } from "./lib/redirecionamentos";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -319,7 +320,8 @@ export default {
         );
       }
 
-      const pagina = paginaOlympus(request);
+      // URL que saiu do ar e tem página equivalente: 308 antes de qualquer render.
+      const pagina = redirecionamentoPermanente(request) ?? paginaOlympus(request);
       if (pagina) {
         return comMarcadorDeBuild(
           comNoindexEmVercelApp(

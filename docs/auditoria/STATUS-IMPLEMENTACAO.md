@@ -4,6 +4,8 @@
 
 ## Estado vigente (05/12/2026)
 
+> **Atualização de 13/12/2026:** a produção agora responde `X-JP-Build: 5f401058f59a`, que é o site Olympus (`d5c4381`) com o ajuste `5f40105`: 275 URLs no sitemap (273 páginas pré-geradas e 2 dinâmicas). O deploy foi feito fora das sessões registradas aqui, e o `dpl_` não está anotado. Na mesma data, a rodada do Prompt Mestre SEO/AEO/GEO auditou essa produção e deixou 4 correções **no código, sem deploy**: redirects das URLs de odontologia do esporte, 308 da barra final, ordem dos títulos nos índices e nome acessível da nota e do tour. Detalhes em `seo-aeo-geo/README.md`. O texto abaixo descreve o estado de 05/12.
+
 **Produção:** `dpl_8aCGeek34KS5tUEQfj31sXWjaUXw`, código `c9b1853` (`X-JP-Build: c9b1853c412a`), publicado em 05/12/2026 09:46 pela CLI da Vercel (build remoto), a partir de árvore limpa igual a `origin/main`, com autorização do dono no chat em 05/12. Publica os 5 artigos aprovados pela RT (19 no total), cada texto num pacote próprio. Commits da `main` depois de `c9b1853` são só de documentação: não mudam o site e não exigem deploy.
 
 | Deploy                             | Código    | Quando           | Situação                                                                                     |

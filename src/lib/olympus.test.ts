@@ -12,13 +12,30 @@ describe("Rotas do site da JP", () => {
     expect(html).not.toContain("canal-de-teste");
     expect(html).toContain('src="/retorno.js"');
   });
-  it("aceita barra final e responde HEAD sem transferir o HTML", async () => {
-    const response = requisicao("/convenios/", "HEAD");
+  it("responde HEAD sem transferir o HTML", async () => {
+    const response = requisicao("/convenios", "HEAD");
     expect(response?.headers.get("content-type")).toContain("text/html");
     expect(response?.body).toBeNull();
-    expect(await requisicao("/tratamentos/alinhadores-transparentes/")?.text()).toContain(
+    expect(await requisicao("/tratamentos/alinhadores-transparentes")?.text()).toContain(
       "/invisalign.js",
     );
+  });
+  it("manda a URL com barra final para a canônica sem barra, com 308 e a query preservada", () => {
+    for (const [pedido, destino] of [
+      ["/convenios/", "/convenios"],
+      ["/tratamentos/alinhadores-transparentes/", "/tratamentos/alinhadores-transparentes"],
+      ["/conteudo//", "/conteudo"],
+      ["/tratamentos/?utm_source=google", "/tratamentos?utm_source=google"],
+    ] as const) {
+      for (const metodo of ["GET", "HEAD"]) {
+        const response = requisicao(pedido, metodo);
+        expect(response?.status, `${metodo} ${pedido}`).toBe(308);
+        expect(response?.headers.get("location"), pedido).toBe(destino);
+        expect(response?.body, pedido).toBeNull();
+      }
+    }
+    expect(requisicao("/")?.status).toBe(200);
+    expect(requisicao("/conteudo/inexistente/")).toBeUndefined();
   });
   it("mantém a aplicação responsável pelas rotas dinâmicas, POST e páginas desconhecidas", () => {
     for (const rota of [

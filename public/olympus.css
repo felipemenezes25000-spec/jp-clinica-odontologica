@@ -503,3 +503,16 @@ video[controls]:is(:focus, :focus-within) {
   outline-offset: -4px;
   box-shadow: inset 0 0 0 6px white;
 }
+
+/* Título só para leitor de tela: mantém a ordem h1 → h2 → h3 nos índices sem mudar a tela. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

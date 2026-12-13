@@ -1,0 +1,18 @@
+origem,destino,status,motivo,evidencia
+/conteudo/adaptacao-sono-esporte-e-viagens-com-alinhadores,/conteudo/sono-e-viagens-com-alinhadores,308,"Mesmo artigo, só sem a parte de esporte (Olympus, d5c4381)",src/lib/redirecionamentos.ts
+/conteudo/bebidas-esportivas-acidez-e-saude-bucal,/conteudo/bebidas-acidas-e-erosao-dentaria,308,Mesma dúvida (acidez da bebida e desgaste do esmalte) sem o recorte esportivo,src/lib/redirecionamentos.ts
+/conteudo/quando-interromper-o-treino-apos-trauma-na-boca,/conteudo/trauma-rosto-ou-dente,308,O que fazer logo depois da pancada e quando procurar socorro médico,src/lib/redirecionamentos.ts
+/conteudo/retorno-ao-esporte-depois-de-trauma-odontologico,/conteudo/pancada-na-boca-e-avaliacao-de-trauma,308,Acompanhamento depois do trauma dentário (cor do dente e revisão mesmo sem dor),src/lib/redirecionamentos.ts
+/tratamentos/odontologia-do-esporte,,404,Serviço deixou de ser oferecido; não há página equivalente,decisão do commit d5c4381
+/conteudo/avaliacao-odontologica-de-quem-pratica-esporte,,404,Guia de odontologia do esporte; sem equivalente,decisão do commit d5c4381
+/conteudo/boca-seca-e-sinais-bucais-na-rotina-de-treino,,404,Recorte do treino (protetor e atrito) sem equivalente; os guias de boca seca tratam de idoso e cárie,decisão do commit d5c4381
+/conteudo/cuidar-e-substituir-protetor-bucal-esportivo,,404,Protetor bucal esportivo; sem equivalente (placa de bruxismo é outro dispositivo),decisão do commit d5c4381
+/conteudo/encaixe-e-escolha-do-protetor-bucal-esportivo,,404,Protetor bucal esportivo; sem equivalente,decisão do commit d5c4381
+/conteudo/plano-de-protecao-dentaria-para-clubes-e-escolas,,404,Serviço para clubes e escolas não oferecido,decisão do commit d5c4381
+/conteudo/protecao-bucal-esportiva-com-aparelho-ou-protese,,404,Protetor bucal esportivo; sem equivalente,decisão do commit d5c4381
+/conteudo/protecao-da-boca-por-tipo-de-esporte,,404,Protetor bucal esportivo; sem equivalente,decisão do commit d5c4381
+/conteudo/protetor-bucal-no-esporte,,404,Protetor bucal esportivo; sem equivalente,decisão do commit d5c4381
+/<qualquer página>/,/<qualquer página>,308,Barra final vira a forma canônica sem barra (antes respondia 200 com cópia da página),src/lib/olympus.ts
+http://www.jpclinicaodontologica.com.br/*,https://www.jpclinicaodontologica.com.br/*,308,HTTPS (Vercel),conferido no ar em 13/12/2026
+https://jpclinicaodontologica.com.br/*,https://www.jpclinicaodontologica.com.br/*,308,Host canônico com www (Vercel),conferido no ar em 13/12/2026
+http://jpclinicaodontologica.com.br/*,https://www.jpclinicaodontologica.com.br/*,308 + 308,"Dois saltos (http→https, depois sem www→www): ajuste só no painel de domínios da Vercel",conferido no ar em 13/12/2026; pendência externa
