@@ -12,6 +12,7 @@ import { gerarSitemaps, LANDINGS_DE_ANUNCIO } from "./descoberta-publica";
 import { bibliotecaPublicada } from "./biblioteca-descoberta";
 import { artigosDoTratamento } from "./conteudo/relacionados";
 import { impressaoDigital } from "./conteudo/versao";
+import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./conteudo/indice-de-guias-de-tratamentos";
 import {
   ATENDIMENTO,
   AVALIACOES,
@@ -339,10 +340,14 @@ describe("lastmod das páginas fixas: trava por assinatura (sitemap-datas.ts)", 
   });
 
   it("o lastmod do XML considera a página fixa e o material publicado nela", () => {
-    for (const [c, { lastmod }] of Object.entries(DATAS_DO_SITEMAP))
+    for (const [c, { lastmod }] of Object.entries(DATAS_DO_SITEMAP)) {
+      const revisoesDosGuias = GUIAS_DE_TRATAMENTOS_PUBLICADOS.filter(
+        (guia) => `/tratamentos/${guia.tratamento}` === c,
+      ).map((guia) => guia.revisadoEm);
       expect(lastmodDe(SITE_URL + c), c).toBe(
-        [lastmod, bibliotecaPublicada[c]?.revisadoEm ?? ""].sort().at(-1),
+        [lastmod, bibliotecaPublicada[c]?.revisadoEm ?? "", ...revisoesDosGuias].sort().at(-1),
       );
+    }
   });
 
   it("conteúdo mudou ⇒ data e assinatura mudam juntas", () => {

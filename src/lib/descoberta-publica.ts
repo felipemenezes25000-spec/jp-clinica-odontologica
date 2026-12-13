@@ -4,6 +4,7 @@ import {
   type DestinoComplementarPublicado,
 } from "./conteudo/destinos-complementares";
 import { bibliotecaPublicada } from "./biblioteca-descoberta";
+import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./conteudo/indice-de-guias-de-tratamentos";
 import { SITE_URL, TRATAMENTOS } from "./jp";
 import { ATUALIZACAO_VISUAL_DOS_GUIAS, DATAS_DO_SITEMAP } from "./sitemap-datas";
 
@@ -74,6 +75,14 @@ export function gerarSitemaps(
     throw new Error("O catálogo público contém URL repetida.");
   const datas = new Map(Object.entries(DATAS_DO_SITEMAP).map(([c, d]) => [c, d.lastmod]));
   for (const { caminho, revisadoEm } of complementares) datas.set(caminho, revisadoEm);
+  for (const guia of GUIAS_DE_TRATAMENTOS_PUBLICADOS) {
+    if (!complementares.some(({ caminho }) => caminho === guia.caminho)) continue;
+    const tratamento = `/tratamentos/${guia.tratamento}`;
+    const atualizadoEm = datas.get(tratamento);
+    if (atualizadoEm && atualizadoEm < guia.revisadoEm) {
+      datas.set(tratamento, guia.revisadoEm);
+    }
+  }
   for (const a of artigos) datas.set(`/conteudo/${a.slug}`, a.revisadoEm);
   for (const [caminho, atualizadoEm] of Object.entries(ATUALIZACAO_VISUAL_DOS_GUIAS)) {
     const revisadoEm = datas.get(caminho);

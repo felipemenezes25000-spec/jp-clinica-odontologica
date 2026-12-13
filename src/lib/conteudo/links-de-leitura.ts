@@ -2,11 +2,13 @@ import type { ConteudoPublicado } from "../biblioteca-descoberta";
 import { TRATAMENTOS } from "../jp";
 import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "./destinos-complementares";
 import { CAMINHO_DO_TRATAMENTO_COM_ALINHADORES } from "./indice-de-alinhadores";
+import { TRATAMENTOS_COM_GUIAS } from "./indice-de-guias-de-tratamentos";
 import { GRUPOS_DE_GUIAS } from "./temas-de-guias";
 
-type LinkDeLeitura = { caminho: string; titulo: string };
+export type LinkDeLeitura = { caminho: string; titulo: string };
 export type ConteudoComLinksDeLeitura = ConteudoPublicado & {
   linksDeLeitura?: LinkDeLeitura[];
+  guiasDoTratamento?: LinkDeLeitura[];
 };
 
 const outrosTratamentos: Record<string, readonly string[]> = {
@@ -53,9 +55,19 @@ export function linksDeLeitura(caminho: string): LinkDeLeitura[] {
     .slice(inicio, inicio + 3)
     .filter((d) => d.caminho !== caminho)
     .map((d) => ({ caminho: d.caminho, titulo: d.titulo }));
-  if (grupo.id !== "alinhadores") return vizinhos;
-  return [
-    { caminho: CAMINHO_DO_TRATAMENTO_COM_ALINHADORES, titulo: "Avaliação para alinhadores na JP" },
-    ...vizinhos,
-  ];
+  const tratamento = TRATAMENTOS_COM_GUIAS.find(({ slug }) => slug === grupo.id);
+  if (tratamento)
+    return [
+      { caminho: `/tratamentos/${tratamento.slug}`, titulo: `${tratamento.titulo} na JP` },
+      ...vizinhos,
+    ];
+  if (grupo.id === "alinhadores")
+    return [
+      {
+        caminho: CAMINHO_DO_TRATAMENTO_COM_ALINHADORES,
+        titulo: "Avaliação para alinhadores na JP",
+      },
+      ...vizinhos,
+    ];
+  return vizinhos;
 }

@@ -6,22 +6,22 @@
     "htmlKbGz": 48
   },
   "/tratamentos/implantes-dentarios": {
-    "jsKbGz": 164,
+    "jsKbGz": 166,
     "cssKbGz": 33,
     "htmlKbGz": 23
   },
   "/tratamentos/ortodontia": {
-    "jsKbGz": 164,
+    "jsKbGz": 166,
     "cssKbGz": 33,
     "htmlKbGz": 17
   },
   "/conteudo": {
     "jsKbGz": 156,
     "cssKbGz": 24,
-    "htmlKbGz": 13
+    "htmlKbGz": 15
   },
   "/conteudo/tratamento-de-canal": {
-    "jsKbGz": 164,
+    "jsKbGz": 165,
     "cssKbGz": 24,
     "htmlKbGz": 11
   },
@@ -36,7 +36,7 @@
     "htmlKbGz": 12
   },
   "/tratamentos/clareamento-dental": {
-    "jsKbGz": 164,
+    "jsKbGz": 166,
     "cssKbGz": 31,
     "htmlKbGz": 20
   },
@@ -57,14 +57,15 @@
     "htmlKbGz": 9
   },
   "/primeira-consulta": {
-    "jsKbGz": 150,
+    "jsKbGz": 151,
     "cssKbGz": 25,
     "htmlKbGz": 10
   },
   "/atendimento-acessivel": {
-    "jsKbGz": 150,
+    "jsKbGz": 151,
     "cssKbGz": 25,
     "htmlKbGz": 10
   },
-  "_invisalign_20261212": "Medição local com GTM de teste. A home foi de 44 para 47 KB de HTML gzip ao incluir a justificativa das 37 FAQs aprovadas. O índice de tratamentos mediu 9 KB ao ligar as quinze intenções aos guias. A página de alinhadores mediu 14 KB ao incluir a introdução, oito respostas e a navegação por capítulos. JavaScript cresceu em torno de 2 KB nas rotas relacionadas. Tetos de CSS preservados. Revisar pelo monitor após a publicação."
+  "_invisalign_20261212": "Medição local com GTM de teste. A home foi de 44 para 47 KB de HTML gzip ao incluir a justificativa das 37 FAQs aprovadas. O índice de tratamentos mediu 9 KB ao ligar as quinze intenções aos guias. A página de alinhadores mediu 14 KB ao incluir a introdução, oito respostas e a navegação por capítulos. JavaScript cresceu em torno de 2 KB nas rotas relacionadas. Tetos de CSS preservados. Revisar pelo monitor após a publicação.",
+  "_guias_clareamento_implantes_20261213": "A prévia com 22 guias aprovados mediu 14 KB de HTML gzip no índice de conteúdo. O teto de 15 KB deixa espaço para o snippet de medição de produção. Os três modelos de rota que compartilham a navegação e o vídeo cresceram até 2 KB de JS gzip. As quatro mídias usam preload none e só entram nas páginas dos respectivos guias."
 }

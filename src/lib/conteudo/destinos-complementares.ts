@@ -2,6 +2,7 @@ import {
   CAPITULOS_DE_ALINHADORES,
   REVISAO_DO_LOTE_DE_ALINHADORES,
 } from "./indice-de-alinhadores.ts";
+import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./indice-de-guias-de-tratamentos.ts";
 
 export type DestinoComplementarPublicado = {
   caminho: string;
@@ -340,4 +341,5 @@ export const DESTINOS_COMPLEMENTARES_PUBLICADOS: readonly DestinoComplementarPub
     ...capitulo,
     revisadoEm: REVISAO_DO_LOTE_DE_ALINHADORES,
   })),
+  ...GUIAS_DE_TRATAMENTOS_PUBLICADOS,
 ];

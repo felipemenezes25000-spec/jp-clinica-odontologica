@@ -3,6 +3,10 @@ import {
   type DestinoComplementarPublicado,
 } from "./destinos-complementares";
 import { CAPITULOS_DE_ALINHADORES } from "./indice-de-alinhadores";
+import {
+  GUIAS_DE_TRATAMENTOS_PUBLICADOS,
+  TRATAMENTOS_COM_GUIAS,
+} from "./indice-de-guias-de-tratamentos";
 
 const TEMAS = [
   {
@@ -81,6 +85,13 @@ const TEMAS = [
     titulo: "Alinhadores transparentes e Invisalign",
     slugs: CAPITULOS_DE_ALINHADORES.map(({ caminho }) => caminho.slice("/conteudo/".length)),
   },
+  ...TRATAMENTOS_COM_GUIAS.map(({ slug, titulo }) => ({
+    id: slug,
+    titulo,
+    slugs: GUIAS_DE_TRATAMENTOS_PUBLICADOS.filter((guia) => guia.tratamento === slug).map(
+      ({ caminho }) => caminho.slice("/conteudo/".length),
+    ),
+  })),
   {
     id: "restauracoes",
     titulo: "Próteses, restaurações e clareamento",

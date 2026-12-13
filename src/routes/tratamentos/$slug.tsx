@@ -9,6 +9,7 @@ import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPag
 import { PaginaDeGuia } from "@/components/site/conteudo/Guia";
 import { obterConteudo, carregarGuia } from "@/lib/conteudo/obter-conteudo";
 import { partesOrganicas } from "@/components/site/tratamento/partes-organicas";
+import { GuiasDoTratamento } from "@/components/site/tratamento/GuiasDoTratamento";
 import { CLINICA, SITE_URL, TRATAMENTOS } from "@/lib/jp";
 import {
   DIMENSOES_FACHADA_OG,
@@ -78,7 +79,14 @@ function TreatmentPage() {
   const dados = Route.useLoaderData();
   if (dados.guia) return <PaginaDeGuia caminho={dados.caminho} conteudo={dados.conteudo} />;
 
-  const complemento = <ComplementoDaPagina conteudo={dados.conteudo} />;
+  const tratamento = TRATAMENTOS.find((item) => item.slug === slug);
+  const guias = dados.conteudo?.guiasDoTratamento;
+  const complemento = (
+    <>
+      {tratamento && guias && <GuiasDoTratamento titulo={tratamento.titulo} guias={guias} />}
+      <ComplementoDaPagina conteudo={dados.conteudo} />
+    </>
+  );
 
   // A URL canônica que o Google indexa serve o corpo premium em modo ORGÂNICO
   // (cabeçalho completo, trilha, outros tratamentos, dúvidas e rodapé). As
