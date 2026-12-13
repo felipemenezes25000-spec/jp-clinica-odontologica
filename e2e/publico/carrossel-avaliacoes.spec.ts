@@ -1,193 +1,162 @@
 /**
- * Carrossel de avaliações e faixa de convênios: carga sob demanda e controles.
- *
- * ============================================================================
- *  O QUE ESTES TESTES TRAVAM.
- *
- *    PERF-03  o Embla só é baixado quando o carrossel chega perto da tela, e a
- *             fileira nativa funciona antes disso (e sem JavaScript);
- *    CA-07    há botão de pausa (WCAG 2.2.2) no carrossel e na faixa, e pausar
- *             realmente para; com "reduzir movimento" nada anda sozinho;
- *    CA-08    slide fora da janela fica inert + aria-hidden e o Tab nunca
- *             aterrissa nele.
- *
- *  O relógio é do Playwright (`page.clock`): o autoplay espera 6 s e o teste
- *  não.
- * ============================================================================
+ * Na home, a nota das avaliações é estática, as fotos de destaque têm rotação
+ * e a equipe usa uma fileira com rolagem nativa. Os testes de pausa, teclado,
+ * leitura sem JS e carregamento sob demanda acompanham cada um desses blocos.
  */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-/**
- * Algo que só o código do Embla tem (o nosso componente não escreve este nome);
- * serve para reconhecer o chunk dele em qualquer hash.
- */
-const ASSINATURA_EMBLA = "slideFocusStart";
-
-async function rolarAteDepoimentos(page: Page): Promise<void> {
-  await page.locator("#depoimentos").scrollIntoViewIfNeeded();
-  await expect(page.locator(".carrossel[data-pronto]")).toBeVisible({ timeout: 20_000 });
-}
-
-/** Posição do trilho: o Embla move por transform, então ela muda a cada troca. */
-async function transformDoTrilho(page: Page): Promise<string> {
-  return page
-    .locator(".carrossel-trilho")
-    .evaluate((el) => (el as HTMLElement).style.transform || getComputedStyle(el).transform);
-}
-
-test("o Embla não entra no carregamento inicial e chega ao rolar", async ({ page }) => {
-  const comEmbla: string[] = [];
+test("destaques e modelo 3D adiam o carregamento até serem necessários", async ({ page }) => {
+  // Com a rotação desativada, não há pré-carga automática da próxima cena.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const scripts: Promise<string>[] = [];
   page.on("response", (resposta) => {
-    if (!/\.js(\?|$)/u.test(resposta.url())) return;
-    void resposta
-      .text()
-      .then((corpo) => {
-        if (corpo.includes(ASSINATURA_EMBLA)) comEmbla.push(resposta.url());
-      })
-      .catch(() => undefined);
+    if (resposta.request().resourceType() === "script") scripts.push(resposta.text());
   });
-
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  expect(comEmbla, "Embla no carregamento inicial da home").toEqual([]);
-  // Antes de o Embla chegar, é a fileira nativa: sem `data-pronto`.
-  await expect(page.locator(".carrossel")).not.toHaveAttribute("data-pronto", /.*/u);
+  expect(scripts.length).toBeGreaterThan(0);
+  // A assinatura de Embla não pertence ao JS inicial da home.
+  for (const codigo of await Promise.all(scripts)) expect(codigo).not.toContain("slideFocusStart");
+  await expect(page.locator("#inicio .moment img[src]")).toHaveCount(1);
+  const modelo = /\/assets\/implant\.js(?:\?|$)/u;
+  const pedidos = await page.evaluate(() =>
+    performance.getEntriesByType("resource").map((e) => e.name),
+  );
+  expect(pedidos.some((url) => modelo.test(url))).toBe(false);
 
-  await rolarAteDepoimentos(page);
-  await expect.poll(() => comEmbla.length).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Próximo destaque" }).click();
+  await expect(page.locator("#inicio")).toHaveAttribute("data-scene", "1");
+  await expect(page.locator("#inicio .moment img[src]")).toHaveCount(2);
+  await expect(page.locator("#inicio .moment.current img")).toHaveJSProperty("complete", true);
+  await page.getByRole("button", { name: "Destaque anterior" }).click();
+  await expect(page.locator("#inicio")).toHaveAttribute("data-scene", "0");
 
-  // E funciona: a seta troca o ponto ativo.
-  const ativo = page.locator(".carrossel-ponto[data-ativo]");
-  const antes = await ativo.evaluate((el) => [...(el.parentElement?.children ?? [])].indexOf(el));
-  await page.getByRole("button", { name: "Próxima avaliação" }).click();
-  await expect
-    .poll(() => ativo.evaluate((el) => [...(el.parentElement?.children ?? [])].indexOf(el)))
-    .not.toBe(antes);
+  const carregamento = page.waitForResponse(modelo);
+  await page.locator("#implante-3d").scrollIntoViewIfNeeded();
+  expect((await carregamento).status()).toBe(200);
+  await expect(page.locator("#implante-3d .modelstage.mounted")).toBeVisible();
 });
 
 test.describe("sem JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("a fileira de avaliações continua visível e rola na mão", async ({ page }) => {
+  test("a home expõe a nota e o link para as avaliações do Google", async ({ page }) => {
     await page.goto("/");
-    const janela = page.locator(".carrossel-janela");
-    await expect(janela).toBeAttached();
-    await expect(page.locator(".carrossel-slide").first()).toBeVisible();
-    const rola = await janela.evaluate(
-      (el) => getComputedStyle(el).overflowX === "auto" && el.scrollWidth > el.clientWidth,
-    );
-    expect(rola).toBe(true);
+    const resumo = page.locator("#depoimentos");
+    await expect(page.locator('#inicio a[href="#depoimentos"]')).toBeVisible();
+    await expect(resumo.locator(".gradeblock b")).toHaveText(/^[0-5],\d$/u);
+    await expect(resumo.locator(".gradeblock p")).toHaveText(/\d+ avaliações no Google/u);
+    const acesso = resumo.getByRole("link", { name: "Ler avaliações" });
+    await expect(acesso).toBeVisible();
+    await expect(acesso).toHaveAttribute("href", /^https:\/\/maps\.google\.com\/\?cid=\d+$/u);
+  });
+
+  test("a fileira de profissionais fica visível e tem rolagem nativa", async ({ page }) => {
+    await page.goto("/");
+    const janela = page.getByRole("region", { name: "Profissionais da JP" });
+    await janela.scrollIntoViewIfNeeded();
+    await expect(janela.locator("figure").first()).toBeVisible();
+    await expect(janela).toHaveCSS("overflow-x", "auto");
+    await janela.evaluate((el) => {
+      el.scrollLeft = el.scrollWidth;
+    });
+    await expect.poll(() => janela.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+    await expect(janela.locator("figure").last()).toBeInViewport();
   });
 });
 
-test("pausar para o carrossel e retomar volta a andar", async ({ page }) => {
+test("pausar os destaques mantém a cena e retomar volta a trocar as fotos", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
-  await rolarAteDepoimentos(page);
-
-  const pausar = page.getByRole("button", { name: "Pausar rotação automática" });
+  const capa = page.locator("#inicio");
+  const texto = capa.locator(".covercopy");
+  const pausar = capa.getByRole("button", { name: "Pausar destaques" });
   await expect(pausar).toBeVisible();
-  await expect(page.locator(".carrossel-trilho")).toHaveAttribute("aria-live", "off");
-
-  // Rodando, ele troca de slide depois de 6 s.
-  const inicio = await transformDoTrilho(page);
-  await page.clock.runFor(7000);
-  await expect.poll(() => transformDoTrilho(page)).not.toBe(inicio);
-
+  await expect(texto).toHaveAttribute("aria-live", "off");
+  await expect(capa).toHaveAttribute("data-scene", "0");
+  // A cadência dos destaques é de 11 s.
+  await page.clock.fastForward(12_000);
+  await expect(capa).toHaveAttribute("data-scene", "1");
   await pausar.click();
-  const retomar = page.getByRole("button", { name: "Retomar rotação automática" });
+  const retomar = capa.getByRole("button", { name: "Reproduzir destaques" });
   await expect(retomar).toBeVisible();
-  await expect(page.locator(".carrossel-trilho")).toHaveAttribute("aria-live", "polite");
-
-  // Tira o mouse de cima: sair do carrossel não pode religar o que a pessoa parou.
+  await expect(texto).toHaveAttribute("aria-live", "polite");
   await page.mouse.move(0, 0);
-  await page.clock.runFor(1000);
-  const parado = await transformDoTrilho(page);
-  await page.clock.runFor(15_000);
-  expect(await transformDoTrilho(page)).toBe(parado);
-
+  await page.clock.fastForward(25_000);
+  await expect(capa).toHaveAttribute("data-scene", "1");
   await retomar.click();
-  await page.mouse.move(0, 0);
-  await page.getByRole("button", { name: "Pausar rotação automática" }).waitFor();
-  await page.clock.runFor(7000);
-  await expect.poll(() => transformDoTrilho(page)).not.toBe(parado);
+  await expect(pausar).toBeVisible();
+  await page.clock.fastForward(12_000);
+  await expect(capa).toHaveAttribute("data-scene", "2");
 });
 
-test("com reduzir movimento nada anda sozinho e a pausa não aparece", async ({ page }) => {
+test("reduzir movimento desliga a rotação e a rolagem automática", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.clock.install();
   await page.goto("/");
-  await rolarAteDepoimentos(page);
-
-  await expect(page.getByRole("button", { name: /rotação automática/u })).toBeHidden();
-  const inicio = await transformDoTrilho(page);
-  await page.clock.runFor(15_000);
-  expect(await transformDoTrilho(page)).toBe(inicio);
-
-  // A faixa de convênios é estática: nenhuma animação no trilho.
-  await page.locator("#convenios").scrollIntoViewIfNeeded();
-  const animacoes = await page
-    .locator(".faixa-rolante-trilho")
-    .evaluate((el) => el.getAnimations().length);
-  expect(animacoes).toBe(0);
+  await expect(page.getByRole("button", { name: "Pausar destaques" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Reproduzir destaques" })).toBeVisible();
+  await page.clock.fastForward(25_000);
+  await expect(page.locator("#inicio")).toHaveAttribute("data-scene", "0");
+  const faixa = page.locator("#convenios .marquee");
+  await faixa.scrollIntoViewIfNeeded();
+  expect(await faixa.evaluate((el) => el.getAnimations().length)).toBe(0);
+  await expect(page.locator("#convenios .logos")).toHaveCSS("overflow-x", "auto");
   await expect(page.getByRole("button", { name: /rolagem automática/u })).toBeHidden();
 });
 
-test("a faixa de convênios tem botão de pausa que congela a trilha", async ({ page }) => {
+test("a faixa de convênios tem botão de pausa e retomada", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#convenios").scrollIntoViewIfNeeded();
-
-  const estado = () =>
-    page.locator(".faixa-rolante-trilho").evaluate((el) => el.getAnimations()[0]?.playState);
+  const faixa = page.locator("#convenios .marquee");
+  await faixa.scrollIntoViewIfNeeded();
+  const estado = () => faixa.evaluate((el) => el.getAnimations()[0]?.playState);
   await expect.poll(estado).toBe("running");
-
-  // A home hidrata depois da primeira pintura: um clique antes do JS não pausa.
-  // Repete até o estado mudar, como em menu-movel.spec.ts.
-  const pausar = page.getByRole("button", { name: "Pausar rolagem automática" });
-  await expect(async () => {
-    if (await pausar.isVisible()) await pausar.click();
-    await expect.poll(estado, { timeout: 1_000 }).toBe("paused");
-  }).toPass({ timeout: 15_000 });
-
-  await page.getByRole("button", { name: "Retomar rolagem automática" }).click();
-  // O mouse sai de cima da faixa para o hover não segurá-la.
+  await page.getByRole("button", { name: "Pausar rolagem automática" }).click();
   await page.mouse.move(0, 0);
+  await expect.poll(estado).toBe("paused");
+  await page.getByRole("button", { name: "Retomar rolagem automática" }).click();
   await expect.poll(estado).toBe("running");
 });
 
-test("slides fora da janela ficam inert e o Tab nunca cai neles", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+test("o teclado muda a cena e o leitor de tela só encontra o destaque atual", async ({ page }) => {
   await page.goto("/");
-  await rolarAteDepoimentos(page);
-  // Parado para a medição não correr contra a rotação.
-  await page.getByRole("button", { name: "Pausar rotação automática" }).click();
-
-  const fora = page.locator(".carrossel-slide[inert]");
-  expect(await fora.count()).toBeGreaterThan(0);
-  for (const slide of await fora.all()) {
-    await expect(slide).toHaveAttribute("aria-hidden", "true");
+  const capa = page.locator("#inicio");
+  const avancar = capa.getByRole("button", { name: "Próximo destaque" });
+  await avancar.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(capa).toHaveAttribute("data-scene", "1");
+  await expect(avancar).toBeFocused();
+  for (const classe of [".verse", ".excerpt"]) {
+    const atual = capa.locator(classe + ".current");
+    await expect(atual).toBeVisible();
+    await expect(atual).toHaveAttribute("aria-hidden", "false");
+    const demais = capa.locator(classe + ":not(.current)");
+    expect(await demais.count()).toBeGreaterThan(0);
+    for (const item of await demais.all()) {
+      await expect(item).toBeHidden();
+      await expect(item).toHaveAttribute("aria-hidden", "true");
+      await expect(item.locator("a[href],button,[tabindex]")).toHaveCount(0);
+    }
   }
-  await expect(page.locator(".carrossel-slide:not([inert])").first()).not.toHaveAttribute(
-    "aria-hidden",
-    /.*/u,
-  );
+  await page.keyboard.press("ArrowLeft");
+  await expect(capa).toHaveAttribute("data-scene", "0");
+});
 
-  await page.getByRole("button", { name: "Avaliação anterior" }).focus();
-  for (let i = 0; i < 10; i += 1) {
+test("Tab percorre os convênios visíveis sem passar pelas cópias da animação", async ({ page }) => {
+  await page.goto("/");
+  const faixa = page.locator("#convenios .marquee");
+  const links = faixa.locator('a:not([aria-hidden="true"])');
+  const copias = faixa.locator('a[aria-hidden="true"]');
+  expect(await links.count()).toBeGreaterThan(0);
+  await expect(copias).toHaveCount(await links.count());
+  for (const copia of await copias.all()) await expect(copia).toHaveAttribute("tabindex", "-1");
+
+  await page.getByRole("button", { name: "Pausar rolagem automática" }).focus();
+  for (const link of await links.all()) {
     await page.keyboard.press("Tab");
-    const posicao = await page.evaluate(() => {
-      const el = document.activeElement;
-      if (!el) return { dentroDeInert: false, esquerda: 0, direita: 0, largura: 0 };
-      const r = el.getBoundingClientRect();
-      return {
-        dentroDeInert: el.closest("[inert]") !== null,
-        esquerda: r.left,
-        direita: r.right,
-        largura: window.innerWidth,
-      };
-    });
-    expect(posicao.dentroDeInert).toBe(false);
-    expect(posicao.esquerda).toBeGreaterThanOrEqual(-1);
-    expect(posicao.direita).toBeLessThanOrEqual(posicao.largura + 1);
+    await expect(link).toBeFocused();
+    await expect(link).toBeInViewport();
   }
+  await page.keyboard.press("Tab");
+  await expect(faixa.locator("a:focus")).toHaveCount(0);
 });

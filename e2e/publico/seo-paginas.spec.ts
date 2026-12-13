@@ -51,8 +51,8 @@ const meta = (html: string, chave: string) =>
   );
 
 const jsonLd = (html: string): Record<string, unknown>[] =>
-  pegar(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/gu).map(
-    (b) => JSON.parse(b) as Record<string, unknown>,
+  pegar(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/gu).flatMap(
+    (b) => (JSON.parse(b) as { "@graph": Record<string, unknown>[] })["@graph"],
   );
 
 /** Nomes do BreadcrumbList do JSON-LD da página (dentro de `breadcrumb` ou solto). */
@@ -92,7 +92,9 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     for (const rota of rotas) {
       const html = await (await request.get(rota)).text();
       const titulo = decodificar(pegar(html, /<title>([^<]*)<\/title>/gu)[0] ?? "");
-      expect(titulo.length, `${rota}: ${titulo}`).toBeLessThanOrEqual(60);
+      expect(titulo.length, rota).toBeGreaterThan(0);
+      expect(titulo.length, rota).toBeLessThanOrEqual(60);
+      expect(titulo, rota).not.toMatch(/…|\.\.\./u);
       const descricao = meta(html, "description");
       expect(descricao.length, `${rota}: ${descricao}`).toBeGreaterThanOrEqual(120);
       expect(descricao.length, `${rota}: ${descricao}`).toBeLessThanOrEqual(160);
@@ -128,9 +130,9 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
       // O item atual é o último da lista.
       expect(await nav.locator("li").last().locator('[aria-current="page"]').count(), rota).toBe(1);
       // Todo separador é decoração.
-      const separadores = nav.locator("li span", { hasText: "›" });
+      const separadores = nav.locator("li span", { hasText: /^\/$/u });
       const quantos = await separadores.count();
-      expect(quantos, rota).toBeGreaterThanOrEqual(1);
+      expect(quantos, rota).toBe(2);
       for (let i = 0; i < quantos; i++)
         await expect(separadores.nth(i), rota).toHaveAttribute("aria-hidden", "true");
 
@@ -148,7 +150,7 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(sobra).toBeLessThanOrEqual(0);
   });
 
-  test("/conteudo liga todo o acervo pelo índice e pelas páginas de tratamento", async ({
+  test("/conteudo liga todo o acervo na mesma ordem do ItemList e organiza os temas", async ({
     request,
     page,
   }) => {
@@ -161,17 +163,14 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
       new URL(url).pathname.startsWith("/conteudo/"),
     );
     const artigosAnteriores = ARTIGOS.map((slug) => `/conteudo/${slug}`);
-    const [pagina] = jsonLd(html) as [
-      {
+    const pagina = jsonLd(html).find((no) => no["@type"] === "CollectionPage") as {
+      "@type": string;
+      mainEntity: {
         "@type": string;
-        mainEntity: {
-          "@type": string;
-          numberOfItems: number;
-          itemListElement: { url: string; name: string; position: number }[];
-        };
-        breadcrumb: { itemListElement: { name: string }[] };
-      },
-    ];
+        numberOfItems: number;
+        itemListElement: { url: string; name: string; position: number }[];
+      };
+    };
     expect(pagina["@type"]).toBe("CollectionPage");
     expect(pagina.mainEntity["@type"]).toBe("ItemList");
     const itens = pagina.mainEntity.itemListElement;
@@ -179,55 +178,34 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(new Set(urls).size).toBe(urls.length);
     expect(pagina.mainEntity.numberOfItems).toBe(itens.length);
     expect(itens.map((i) => i.position)).toEqual(itens.map((_, i) => i + 1));
-    expect(
-      urls.map((u) => new URL(u).pathname).filter((c) => artigosAnteriores.includes(c)),
-    ).toEqual(artigosAnteriores);
-    const { cards, temas } = await page.evaluate((texto) => {
+    expect(urls.map((u) => new URL(u).pathname)).toEqual(expect.arrayContaining(artigosAnteriores));
+    expect([...urls].sort()).toEqual([...urlsPublicadas].sort());
+    const { cards, temas, titulo } = await page.evaluate((texto) => {
       const dom = new DOMParser().parseFromString(texto, "text/html");
       return {
         cards: Array.from(
-          dom.querySelectorAll(
-            '#artigos + ul a[href^="/conteudo/"], section[aria-labelledby="guias"] a[href^="/conteudo/"]',
-          ),
-          (a) => ({ caminho: a.getAttribute("href"), nome: a.textContent?.trim() }),
+          dom.querySelectorAll('main [data-find] a[data-cat][href^="/conteudo/"]'),
+          (a) => ({
+            caminho: a.getAttribute("href"),
+            nome: a.querySelector("h3")?.textContent?.trim(),
+            tema: a.getAttribute("data-cat"),
+          }),
         ),
-        temas: Array.from(dom.querySelectorAll('nav[aria-label="Acervos por tratamento"] a'), (a) =>
-          a.getAttribute("href"),
-        ),
+        temas: Array.from(
+          dom.querySelectorAll<HTMLOptionElement>("#theme option"),
+          (o) => o.value,
+        ).filter(Boolean),
+        titulo: dom.querySelector("main h1")?.textContent?.trim(),
       };
     }, html);
-    expect(cards).toEqual(itens.map((i) => ({ caminho: new URL(i.url).pathname, nome: i.name })));
+    expect(cards.map(({ caminho, nome }) => ({ caminho, nome }))).toEqual(
+      itens.map((i) => ({ caminho: new URL(i.url).pathname, nome: i.name })),
+    );
     expect(temas.length).toBeGreaterThan(0);
     expect(new Set(temas).size).toBe(temas.length);
-    const origem = new URL(urlsPublicadas[0]!).origin;
-    const guiasPorTema: string[] = [];
-    for (const tema of temas) {
-      expect(tema).toMatch(/^\/[a-z0-9/-]+#guias-do-tratamento$/u);
-      const caminho = new URL(tema!, origem).pathname;
-      const resposta = await request.get(caminho);
-      expect(resposta.status(), caminho).toBe(200);
-      const guias = await page.evaluate(
-        (texto) => {
-          const dom = new DOMParser().parseFromString(texto, "text/html");
-          return Array.from(
-            dom.querySelectorAll(
-              'section[aria-labelledby="guias-do-tratamento"] a[href^="/conteudo/"]',
-            ),
-            (a) => a.getAttribute("href")!,
-          );
-        },
-        await resposta.text(),
-      );
-      expect(guias.length, caminho).toBeGreaterThan(0);
-      guiasPorTema.push(...guias.map((guia) => new URL(guia, origem).href));
-    }
-    expect([...urls, ...guiasPorTema].sort()).toEqual([...urlsPublicadas].sort());
-    expect(pagina.breadcrumb.itemListElement.map((i) => i.name)).toEqual([
-      "Início",
-      "Dúvidas de saúde bucal",
-    ]);
-    expect(html).toContain("<h1");
-    expect(pegar(html, /<h1[^>]*>([^<]*)<\/h1>/gu)[0]).toBe("Dúvidas de saúde bucal");
+    expect([...new Set(cards.map((c) => c.tema))].sort()).toEqual([...temas].sort());
+    expect(nomesDoBreadcrumb(html)).toEqual(["Início", "Guias"]);
+    expect(titulo).toBe("Guias de saúde bucal.");
   });
 
   test("JSON-LD do artigo: dateModified, datePublished, @id da página, pt-BR e isPartOf", async ({
@@ -235,7 +213,12 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
   }) => {
     for (const slug of ARTIGOS) {
       const html = await (await request.get(`/conteudo/${slug}`)).text();
-      const j = jsonLd(html)[0] as Record<string, unknown>;
+      const nos = jsonLd(html);
+      const j = nos.find((no) => no["@type"] === "MedicalWebPage")!;
+      const artigo = nos.find((no) => no["@type"] === "Article")!;
+      expect(artigo["datePublished"], slug).toBe(j["datePublished"]);
+      expect(artigo["dateModified"], slug).toBe(j["dateModified"]);
+      expect(artigo["mainEntityOfPage"], slug).toEqual({ "@id": j["@id"] });
       expect(j["dateModified"], slug).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
       expect(j["dateModified"], slug).toBe(j["lastReviewed"]);
       expect(j["datePublished"], slug).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
@@ -252,15 +235,17 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(html).toContain("Vila Bruna");
     expect(html).toContain("Freguesia do Ó");
     expect(html).toContain("Rio Verde, 1029");
-    expect(html).toMatch(/href="https:\/\/www\.google\.com\/maps[^"]*"/u);
-    // sem repetir o bairro: a frase de endereço aparece uma única vez no corpo do artigo
-    const corpo = html.slice(html.indexOf("<article"), html.indexOf("</article>"));
-    expect((corpo.match(/Vila Bruna/gu) ?? []).length).toBe(1);
+    // O artigo leva à página de rotas, que só carrega o mapa por solicitação.
+    const corpo = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    expect(corpo).toContain('href="/como-chegar"');
+    expect((corpo.match(/Rua Rio Verde, 1029/gu) ?? []).length).toBe(1);
+    const mapa = await (await request.get("/como-chegar")).text();
+    expect(mapa).toMatch(/href="https:\/\/www\.google\.com\/maps\/dir\/[^"]*"/u);
   });
 
   test("artigo: CTA de WhatsApp neutro e telefone no fim do texto", async ({ page }) => {
     await page.goto("/conteudo/tratamento-de-canal");
-    const secao = page.locator('section[aria-labelledby="art-avaliacao"]');
+    const secao = page.locator("main section.band");
     const wa = secao.locator('a[href^="https://wa.me/"]');
     await expect(wa).toHaveCount(1);
     const mensagem = decodeURIComponent(
@@ -269,7 +254,8 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(mensagem.toLowerCase()).toContain("agendar uma avaliação");
     // NEUTRA: não cita o tema de saúde do artigo.
     expect(mensagem.toLowerCase()).not.toMatch(/canal|endodont|dor|gengiva|siso|dtm|prótese/u);
-    await expect(secao.locator('a[href^="tel:"]')).toHaveCount(1);
+    await expect(page.locator('footer a[href="tel:+5511976165117"]')).toBeVisible();
+    await expect(page.locator('footer a[href="tel:+551139759902"]')).toBeVisible();
   });
 });
 
@@ -286,12 +272,13 @@ test.describe("modo orgânico x modo anúncio (SEO-01)", () => {
       page,
     }) => {
       await page.goto(par.organica);
-      await expect(page.getByRole("navigation", { name: "Navegação principal" })).toHaveCount(1);
+      await expect(page.getByRole("navigation", { name: "Principal", exact: true })).toHaveCount(1);
       await expect(page.getByRole("navigation", { name: "Trilha" })).toHaveCount(1);
-      await expect(page.getByText("Outros caminhos de cuidado")).toHaveCount(1);
+      await expect(page.locator("main .related .guidelink").first()).toBeVisible();
+      await expect(page.locator("main #duvidas .qa").first()).toBeVisible();
       await expect(page.locator("footer")).toHaveCount(1);
       // o logotipo volta para a home
-      await expect(page.locator('header a.cabecalho-marca[href^="/"]')).toHaveCount(1);
+      await expect(page.locator('header a.brand[href="/"]')).toHaveCount(1);
       // links para o resto do site
       for (const href of ["/tratamentos", "/conteudo"])
         expect(await page.locator(`a[href="${href}"]`).count(), href).toBeGreaterThan(0);

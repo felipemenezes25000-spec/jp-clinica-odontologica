@@ -2,6 +2,8 @@ https://www.jpclinicaodontologica.com.br/
 https://www.jpclinicaodontologica.com.br/tratamentos
 https://www.jpclinicaodontologica.com.br/sobre
 https://www.jpclinicaodontologica.com.br/como-chegar
+https://www.jpclinicaodontologica.com.br/convenios
+https://www.jpclinicaodontologica.com.br/duvidas
 https://www.jpclinicaodontologica.com.br/urgencia-odontologica
 https://www.jpclinicaodontologica.com.br/politica-de-privacidade
 https://www.jpclinicaodontologica.com.br/carreiras
@@ -10,7 +12,6 @@ https://www.jpclinicaodontologica.com.br/tratamentos/endodontia
 https://www.jpclinicaodontologica.com.br/tratamentos/clinica-geral
 https://www.jpclinicaodontologica.com.br/tratamentos/facetas
 https://www.jpclinicaodontologica.com.br/tratamentos/alinhadores-transparentes
-https://www.jpclinicaodontologica.com.br/tratamentos/odontologia-do-esporte
 https://www.jpclinicaodontologica.com.br/tratamentos/dtm
 https://www.jpclinicaodontologica.com.br/tratamentos/atendimento-a-idosos
 https://www.jpclinicaodontologica.com.br/atendimento-acessivel
@@ -42,7 +43,6 @@ https://www.jpclinicaodontologica.com.br/conteudo/dente-de-leite-perdido-cedo
 https://www.jpclinicaodontologica.com.br/conteudo/mordida-cruzada-na-infancia
 https://www.jpclinicaodontologica.com.br/conteudo/dente-quebrado-guardar-fragmento
 https://www.jpclinicaodontologica.com.br/conteudo/dente-permanente-arrancado-inteiro
-https://www.jpclinicaodontologica.com.br/conteudo/protetor-bucal-no-esporte
 https://www.jpclinicaodontologica.com.br/conteudo/ferida-na-boca-que-nao-cicatriza
 https://www.jpclinicaodontologica.com.br/conteudo/tabaco-e-saude-da-boca
 https://www.jpclinicaodontologica.com.br/conteudo/diabetes-e-saude-gengival
@@ -80,7 +80,7 @@ https://www.jpclinicaodontologica.com.br/conteudo/trocas-acompanhamento-e-refina
 https://www.jpclinicaodontologica.com.br/conteudo/conclusao-e-contencao
 https://www.jpclinicaodontologica.com.br/conteudo/alimentacao-e-bebidas-com-alinhadores
 https://www.jpclinicaodontologica.com.br/conteudo/higiene-e-estojo-dos-alinhadores
-https://www.jpclinicaodontologica.com.br/conteudo/adaptacao-sono-esporte-e-viagens-com-alinhadores
+https://www.jpclinicaodontologica.com.br/conteudo/sono-e-viagens-com-alinhadores
 https://www.jpclinicaodontologica.com.br/conteudo/desconfortos-e-incidentes-com-alinhadores
 https://www.jpclinicaodontologica.com.br/conteudo/avaliacao-de-clareamento-na-freguesia-do-o
 https://www.jpclinicaodontologica.com.br/conteudo/como-comparar-orcamentos-de-clareamento
@@ -205,16 +205,6 @@ https://www.jpclinicaodontologica.com.br/conteudo/etapas-entre-avaliacao-e-fixac
 https://www.jpclinicaodontologica.com.br/conteudo/cuidado-e-higiene-apos-colocar-facetas
 https://www.jpclinicaodontologica.com.br/conteudo/faceta-lascada-desadaptada-ou-solta
 https://www.jpclinicaodontologica.com.br/conteudo/orcamento-e-decisoes-antes-de-fazer-facetas
-https://www.jpclinicaodontologica.com.br/conteudo/avaliacao-odontologica-de-quem-pratica-esporte
-https://www.jpclinicaodontologica.com.br/conteudo/protecao-da-boca-por-tipo-de-esporte
-https://www.jpclinicaodontologica.com.br/conteudo/encaixe-e-escolha-do-protetor-bucal-esportivo
-https://www.jpclinicaodontologica.com.br/conteudo/protecao-bucal-esportiva-com-aparelho-ou-protese
-https://www.jpclinicaodontologica.com.br/conteudo/cuidar-e-substituir-protetor-bucal-esportivo
-https://www.jpclinicaodontologica.com.br/conteudo/quando-interromper-o-treino-apos-trauma-na-boca
-https://www.jpclinicaodontologica.com.br/conteudo/retorno-ao-esporte-depois-de-trauma-odontologico
-https://www.jpclinicaodontologica.com.br/conteudo/bebidas-esportivas-acidez-e-saude-bucal
-https://www.jpclinicaodontologica.com.br/conteudo/boca-seca-e-sinais-bucais-na-rotina-de-treino
-https://www.jpclinicaodontologica.com.br/conteudo/plano-de-protecao-dentaria-para-clubes-e-escolas
 https://www.jpclinicaodontologica.com.br/conteudo/avaliacao-de-dtm-na-freguesia-do-o
 https://www.jpclinicaodontologica.com.br/conteudo/articulacao-musculos-e-exame-da-mandibula
 https://www.jpclinicaodontologica.com.br/conteudo/ruido-travamento-e-limites-da-mandibula

@@ -608,10 +608,9 @@ export const EQUIPE: MembroEquipe[] = [
   },
   {
     /**
-     * Entrou em 17/11/2026, enviada pelo Felipe com os dados: "Dra. Natália
-     * Lopes, CREFITO-3 259428 F — Distúrbios de ATM, Ortopedia Esportiva,
-     * Osteopatia". Retrato com fundo branco, recortado para o fundo
-     * transparente dos demais, no mesmo enquadramento.
+     * Entrou em 17/11/2026, com os dados enviados pelo Felipe. Retrato com
+     * fundo branco, recortado para o fundo transparente dos demais, no
+     * mesmo enquadramento.
      *
      * É fisioterapeuta (CREFITO), não dentista: `conselho` a deixa fora da
      * contagem "dentistas com registro no CRO". Na seção da equipe ela entra na
@@ -624,7 +623,7 @@ export const EQUIPE: MembroEquipe[] = [
     conselho: "CREFITO",
     /** Fisioterapeuta (CREFITO), não dentista: o papel diz isso por extenso. */
     papel: "Fisioterapeuta (não é cirurgiã-dentista)",
-    especialidade: "Atua em distúrbios de ATM, ortopedia esportiva e osteopatia",
+    especialidade: "Atua em distúrbios de ATM e osteopatia",
     foto: fotoNataliaLopes,
   },
   {
@@ -1584,7 +1583,6 @@ export const CUIDADOS_COMPLEMENTARES = [
   "Periodontia (tratamento de gengiva)",
   "Facetas",
   "Alinhadores transparentes",
-  "Odontologia do esporte",
   "DTM (disfunção temporomandibular)",
   "Atendimento a idosos",
   "Pacientes com necessidades especiais",

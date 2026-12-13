@@ -19,7 +19,6 @@ const outrosTratamentos: Record<string, readonly string[]> = {
   "clinica-geral": ["limpeza-profilaxia", "restauracoes", "periodontia"],
   facetas: ["clareamento-dental", "restauracoes", "clinica-geral"],
   "alinhadores-transparentes": ["limpeza-profilaxia", "clinica-geral", "ortodontia"],
-  "odontologia-do-esporte": ["clinica-geral", "restauracoes", "ortodontia"],
   dtm: ["clinica-geral", "ortodontia", "proteses-dentarias"],
   "atendimento-a-idosos": ["proteses-dentarias", "periodontia", "clinica-geral"],
 };

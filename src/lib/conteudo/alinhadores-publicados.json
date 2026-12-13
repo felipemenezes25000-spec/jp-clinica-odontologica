@@ -1079,21 +1079,11 @@
         ]
       },
       {
-        "id": "duvida-4",
-        "pergunta": "Posso levar bebida esportiva para tomar aos poucos no treino com as placas?",
-        "resposta": "Para se hidratar com as placas na boca, leve água pura. Isotônicos podem conter açúcar e ácidos, e tomar pequenos goles repetidamente prolonga o contato dessas substâncias com os dentes. Se a bebida faz parte do seu plano de treino, organize com a equipe a pausa para retirar as placas, beber e fazer a higiene.",
-        "fontes": [
-          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/",
-          "https://www.mouthhealthy.org/nutrition/sugary-drinks"
-        ]
-      },
-      {
         "id": "duvida-5",
         "pergunta": "Depois de tomar suco de laranja, devo escovar imediatamente para recolocar o alinhador?",
         "resposta": "Enxágue a boca com água assim que terminar o suco. A acidez deixa o esmalte temporariamente mais vulnerável à escovação, e a orientação da Associação Americana de Odontologia é aguardar cerca de uma hora após alimentos ácidos. Se tomar suco faz parte da sua rotina, combine com o dentista como organizar essa pausa e a higiene antes de recolocar a placa.",
         "fontes": [
-          "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth/",
-          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/"
+          "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth/"
         ]
       },
       {
@@ -1151,7 +1141,6 @@
           "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
           "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
           "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners",
-          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/",
           "https://www.mouthhealthy.org/nutrition/sugary-drinks",
           "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth/",
           "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
@@ -1272,7 +1261,7 @@
       }
     ]
   },
-  "/conteudo/adaptacao-sono-esporte-e-viagens-com-alinhadores": {
+  "/conteudo/sono-e-viagens-com-alinhadores": {
     "revisadoEm": "2026-12-12",
     "perguntas": [
       {
@@ -1330,15 +1319,6 @@
         ]
       },
       {
-        "id": "duvida-7",
-        "pergunta": "No futebol, como faço a passagem do alinhador para o protetor bucal antes de entrar em campo?",
-        "resposta": "Para o jogo ou treino com risco de contato, retire as placas e use o protetor esportivo orientado para você. Guarde os alinhadores no estojo antes do aquecimento com contato. Ao terminar, tire o protetor, faça a higiene e confira se os dentes e as placas estão íntegros antes de retomar o uso.",
-        "fontes": [
-          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/",
-          "https://www.mouthhealthy.org/all-topics-a-z/mouthguards/"
-        ]
-      },
-      {
         "id": "duvida-8",
         "pergunta": "Vou embarcar e a mala despachada pode chegar depois. Onde levar as placas e o material de higiene?",
         "resposta": "Mantenha na bagagem de mão o estojo e os pares que o dentista indicou para o período fora. Leve as embalagens identificadas e deixe a escova e o fio dental em um lugar acessível durante o trajeto. Assim você consegue seguir a sequência orientada mesmo se a mala maior atrasar.",
@@ -1368,8 +1348,8 @@
     ],
     "textos": [
       {
-        "titulo": "Alinhadores no sono, no treino e em viagem",
-        "introducao": "O uso das placas precisa caber nos horários em que você dorme, trabalha, pratica esporte ou faz uma viagem. Pequenos preparativos ajudam, e algumas atividades pedem uma decisão em conjunto com quem acompanha o tratamento.",
+        "titulo": "Alinhadores na hora de dormir e em viagens",
+        "introducao": "Quem faz plantão ou vai viajar pode ter dúvidas sobre os horários de uso das placas. Veja o que combinar com o dentista antes de mudar a rotina e o que levar na bagagem de mão.",
         "secoes": [],
         "fontes": [
           "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
@@ -1378,14 +1358,13 @@
           "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
           "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
           "https://bos.org.uk/schools/faq-for-schools/",
-          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/",
-          "https://www.mouthhealthy.org/all-topics-a-z/mouthguards/",
           "https://www.clearorthodonticsacademy.ca/site/ccoa-news-updates/2022/04/12/traveling-invisalign-aligners",
           "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners",
           "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html"
         ]
       }
-    ]
+    ],
+    "descricao": "Veja como conciliar o uso de alinhadores com o sono, os turnos de trabalho e as viagens. Saiba o que levar e o que combinar com o dentista."
   },
   "/conteudo/desconfortos-e-incidentes-com-alinhadores": {
     "revisadoEm": "2026-12-12",

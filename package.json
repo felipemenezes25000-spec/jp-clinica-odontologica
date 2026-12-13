@@ -6,12 +6,12 @@
   "type": "module",
   "scripts": {
     "descoberta:gerar": "node scripts/gerar-sitemaps.mjs",
-    "predev": "npm run descoberta:gerar",
+    "predev": "npm run olympus && npm run descoberta:gerar",
     "dev": "vite dev",
-    "prebuild": "npm run descoberta:gerar",
+    "prebuild": "npm run olympus && npm run descoberta:gerar",
     "build": "vite build",
     "tour:build": "npm --prefix apresentacao run build",
-    "prebuild:dev": "npm run descoberta:gerar",
+    "prebuild:dev": "npm run olympus && npm run descoberta:gerar",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
@@ -25,7 +25,10 @@
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "e2e:site": "playwright test --config playwright.publico.config.ts",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "olympus": "python3 olympus/preparar.py",
+    "pretest": "npm run olympus",
+    "olympus:validar": "npm run olympus && cd olympus && python3 validate.py"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",

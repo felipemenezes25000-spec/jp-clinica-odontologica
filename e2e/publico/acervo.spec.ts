@@ -10,7 +10,8 @@ test.describe("Leitura e contato no acervo sem JavaScript", () => {
   }) => {
     await page.goto(GUIA + "#duvida-1");
     const resposta = page.locator("#duvida-1");
-    await expect(resposta.getByText(/Explique se busca prevenção/u)).toBeVisible();
+    await expect(resposta).toContainText("Explique se busca prevenção");
+    await expect(resposta).toBeVisible();
     const pergunta = page
       .locator("summary")
       .filter({ hasText: "Como descrevo meu objetivo ao pedir uma limpeza?" });
@@ -24,9 +25,11 @@ test.describe("Leitura e contato no acervo sem JavaScript", () => {
     test(`${rota} oferece contato no início e agendamento após a leitura`, async ({ page }) => {
       await page.goto(rota);
       const principal = page.getByRole("main");
-      const contato = principal.getByRole("link", { name: "Falar pelo WhatsApp", exact: true });
-      const agendar = principal.getByRole("link", { name: "Agendar avaliação pelo WhatsApp" });
-      const whatsapp = /^https:\/\/wa\.me\/\d+(?:\?text=|$)/u;
+      const contato = page.locator("header .navcta");
+      const agendar = principal.getByRole("link", { name: "Agendar pelo WhatsApp", exact: true });
+      const whatsapp = /^https:\/\/wa\.me\/5511976165117\?text=.+/u;
+      await expect(contato).toBeVisible();
+      await expect(agendar).toBeVisible();
       await expect(contato).toHaveAttribute("href", whatsapp);
       await expect(agendar).toHaveAttribute("href", whatsapp);
       expect((await contato.boundingBox())?.y).toBeLessThan((await agendar.boundingBox())?.y ?? 0);

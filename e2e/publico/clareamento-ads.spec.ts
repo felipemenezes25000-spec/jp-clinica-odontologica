@@ -83,10 +83,12 @@ test.describe("landing de clareamento para Ads", () => {
     await page.goto(URL_ANUNCIO);
     await expect(page.getByText("Outros caminhos de cuidado")).toHaveCount(0);
 
-    // A URL orgânica canônica (SEO-01) passou ao modo orgânico: ali os outros
-    // caminhos existem de propósito. Quem não pode ter saída é a landing paga.
+    await expect(page.locator('header a[href^="/tratamentos/"]')).toHaveCount(0);
+
+    // O menu completo e o índice de tratamentos pertencem à página orgânica.
     await page.goto("/tratamentos/clareamento-dental");
-    await expect(page.getByText("Outros caminhos de cuidado")).toHaveCount(1);
+    await expect(page.locator('main a[href="/tratamentos"]').first()).toBeVisible();
+    await expect(page.locator('#treat-menu a[href="/tratamentos/ortodontia"]')).toHaveCount(1);
   });
 
   test("um clique no CTA do hero gera exatamente um lead comercial", async ({ page }) => {

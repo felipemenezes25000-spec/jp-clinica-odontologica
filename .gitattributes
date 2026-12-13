@@ -23,3 +23,5 @@
 *.woff2 binary
 *.docx  binary
 *.doc   binary
+*.mp4 binary
+*.tar.gz binary

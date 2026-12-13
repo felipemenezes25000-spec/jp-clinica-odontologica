@@ -399,6 +399,7 @@ export function tiposEsperados(caminho: string): readonly string[] | undefined {
   if (/^\/tratamentos\/[^/]+$/u.test(caminho)) return ["MedicalWebPage"];
   if (caminho === "/tratamentos" || caminho === "/conteudo") return ["CollectionPage"];
   if (caminho === "/sobre") return ["AboutPage"];
+  if (caminho === "/convenios" || caminho === "/duvidas") return ["WebPage"];
   if (caminho === "/urgencia-odontologica" || caminho === "/como-chegar") return ["WebPage"];
   // Sem JSON-LD por desenho: texto legal e listagem de vagas (a vaga em si
   // publica JobPosting, mas /carreiras não).

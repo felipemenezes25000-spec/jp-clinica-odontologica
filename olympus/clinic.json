@@ -1,0 +1,1994 @@
+{
+ "home": {
+  "schema": {
+   "@context": "https://schema.org",
+   "@type": [
+    "Dentist",
+    "MedicalClinic",
+    "MedicalBusiness"
+   ],
+   "@id": "https://www.jpclinicaodontologica.com.br/#clinica",
+   "name": "JP Clínica Integrada Odontológica",
+   "legalName": "J P Clínica Integrada Odontológica LTDA",
+   "alternateName": "JP Clínica Odontológica",
+   "disambiguatingDescription": "A JP Clínica Integrada Odontológica é uma clínica independente da Freguesia do Ó e não tem relação com a rede JP Odonto. Endereço único: R. Rio Verde, 1029 – Vila Bruna, Freguesia do Ó, São Paulo – SP, 02934-201; CNPJ 42.401.404/0001-37; CRO-SP 4491.",
+   "medicalSpecialty": "https://schema.org/Dentistry",
+   "taxID": "42.401.404/0001-37",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "CRO-SP (pessoa jurídica)",
+    "value": "4491"
+   },
+   "url": "https://www.jpclinicaodontologica.com.br",
+   "telephone": "+5511976165117",
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "name": "WhatsApp e telefone (principal)",
+     "contactType": "customer service",
+     "telephone": "+5511976165117",
+     "availableLanguage": "pt-BR",
+     "areaServed": "BR"
+    },
+    {
+     "@type": "ContactPoint",
+     "name": "Telefone fixo",
+     "contactType": "customer service",
+     "telephone": "+551139759902",
+     "availableLanguage": "pt-BR",
+     "areaServed": "BR"
+    }
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "R. Rio Verde, 1029",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "postalCode": "02934-201",
+    "addressCountry": "BR"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -23.4883796,
+    "longitude": -46.7046443
+   },
+   "hasMap": "https://maps.google.com/?cid=6648580948861687252",
+   "foundingDate": "2002-08-17",
+   "sameAs": [
+    "https://www.instagram.com/jpclinicaodontologica/",
+    "https://www.facebook.com/jpclinicaodontologica/",
+    "https://maps.google.com/?cid=6648580948861687252"
+   ],
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+     ],
+     "opens": "08:00",
+     "closes": "18:00"
+    }
+   ],
+   "areaServed": [
+    {
+     "@type": "Place",
+     "name": "Vila Bruna"
+    },
+    {
+     "@type": "Place",
+     "name": "Freguesia do Ó"
+    },
+    {
+     "@type": "Place",
+     "name": "Cachoeirinha"
+    },
+    {
+     "@type": "Place",
+     "name": "Pirituba"
+    },
+    {
+     "@type": "City",
+     "name": "São Paulo"
+    }
+   ],
+   "amenityFeature": [
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Estrutura acessível, com barras de apoio",
+     "value": true
+    }
+   ]
+  },
+  "faq": [
+   [
+    "Como marco uma avaliação na JP Clínica?",
+    "Fale com a recepção pelo WhatsApp ou telefone (11) 97616-5117, pelo fixo (11) 3975-9902 ou pelo formulário do site. A recepção atende de segunda a sexta, das 8h às 18h. O formulário envia seu pedido à recepção. Seu horário fica reservado quando a equipe consulta a agenda e confirma com você o dia e a hora."
+   ],
+   [
+    "Em que horário a JP atende urgência odontológica?",
+    "A JP atende urgências de segunda a sexta, das 9h às 18h. Nesse período, ligue para (11) 97616-5117 ou (11) 3975-9902. Se tiver dificuldade para respirar, ligue 192 imediatamente. A recepção abre às 8h, uma hora antes do atendimento de urgência. Fora do horário da JP, a lista da Prefeitura de São Paulo mostra onde buscar urgência odontológica e o horário de cada serviço."
+   ],
+   [
+    "Qual é o endereço da JP Clínica e que referências ajudam a encontrá-la?",
+    "A JP fica na Rua Rio Verde, 1029, Vila Bruna, Freguesia do Ó, São Paulo, CEP 02934-201. A Rua Rio Verde é uma travessa da Avenida Edgar Facó, e a clínica fica na esquina do supermercado Violeta. Se o mapa mostrar o Hospital Geral de Vila Penteado, você está procurando na região certa. Para chegar à porta da clínica, use o número 1029 da Rua Rio Verde como destino."
+   ],
+   [
+    "A JP Clínica Integrada Odontológica faz parte da rede JP Odonto?",
+    "Não. A JP Clínica Integrada Odontológica é independente e atende em um único endereço, na Rua Rio Verde, 1029, na Freguesia do Ó. Se encontrar um estabelecimento com nome parecido, confira o CNPJ 42.401.404/0001-37, a inscrição CRO-SP 4491 e o domínio jpclinicaodontologica.com.br. Esses dados identificam a clínica com que você está falando."
+   ],
+   [
+    "A JP atende crianças, adultos e idosos?",
+    "Sim. A JP atende crianças em odontopediatria e recebe adultos e pessoas idosas. Informe a idade de quem vai à consulta ao marcar. Se a pessoa precisar de ajuda para se comunicar ou se posicionar na cadeira, explique o que costuma funcionar. A equipe poderá conversar com você sobre esse apoio antes da visita."
+   ],
+   [
+    "Tenho medo de ir ao dentista. Quando posso falar disso?",
+    "Você pode falar sobre o medo ao agendar e novamente com o dentista antes do exame. Diga o que mais incomoda você, por exemplo, um som ou uma experiência anterior. Saber o que provoca o receio ajuda o dentista a explicar aquela etapa com antecedência e combinar com você como conduzir o exame."
+   ],
+   [
+    "Com que frequência preciso fazer uma revisão odontológica?",
+    "O dentista combina com você quando fazer a próxima revisão. O intervalo depende da saúde da sua boca, do seu histórico e do risco de novos problemas. Quem tem maior risco de cárie ou doença na gengiva pode precisar de revisões mais próximas. Se surgir dor antes da data combinada, entre em contato para avaliar esse sintoma."
+   ],
+   [
+    "Preciso escolher o tratamento antes de marcar a primeira consulta?",
+    "Não. Marque uma avaliação e explique o que está sentindo ou o que gostaria de tratar. Sintomas parecidos podem ter causas diferentes. O dentista examina sua boca e, se necessário, pede exames complementares antes de explicar quais opções fazem sentido para você."
+   ],
+   [
+    "Como saber se a harmonização orofacial é indicada para mim?",
+    "Converse com o dentista sobre o que você deseja mudar e sobre seu histórico de saúde. Na avaliação, ele explica se há indicação e quais são os benefícios, os limites e os riscos. Toxina botulínica, preenchimento e skinbooster têm indicações diferentes. No caso do preenchimento, por exemplo, a região a tratar também determina se o produto pode ser usado ali."
+   ],
+   [
+    "Quais convênios odontológicos a JP atende?",
+    "A JP lista SulAmérica, Porto Seguro, Bradesco, OdontoPrev, Dental Par, Rede Brazil Dental, Sempre Odonto e Odonto Empresas. Para conferir seu plano, fale com a recepção pelo WhatsApp (11) 97616-5117. Uma mesma operadora pode ter planos com redes ou coberturas diferentes. Informe o nome exato que aparece na carteirinha e confirme com a operadora se o procedimento previsto está coberto."
+   ],
+   [
+    "A clínica tem barras de apoio? Como combino a acessibilidade da consulta?",
+    "Sim. A clínica informa que tem barras de apoio. Antes de ir, conte à recepção de que ajuda você precisa para entrar, circular ou se posicionar na cadeira. Uma barra pode ajudar a se apoiar, mas talvez você precise de outra coisa para chegar ao consultório ou passar para a cadeira. Ao descrever esse trecho, você pode conferir com a equipe como será a visita."
+   ],
+   [
+    "A JP atende pessoas que precisam de cuidados adaptados?",
+    "Sim. A JP planeja o atendimento de acordo com as necessidades de cada pessoa. Ao agendar, conte como você prefere se comunicar e que apoio costuma ajudar. Se você entende melhor uma explicação de cada vez ou precisa de mais tempo para responder, dizer isso antes permite à equipe considerar seu ritmo ao organizar a consulta."
+   ],
+   [
+    "A JP usa sedação para quem tem medo de dentista?",
+    "Na JP, a sedação consciente com óxido nitroso é usada somente no atendimento infantil, quando o dentista a indica. Se você é adulto e sente medo, avise ao marcar para conversar com o dentista antes do exame. Para uma criança, o medo é apenas uma parte da decisão. O dentista também considera o histórico de saúde, como ela reage durante a consulta e o procedimento que precisa fazer."
+   ],
+   [
+    "Quanto custa uma consulta particular na JP?",
+    "A JP não informa um preço único no site. Pergunte à recepção quanto custa a avaliação particular e o que está incluído. Se você precisar de radiografia ou de um procedimento, esses itens podem mudar o total. Peça que o dentista explique o plano e confira o orçamento antes de decidir."
+   ],
+   [
+    "Como verifico o registro de um dentista em São Paulo?",
+    "Consulte o nome ou o número de inscrição na busca de profissionais do CROSP. O site da JP identifica a responsável técnica e os integrantes da equipe. O registro permite conferir a situação profissional do dentista. Para escolher com quem se consultar, você também pode ler relatos de pacientes e observar se as opções de tratamento e suas dúvidas são explicadas com clareza."
+   ],
+   [
+    "Por que o orçamento para repor um dente varia?",
+    "O valor depende da reposição indicada, dos materiais e do número de dentes que precisam ser repostos. Peça o orçamento depois da avaliação. O estado da gengiva e do osso ajuda o dentista a avaliar opções como prótese ou implante. Se um implante exigir enxerto no seu caso, essa etapa também entra no planejamento e altera o orçamento."
+   ],
+   [
+    "Onde consigo atendimento odontológico pelo SUS em São Paulo?",
+    "Procure a UBS da sua região para saber como agendar com a equipe de saúde bucal. A JP é uma clínica privada, fora da rede do SUS. A equipe da UBS faz a avaliação inicial. Se o seu caso precisar de cuidado especializado, ela pode encaminhar você a um Centro de Especialidades Odontológicas."
+   ],
+   [
+    "Dentista na Freguesia do Ó",
+    "A JP Clínica Integrada Odontológica atende na Rua Rio Verde, 1029, na Vila Bruna, região da Freguesia do Ó. Você pode conversar com a recepção para organizar uma avaliação, conhecer a equipe e confirmar como usar seu plano.\nSe tem um incômodo, conte quando começou. Se quer prevenir problemas ou retomar um tratamento, diga o que gostaria de discutir. A avaliação é o momento de ouvir suas prioridades e entender os próximos passos.\nA clínica divulga atendimento particular e por convênios. Para usar o plano, informe seu produto e confirme a elegibilidade e a rede da unidade. Antes de vir, consulte endereço, horário e recursos de acesso."
+   ],
+   [
+    "Contato e confirmação de consulta",
+    "Para conversar com a recepção, use o número (11) 97616-5117, que recebe mensagens pelo WhatsApp e ligações. O fixo (11) 3975-9902 é outro canal divulgado. Confirme data, horário e unidade antes da visita.\nDiga se precisa de primeira consulta, retorno ou esclarecimento sobre convênio. Uma descrição breve evita o envio de documentos e imagens desnecessários. Pergunte pelo canal adequado se a equipe precisar receber um exame.\nAvise assim que puder. Informe o dia e o horário já combinados e peça confirmação da nova reserva. Para sintomas graves, procure atendimento de emergência imediatamente."
+   ],
+   [
+    "O que informo ao pedir uma primeira consulta ou um retorno?",
+    "Pelo WhatsApp ou telefone (11) 97616-5117, diga se está vindo pela primeira vez ou voltando depois de um atendimento. Informe os dias em que consegue vir. Na primeira consulta, a equipe precisa saber que você procura uma avaliação inicial. No retorno, citar a consulta ou o procedimento anterior ajuda a recepção a verificar a agenda correspondente e confirmar o horário."
+   ],
+   [
+    "Posso agendar por ligação se não uso WhatsApp?",
+    "Sim. Ligue para (11) 97616-5117 ou para o fixo (11) 3975-9902. Pela ligação, você pode conferir as opções de horário diretamente com a recepção. Tenha em mãos os dias em que pode ir e anote a data e a hora que forem confirmadas."
+   ],
+   [
+    "Uma mensagem enviada à noite já reserva a consulta?",
+    "Não. Aguarde a confirmação da recepção com a data e o horário. Se houver uma emergência grave, como dificuldade para respirar, ligue 192 imediatamente. O WhatsApp pode receber sua mensagem com a clínica fechada. Ver que a mensagem foi entregue só indica que ela chegou ao canal. Confira a resposta da recepção e o endereço antes de sair."
+   ],
+   [
+    "Duas pessoas da mesma família podem marcar para o mesmo dia?",
+    "Você pode pedir duas consultas para o mesmo dia. Informe a idade e o motivo da visita de cada pessoa e peça à recepção que confirme os dois horários. Mesmo em família, cada pessoa pode precisar de um profissional ou de um tempo de consulta diferente. Só organize a viagem conjunta depois de saber quando cada uma será atendida."
+   ],
+   [
+    "Vou me atrasar no caminho. Como peço para remarcar?",
+    "Ligue ou escreva para (11) 97616-5117 assim que puder e informe o dia e a hora da sua consulta. Com essa informação, a recepção consegue localizar a marcação e verificar se ainda há uma opção naquele dia ou em outra data. Guarde o novo horário combinado."
+   ],
+   [
+    "Posso confirmar minha consulta em um comentário nas redes sociais?",
+    "Confirme diretamente com a recepção pelo WhatsApp ou telefone (11) 97616-5117. Informe seu nome e o dia marcado em conversa privada. Outras pessoas podem ler um comentário público e descobrir seu horário ou o motivo da consulta. Pelo canal privado, você pode esclarecer qual marcação deseja conferir sem expor esses dados."
+   ],
+   [
+    "Como descubro em que dia um dentista específico atende?",
+    "Diga à recepção o nome do dentista, o tipo de consulta e o dia em que gostaria de ir. O catálogo mostra quem integra a equipe e quais tratamentos a JP oferece. A agenda do profissional pode variar, por isso espere a confirmação da vaga antes de se deslocar."
+   ],
+   [
+    "Para que serve o retorno depois de um procedimento?",
+    "O retorno serve para o dentista avaliar sua recuperação, ouvir como você está se sentindo e indicar os próximos cuidados. A evolução esperada depende do procedimento que você fez. Antes de sair, pergunte quando voltar e quais mudanças, como um desconforto que piora, justificam entrar em contato mais cedo."
+   ],
+   [
+    "Perdi as instruções do dentista. Como recupero as minhas?",
+    "Fale com a equipe, informe a data da consulta e peça uma cópia das instruções do seu procedimento. Mesmo que seu familiar tenha feito algo parecido, os medicamentos que cada um usa e as condições de saúde podem mudar os cuidados recomendados. Siga as orientações feitas para você."
+   ],
+   [
+    "Vou viajar logo depois do tratamento. O que preciso combinar?",
+    "Informe ao dentista as datas da viagem antes de acertar o calendário. Pergunte quais cuidados seguir no trajeto e onde buscar atendimento se surgir um problema no destino. Uma etapa pode exigir que o dentista veja você de novo enquanto estiver fora. Com as datas em mãos, vocês conseguem combinar o retorno e avaliar se convém mudar a data do procedimento."
+   ],
+   [
+    "Como peço um comprovante de comparecimento à consulta?",
+    "Peça o comprovante à recepção e pergunte quando pode recebê-lo. Se precisa apresentar algum dado específico, informe isso ao pedir. O comprovante registra sua presença naquela consulta. Confira seu nome, a data e o horário antes de entregá-lo a quem solicitou."
+   ],
+   [
+    "Convênios odontológicos e confirmação de cobertura",
+    "Para verificar um atendimento pelo plano, consulte seu produto e a rede correspondente à unidade da Rua Rio Verde. A clínica apresenta SulAmérica, Porto Seguro, Bradesco, OdontoPrev, Dental Par, Rede Brazil Dental, Sempre Odonto e Odonto Empresas. A marca, sozinha, não identifica a cobertura individual.\nConfira nome da operadora, produto e vigência. Peça à recepção a confirmação do atendimento nessa modalidade e ao plano a rede para aquela unidade e aquele profissional. Guarde a confirmação com a data.\nSolicite a descrição de cada etapa. Verifique cobertura, carência, autorização, coparticipação e prestador elegível. Se uma etapa for particular, combine o orçamento separadamente e esclareça as alternativas com o dentista."
+   ],
+   [
+    "Atendimento particular e formas de pagamento",
+    "No atendimento particular, a recepção pode esclarecer o valor da avaliação e o que está incluído. A proposta de tratamento depende do exame e das decisões discutidas com o profissional.\nPeça as etapas, valores, validade e condições por escrito. Confira se existem exames externos, retornos ou ajustes cobrados separadamente. Se algo mudar após uma imagem ou nova avaliação, peça explicação antes de decidir.\nPergunte à recepção quais formas de pagamento estão disponíveis para a sua proposta. Confira o valor total e eventuais encargos. Use um canal oficial para confirmar dados de pagamento e solicitar comprovantes."
+   ],
+   [
+    "OdontoPrev e atendimento odontológico na JP",
+    "A JP menciona OdontoPrev na lista de convênios do site. A consulta para um paciente específico depende do produto ativo, da rede e da confirmação da unidade da Rua Rio Verde, 1029.\nNo portal do beneficiário, escolha a rede que consta no seu produto e procure o endereço da unidade. Se aparecem produtos com nomes parecidos, peça à operadora ajuda para selecionar o correto.\nTenha em mãos o nome do produto e a identificação do beneficiário. Pergunte à recepção quais documentos levar e à operadora quais procedimentos precisam de guia, autorização ou cumprimento de carência. Se houver etapa particular, peça uma proposta separada. Guarde a resposta por procedimento e a data de validade."
+   ],
+   [
+    "Bradesco Dental e atendimento odontológico na JP",
+    "A JP menciona Bradesco Dental na lista de convênios do site. A consulta para um paciente específico depende do produto ativo, da rede e da confirmação da unidade da Rua Rio Verde, 1029.\nO portal Bradesco Dental orienta conferir a cobertura do plano e escolher a rede antes de buscar o dentista. Use essas duas consultas para verificar o cuidado proposto e o endereço onde pretende realizá-lo.\nTenha em mãos o nome do produto e a identificação do beneficiário. Pergunte à recepção quais documentos levar e à operadora quais procedimentos precisam de guia, autorização ou cumprimento de carência. Se houver etapa particular, peça uma proposta separada. Guarde a resposta por procedimento e a data de validade."
+   ],
+   [
+    "SulAmérica Odonto e atendimento odontológico na JP",
+    "A JP menciona SulAmérica Odonto na lista de convênios do site. A consulta para um paciente específico depende do produto ativo, da rede e da confirmação da unidade da Rua Rio Verde, 1029.\nA área de Odonto da SulAmérica orienta consultar a rede conforme o plano contratado. Identifique o produto odontológico, mesmo que você também possua seguro médico da mesma marca.\nTenha em mãos o nome do produto e a identificação do beneficiário. Pergunte à recepção quais documentos levar e à operadora quais procedimentos precisam de guia, autorização ou cumprimento de carência. Se houver etapa particular, peça uma proposta separada. Guarde a resposta por procedimento e a data de validade."
+   ],
+   [
+    "Porto Seguro Odontológico e atendimento odontológico na JP",
+    "A JP menciona Porto Seguro Odontológico na lista de convênios do site. A consulta para um paciente específico depende do produto ativo, da rede e da confirmação da unidade da Rua Rio Verde, 1029.\nO portal de rede da Porto possui consulta odontológica. Use a opção de odonto para conferir prestador e serviço. Anote a identificação do plano e peça confirmação à recepção da Rua Rio Verde.\nTenha em mãos o nome do produto e a identificação do beneficiário. Pergunte à recepção quais documentos levar e à operadora quais procedimentos precisam de guia, autorização ou cumprimento de carência. Se houver etapa particular, peça uma proposta separada. Guarde a resposta por procedimento e a data de validade."
+   ],
+   [
+    "Dental Par e atendimento odontológico na JP",
+    "A JP menciona Dental Par na lista de convênios do site. A consulta para um paciente específico depende do produto ativo, da rede e da confirmação da unidade da Rua Rio Verde, 1029.\nNo portal da Dentalpar, o beneficiário encontra orientações para esclarecer cobertura com a operadora. Compare a descrição solicitada pelo dentista com o item analisado e guarde o protocolo antes de discutir cobrança particular.\nTenha em mãos o nome do produto e a identificação do beneficiário. Pergunte à recepção quais documentos levar e à operadora quais procedimentos precisam de guia, autorização ou cumprimento de carência. Se houver etapa particular, peça uma proposta separada. Guarde a resposta por procedimento e a data de validade."
+   ],
+   [
+    "Rede Brazil Dental e atendimento odontológico na JP",
+    "A JP menciona Rede Brazil Dental na lista de convênios do site. A consulta para um paciente específico depende do produto ativo, da rede e da confirmação da unidade da Rua Rio Verde, 1029.\nA plataforma BD Connect informa busca de rede credenciada. Confira o nome da rede na sua carteirinha e siga o canal indicado pela administradora do seu produto. Nomes semelhantes podem se referir a contratos distintos.\nTenha em mãos o nome do produto e a identificação do beneficiário. Pergunte à recepção quais documentos levar e à operadora quais procedimentos precisam de guia, autorização ou cumprimento de carência. Se houver etapa particular, peça uma proposta separada. Guarde a resposta por procedimento e a data de validade."
+   ],
+   [
+    "Sempre Odonto e atendimento odontológico na JP",
+    "A JP menciona Sempre Odonto na lista de convênios do site. A consulta para um paciente específico depende do produto ativo, da rede e da confirmação da unidade da Rua Rio Verde, 1029.\nA Sempre Odonto disponibiliza uma área de rede credenciada. Consulte os dados do seu produto e a unidade em que pretende marcar. Se o guia estiver em atualização, peça uma confirmação atual antes de sair.\nTenha em mãos o nome do produto e a identificação do beneficiário. Pergunte à recepção quais documentos levar e à operadora quais procedimentos precisam de guia, autorização ou cumprimento de carência. Se houver etapa particular, peça uma proposta separada. Guarde a resposta por procedimento e a data de validade."
+   ],
+   [
+    "Odonto Empresas e atendimento odontológico na JP",
+    "A JP menciona Odonto Empresas na lista de convênios do site. A consulta para um paciente específico depende do produto ativo, da rede e da confirmação da unidade da Rua Rio Verde, 1029.\nO guia do beneficiário orienta como consultar a rede e obter informações sobre utilização. Verifique o produto da sua carteirinha e se o prestador e o procedimento estão incluídos. Benefício empresarial exige vigência individual.\nTenha em mãos o nome do produto e a identificação do beneficiário. Pergunte à recepção quais documentos levar e à operadora quais procedimentos precisam de guia, autorização ou cumprimento de carência. Se houver etapa particular, peça uma proposta separada. Guarde a resposta por procedimento e a data de validade."
+   ],
+   [
+    "Até quando vale o orçamento do meu tratamento particular?",
+    "Confira na proposta escrita até que data o orçamento vale e quais condições foram combinadas. Se o prazo passou, fale com a recepção antes de aceitar. Se sua saúde bucal mudou desde a avaliação, o dentista pode precisar rever as etapas previstas. Peça que a equipe confirme também se o valor e as condições de pagamento continuam aplicáveis ao seu caso."
+   ],
+   [
+    "Como confirmo se posso parcelar meu tratamento na JP?",
+    "Pergunte à recepção se o seu orçamento pode ser parcelado e quais condições estão disponíveis. Se houver parcelamento, uma parcela pequena pode corresponder a um prazo mais longo ou incluir juros. Confira por escrito o número e o valor das parcelas, os encargos e o total a pagar."
+   ],
+   [
+    "Como peço a nota ou o recibo de um atendimento particular?",
+    "Peça à recepção o canal para solicitar a nota ou o recibo e os dados necessários para a emissão. Confira a identificação e a data e guarde uma cópia. Se pretende pedir reembolso, a operadora pode exigir documentação que comprove a despesa. Confira com ela quais documentos deve apresentar para o atendimento que você pagou."
+   ],
+   [
+    "Preciso pagar um sinal para reservar um procedimento?",
+    "Consulte a recepção para saber se o procedimento que você marcou exige sinal e qual seria o valor. Peça que expliquem o que acontece com o sinal se precisar remarcar. Antes de transferir, confira os dados de quem vai receber pelo contato oficial da JP e guarde o comprovante."
+   ],
+   [
+    "Recebi uma cobrança por mensagem. Como confirmo que é da JP?",
+    "Antes de pagar, ligue para (11) 97616-5117 ou (11) 3975-9902 usando o número publicado pela JP. Pergunte a qual etapa do tratamento se refere a cobrança. Quem envia uma mensagem pode usar o nome de uma clínica sem representá-la. Confirme o destinatário com a recepção pelo contato oficial e evite enviar documentos ao remetente desconhecido."
+   ],
+   [
+    "Preciso pausar o tratamento. Como vejo o que falta fazer e pagar?",
+    "Converse primeiro com o dentista sobre a pausa. Depois, peça à recepção o que já foi pago, o saldo e as condições para retomar. Algumas etapas podem precisar de conclusão ou de acompanhamento mesmo durante a pausa. Identificá-las com o dentista ajuda você a conferir quais serviços foram feitos e quais ainda podem gerar custos."
+   ],
+   [
+    "Equipe e identificação profissional",
+    "A página da JP apresenta a equipe com funções e registros individuais. A responsável técnica é a Dra. Juliana Pelisser Barbosa, CROSP 75.159. Para reservar com uma pessoa específica, consulte a disponibilidade e a área de atuação.\nConfira o conselho informado, a profissão e o papel desempenhado. Registro de dentista e registro de fisioterapeuta identificam profissões diferentes. Se procura uma especialidade registrada, confirme a informação no conselho competente.\nConte o motivo da consulta e informe se pretende usar convênio ou atendimento particular. A recepção pode orientar sobre a agenda compatível e os documentos pertinentes."
+   ],
+   [
+    "Dra. Juliana Pelisser Barbosa",
+    "Dra. Juliana Pelisser Barbosa integra a equipe como fundadora, gestora e responsável técnica e tem registro divulgado sob o número CROSP 75.159.\nA JP a identifica como responsável técnica. Esse papel permite ao paciente localizar a referência institucional para questões sobre o cuidado divulgado e a identificação profissional.\nPara conversar sobre um texto de saúde bucal, consulte o artigo e confira quem revisou aquela versão. A informação sobre revisão acompanha o conteúdo específico."
+   ],
+   [
+    "Dra. Ana Beatriz",
+    "Dra. Ana Beatriz integra a equipe como coordenadora e cirurgiã-dentista e tem registro divulgado sob o número CROSP 177.801.\nO perfil institucional identifica sua atuação na coordenação e no atendimento odontológico. Ao marcar, informe sua queixa e se deseja ser atendido por ela.\nSe você já passou por avaliação e precisa de orientação sobre a sequência de consultas, tenha a data da visita anterior em mãos para a recepção identificar o retorno."
+   ],
+   [
+    "Dr. Hugo Leonardo",
+    "Dr. Hugo Leonardo integra a equipe como cirurgião-dentista com atuação em ortodontia e tem registro divulgado sob o número CROSP 75.157.\nA equipe da JP apresenta sua atuação em ortodontia. Se a dúvida envolve posição dos dentes, aparelho ou contenção, descreva em qual etapa está e se já possui documentação.\nLeve ao atendimento o aparelho removível ou a contenção que está usando, conforme orientação da equipe. A indicação de qualquer mudança depende de avaliação."
+   ],
+   [
+    "Dr. Leonardo Aversa",
+    "Dr. Leonardo Aversa integra a equipe como cirurgião-dentista e tem registro divulgado sob o número CROSP 168.921.\nO site identifica Leonardo Aversa como cirurgião-dentista da equipe. Informe à recepção se busca uma primeira avaliação ou continuidade de uma consulta com o profissional.\nPara retomar um atendimento, separe a data aproximada e as dúvidas que surgiram desde a visita. Confirme os horários disponíveis e a modalidade ao marcar."
+   ],
+   [
+    "Daniela Morello Braga",
+    "Daniela Morello Braga integra a equipe como cirurgiã-dentista com atuação em cirurgia e implante e tem registro divulgado sob o número CROSP 97.740.\nA clínica publica sua atuação em cirurgia e implante. Uma consulta permite discutir se existe indicação cirúrgica e quais alternativas de reposição podem ser avaliadas.\nSe você já tem um implante, leve informações disponíveis sobre a peça, exames e tratamentos prévios. A recepção confirma disponibilidade e organização da avaliação."
+   ],
+   [
+    "Dra. Natália Lopes",
+    "Dra. Natália Lopes integra a equipe como fisioterapeuta e tem registro divulgado sob o número CREFITO-3 259428-F.\nA página Sobre apresenta atuação em distúrbios de ATM e osteopatia. O registro informado é de fisioterapia. Ao marcar, explique se procura avaliação fisioterapêutica ou orientação odontológica.\nPara conversar sobre desconforto ao usar a mandíbula, conte quando acontece e como interfere na alimentação ou na fala. Confirme com a equipe a modalidade da consulta."
+   ],
+   [
+    "Mudei de telefone. Como atualizo meu contato e confirmo os retornos?",
+    "Avise a recepção pelo contato oficial, peça que atualize seu telefone e confirme que registrou o novo número. Avisos podem continuar chegando ao número anterior até a troca no cadastro. Aproveite o contato para conferir a data dos retornos já marcados e dizer por qual canal prefere recebê-los."
+   ],
+   [
+    "Clicar em “Agendar avaliação” já escolhe um horário?",
+    "O botão abre uma conversa com a recepção. Diga quando pode ir e aguarde a resposta com data e horário. Ao tocar no botão, você ainda não escolheu uma vaga no calendário. Guarde a confirmação e confira o endereço antes de organizar sua ida à clínica."
+   ],
+   [
+    "Consigo ligar para a JP se eu recusar os cookies opcionais?",
+    "Sim. Se preferir, copie o telefone (11) 97616-5117 e ligue diretamente para a recepção. Os cookies opcionais servem para medir o uso do site. O número de contato continua disponível quando você recusa essa medição."
+   ]
+  ]
+ },
+ "atendimento-acessivel": {
+  "title": "Atendimento com adaptações e acessibilidade",
+  "lead": "A consulta pode exigir adaptações de circulação, comunicação ou posicionamento. Explique quais recursos são indispensáveis antes de planejar a viagem e confirme com a equipe o que está disponível na data.",
+  "blocks": [
+   [
+    "Do desembarque até a sala",
+    "Considere o percurso inteiro, incluindo passagem da cadeira, acesso ao banheiro e transferência. A clínica informa barras de apoio. Peça confirmação dos detalhes que precisam atender às suas medidas e à sua forma de se movimentar."
+   ],
+   [
+    "Comunicação durante o cuidado",
+    "Informe se prefere escrita, dispositivo de comunicação, acompanhante ou pausas. Combine como indicar desconforto e fazer perguntas. A equipe deve ouvir diretamente a pessoa atendida e planejar os apoios junto com ela."
+   ],
+   [
+    "Atendimento e condições",
+    "Antes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ]
+  ],
+  "faq": [
+   [
+    "Uso cadeira de rodas. Como confirmar se consigo entrar e me posicionar?",
+    "Descreva à recepção o tamanho da cadeira e as necessidades de circulação, transferência e apoio. Peça confirmação das condições do trajeto inteiro, desde o desembarque até a sala. Combine a visita depois de esclarecer os pontos essenciais."
+   ],
+   [
+    "A presença de barras de apoio significa que o banheiro atende à minha necessidade?",
+    "A clínica informa barras de apoio, mas sua utilidade depende da localização, do espaço e da forma de transferência. Pergunte pelas características de que você precisa e peça confirmação antes de organizar a viagem."
+   ],
+   [
+    "Consigo fazer toda a consulta sem sair da cadeira de rodas?",
+    "Essa possibilidade precisa ser confirmada para sua cadeira, o procedimento e a sala disponíveis. Converse antes sobre posicionamento e alternativas com a equipe. Evite planejar transporte contando com uma adaptação ainda pendente."
+   ],
+   [
+    "Tenho baixa visão. Posso pedir orientação para circular na unidade?",
+    "Sim. Descreva de que apoio precisa para encontrar a entrada, se deslocar ou ler documentos. Combine com a recepção como será a chegada e em qual formato prefere receber explicações."
+   ],
+   [
+    "Um paciente autista pode conhecer antecipadamente o que vai acontecer?",
+    "A família ou o próprio paciente pode pedir uma descrição das etapas, fotos disponíveis e possíveis estímulos do ambiente. Informe o que ajuda na comunicação. A equipe confirma quais adaptações consegue organizar."
+   ],
+   [
+    "Tenho sensibilidade a ruídos. O que devo informar no agendamento?",
+    "Explique quais sons costumam dificultar o atendimento e o que ajuda você a se sentir seguro. Pergunte sobre pausas, avisos prévios e alternativas de comunicação. A possibilidade de ajuste depende da consulta."
+   ],
+   [
+    "Preciso de mais tempo para a transferência. Como evitar uma visita apressada?",
+    "Informe essa necessidade na reserva, junto com o equipamento ou apoio utilizado. Peça confirmação de tempo, espaço e pessoas disponíveis para a transferência. A equipe deve confirmar o que consegue organizar naquela data."
+   ],
+   [
+    "Uso bengala e preciso fazer pausas entre o carro e a sala. Como planejar a chegada?",
+    "Peça informações do trajeto, dos pontos para sentar e da distância real até a sala. Diga à recepção se virá com acompanhante. Confirme os apoios disponíveis para o dia antes de reservar transporte."
+   ],
+   [
+    "Um acompanhante pode explicar necessidades sem substituir a minha própria fala?",
+    "Sim. Combine com a equipe quais perguntas deseja responder pessoalmente e em quais momentos quer apoio. Informe seu meio preferido de comunicação. A participação do acompanhante deve respeitar sua autonomia e privacidade."
+   ]
+  ],
+  "links": [
+   "/conteudo/preparo-de-consulta-odontologica-acessivel",
+   "/conteudo/autonomia-e-consentimento-em-odontologia-acessivel",
+   "/conteudo/comunicacao-na-consulta-para-pessoa-surda-ou-com-perda-auditiva",
+   "/conteudo/conforto-e-orientacao-odontologica-para-pessoas-com-baixa-visao",
+   "/conteudo/consulta-odontologica-com-adaptacoes-sensoriais",
+   "/conteudo/mobilidade-e-posicionamento-no-dentista",
+   "/conteudo/higiene-bucal-com-apoio-e-adaptacoes",
+   "/conteudo/linguagem-simples-e-comunicacao-alternativa-no-dentista",
+   "/conteudo/historico-de-saude-e-articulacao-odontologica-acessivel",
+   "/conteudo/continuidade-e-encaminhamento-odontologico-acessivel"
+  ],
+  "refs": {
+   "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atencao_saude_bucal_pessoa_deficiencia.pdf": "bvsms.saude.gov.br · publicacoes / guia_atencao_saude_bucal_pessoa_deficiencia.pdf"
+  }
+ },
+ "carreiras": {
+  "title": "Trabalhe na JP",
+  "lead": "Carreiras na JP",
+  "blocks": [],
+  "faq": [
+   [
+    "Há um canal para enviar currículo à clínica?",
+    "Use a área Carreiras do site para verificar oportunidades e as instruções de cada vaga. Evite enviar documentos profissionais pelo canal reservado para agendamentos de pacientes."
+   ],
+   [
+    "Uma vaga anunciada pode encerrar antes de eu enviar a candidatura?",
+    "Sim, a disponibilidade precisa ser conferida na página Carreiras e na vaga específica. Se a publicação não aceitar mais envio, consulte as oportunidades que continuam abertas. Evite usar o canal de pacientes para enviar currículo."
+   ],
+   [
+    "Como saber se uma oportunidade da JP pede experiência clínica ou administrativa?",
+    "Quando houver vaga aberta, consulte o título, as atribuições e os requisitos no anúncio da seção Carreiras. Se aparecer apenas o banco de talentos, ele recebe manifestações de interesse e não confirma contratação para uma função específica. Informe somente os dados solicitados ali."
+   ]
+  ],
+  "links": [],
+  "refs": {}
+ },
+ "como-chegar": {
+  "title": "Como chegar à JP Clínica, na Vila Bruna, região da Freguesia do Ó",
+  "lead": "JP Clínica Integrada Odontológica tem um único endereço. Atendemos moradores da Freguesia do Ó, Cachoeirinha e Pirituba. Estamos na Vila Bruna, região da Freguesia do Ó.",
+  "blocks": [],
+  "faq": [
+   [
+    "Como chegar à JP Clínica na Vila Bruna",
+    "O endereço da unidade é Rua Rio Verde, 1029, Vila Bruna, São Paulo, CEP 02934-201. A rua é travessa da Avenida Edgar Facó, perto do supermercado Violeta. Use o número e a foto da fachada para reconhecer a entrada.\nConsulte a rota a partir do seu ponto de partida e do horário marcado. Para ônibus, confira as linhas em funcionamento pela SPTrans. Trânsito e alterações no transporte podem mudar o tempo necessário para chegar.\nPergunte à recepção sobre o ponto de desembarque, circulação e recursos específicos. Estacionamento, transferência e banheiro devem ser confirmados para sua situação. O contato principal é (11) 97616-5117."
+   ],
+   [
+    "Qual endereço devo colocar no aplicativo de transporte?",
+    "Use Rua Rio Verde, 1029, Vila Bruna, São Paulo, CEP 02934-201. Confira o número no destino antes de chamar o carro. A foto da fachada na página Como chegar ajuda a reconhecer a entrada."
+   ],
+   [
+    "A unidade fica na Freguesia do Ó ou em Pirituba?",
+    "O endereço atual fica na Vila Bruna, região da Freguesia do Ó. Pirituba faz parte da história da clínica. Para uma consulta de hoje, use a Rua Rio Verde, 1029."
+   ],
+   [
+    "Que referência posso dar ao motorista perto da clínica?",
+    "A Rua Rio Verde é uma travessa da Avenida Edgar Facó. A página da clínica cita a esquina com o supermercado Violeta. Ao desembarcar, confira o número 1029."
+   ],
+   [
+    "Onde encontro uma foto para reconhecer a fachada?",
+    "A página Como chegar traz uma foto da frente da unidade. Compare o letreiro e a numeração com a rua onde você está. Em caso de dúvida, ligue para a recepção antes de entrar."
+   ],
+   [
+    "Como planejo uma viagem de ônibus até a JP?",
+    "Consulte a SPTrans ou o aplicativo de rotas com seu ponto de partida e o endereço da clínica. Confira o sentido da linha, a caminhada final e as alterações no dia da viagem."
+   ],
+   [
+    "Quem vem de trem deve descer necessariamente em Pirituba?",
+    "O melhor ponto de integração depende da sua origem e do funcionamento das linhas naquele dia. Compare o trajeto completo até a Rua Rio Verde, incluindo o último ônibus ou a caminhada."
+   ],
+   [
+    "Posso usar uma futura estação de metrô como parada de chegada?",
+    "Confira as estações em operação no dia da viagem. Uma estação citada como referência de obras não confirma embarque ou desembarque. Planeje o trecho final até a unidade com as linhas em serviço."
+   ],
+   [
+    "A distância indicada no mapa inclui o trânsito?",
+    "Uma estimativa de distância informa o percurso, mas o tempo varia com o trânsito e o meio de transporte. Calcule a viagem para o horário da consulta e confira a rota novamente ao sair."
+   ],
+   [
+    "Moro no Centro de São Paulo. Existe uma unidade da JP perto de mim?",
+    "A clínica informa um endereço físico na Vila Bruna. Se quiser se consultar lá, use o seu endereço de partida para avaliar deslocamento e retornos. A página de localização reúne o mapa e os contatos."
+   ],
+   [
+    "O mapa da clínica não abriu. Consigo chegar mesmo assim?",
+    "Sim. Copie a Rua Rio Verde, 1029, São Paulo, em outro aplicativo ou anote o endereço e as referências. O telefone principal informado pela unidade é (11) 97616-5117."
+   ],
+   [
+    "Posso contar com uma vaga de estacionamento ao chegar?",
+    "Combine a chegada com a recepção se uma vaga for indispensável. Pergunte se há estacionamento próprio, como funciona a entrada e quais opções próximas estão disponíveis na data da consulta."
+   ],
+   [
+    "Onde meu acompanhante pode esperar o transporte de volta?",
+    "Peça à recepção uma orientação sobre o ponto de embarque no dia. Informe se você precisará de espaço para cadeira de rodas ou de ajuda para chegar ao veículo."
+   ],
+   [
+    "Que endereço envio ao serviço de transporte adaptado?",
+    "Informe Rua Rio Verde, 1029, Vila Bruna, São Paulo, e confirme com a recepção o local de desembarque. Se o veículo tem plataforma, pergunte sobre o espaço para abrir o equipamento."
+   ],
+   [
+    "A JP atende aos sábados?",
+    "O horário regular divulgado é de segunda a sexta, das 8h às 18h. Para uma data específica, consulte a recepção antes de ir e peça a confirmação do horário reservado."
+   ],
+   [
+    "O horário muda nos feriados?",
+    "Feriados podem ter expediente diferente do habitual. Informe à recepção a data pretendida e confirme a abertura da unidade e a disponibilidade do profissional antes de organizar o trajeto."
+   ],
+   [
+    "As distâncias publicadas para os bairros próximos foram medidas a partir da minha casa?",
+    "São estimativas de carro a partir de pontos de referência dos bairros, medidas no mapa em 04/12/2026. O percurso do seu endereço pode ser diferente. A página Como chegar informa a metodologia e permite traçar a rota da sua origem até a unidade."
+   ],
+   [
+    "Como prever o trajeto até a clínica se vou sair do trabalho, e não da minha localização atual?",
+    "Abra Traçar rota na página Como chegar e edite o ponto de partida no mapa para o endereço do trabalho. Mantenha a Rua Rio Verde, 1029, como destino. Depois selecione o meio de transporte e confira o trecho final."
+   ]
+  ],
+  "links": [],
+  "refs": {
+   "https://support.google.com/maps/answer/144339?hl=pt-BR": "support.google.com · answer / 144339"
+  }
+ },
+ "primeira-consulta": {
+  "title": "Primeira consulta odontológica",
+  "lead": "Na primeira consulta, o objetivo é entender o que você precisa e discutir as alternativas depois do exame da boca. A recepção pode orientar sobre a reserva, documentação e modalidade de atendimento antes da visita.",
+  "blocks": [
+   [
+    "O que vale levar",
+    "Anote perguntas, medicamentos que usa e condições de saúde que o dentista precisa conhecer. Se já tiver radiografias ou laudos, pergunte como apresentá-los. A indicação de novos exames depende da avaliação."
+   ],
+   [
+    "Como sair com um próximo passo claro",
+    "Peça uma explicação das opções, da prioridade de cada etapa e do que muda se você preferir esperar. Se surgir uma proposta, confira os valores particulares ou as autorizações pelo plano antes de reservar o procedimento."
+   ]
+  ],
+  "faq": [
+   [
+    "O que perguntar ao marcar minha primeira consulta?",
+    "Peça o nome do profissional, o objetivo do horário reservado e como confirmar a modalidade de pagamento. Anote os documentos solicitados, o endereço e um canal para avisar se precisar remarcar."
+   ],
+   [
+    "Avaliação inicial e execução do tratamento acontecem no mesmo dia?",
+    "O horário de avaliação serve para entender o que precisa ser feito. Um procedimento no mesmo dia depende da indicação, da sua decisão, do tempo de agenda e, quando houver plano, das autorizações pertinentes."
+   ],
+   [
+    "O que devo levar se já tenho exames de outra clínica?",
+    "Pergunte antes quais arquivos ou impressos a equipe consegue receber. Leve os exames com as datas e laudos disponíveis. O dentista decide se eles respondem à dúvida atual ou se precisa de outras informações."
+   ],
+   [
+    "Preciso fazer jejum para qualquer visita ao dentista?",
+    "Siga apenas as instruções específicas recebidas para sua consulta ou procedimento. Se ninguém orientou jejum e você está em dúvida, fale com a equipe antes de mudar a alimentação ou os medicamentos habituais."
+   ],
+   [
+    "Estou sem um documento solicitado. Devo cancelar a avaliação?",
+    "Avise a recepção antes de sair e informe qual documento falta. Ela pode dizer se existe alternativa aceita, se é possível manter a avaliação ou se a modalidade pelo plano exige nova data."
+   ],
+   [
+    "Quanto custa minha primeira consulta particular?",
+    "Peça à recepção o valor da avaliação e o que está incluído no horário. Confirme se exames ou procedimentos eventuais são cobrados separadamente. O orçamento de tratamento depende da avaliação individual."
+   ],
+   [
+    "Fiz tratamento oncológico ou radioterapia na cabeça e pescoço. Isso deve aparecer na primeira conversa?",
+    "Sim. Informe o tipo de tratamento, a região e a fase em que está, além da equipe que acompanha você. Esses dados podem mudar decisões odontológicas e o momento de uma intervenção. Leve a documentação disponível."
+   ],
+   [
+    "Tenho um dispositivo médico implantado. Como avisar o dentista sem tentar interpretar o risco?",
+    "Diga qual dispositivo utiliza e leve o cartão ou relatório de identificação que já tiver. O dentista verifica se o procedimento proposto requer cuidados adicionais ou contato com o profissional responsável. Não altere seu acompanhamento por conta própria."
+   ]
+  ],
+  "links": [],
+  "refs": {
+   "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal": "gov.br · s / saude bucal",
+   "https://www.nhs.uk/nhs-services/dentists/what-happens-when-you-visit-the-dentist/": "nhs.uk · dentists / what happens when you visit the dentist",
+   "https://www.mouthhealthy.org/all-topics-a-z/x-rays/": "mouthhealthy.org · all topics a z / x rays",
+   "https://www.mouthhealthy.org/dental-care/questions-about-going-to-the-dentist": "mouthhealthy.org · dental care / questions about going to the dentist",
+   "https://www.nidcr.nih.gov/health-info/cancer-treatments": "nidcr.nih.gov · health info / cancer treatments"
+  }
+ },
+ "sobre": {
+  "title": "Sobre a JP Clínica Integrada Odontológica",
+  "lead": "A JP Clínica Integrada Odontológica é uma clínica independente da Freguesia do Ó e não tem relação com a rede JP Odonto.",
+  "blocks": [],
+  "faq": [
+   [
+    "Conheça a JP Clínica Integrada Odontológica",
+    "A JP começou a atender em São Paulo em 2002, em Pirituba. Desde 2024, a unidade fica na Rua Rio Verde, na Vila Bruna. Essa trajetória ajuda a identificar a clínica quando aparecem endereços antigos em buscas.\nA clínica adotou o nome JP em 2020. Se você conheceu o atendimento como Sempre Sorrindo, confira o endereço atual antes da visita. Na unidade da Vila Bruna, a recepção orienta sobre agenda e equipe.\nA responsável técnica apresentada pela clínica é a Dra. Juliana Pelisser Barbosa, CROSP 75.159. Na seção Equipe, confira nome, função e registro de quem atende. Confirme a disponibilidade pelo contato oficial."
+   ],
+   [
+    "Como diferencio a JP Clínica de outra empresa com nome parecido?",
+    "Compare nome empresarial, endereço, telefone e site oficial. A página Sobre reúne a identificação da JP Clínica Integrada Odontológica. Use esses dados antes de marcar uma consulta ou fornecer documentos."
+   ],
+   [
+    "Por que encontro o nome Sempre Sorrindo em registros antigos?",
+    "A página Sobre informa que a clínica usava esse nome antes de adotar JP em 2020. Para agendamentos atuais, confira a identificação e o contato apresentados no site oficial."
+   ],
+   [
+    "Desde quando a clínica atende em São Paulo?",
+    "A história publicada pela JP começa em 2002, em Pirituba. A unidade passou a atender na Vila Bruna em 2024. O endereço atual aparece na página Como chegar."
+   ],
+   [
+    "Quem responde tecnicamente pela JP?",
+    "A página institucional identifica a Dra. Juliana Pelisser Barbosa, CROSP 75.159, como responsável técnica. Esse vínculo identifica quem responde pela clínica. O profissional que fará sua consulta deve ser confirmado no agendamento."
+   ],
+   [
+    "Onde encontro os registros dos profissionais da equipe?",
+    "A página Sobre apresenta nomes, funções e registros declarados pela clínica. Confira o conselho correspondente a cada profissão e use a busca oficial do conselho se precisar verificar a situação atual."
+   ],
+   [
+    "Posso escolher um dentista pelo nome?",
+    "Informe à recepção sua preferência e o motivo da consulta. Ela pode confirmar se o profissional atua nessa demanda, em que modalidade atende e quando há vaga."
+   ],
+   [
+    "A fisioterapeuta apresentada na equipe atende como dentista?",
+    "O perfil de Natália Lopes identifica fisioterapia e registro no CREFITO. Ao marcar, diga se procura cuidado odontológico ou avaliação fisioterapêutica. A recepção confirma o profissional adequado."
+   ],
+   [
+    "Qual a diferença entre o registro da clínica e o registro do dentista que me atende?",
+    "O registro da pessoa jurídica identifica a clínica. O registro profissional identifica a pessoa que exerce a profissão. A página Sobre reúne ambos. Para saber quem realizará um procedimento, confirme nome, conselho e habilitação individual."
+   ],
+   [
+    "Como conferir se uma informação institucional antiga ainda descreve a unidade atual?",
+    "Compare a data, o endereço e a função informada com os dados publicados pela própria JP. Se o ponto for decisivo para sua visita, como vínculo profissional ou estrutura, peça confirmação direta à recepção."
+   ]
+  ],
+  "links": [],
+  "refs": {}
+ },
+ "tratamentos/alinhadores-transparentes": {
+  "title": "Alinhadores transparentes e Invisalign",
+  "lead": "Alinhadores são placas removíveis usadas em sequência para movimentar dentes quando há indicação. Movimento desejado, mordida e rotina influenciam a escolha do aparelho.",
+  "blocks": [
+   [
+    "Alinhadores e estojo",
+    "O estojo guarda as placas quando elas são retiradas, seguindo a orientação da equipe."
+   ],
+   [
+    "Planejar uso e troca",
+    "Pergunte como acompanhar o encaixe e o que levar a cada revisão. Combine instruções para alimentação, higiene e troca das placas. A equipe orienta o tempo de uso previsto para o seu plano."
+   ],
+   [
+    "Imprevistos no dia a dia",
+    "Em caso de perda ou deformação, informe qual placa estava usando. Evite avançar ou retroceder etapas sem orientação individual. Confirme como funciona o contato para ajustes durante o tratamento."
+   ],
+   [
+    "Atendimento e condições",
+    "Antes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ]
+  ],
+  "faq": [
+   [
+    "Alinhadores transparentes servem para todo tipo de movimento?",
+    "A indicação depende do movimento necessário, da mordida e da possibilidade de seguir o plano de uso. O dentista compara as opções após o exame. Um modelo visto em outra pessoa pode ter indicação diferente."
+   ],
+   [
+    "Perdi uma placa do alinhador. Posso passar logo à próxima?",
+    "Fale com a equipe e informe qual placa se perdeu e em que etapa você está. A conduta depende do planejamento e da adaptação dos dentes. Aguarde orientação individual antes de alterar a sequência."
+   ],
+   [
+    "Alinhadores removíveis mudam a rotina durante refeições fora de casa?",
+    "Converse com a equipe sobre retirada, limpeza, armazenamento e recolocação das placas conforme seu plano. Leve o estojo indicado e organize a higiene. O tempo de uso diário deve seguir a orientação individual."
+   ],
+   [
+    "Uma placa de alinhador trincou, mas ainda encaixa. Preciso avisar?",
+    "Sim. Descreva em que parte está a trinca, a etapa do tratamento e se o encaixe mudou. A equipe verifica a conduta antes de você continuar ou avançar para outra placa. Evite tentar colar o dispositivo."
+   ],
+   [
+    "O que conferir no orçamento de alinhadores?",
+    "O preço depende da avaliação e das etapas propostas. Peça à clínica uma proposta por escrito, com o sistema de alinhadores indicado e o que está incluído no acompanhamento. Compare os itens das propostas. Confira se a avaliação, os exames indicados, as placas, eventuais ajustes do planejamento e a contenção estão no valor apresentado ou serão cobrados separadamente. Pergunte também como funciona a substituição de uma placa perdida. Se algum item não estiver claro, peça que a equipe explique antes de aceitar."
+   ],
+   [
+    "Na simulação, os dentes da frente parecem retos. O que posso perguntar sobre a mordida?",
+    "Peça ao dentista que mostre como os dentes de cima e de baixo devem se encontrar na proposta e quais movimentos têm essa finalidade. A aparência de frente mostra apenas parte do planejamento. Nas revisões, o profissional observa também os contatos entre os dentes ao fechar a boca."
+   ],
+   [
+    "O pequeno apoio de resina se soltou, mas a placa continua encaixando. O que informo?",
+    "Avise o dentista que acompanha o tratamento. Informe em que dente percebeu a mudança, qual placa está usando e se surgiu espaço entre ela e o dente. Mesmo quando o restante parece encaixado, confirme com a equipe o que fazer antes da próxima troca. O apoio pode participar de um movimento específico."
+   ],
+   [
+    "Trabalho falando em público. O que faço se minha pronúncia mudar com a placa?",
+    "Algumas pessoas percebem mudança temporária na fala ao começar a usar alinhadores. Conte ao dentista desde quando acontece e se a placa se desloca ao falar. Se a dificuldade persistir ou estiver impedindo o uso conforme combinado, peça que ele confira o encaixe antes de passar a retirá-la durante o trabalho."
+   ],
+   [
+    "Tiro a placa por poucos minutos várias vezes ao dia. Como saber quanto tempo realmente usei?",
+    "Por alguns dias, anote a hora em que retirou e em que recolocou cada placa. Some os intervalos fora da boca e compare o uso real com o horário orientado pelo dentista. Você pode usar um registro no celular ou em papel. Levar esse registro ao retorno ajuda a discutir mudanças que caibam na sua rotina."
+   ],
+   [
+    "Posso continuar usando o alinhador para tomar café sem açúcar?",
+    "Retire o alinhador também para o café sem açúcar. A bebida pode manchar o material, e líquidos podem ficar retidos entre a placa e os dentes. Guarde a placa no estojo enquanto toma o café e faça a higiene antes de recolocá-la. Com o alinhador em uso, prefira água pura."
+   ],
+   [
+    "Uma restauração foi refeita entre duas trocas de placa. Preciso avisar quem acompanha a ortodontia?",
+    "Sim. Informe qual dente foi restaurado e quando. Se a placa passou a assentar de outro jeito ou a pressionar o local, descreva a mudança e consulte a equipe antes de iniciar a próxima etapa. O dentista pode examinar o novo contorno do dente e o encaixe do alinhador."
+   ],
+   [
+    "Mandei fotos pelo aplicativo. Ainda preciso ir ao retorno que já está marcado?",
+    "Mantenha o retorno, salvo orientação da equipe que acompanha você. As fotos podem complementar a comunicação entre visitas. O exame presencial permite conferir o encaixe das placas, a mordida e a saúde da boca. Se recebeu uma mensagem no aplicativo e ficou em dúvida sobre a data, confirme diretamente com a equipe."
+   ],
+   [
+    "A última placa chegou ao fim antes da entrega da contenção. Devo guardá-la?",
+    "Guarde a placa identificada e fale com o dentista antes de interromper ou reduzir o uso. Pergunte se deve continuar com essa placa, por quanto tempo e quando será conferido o encaixe da contenção definitiva. O fim da sequência de alinhadores, por si só, não define o início do uso apenas à noite."
+   ]
+  ],
+  "links": [
+   "/conteudo/transferencia-tratamento-ortodontico",
+   "/conteudo/como-funcionam-os-alinhadores",
+   "/conteudo/comparar-alinhadores-e-aparelhos",
+   "/conteudo/mordida-e-limites-dos-alinhadores",
+   "/conteudo/alinhadores-nas-fases-da-vida",
+   "/conteudo/avaliacao-e-planejamento-digital",
+   "/conteudo/confeccao-e-acessorios",
+   "/conteudo/trocas-acompanhamento-e-refinamentos",
+   "/conteudo/conclusao-e-contencao",
+   "/conteudo/alimentacao-e-bebidas-com-alinhadores",
+   "/conteudo/higiene-e-estojo-dos-alinhadores",
+   "/conteudo/sono-e-viagens-com-alinhadores",
+   "/conteudo/desconfortos-e-incidentes-com-alinhadores",
+   "/conteudo/comparar-alinhadores-e-aparelhos#duvida-8"
+  ],
+  "refs": {
+   "https://www.nhs.uk/tests-and-treatments/braces/": "nhs.uk · tests and treatments / braces",
+   "https://www.invisalign.com.br/como-funciona": "invisalign.com.br · como funciona",
+   "https://aaoinfo.org/whats-trending/clear-aligner-therapy/": "aaoinfo.org · whats trending / clear aligner therapy",
+   "https://bos.org.uk/wp-content/uploads/2022/02/Clear-Aligner-Fact-Sheet-FINAL.pdf": "bos.org.uk · 02 / Clear Aligner Fact Sheet FINAL.pdf",
+   "https://www.invisalign.com.br/perguntas-frequentes": "invisalign.com.br · perguntas frequentes",
+   "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners": "fda.gov · dental devices / clear dental aligners",
+   "https://bos.org.uk/patients/retainers/": "bos.org.uk · patients / retainers",
+   "https://aaoinfo.org/whats-trending/what-to-expect-after-braces-removal/": "aaoinfo.org · whats trending / what to expect after braces removal",
+   "https://www.invisalign.com.br/app": "invisalign.com.br · app"
+  }
+ },
+ "tratamentos/atendimento-a-idosos": {
+  "title": "Atendimento odontológico a idosos",
+  "lead": "Na consulta de uma pessoa idosa, mudanças na mastigação, na saliva e no conforto das próteses ajudam a identificar o que precisa de atenção. O planejamento deve respeitar saúde, rotina e preferências.",
+  "blocks": [
+   [
+    "Preparar a visita",
+    "Leve as próteses, a lista de medicamentos e os pontos que a pessoa deseja discutir. Se houver acompanhante, combinem previamente como participará da conversa e das orientações posteriores."
+   ],
+   [
+    "Manter o cuidado possível em casa",
+    "Peça uma demonstração de higiene adequada às mãos, à visão e ao tipo de prótese. Combine instruções claras e um retorno compatível com as necessidades observadas. Não altere medicações por conta própria."
+   ],
+   [
+    "Atendimento e condições",
+    "Antes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ]
+  ],
+  "faq": [
+   [
+    "Quem usa prótese total ainda precisa consultar o dentista?",
+    "Sim. A consulta permite examinar a mucosa, o encaixe da prótese e mudanças na boca. Leve a peça e conte se tem feridas, dificuldade de mastigar ou pontos de pressão."
+   ],
+   [
+    "Sou cuidador de uma pessoa idosa. O que preparar para a consulta?",
+    "Separe a lista de medicamentos, as próteses em uso e as dúvidas sobre higiene ou mastigação. Converse antes sobre o que a pessoa deseja tratar e deixe espaço para que ela responda diretamente durante a visita."
+   ],
+   [
+    "Minha mãe tem dificuldade para lembrar as orientações. Como posso ajudar?",
+    "Com a concordância dela, participe das explicações e peça instruções em linguagem simples. Anote a rotina combinada e o contato para dúvidas. Repasse as etapas com ela antes de sair."
+   ],
+   [
+    "Posso marcar a consulta de um familiar acamado na própria residência?",
+    "Consulte a equipe sobre a modalidade de atendimento e as necessidades de deslocamento. A existência de uma unidade física não confirma visita domiciliar. Explique as limitações para discutir alternativas antes de reservar."
+   ],
+   [
+    "Mudanças na força das mãos podem exigir outro jeito de limpar a prótese de uma pessoa idosa?",
+    "Sim. Conte ao profissional onde a peça escapa ou qual movimento ficou difícil. Peça uma demonstração com apoios e instrumentos adequados. O plano deve favorecer participação da pessoa e reduzir risco de deixar áreas sem limpeza."
+   ],
+   [
+    "Uma pessoa idosa passou a escolher só alimentos macios. O dentista pode ajudar a investigar?",
+    "Pode avaliar dor, dentes, próteses, gengiva e dificuldade de mastigar que estejam influenciando a escolha. Conte desde quando houve a mudança e se há perda de peso ou dificuldade para engolir, que também podem requerer avaliação médica."
+   ]
+  ],
+  "links": [
+   "/conteudo/avaliacao-odontologica-da-pessoa-idosa",
+   "/conteudo/cuidado-bucal-da-pessoa-idosa-em-casa",
+   "/conteudo/saude-bucal-da-pessoa-idosa-com-alzheimer",
+   "/conteudo/uso-de-protese-removivel-na-pessoa-idosa",
+   "/conteudo/boca-seca-na-rotina-da-pessoa-idosa",
+   "/conteudo/mastigacao-e-degluticao-na-pessoa-idosa",
+   "/conteudo/cuidado-com-dentes-e-raizes-na-terceira-idade",
+   "/conteudo/medicamentos-e-historico-na-odontologia-da-pessoa-idosa",
+   "/conteudo/sinais-na-boca-e-na-protese-da-pessoa-idosa",
+   "/conteudo/acompanhamento-odontologico-e-autonomia-da-pessoa-idosa"
+  ],
+  "refs": {
+   "https://www.nidcr.nih.gov/health-info/dry-mouth": "nidcr.nih.gov · health info / dry mouth",
+   "https://www.nhs.uk/tests-and-treatments/dentures/": "nhs.uk · tests and treatments / dentures"
+  }
+ },
+ "tratamentos/clareamento-dental": {
+  "title": "Clareamento dental na Freguesia do Ó",
+  "lead": "Antes de falar em técnica, a equipe considera sua saúde bucal, sensibilidade, histórico e expectativa. É isso que transforma uma escolha estética em um planejamento individual.",
+  "blocks": [
+   [
+    "Saúde bucal em primeiro lugar",
+    "A condição dos dentes e da gengiva é observada antes de definir o protocolo."
+   ],
+   [
+    "Planejamento individual",
+    "Sensibilidade, histórico e expectativa entram na conversa para orientar a indicação."
+   ],
+   [
+    "Acompanhamento profissional",
+    "A equipe orienta os cuidados antes, durante e depois do clareamento."
+   ],
+   [
+    "Converse com a recepção",
+    "Você chama no WhatsApp para saber valores, horários e como funciona a avaliação de clareamento."
+   ],
+   [
+    "Faça a avaliação",
+    "A equipe examina sua saúde bucal e entende o que você espera do tratamento."
+   ],
+   [
+    "Entenda o protocolo",
+    "Depois da avaliação, o profissional explica a abordagem indicada, os cuidados e o acompanhamento."
+   ]
+  ],
+  "faq": [
+   [
+    "Todo mundo pode fazer clareamento?",
+    "Não. A indicação depende da avaliação clínica, da saúde bucal e de características individuais."
+   ],
+   [
+    "O clareamento funciona igual para todas as pessoas?",
+    "Não. A resposta ao clareamento varia, por isso o planejamento é individualizado."
+   ],
+   [
+    "O clareamento causa sensibilidade?",
+    "Pode causar. Fontes de saúde citam sensibilidade a alimentos frios e doces e irritação na gengiva por um período curto. Por isso o dentista avalia dentes e gengiva antes e orienta como proteger a região. Se o incômodo continuar, fale com a equipe. Cada pessoa reage de um jeito."
+   ],
+   [
+    "Clareamento funciona em coroa, faceta ou restauração?",
+    "Não. O clareamento só muda a cor do dente natural. Restaurações, coroas e facetas não clareiam, então podem ficar com tom diferente do resto. Por isso o dentista examina a boca antes e explica se o clareamento faz sentido para o seu caso.\ncomo planejar o clareamento quando há restaurações visíveis"
+   ],
+   [
+    "O clareamento dura para sempre?",
+    "Não. Fontes de saúde explicam que o efeito não é permanente e que hábitos como café, chá, vinho tinto e cigarro podem escurecer os dentes de novo. O dentista orienta os cuidados de manutenção e diz quando faz sentido reavaliar o caso."
+   ],
+   [
+    "Clareamento dental",
+    "O clareamento pode modificar a cor dos dentes naturais. Antes de começar, é importante distinguir manchas superficiais, alteração interna de um dente e diferenças de cor de próteses ou restaurações.\nConte se a mudança apareceu em um dente ou em vários, e se já houve trauma, canal ou sensibilidade. O exame orienta qual abordagem faz sentido e quais materiais visíveis não vão responder da mesma forma.\nCombine como avisar sobre sensibilidade e quando a equipe verificará a resposta. O tom alcançado varia. Peça uma explicação das alternativas, inclusive adiar a intervenção, antes de escolher.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ],
+   [
+    "Um dente escurecido depois de uma pancada pode ser clareado diretamente?",
+    "Primeiro é preciso investigar a mudança de cor e a saúde do dente após o trauma. Leve as informações sobre a pancada ao dentista. A opção estética depende do que a avaliação mostrar."
+   ],
+   [
+    "Posso escolher o tom final do clareamento por uma foto?",
+    "A foto ajuda a discutir preferências, mas luz, câmera e cor inicial influenciam o que se vê. A resposta varia entre pessoas. Pergunte como o profissional acompanha a mudança e quais são os limites possíveis."
+   ],
+   [
+    "O que discutir se já tenho sensibilidade e quero clarear os dentes?",
+    "Conte quando a sensibilidade aparece e em quais dentes. O dentista precisa avaliar a causa e os riscos de piora antes de orientar o clareamento. Combine como avisar a equipe se surgir desconforto."
+   ],
+   [
+    "Um produto clareador comprado pela internet dispensa avaliação?",
+    "É prudente avaliar a saúde da boca antes de usar um clareador. Gengiva inflamada, cárie e sensibilidade podem mudar a indicação. Mostre ao dentista o produto e discuta riscos e alternativas."
+   ],
+   [
+    "Um clareamento antigo precisa ser repetido sempre que a cor mudar?",
+    "A percepção de cor pode mudar por iluminação, manchas superficiais ou alteração do próprio dente. Antes de repetir o clareamento, peça avaliação da causa e da sensibilidade. Só depois discuta se um retoque é apropriado."
+   ],
+   [
+    "Preciso planejar o clareamento antes de refazer uma restauração da frente?",
+    "Vale discutir a ordem com o dentista, porque a restauração não clareia como o tecido natural. Se houver indicação para ambos, o profissional explica quando avaliar a cor e como escolher o novo material."
+   ]
+  ],
+  "links": [
+   "/conteudo/clareamento-e-restauracoes-visiveis",
+   "/conteudo/avaliacao-de-clareamento-na-freguesia-do-o",
+   "/conteudo/como-comparar-orcamentos-de-clareamento",
+   "/conteudo/tecnicas-de-clareamento-e-seus-limites",
+   "/conteudo/quando-adiar-o-clareamento-dental",
+   "/conteudo/desconforto-e-ajustes-no-clareamento",
+   "/conteudo/cor-dos-dentes-e-expectativas-do-clareamento",
+   "/conteudo/planejamento-de-clareamento-com-restauracoes-e-proteses",
+   "/conteudo/cronograma-e-retornos-do-clareamento",
+   "/conteudo/manutencao-da-cor-apos-clareamento",
+   "/conteudo/clareadores-da-internet-e-seguranca",
+   "/conteudo/clareamento-caseiro-ou-no-consultorio",
+   "/conteudo/dente-amarelado-e-clareamento"
+  ],
+  "refs": {
+   "https://www.nhs.uk/tests-and-treatments/teeth-whitening/": "nhs.uk · tests and treatments / teeth whitening"
+  }
+ },
+ "tratamentos/clinica-geral": {
+  "title": "Clínica geral e avaliação odontológica",
+  "lead": "Você pode buscar a clínica geral mesmo sem saber o nome do tratamento. A consulta começa pelo que motivou sua visita e considera o estado dos dentes, da gengiva e das estruturas da boca.",
+  "blocks": [
+   [
+    "Explicar o motivo da visita",
+    "Leve as dúvidas que quer resolver e exames já disponíveis. Informe condições de saúde e remédios em uso. Conte o que mudou recentemente, mesmo se a sensação já tiver passado."
+   ],
+   [
+    "Entender as prioridades",
+    "Peça uma explicação das opções, dos retornos e de eventual encaminhamento. Se houver mais de uma necessidade, pergunte quais etapas pedem atenção primeiro e como acompanhar as demais."
+   ],
+   [
+    "Atendimento e condições",
+    "Antes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ]
+  ],
+  "faq": [
+   [
+    "Posso buscar atendimento sem saber o nome do tratamento?",
+    "Sim. Descreva em poucas palavras o motivo da visita, como uma revisão ou um incômodo. A recepção orienta sobre a agenda e o dentista avalia qual cuidado faz sentido."
+   ],
+   [
+    "O que significa ser encaminhado para outra área de atendimento?",
+    "O encaminhamento indica que uma questão precisa da avaliação de outro profissional. Peça o motivo, a prioridade e quais exames levar. Confirme a agenda e, se usar convênio, a participação na sua rede."
+   ],
+   [
+    "Como saber se o encaminhamento deve ser feito antes do retorno?",
+    "Pergunte ao dentista qual sequência ele recomenda e por quê. Registre o que precisa estar pronto para o retorno, como um laudo, e a quem avisar se não conseguir a outra consulta."
+   ],
+   [
+    "Qual é o papel da clínica geral na escolha do tratamento?",
+    "A avaliação geral reúne sua queixa, histórico e exame da boca. A partir disso, o dentista explica prioridades e, quando preciso, encaminha a outra área. Você pode começar mesmo sem saber o nome do procedimento."
+   ],
+   [
+    "O dentista da avaliação geral também observa tecidos além dos dentes?",
+    "A avaliação pode incluir gengiva, língua, mucosas e estruturas relacionadas à sua queixa. Mencione alterações de cor, feridas, desconforto ou dificuldade para falar e mastigar. O profissional decide o exame e os encaminhamentos pertinentes."
+   ],
+   [
+    "Tenho receio de iniciar a consulta pela estética e deixar outro problema passar. Como conversar?",
+    "Diga qual mudança estética deseja e peça uma avaliação da saúde bucal antes de decidir. O dentista pode explicar o que precisa de atenção clínica e quais opções eletivas fazem sentido depois dessa análise."
+   ]
+  ],
+  "links": [
+   "/conteudo/preparacao-para-avaliacao-clinica-geral",
+   "/conteudo/como-definir-prioridades-na-avaliacao-odontologica",
+   "/conteudo/quando-exames-complementam-a-clinica-geral",
+   "/conteudo/como-descrever-dor-e-sensibilidade-na-consulta",
+   "/conteudo/avaliacao-de-manchas-e-desgastes-nos-dentes",
+   "/conteudo/avaliacao-de-alteracoes-na-boca-e-nos-labios",
+   "/conteudo/historico-medico-na-clinica-geral",
+   "/conteudo/continuidade-entre-clinica-geral-e-especialidades",
+   "/conteudo/o-que-comparar-em-planos-de-tratamento-odontologico",
+   "/conteudo/acompanhamento-da-saude-bucal-na-clinica-geral"
+  ],
+  "refs": {
+   "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal": "gov.br · s / saude bucal",
+   "https://www.nhs.uk/nhs-services/dentists/what-happens-when-you-visit-the-dentist/": "nhs.uk · dentists / what happens when you visit the dentist"
+  }
+ },
+ "tratamentos/dtm": {
+  "title": "Dor na mandíbula e DTM",
+  "lead": "DTM reúne condições que podem envolver articulação e músculos usados para mastigar. Dor, dificuldade de abrir a boca ou travamento merecem avaliação. Um ruído isolado pode ter significado diferente.",
+  "blocks": [
+   [
+    "Descrever o que mudou",
+    "Anote quando o desconforto aparece, se limita alimentação ou fala e se houve trauma. Avaliar esses dados ajuda a diferenciar causas e a decidir se mais de um profissional deve participar do cuidado."
+   ],
+   [
+    "Discutir alternativas",
+    "Converse sobre opções conservadoras, resultados esperados e quando reavaliar. Antes de qualquer proposta que altere permanentemente dentes ou mordida, peça explicações sobre riscos e alternativas."
+   ],
+   [
+    "Atendimento e condições",
+    "Antes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ]
+  ],
+  "faq": [
+   [
+    "Preciso mudar de forma definitiva a mordida para tratar dor na mandíbula?",
+    "Mudanças irreversíveis exigem discussão cuidadosa. Existem abordagens conservadoras para muitas situações. Peça avaliação da causa, dos benefícios esperados e dos riscos antes de aceitar um procedimento definitivo."
+   ],
+   [
+    "Dor perto do ouvido ao mastigar permite concluir que o problema é na ATM?",
+    "Não. A região pode envolver músculos, articulação e outras causas que precisam ser diferenciadas. Relate movimento, duração e sintomas associados. O profissional avalia a necessidade de encaminhamento odontológico, médico ou fisioterapêutico."
+   ],
+   [
+    "Vale discutir objetivos funcionais antes de começar cuidado para DTM?",
+    "Sim. Explique se o que mais limita você é comer, falar, bocejar ou abrir a boca. Isso permite combinar objetivos observáveis, avaliar resposta ao cuidado e rever a conduta sem depender apenas da intensidade da dor."
+   ]
+  ],
+  "links": [
+   "/conteudo/avaliacao-de-dtm-na-freguesia-do-o",
+   "/conteudo/articulacao-musculos-e-exame-da-mandibula",
+   "/conteudo/ruido-travamento-e-limites-da-mandibula",
+   "/conteudo/apertamento-acordado-e-rotina",
+   "/conteudo/bruxismo-do-sono-e-investigacao",
+   "/conteudo/alimentacao-e-habitos-com-dor-na-mandibula",
+   "/conteudo/placas-e-protecao-para-bruxismo-e-dtm",
+   "/conteudo/abordagem-conservadora-da-dtm",
+   "/conteudo/dor-na-mandibula-e-outras-causas",
+   "/conteudo/acompanhamento-do-tratamento-de-dtm"
+  ],
+  "refs": {
+   "https://www.nidcr.nih.gov/health-info/tmd": "nidcr.nih.gov · health info / tmd"
+  }
+ },
+ "tratamentos/endodontia": {
+  "title": "Endodontia e tratamento de canal",
+  "lead": "A endodontia avalia o tecido interno do dente e os tecidos ao redor da raiz. O objetivo da consulta é identificar a origem de sinais como dor persistente ou alteração observada em uma imagem.",
+  "blocks": [
+   [
+    "Entender a indicação",
+    "Conte se dói ao morder, se a dor continua depois do frio ou se houve trauma. O exame e eventuais imagens ajudam a discutir se o dente pode ser mantido e quais alternativas existem."
+   ],
+   [
+    "Proteção após o canal",
+    "O tratamento interno precisa de um fechamento adequado. Pergunte qual restauração final foi indicada e em que momento deve ser feita. Dentes tratados também precisam de higiene e revisão."
+   ],
+   [
+    "Atendimento e condições",
+    "Antes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ]
+  ],
+  "faq": [
+   [
+    "Um dente sem dor pode precisar de avaliação endodôntica?",
+    "Sim. Alguns problemas do interior ou da raiz produzem poucos sintomas. Uma alteração vista em exame precisa ser interpretada com a história e o exame da boca antes de decidir pelo tratamento."
+   ],
+   [
+    "É possível retratar um canal antigo?",
+    "Em alguns casos, o dentista pode avaliar um novo tratamento. É necessário examinar o dente, a restauração, as imagens e a causa do problema. Discuta as alternativas e o prognóstico antes de decidir."
+   ],
+   [
+    "Uma pequena bolha que aparece e desaparece na gengiva pode justificar avaliação endodôntica?",
+    "Pode haver causas dentárias ou gengivais. Procure avaliação e relate a localização, a recorrência e se houve dor ou tratamento anterior na região. O exame identifica a origem, mesmo nos dias em que a bolha não está visível."
+   ],
+   [
+    "Por que comparar a radiografia anterior de um canal com a de acompanhamento?",
+    "A comparação permite avaliar a evolução ao redor da raiz e interpretar achados no contexto do tratamento. O profissional reúne imagens, sintomas e exame. Uma imagem isolada nem sempre mostra a trajetória de recuperação."
+   ]
+  ],
+  "links": [
+   "/conteudo/tratamento-de-canal",
+   "/conteudo/avaliacao-de-canal-na-freguesia-do-o",
+   "/conteudo/sintomas-que-levam-a-avaliar-a-polpa",
+   "/conteudo/testes-e-exames-para-investigar-canal",
+   "/conteudo/trincas-e-preservacao-do-dente",
+   "/conteudo/como-e-planejado-o-tratamento-de-canal",
+   "/conteudo/provisoria-e-restauracao-depois-do-canal",
+   "/conteudo/retorno-e-recuperacao-apos-canal",
+   "/conteudo/quando-reavaliar-para-retratamento-de-canal",
+   "/conteudo/preservar-ou-extrair-em-endodontia",
+   "/conteudo/como-comparar-orcamentos-de-canal"
+  ],
+  "refs": {
+   "https://www.nhs.uk/tests-and-treatments/root-canal-treatment/": "nhs.uk · tests and treatments / root canal treatment"
+  }
+ },
+ "tratamentos/facetas": {
+  "title": "Facetas dentárias",
+  "lead": "Facetas recobrem principalmente a superfície visível do dente. Antes de escolher, vale esclarecer o que incomoda na cor, forma ou posição e quanta estrutura precisaria ser preparada.",
+  "blocks": [
+   [
+    "Comparar alternativas conservadoras",
+    "O dentista avalia a mordida, o esmalte, restaurações existentes e hábitos como ranger os dentes. Pergunte se clareamento, ortodontia ou restauração podem responder à mesma preocupação."
+   ],
+   [
+    "Decisão e manutenção",
+    "Discuta o caráter irreversível de eventual desgaste e os cuidados para conservar a peça. Peça explicações sobre risco de lascar, necessidade de reparo e conduta se mudar o conforto da mordida."
+   ],
+   [
+    "Atendimento e condições",
+    "Antes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ]
+  ],
+  "faq": [
+   [
+    "Faceta e coroa cobrem a mesma parte do dente?",
+    "A faceta recobre principalmente a face visível. A coroa envolve uma porção maior da estrutura dental. O profissional compara quanto tecido está preservado, a mordida e o objetivo antes de indicar qualquer preparo."
+   ],
+   [
+    "Colocar facetas exige desgastar dentes saudáveis?",
+    "O preparo depende do material, da posição do dente e da proposta. A remoção de esmalte pode ser irreversível. Antes de decidir, peça a comparação com alternativas que preservem mais estrutura."
+   ],
+   [
+    "Facetas são apropriadas para quem range os dentes?",
+    "O hábito pode influenciar desgaste, fratura e manutenção. Informe ao dentista se já recebeu avaliação de bruxismo. Discuta riscos, alternativas e acompanhamento antes de escolher uma solução estética."
+   ],
+   [
+    "Quero fechar um pequeno espaço. Preciso de facetas?",
+    "O espaço pode ter causas e alternativas diferentes. O dentista analisa posição dos dentes, gengiva e mordida. Pergunte sobre ortodontia, restauração ou acompanhamento e sobre o impacto de cada opção nos dentes."
+   ],
+   [
+    "Uma faceta lascada precisa necessariamente ser substituída por outra completa?",
+    "A possibilidade de reparo depende do material, da quantidade perdida, da adesão e da mordida. Guarde o fragmento se estiver disponível e procure avaliação. O profissional compara reparo, substituição e efeito sobre o dente."
+   ],
+   [
+    "O modelo digital de facetas permite saber quanto esmalte precisará ser removido?",
+    "Uma simulação auxilia a conversa visual, mas o preparo depende da avaliação da boca e do material escolhido. Pergunte como a proposta preserva estrutura dental e quais decisões ainda exigem exame presencial."
+   ]
+  ],
+  "links": [
+   "/conteudo/avaliacao-de-facetas-sem-pressa",
+   "/conteudo/alternativas-para-forma-e-posicao-do-sorriso",
+   "/conteudo/resina-e-ceramica-na-escolha-de-facetas",
+   "/conteudo/preservacao-do-esmalte-no-planejamento-de-facetas",
+   "/conteudo/cor-contorno-e-prova-do-sorriso",
+   "/conteudo/saude-bucal-antes-de-fazer-facetas",
+   "/conteudo/etapas-entre-avaliacao-e-fixacao-de-faceta",
+   "/conteudo/cuidado-e-higiene-apos-colocar-facetas",
+   "/conteudo/faceta-lascada-desadaptada-ou-solta",
+   "/conteudo/orcamento-e-decisoes-antes-de-fazer-facetas"
+  ],
+  "refs": {
+   "https://www.mouthhealthy.org/all-topics-a-z/veneers": "mouthhealthy.org · all topics a z / veneers"
+  }
+ },
+ "tratamentos/harmonizacao-orofacial": {
+  "title": "Harmonização orofacial",
+  "lead": "Botox, preenchimento e skinbooster quando indicados, sempre mediante avaliação profissional e planejamento individual.",
+  "blocks": [
+   [
+    "Conversa",
+    "Objetivos, histórico e expectativas são discutidos sem pressa."
+   ],
+   [
+    "Avaliação facial",
+    "O profissional analisa proporções e indicações possíveis para o caso."
+   ],
+   [
+    "Plano",
+    "Procedimentos e prioridades são definidos apenas quando indicados."
+   ],
+   [
+    "Acompanhamento",
+    "A evolução é revisada e novas condutas dependem da necessidade clínica."
+   ]
+  ],
+  "faq": [
+   [
+    "Vocês fazem botox e preenchimento?",
+    "Esses procedimentos aparecem entre os serviços divulgados pela clínica e são realizados somente mediante avaliação e indicação profissional."
+   ],
+   [
+    "Posso escolher um procedimento pela internet?",
+    "O site ajuda a entender possibilidades, mas a indicação só pode ser definida após avaliação profissional."
+   ],
+   [
+    "Quem pode fazer harmonização orofacial?",
+    "Deve ser um profissional habilitado, com registro ativo no conselho da categoria. A Resolução CFO 198/2019 reconhece a harmonização orofacial como especialidade odontológica e trata da formação. Pergunte sobre a formação do profissional e confira o registro dele no CROSP antes de decidir."
+   ],
+   [
+    "Harmonização orofacial tem riscos?",
+    "Sim. Todo procedimento estético tem riscos, inclusive os injetáveis, e pode causar complicações se não for bem indicado ou bem feito. O resultado também pode não ser o esperado. Por isso é importante perguntar sobre os produtos usados e o que pode dar errado."
+   ],
+   [
+    "O que perguntar antes de fazer um procedimento facial?",
+    "Pergunte por que está indicado, quais produtos serão usados, quais os riscos e como é o acompanhamento depois. Pesquise o profissional e tenha cuidado com propaganda em redes sociais, pois influenciadores costumam ser pagos para divulgar. Anote as dúvidas e leve para a consulta."
+   ],
+   [
+    "Preciso decidir na primeira consulta?",
+    "Não. A primeira conversa serve para avaliação, esclarecer dúvidas e entender se há indicação. Fontes de saúde recomendam tomar tempo para decidir e pensar com calma antes de fazer qualquer procedimento estético. Não há obrigação de fechar nada no mesmo dia."
+   ],
+   [
+    "Harmonização orofacial",
+    "Uma avaliação de harmonização orofacial começa por esclarecer o que você gostaria de discutir e se há uma intervenção adequada. O profissional deve explicar riscos, limites, alternativas e acompanhamento.\nInforme procedimentos anteriores, condições de saúde e o que espera da mudança. Pergunte quem realizará a intervenção e qual é sua qualificação para ela. Fotografias de outras pessoas não permitem prever a sua resposta.\nPeça a descrição do procedimento proposto e dos cuidados posteriores. Saiba a quem recorrer em caso de intercorrência e deixe registradas as dúvidas que ainda impedem uma decisão.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ],
+   [
+    "Como decidir se vale a pena um procedimento de harmonização orofacial?",
+    "Comece pelo objetivo que deseja discutir. Peça ao profissional que explique a indicação, as alternativas, os riscos, o acompanhamento e a possibilidade de adiar a decisão. A avaliação deve considerar sua saúde e suas expectativas."
+   ],
+   [
+    "Que qualificação conferir antes de um procedimento orofacial?",
+    "Peça o nome e o registro do profissional e confirme sua habilitação para o procedimento específico junto ao conselho. Solicite explicações sobre quem fará a intervenção e quem acompanhará intercorrências."
+   ],
+   [
+    "Fotos de antes e depois preveem meu resultado?",
+    "Fotos de outra pessoa não permitem prever como seus tecidos responderão. Se você busca uma mudança, leve perguntas sobre limites, riscos e acompanhamento. A decisão deve partir da avaliação individual."
+   ],
+   [
+    "Posso desistir de um procedimento estético depois da conversa inicial?",
+    "A avaliação permite esclarecer se a intervenção faz sentido e decidir com informação. Se ainda houver dúvida sobre riscos, acompanhamento ou alternativas, peça mais explicações e discuta a possibilidade de adiar antes de consentir."
+   ],
+   [
+    "Por que contar sobre preenchimentos ou outras intervenções anteriores na face?",
+    "Procedimentos anteriores fazem parte do histórico da região a ser avaliada. Se puder, leve datas e identificação dos produtos ou registros disponíveis. O profissional considera essas informações antes de propor outra intervenção."
+   ]
+  ],
+  "links": [
+   "/conteudo/conversa-inicial-sobre-harmonizacao-orofacial",
+   "/conteudo/historico-de-saude-antes-de-procedimentos-faciais",
+   "/conteudo/verificacao-de-profissional-e-local-para-harmonizacao",
+   "/conteudo/comparar-toxina-preenchedores-e-indicacoes",
+   "/conteudo/como-conferir-produto-e-rastreabilidade-facial",
+   "/conteudo/orientacoes-e-retorno-apos-estetica-facial",
+   "/conteudo/sinais-de-urgencia-apos-preenchedor-facial",
+   "/conteudo/toxina-botulinica-alertas-e-prioridades",
+   "/conteudo/retorno-e-observacao-apos-harmonizacao",
+   "/conteudo/decisao-informada-e-orcamento-de-estetica-facial"
+  ],
+  "refs": {
+   "https://website.cfo.org.br/nota-de-posicionamento-resolucao-no-198-2019-e-a-harmonizacao-orofacial/": "website.cfo.org.br · nota de posicionamento resolucao no 198 2019 e a harmonizacao orofacial"
+  }
+ },
+ "tratamentos/implantes-dentarios": {
+  "title": "Implantes dentários na Freguesia do Ó",
+  "lead": "A decisão depende da condição bucal, da região a ser reabilitada, dos exames e dos objetivos de cada paciente. O tratamento só faz sentido quando essas peças se encaixam.",
+  "blocks": [
+   [
+    "Exames antes da indicação",
+    "Histórico, condição bucal e exames necessários entram no planejamento antes de indicar qualquer caminho."
+   ],
+   [
+    "Plano explicado por etapas",
+    "A equipe conversa sobre possibilidades, sequência do tratamento, cuidados e o que precisa ser confirmado por exames."
+   ],
+   [
+    "Acompanhamento profissional",
+    "Cirurgia, fase protética e manutenção fazem parte de um cuidado que continua depois do procedimento."
+   ],
+   [
+    "Falta só um dente",
+    "Um dente isolado também pode ser avaliado para implante. A indicação depende da região, dos dentes vizinhos e das condições clínicas."
+   ],
+   [
+    "Não sei se tenho osso",
+    "O volume ósseo é analisado por exame. Quando necessário, a equipe explica quais possibilidades podem preparar a região."
+   ],
+   [
+    "Avaliação",
+    "Histórico, condição bucal e exames necessários são considerados no planejamento."
+   ],
+   [
+    "Plano",
+    "A equipe explica possibilidades, etapas e cuidados previstos para o caso."
+   ],
+   [
+    "Tratamento",
+    "O procedimento é realizado conforme a indicação e o planejamento profissional."
+   ],
+   [
+    "Reabilitação e manutenção",
+    "A fase protética e os retornos de acompanhamento completam o cuidado."
+   ]
+  ],
+  "faq": [
+   [
+    "Implante serve para qualquer pessoa?",
+    "Não necessariamente. A indicação depende de avaliação clínica, exames e condições individuais de saúde."
+   ],
+   [
+    "Preciso fazer exames antes?",
+    "Em muitos casos, exames de imagem e outras avaliações ajudam no planejamento. A equipe orienta o que é necessário."
+   ],
+   [
+    "Falta só um dente. Ainda assim é caso de implante?",
+    "Pode ser. Repor um dente isolado é uma das situações mais comuns, e a vantagem é não depender dos dentes vizinhos. A conduta é definida na avaliação."
+   ],
+   [
+    "Quem usa prótese removível pode avaliar implantes?",
+    "Sim, pode avaliar. Existem alternativas que usam implantes para dar mais estabilidade à prótese, e o que é possível depende do caso e das condições ósseas."
+   ],
+   [
+    "Preciso ter osso suficiente?",
+    "O volume ósseo é um dos fatores analisados. Quando ele não é suficiente, existem condutas para preparar a região — o que se aplica ao seu caso só o exame mostra."
+   ],
+   [
+    "Quanto tempo leva o tratamento?",
+    "Varia conforme o caso. O implante passa por um período de integração ao osso antes de receber a coroa, e esse prazo é individual. O cronograma é explicado no planejamento."
+   ],
+   [
+    "Como funciona a avaliação?",
+    "É uma consulta para examinar a região, conversar sobre o seu histórico e indicar quais exames ajudam no planejamento. A partir dela a equipe explica as possibilidades para o seu caso."
+   ],
+   [
+    "Qual é a diferença entre implante e prótese?",
+    "O implante é o pino colocado no osso do maxilar, que faz o papel de raiz. A prótese, como a coroa de um dente só, é a parte que substitui o dente visível e fica apoiada nele. São partes diferentes, que se completam no mesmo tratamento de reabilitação."
+   ],
+   [
+    "Como o implante fica firme no osso?",
+    "Depois que o implante é colocado, o osso cresce ao redor dele e o mantém no lugar. Esse processo se chama osseointegração e leva um tempo que varia de pessoa para pessoa. A equipe define, caso a caso, o momento certo de colocar a parte protética."
+   ],
+   [
+    "Diabetes ou cigarro impedem o implante?",
+    "Doenças crônicas, como diabetes, e o uso de tabaco podem atrapalhar a cicatrização. Isso não define sozinho se o implante é possível. Avise a equipe sobre seu histórico de saúde e hábitos, pois a indicação é feita caso a caso, às vezes com apoio do seu médico."
+   ],
+   [
+    "O implante precisa de cuidados e retornos depois de pronto?",
+    "Sim. O implante precisa de higiene cuidadosa, com escovação e limpeza entre os dentes e ao redor da prótese, como a equipe orientar. Os retornos permitem revisar a gengiva, a mordida e a prótese. Cada caso pede cuidados específicos, explicados no acompanhamento."
+   ],
+   [
+    "Onde fica a clínica?",
+    "A JP Clínica Integrada Odontológica fica na R. Rio Verde, 1029 — Vila Bruna, região da Freguesia do Ó, em São Paulo. Atendemos segunda a sexta, 08:00 às 18:00."
+   ],
+   [
+    "Implantes dentários",
+    "O implante é um suporte instalado no osso para receber uma prótese. Ao discutir a reposição de um dente, avalie tanto a cirurgia como a peça que ficará visível e os cuidados posteriores.\nUm espaço na arcada pode admitir caminhos diferentes. Converse sobre os dentes vizinhos, a quantidade de osso, sua saúde e o que será necessário para manter cada alternativa. O exame define se é possível propor implante.\nPeça a sequência prevista de cirurgia, cicatrização, eventual provisório e prótese definitiva. Informe uso de tabaco e medicações. Pergunte quem acompanha cada fase e o que fazer se houver mobilidade ou inchaço.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ],
+   [
+    "Qual a diferença entre implante e o dente que aparece no sorriso?",
+    "O implante é o componente instalado no osso para sustentar uma prótese. A parte visível é a restauração protética. Peça um planejamento que explique cirurgia, prótese, revisões e quem acompanhará cada etapa."
+   ],
+   [
+    "Perdi um dente há muito tempo. Isso impede colocar implante?",
+    "O tempo desde a perda é uma informação importante, mas a decisão exige avaliação do osso, gengiva, saúde geral e espaço disponível. O profissional discute se o implante é indicado ou se há outra forma de reposição."
+   ],
+   [
+    "Toda pessoa que procura implante precisa de enxerto?",
+    "A necessidade depende da quantidade e das condições do osso na região. O dentista avalia o caso e explica o objetivo de um eventual enxerto, suas etapas e as alternativas disponíveis."
+   ],
+   [
+    "Por que o tabagismo entra na conversa sobre implantes?",
+    "Fumar pode interferir na cicatrização e no resultado do tratamento. Conte à equipe sobre seu uso de tabaco antes da decisão. Peça orientação sobre redução de riscos e sobre as opções adequadas à sua saúde."
+   ],
+   [
+    "Um implante também pode apresentar inflamação na gengiva?",
+    "Pode haver inflamação nos tecidos ao redor dele. Sangramento persistente, dor ou mudança no encaixe justificam avaliação. Combine higiene e retornos com o profissional que acompanha sua prótese."
+   ],
+   [
+    "Qual informação devo guardar sobre meu implante?",
+    "Peça ao profissional a identificação do sistema instalado e o resumo do tratamento. Guarde também os exames e a data da colocação. Isso ajuda outra equipe a reconhecer os componentes em revisões futuras."
+   ],
+   [
+    "Se a coroa sobre o implante se mexe, significa que perdi o implante?",
+    "O movimento pode ter origem em componentes diferentes. Procure avaliação sem tentar apertar a peça. O profissional examina a coroa, sua conexão e o implante para identificar o problema."
+   ],
+   [
+    "Posso discutir implante para substituir um dente ainda presente, mas muito danificado?",
+    "Sim, porém a avaliação deve começar pela possibilidade de conservar o dente. Peça a comparação entre prognóstico de preservação e alternativas após eventual extração. A indicação de implante depende também do osso, da gengiva e da sua saúde."
+   ],
+   [
+    "O que significa avaliar o espaço entre os dentes para um implante?",
+    "A equipe considera o espaço na arcada, a posição das raízes vizinhas e a área para acomodar a prótese. Um espaço visível no sorriso não informa sozinho a posição adequada do implante. A decisão combina exame e imagens."
+   ]
+  ],
+  "links": [
+   "/conteudo/dentadura-ou-protocolo",
+   "/conteudo/avaliacao-de-implantes-na-freguesia-do-o",
+   "/conteudo/alternativas-para-repor-dentes-ausentes",
+   "/conteudo/exames-e-planejamento-de-implantes",
+   "/conteudo/implantes-e-condicoes-de-saude",
+   "/conteudo/enxerto-osseo-e-seio-maxilar",
+   "/conteudo/implante-pos-extracao-e-carga-imediata",
+   "/conteudo/etapas-e-preparo-da-cirurgia-de-implante",
+   "/conteudo/primeiros-dias-depois-da-cirurgia-de-implante",
+   "/conteudo/provisorios-e-provas-em-implantes",
+   "/conteudo/tipos-de-proteses-sobre-implantes",
+   "/conteudo/higiene-e-manutencao-de-implantes",
+   "/conteudo/planejamento-de-custos-e-continuidade-dos-implantes",
+   "/conteudo/quanto-custa-implante-dentario",
+   "/conteudo/implante-dentario-como-funciona-e-dor",
+   "/conteudo/cuidados-depois-do-implante-dentario"
+  ],
+  "refs": {
+   "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know": "fda.gov · dental devices / dental implants what you should know"
+  }
+ },
+ "tratamentos/limpeza-profilaxia": {
+  "title": "Limpeza e profilaxia",
+  "lead": "Remoção de placa e tártaro, com orientação de higiene e acompanhamento preventivo individualizado.",
+  "blocks": [
+   [
+    "Avaliação",
+    "A equipe examina dentes e gengiva e entende sua rotina de higiene."
+   ],
+   [
+    "Limpeza",
+    "A remoção de placa e tártaro é feita conforme a necessidade identificada."
+   ],
+   [
+    "Orientação",
+    "Você recebe recomendações práticas para o cuidado em casa."
+   ],
+   [
+    "Acompanhamento",
+    "O intervalo de retorno é definido de forma individual."
+   ]
+  ],
+  "faq": [
+   [
+    "Limpeza e remoção de tártaro são a mesma coisa?",
+    "Podem fazer parte da mesma consulta, mas a conduta depende do que for identificado na avaliação."
+   ],
+   [
+    "Qual é o intervalo ideal?",
+    "Não existe um intervalo único para todas as pessoas. A periodicidade é definida de acordo com o seu caso."
+   ],
+   [
+    "A limpeza desgasta o dente?",
+    "Não, esse não é o objetivo da limpeza. Ela remove placa e tártaro que ficam sobre os dentes e perto da gengiva. Se você sentir sensibilidade durante o atendimento, avise a equipe. A conduta é adaptada ao que for visto na avaliação dos seus dentes e da sua gengiva."
+   ],
+   [
+    "Minha gengiva sangra ao escovar. Posso fazer a limpeza?",
+    "O sangramento ao escovar pode ser sinal de inflamação na gengiva, muitas vezes ligada ao acúmulo de placa. A avaliação mostra se basta uma limpeza ou se é preciso outro cuidado. Continue escovando e usando fio dental e procure a clínica para avaliar o seu caso."
+   ],
+   [
+    "Escovar bem em casa substitui a limpeza profissional?",
+    "Não substitui. Escovação e fio dental removem a placa no dia a dia. Já o tártaro, que é a placa endurecida, só sai com limpeza feita por profissional. Por isso os dois cuidados se somam: o de casa mantém a rotina e o da clínica revisa o que a escova não alcança."
+   ],
+   [
+    "Preciso me preparar para a consulta de limpeza?",
+    "Em geral, basta escovar os dentes antes e contar à equipe sobre doenças, remédios em uso e incômodos, como sensibilidade ou sangramento na gengiva. Essas informações ajudam a avaliar dentes e gengiva com segurança e a adaptar a limpeza ao seu caso."
+   ],
+   [
+    "Limpeza e profilaxia",
+    "A limpeza profissional remove depósitos aderidos e permite observar como estão os dentes e a gengiva. Quem nota acúmulo persistente ou quer rever a higiene pode discutir a necessidade de profilaxia em consulta.\nLeve à consulta suas dúvidas sobre fio, escova e sangramento. A equipe pode mostrar a área que precisa de atenção e demonstrar o movimento com um instrumento adequado. O resultado em casa depende de repetir o cuidado de forma confortável.\nPergunte qual achado levou à orientação de retorno e se há necessidade de investigar a gengiva. Se a sensibilidade atrapalhar a higiene, relate em quais dentes ela aparece.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ],
+   [
+    "Limpeza profissional clareia a cor natural dos dentes?",
+    "A limpeza pode remover depósitos e algumas manchas superficiais. O clareamento atua sobre a cor por outro mecanismo. Mostre ao profissional o que deseja mudar para discutir a opção adequada."
+   ],
+   [
+    "De quanto em quanto tempo devo fazer profilaxia?",
+    "O intervalo depende da saúde da gengiva, do risco de cárie e da sua rotina de higiene. Peça que o dentista explique o motivo do retorno recomendado e os sinais que justificam antecipá-lo."
+   ],
+   [
+    "Tenho implantes. O que muda durante uma limpeza?",
+    "O profissional precisa identificar onde estão os implantes e avaliar os tecidos ao redor deles. Leve informações sobre as próteses e pergunte como limpar regiões que você não alcança com a escova."
+   ],
+   [
+    "A limpeza consegue remover uma coloração superficial de café ou chá?",
+    "Algumas manchas superficiais podem sair durante uma limpeza profissional. A cor interna do dente tem outra origem e pode permanecer. Mostre ao dentista onde a mancha apareceu e pergunte o que esperar daquela avaliação."
+   ],
+   [
+    "Como higienizar os dentes quando o fio comum rasga sempre no mesmo ponto?",
+    "Informe a localização ao dentista. Uma superfície irregular, um contato apertado ou a borda de uma restauração pode dificultar a passagem. Peça que a região seja examinada e que a técnica seja demonstrada na sua boca."
+   ]
+  ],
+  "links": [
+   "/conteudo/avaliacao-para-limpeza-dental-na-freguesia-do-o",
+   "/conteudo/placa-e-calculo-na-limpeza-dentaria",
+   "/conteudo/o-que-acontece-na-profilaxia-dentaria",
+   "/conteudo/conforto-e-historico-na-limpeza-dental",
+   "/conteudo/depois-da-limpeza-dental-o-que-observar",
+   "/conteudo/manutencao-entre-limpezas-dentarias",
+   "/conteudo/limpeza-dental-em-areas-de-acesso-dificil",
+   "/conteudo/fluor-e-prevencao-na-consulta-de-limpeza",
+   "/conteudo/habitos-e-mancha-na-avaliacao-de-limpeza",
+   "/conteudo/orcamento-e-retorno-da-profilaxia",
+   "/conteudo/gengiva-sangrando",
+   "/conteudo/mau-halito-gengiva",
+   "/conteudo/boca-seca-carie",
+   "/conteudo/gestante-no-dentista"
+  ],
+  "refs": {
+   "https://www.nidcr.nih.gov/health-info/oral-hygiene": "nidcr.nih.gov · health info / oral hygiene",
+   "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal": "gov.br · s / saude bucal"
+  }
+ },
+ "tratamentos/odontopediatria": {
+  "title": "Odontopediatria",
+  "lead": "Cuidado odontológico para crianças com linguagem simples, acolhimento e construção gradual de confiança.",
+  "blocks": [
+   [
+    "Acolhimento",
+    "A criança conhece o ambiente e a equipe de forma gradual."
+   ],
+   [
+    "Avaliação",
+    "A saúde bucal, hábitos e fase de desenvolvimento são observados."
+   ],
+   [
+    "Orientação",
+    "Responsáveis recebem orientações práticas para a rotina da criança."
+   ],
+   [
+    "Acompanhamento",
+    "Os retornos ajudam a manter prevenção e familiaridade com o cuidado."
+   ]
+  ],
+  "faq": [
+   [
+    "Quando levar a criança ao dentista?",
+    "A avaliação precoce pode ajudar os responsáveis com higiene, hábitos e prevenção. A equipe orienta de acordo com a fase da criança."
+   ],
+   [
+    "E se a criança tiver medo?",
+    "A adaptação pode ser gradual. O atendimento busca respeitar o tempo da criança e construir confiança."
+   ],
+   [
+    "Dente de leite precisa de cuidado se vai cair?",
+    "Sim. Os dentes de leite ajudam a mastigar, a falar e a guardar espaço para os dentes permanentes. Cárie neles pode causar dor e afetar os dentes que vêm depois. Por isso a higiene e as consultas de rotina importam desde cedo."
+   ],
+   [
+    "Quando começar a escovar os dentes do bebê?",
+    "Assim que o primeiro dente aparecer, em geral por volta dos 6 meses. Os responsáveis escovam com escova macia e uma quantidade muito pequena de pasta com flúor, do tamanho de um grão de arroz. A equipe mostra como fazer na consulta."
+   ],
+   [
+    "Chupeta e chupar o dedo prejudicam os dentes?",
+    "Podem afetar a posição dos dentes quando o hábito é intenso ou continua por muito tempo. Muitas crianças abandonam por volta de 2 a 4 anos. Se notar mudanças nos dentes ou tiver dúvida, converse com o dentista, que orienta como ajudar a criança."
+   ],
+   [
+    "Odontopediatria",
+    "A consulta infantil acompanha os dentes, o crescimento e os hábitos cotidianos da criança. A família pode buscar orientação desde a chegada dos primeiros dentes ou antes, se houver uma queixa.\nConte a idade, a forma como a criança se comunica e experiências de cuidado anteriores. Explique que ela conhecerá a equipe e poderá mostrar os dentes. Combine como acolher perguntas, medo ou necessidade de pausas.\nPeça à equipe que observe a forma de escovar e explique como um adulto pode participar. Dúvidas sobre alimentação, creme dental e dentes permanentes que começam a nascer merecem orientação compatível com a idade.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ],
+   [
+    "Sedação consciente na odontopediatria",
+    "O site da JP descreve sedação consciente com óxido nitroso no atendimento infantil. A possibilidade deve ser discutida depois de avaliar a criança, seu histórico de saúde e as alternativas de manejo.\nConte experiências anteriores e quais recursos costumam ajudar a criança. Peça à equipe habilitada que explique por que propõe sedação, quais são os limites, os riscos e as opções disponíveis.\nReceba orientações individualizadas sobre preparo e retorno para casa. Confirme quem realizará o atendimento e o canal para tirar dúvidas. Evite modificar alimentação ou medicação sem essas instruções.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação.\ncomo combinar pausas e contar experiências anteriores"
+   ],
+   [
+    "Como preparar uma criança que vai ao dentista pela primeira vez?",
+    "Conte em linguagem simples que ela vai conhecer a equipe e mostrar os dentes. Evite prometer que nada será sentido. Informe à recepção o que acalma a criança e o que costuma deixá-la insegura."
+   ],
+   [
+    "A criança evita mastigar de um lado. Isso merece consulta?",
+    "Merece avaliação se ocorre repetidamente ou vem com queixa de dor. Conte quando começou e se houve mudança na alimentação. O exame pode esclarecer desde a troca de dentes até uma alteração que precisa de cuidado."
+   ],
+   [
+    "Meu filho sente vergonha dos dentes. Como levar isso à consulta?",
+    "Pergunte à criança o que a incomoda e permita que ela conte ao dentista com suas palavras. A equipe pode considerar desenvolvimento, saúde e expectativas ao discutir alternativas com a família."
+   ],
+   [
+    "Posso pedir para permanecer na sala com meu filho?",
+    "Converse com a equipe sobre a presença do responsável e sobre a preferência da criança. A participação pode variar conforme o atendimento e as necessidades de comunicação. Combine isso antes da visita."
+   ],
+   [
+    "Posso levar dois irmãos para a mesma avaliação infantil?",
+    "Solicite horários individualizados, mesmo que sejam próximos. Cada criança precisa do próprio histórico e exame. Informe as idades e pergunte se a recepção consegue coordenar as visitas da família."
+   ],
+   [
+    "A sedação consciente infantil está indicada sempre que a criança sente medo?",
+    "A indicação exige avaliação individual, considerando saúde, comportamento, objetivos e alternativas. O site da JP descreve uso infantil de óxido nitroso. Confirme com a equipe habilitada as condições para o seu filho."
+   ],
+   [
+    "Quem orienta o preparo antes de uma consulta com sedação infantil?",
+    "A equipe responsável deve fornecer instruções específicas após avaliar a criança. Pergunte quem fará o procedimento, qual é o contato em caso de dúvida e como organizar o retorno para casa."
+   ],
+   [
+    "Como abordar a escovação de uma criança que vive em duas casas?",
+    "Os cuidadores podem combinar uma rotina simples e os mesmos materiais adequados à idade. Na consulta, levem as dúvidas de ambos os ambientes e peçam uma orientação que a criança consiga reconhecer e repetir em cada casa."
+   ],
+   [
+    "Dois irmãos da mesma idade devem ter exatamente o mesmo plano preventivo?",
+    "O risco de cárie, a troca de dentes e a facilidade de higiene podem diferir, mesmo na mesma família. Peça uma orientação individual para cada criança e uma explicação das diferenças de acompanhamento."
+   ]
+  ],
+  "links": [
+   "/conteudo/preparar-a-primeira-visita-de-odontopediatria",
+   "/conteudo/fluor-e-rotina-de-escovacao-na-infancia",
+   "/conteudo/alimentacao-infantil-e-risco-de-carie",
+   "/conteudo/erupcao-infantil-sintomas-e-observacao",
+   "/conteudo/troca-de-dentes-e-espaco-na-infancia",
+   "/conteudo/prevencao-infantil-com-selantes-e-verniz",
+   "/conteudo/decisoes-sobre-carie-e-tratamento-infancia",
+   "/conteudo/pancadas-na-boca-em-casa-e-na-escola",
+   "/conteudo/ansiedade-infantil-e-comunicacao-na-consulta",
+   "/conteudo/conversa-sobre-sedacao-consciente-infantil",
+   "/conteudo/medo-de-dentista-combinar-pausas",
+   "/conteudo/carie-no-dente-de-leite"
+  ],
+  "refs": {
+   "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/primeira-infancia/saude-bucal": "gov.br · primeira infancia / saude bucal",
+   "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/": "nhs.uk · healthy teeth and gums / taking care of childrens teeth",
+   "https://www.aapd.org/research/oral-health-policies--recommendations/use-of-nitrous-oxide-for-pediatric-dental-patients/": "aapd.org · oral health policies recommendations / use of nitrous oxide for pediatric dental patients"
+  }
+ },
+ "tratamentos/ortodontia": {
+  "title": "Aparelhos e ortodontia",
+  "lead": "Alinhamento dos dentes e acompanhamento da mordida por meio de planejamento ortodôntico individualizado.",
+  "blocks": [
+   [
+    "Avaliação",
+    "A posição dos dentes, mordida e objetivos são analisados."
+   ],
+   [
+    "Documentação",
+    "Quando indicada, a documentação ajuda a estruturar o planejamento."
+   ],
+   [
+    "Tratamento",
+    "O aparelho e a estratégia são definidos de acordo com o diagnóstico."
+   ],
+   [
+    "Acompanhamento",
+    "As consultas periódicas permitem revisar a evolução e ajustar o plano."
+   ]
+  ],
+  "faq": [
+   [
+    "Adulto pode usar aparelho?",
+    "Sim, quando há indicação. A possibilidade e o tipo de tratamento são definidos após avaliação."
+   ],
+   [
+    "Quanto tempo dura?",
+    "O tempo varia conforme o diagnóstico, o objetivo e a resposta individual ao tratamento."
+   ],
+   [
+    "Com que idade a criança deve ser avaliada?",
+    "Alterações de mordida costumam ficar visíveis entre 6 e 12 anos, e o tratamento muitas vezes começa entre 8 e 14, segundo a ADA. Cada criança tem seu ritmo. A avaliação com o dentista mostra se já é hora de tratar ou só de acompanhar."
+   ],
+   [
+    "Preciso usar contenção depois de tirar o aparelho?",
+    "Em geral, sim. A contenção é um dispositivo que ajuda a manter os dentes na nova posição, porque eles podem voltar a se mover. O dentista explica qual tipo usar e por quanto tempo, de acordo com o seu caso."
+   ],
+   [
+    "Aparelho incomoda?",
+    "Nos primeiros dias, os dentes podem ficar doloridos e a pessoa pode precisar de comida mais macia. Isso costuma diminuir com o tempo. Se a dor durar mais do que o esperado ou o aparelho machucar ou quebrar, procure a clínica para avaliar."
+   ],
+   [
+    "Como cuidar dos dentes com aparelho?",
+    "A higiene pede mais atenção: escovar com pasta com flúor, limpar entre os dentes e em volta do aparelho e manter as consultas. Alimentos duros ou pegajosos podem quebrar o aparelho, e muito açúcar favorece cárie. O dentista dá orientações para o seu caso."
+   ],
+   [
+    "Ortodontia e aparelhos",
+    "A ortodontia avalia a posição dos dentes e o modo como as arcadas se encontram. Dificuldade para limpar, desconforto com a mordida e objetivos estéticos podem fazer parte da conversa inicial.\nO exame avalia a saúde dos dentes, tecidos de suporte e movimentos desejados. Peça uma comparação entre opções adequadas ao seu caso, incluindo o que cada uma exige de uso, higiene e retorno.\nA contenção aparece no planejamento porque os dentes podem mudar de posição. Pergunte como usar e limpar o dispositivo, quem o verifica e o que fazer se ele soltar ou quebrar.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ],
+   [
+    "Adultos podem procurar correção ortodôntica?",
+    "Sim. A idade, por si só, não define a indicação. O dentista avalia a saúde da gengiva, dos dentes e dos tecidos de suporte, além do objetivo e das condições para manter o acompanhamento."
+   ],
+   [
+    "Por que avaliar a gengiva antes de colocar aparelho?",
+    "A movimentação dental depende de tecidos de apoio saudáveis. Sangramento, placa ou inflamação precisam ser investigados. O dentista explica se algum cuidado deve vir antes da instalação e como acompanhar a higiene."
+   ],
+   [
+    "Dentes apinhados são sempre um problema apenas estético?",
+    "A posição pode influenciar a higiene, o contato entre dentes e a mordida, mas o impacto varia. Diga ao dentista o que incomoda na rotina. Ele avalia alternativas e se o tratamento oferece benefício no seu caso."
+   ],
+   [
+    "Por que a duração da ortodontia pode mudar depois do início?",
+    "Movimentos desejados, resposta dos tecidos, quebras e acompanhamento interferem no cronograma. Peça estimativas por etapas e converse sobre mudanças a cada revisão. Uma data inicial não garante conclusão exata."
+   ],
+   [
+    "Como saber quanto reservar para manutenção de aparelho?",
+    "Peça a discriminação das consultas periódicas, possíveis reparos, contenção e revisões finais. O número de visitas pode variar com o tratamento. Confirme quais itens são particulares ou analisados pelo seu plano."
+   ],
+   [
+    "Perdi a data da manutenção. Preciso combinar novo intervalo?",
+    "Entre em contato e informe qual cuidado estava agendado e quando foi a última visita. A equipe confirma a nova data. Se houver desconforto ou peça solta, mencione o problema ao pedir o retorno."
+   ],
+   [
+    "Quem já perdeu um dente pode avaliar aparelho antes da prótese?",
+    "Pode ser útil discutir as duas áreas juntas. A movimentação pode influenciar o espaço para a reposição e a mordida final. Pergunte se é preciso alinhar o planejamento ortodôntico e protético antes de iniciar uma etapa."
+   ],
+   [
+    "Um aparelho móvel que deixou de encaixar deve ser levado ao retorno?",
+    "Leve o aparelho e explique quando percebeu a mudança, se houve quebra ou interrupção do uso. Evite forçá-lo sobre os dentes. O profissional avalia se o dispositivo precisa de ajuste ou de outro planejamento."
+   ]
+  ],
+  "links": [
+   "/conteudo/primeira-avaliacao-ortodontica-na-freguesia-do-o",
+   "/conteudo/momento-de-iniciar-aparelho-em-cada-idade",
+   "/conteudo/mordida-encaixe-e-documentacao-ortodontica",
+   "/conteudo/escolher-aparelho-fixo-e-outros-dispositivos",
+   "/conteudo/ativacoes-elasticos-e-controle-do-aparelho",
+   "/conteudo/higiene-ortodontica-por-regiao-da-boca",
+   "/conteudo/alimentacao-e-adaptacao-ao-aparelho-fixo",
+   "/conteudo/pecas-ortodonticas-soltas-e-sinais-de-atencao",
+   "/conteudo/contencao-ortodontica-na-rotina",
+   "/conteudo/orcamento-e-continuacao-do-tratamento-ortodontico"
+  ],
+  "refs": {
+   "https://www.nhs.uk/tests-and-treatments/braces/": "nhs.uk · tests and treatments / braces"
+  }
+ },
+ "tratamentos/periodontia": {
+  "title": "Periodontia e saúde da gengiva",
+  "lead": "Sangramento recorrente, retração e mobilidade são motivos para avaliar a gengiva e os tecidos que sustentam os dentes. A periodontia investiga esses sinais e acompanha a resposta ao cuidado.",
+  "blocks": [
+   [
+    "O que a avaliação esclarece",
+    "O profissional examina placa e inflamação, mede os espaços ao redor dos dentes quando indicado e considera imagens e histórico. Esses dados ajudam a distinguir problemas superficiais de alterações no suporte dental."
+   ],
+   [
+    "Acompanhamento depois da melhora",
+    "Pergunte quais áreas exigem atenção diária, como higienizá-las e quando repetir a avaliação. A manutenção varia conforme risco e evolução. Informe o aparecimento de novo sangramento, desconforto ou mobilidade."
+   ],
+   [
+    "Atendimento e condições",
+    "Antes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ]
+  ],
+  "faq": [
+   [
+    "Gengivite e periodontite significam a mesma coisa?",
+    "Gengivite é inflamação da gengiva. Na periodontite, podem ser afetados os tecidos que sustentam os dentes. O dentista examina esses tecidos e pode pedir imagens para definir o diagnóstico e o acompanhamento."
+   ],
+   [
+    "O que o dentista mede ao examinar o espaço entre gengiva e dente?",
+    "A sondagem ajuda a avaliar a profundidade ao redor do dente e sinais como sangramento. Os valores são interpretados junto com o exame, o histórico e, quando necessário, imagens do osso."
+   ],
+   [
+    "Dente permanente com mobilidade precisa sempre ser extraído?",
+    "Mobilidade pede avaliação da causa e da sustentação do dente. O dentista examina gengiva, osso, mordida e outros fatores antes de explicar opções. A decisão depende do que é possível preservar com segurança."
+   ],
+   [
+    "Por que voltar à periodontia mesmo quando a gengiva melhorou?",
+    "O acompanhamento permite observar se a doença continua controlada e se a higiene alcança as áreas de maior risco. O profissional ajusta a frequência e as orientações conforme a resposta de cada pessoa."
+   ],
+   [
+    "Por que a equipe compara medidas de gengiva feitas em consultas diferentes?",
+    "As medidas ajudam a acompanhar os tecidos de sustentação ao longo do tempo. Uma variação precisa ser interpretada junto com sangramento, higiene, exame e imagens pertinentes. Peça que o dentista explique o que mudou na sua avaliação."
+   ],
+   [
+    "Quem teve periodontite pode voltar ao atendimento preventivo comum sem revisão específica?",
+    "A manutenção depende da resposta ao tratamento e do risco de progressão. Converse sobre quais revisões periodontais são necessárias e quem as fará. O plano deve indicar como controlar os pontos que ficaram mais vulneráveis."
+   ]
+  ],
+  "links": [
+   "/conteudo/avaliacao-gengival-na-freguesia-do-o",
+   "/conteudo/como-entender-o-exame-periodontal",
+   "/conteudo/mudancas-na-gengiva-que-merecem-avaliacao",
+   "/conteudo/fatores-de-risco-para-periodontite",
+   "/conteudo/periodontia-diabetes-gestacao-e-medicamentos",
+   "/conteudo/higiene-em-casa-durante-o-tratamento-periodontal",
+   "/conteudo/etapas-da-raspagem-periodontal",
+   "/conteudo/reavaliacao-e-opcoes-no-tratamento-periodontal",
+   "/conteudo/gengiva-ao-redor-de-implantes-na-periodontia",
+   "/conteudo/manutencao-apos-tratamento-periodontal"
+  ],
+  "refs": {
+   "https://www.nidcr.nih.gov/health-info/gum-disease": "nidcr.nih.gov · health info / gum disease"
+  }
+ },
+ "tratamentos/proteses-dentarias": {
+  "title": "Próteses dentárias",
+  "lead": "Soluções protéticas fixas ou removíveis planejadas para apoiar mastigação, conforto e harmonia do sorriso.",
+  "blocks": [
+   [
+    "Avaliação",
+    "A condição bucal e a necessidade de reabilitação são analisadas."
+   ],
+   [
+    "Escolha da solução",
+    "As possibilidades adequadas ao caso são apresentadas com clareza."
+   ],
+   [
+    "Confecção e provas",
+    "A adaptação, forma e função são conferidas ao longo do processo."
+   ],
+   [
+    "Entrega e retorno",
+    "A equipe orienta higiene, adaptação e acompanhamento."
+   ]
+  ],
+  "faq": [
+   [
+    "Existe só um tipo de prótese?",
+    "Não. Há diferentes soluções protéticas, e a escolha depende da avaliação e das condições de cada caso."
+   ],
+   [
+    "Prótese precisa de manutenção?",
+    "Sim. O acompanhamento ajuda a revisar adaptação, higiene e condições dos tecidos de suporte."
+   ],
+   [
+    "Qual é a diferença entre prótese fixa e removível?",
+    "A prótese fixa fica presa a dentes ou a implantes e não é retirada pelo paciente. A removível é colocada e tirada da boca, por exemplo para a limpeza. A escolha depende de quantos dentes faltam, da saúde dos dentes e da gengiva e das prioridades de cada pessoa."
+   ],
+   [
+    "Como limpar a prótese?",
+    "A prótese removível costuma ser limpa fora da boca, com escova macia e o produto indicado pelo dentista. Gengiva, língua e dentes que restam também precisam de escovação. A fixa pede higiene entre os dentes e sob a peça, com fio ou escova indicados pela equipe."
+   ],
+   [
+    "É normal a prótese incomodar no começo?",
+    "É comum haver um período de adaptação, com sensação de peça estranha e mudança ao falar e mastigar. Se algum ponto machucar, avise a clínica para que seja ajustado. Não lixe nem tente corrigir a prótese por conta própria, pois isso pode piorar o encaixe."
+   ],
+   [
+    "Minha prótese antiga está frouxa. Dá para revisar?",
+    "Com o tempo a boca muda, e uma prótese antiga pode ficar frouxa, machucar ou dificultar a mastigação. Esses sinais merecem avaliação. Conforme o caso, a equipe pode indicar ajuste, reparo ou uma nova prótese, depois de examinar a prótese e os tecidos da boca."
+   ],
+   [
+    "Próteses dentárias",
+    "Próteses ajudam a repor dentes ausentes. A escolha entre peça fixa e removível envolve os apoios disponíveis, a possibilidade de higiene e o que mais dificulta sua alimentação ou fala.\nLeve a peça que já usa, mesmo se estiver frouxa. Explique quando machuca, quais alimentos ficaram difíceis e se houve mudança no encaixe. Isso orienta a conversa sobre ajuste, reparo ou reposição.\nPeça uma demonstração de limpeza com a prótese e combine o retorno. Uma ferida repetida ou mudança que atrapalha mastigar precisa ser examinada. Evite desgastar ou colar a peça em casa.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ],
+   [
+    "Prótese fixa e removível exigem o mesmo cuidado diário?",
+    "Ambas precisam de higiene, mas a forma de acessar as superfícies muda. Peça ao dentista uma demonstração com a sua própria peça e confirme quais produtos e instrumentos são adequados ao material."
+   ],
+   [
+    "Por que uma ponte pode envolver dentes vizinhos ao espaço vazio?",
+    "Em certos planejamentos, dentes vizinhos servem de apoio à reposição. Isso exige avaliar sua estrutura e a higiene da região. Discuta o impacto nesses dentes e compare com outras opções de prótese."
+   ],
+   [
+    "Qual é a função de uma prótese provisória?",
+    "Ela pode ajudar a manter função e aparência durante etapas intermediárias. Tem limites de uso, cuidados e um plano de substituição próprios. Pergunte à equipe quando será revisada e o que fazer se ficar solta."
+   ],
+   [
+    "Posso usar a mesma prótese removível por toda a vida?",
+    "As condições da boca e da peça podem mudar. Avaliações periódicas verificam estabilidade, desgaste e saúde dos tecidos. O dentista pode orientar ajuste, reparo ou substituição conforme o exame."
+   ],
+   [
+    "Tenho mais de uma opção para repor um dente. Como compará-las?",
+    "Peça ao dentista que compare a intervenção necessária, o cuidado diário, os retornos e os custos de cada alternativa viável. Diga quais aspectos pesam mais na sua rotina. O exame delimita as opções possíveis."
+   ],
+   [
+    "Um ajuste de prótese está incluído no orçamento inicial?",
+    "Confira na proposta quais revisões e ajustes estão previstos e por quanto tempo. Descreva o tipo de desconforto ao dentista para que ele avalie o que precisa ser feito. Combine qualquer cobrança antes do atendimento."
+   ],
+   [
+    "Uma prótese parcial pode aproveitar dentes que ainda tenho?",
+    "Pode haver planejamento que use dentes remanescentes como apoio. O dentista precisa avaliar sua saúde, posição e capacidade de receber carga, além da higiene prevista. Discuta o que acontece se um desses dentes mudar no futuro."
+   ],
+   [
+    "Vale levar a prótese antiga ao planejar uma nova, mesmo que eu quase não use?",
+    "Sim. Ela ajuda a mostrar o formato, a altura, a posição dos dentes e os pontos que dificultavam o uso. Explique o que funcionava bem e o que impedia mastigar, falar ou higienizar a peça."
+   ]
+  ],
+  "links": [
+   "/conteudo/primeira-avaliacao-para-proteses-dentarias",
+   "/conteudo/proteses-para-perdas-em-locais-diferentes",
+   "/conteudo/ponte-fixa-e-dentes-de-apoio",
+   "/conteudo/proteses-parciais-encaixe-e-manuseio",
+   "/conteudo/provas-e-ajustes-da-protese-dentaria",
+   "/conteudo/comer-e-falar-com-protese-removivel",
+   "/conteudo/higienizacao-e-armazenamento-da-protese",
+   "/conteudo/adesivos-e-estabilidade-de-proteses",
+   "/conteudo/consertos-e-reembasamento-de-protese",
+   "/conteudo/planejar-orcamento-e-retornos-de-protese",
+   "/conteudo/dentadura-ou-protocolo"
+  ],
+  "refs": {
+   "https://www.nhs.uk/tests-and-treatments/dentures/": "nhs.uk · tests and treatments / dentures",
+   "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-bucal": "gov.br · s / saude bucal"
+  }
+ },
+ "tratamentos/restauracoes": {
+  "title": "Restaurações",
+  "lead": "Recuperação de dentes comprometidos por cárie ou perda de estrutura, buscando função, forma e integração estética.",
+  "blocks": [
+   [
+    "Diagnóstico",
+    "A equipe identifica a extensão do comprometimento do dente."
+   ],
+   [
+    "Planejamento",
+    "A conduta e o material são definidos conforme a indicação."
+   ],
+   [
+    "Restauração",
+    "A estrutura é reconstruída buscando função e formato adequados."
+   ],
+   [
+    "Ajustes",
+    "Mordida, acabamento e orientações são revisados ao final."
+   ]
+  ],
+  "faq": [
+   [
+    "Toda cárie precisa de restauração?",
+    "A conduta depende da avaliação e do estágio da lesão. O profissional define a abordagem mais adequada."
+   ],
+   [
+    "Restauração pode precisar ser trocada?",
+    "Restaurações precisam de acompanhamento. A necessidade de reparo ou troca é avaliada caso a caso."
+   ],
+   [
+    "Qual é a diferença entre restauração e coroa?",
+    "Restauração recompõe uma parte do dente que se perdeu, geralmente por cárie ou fratura. A coroa cobre o dente inteiro e costuma ser considerada quando a perda de estrutura é maior. Só o exame mostra qual é a indicação em cada caso, e o dentista explica a escolha."
+   ],
+   [
+    "A restauração pode ficar da cor do dente?",
+    "Existem materiais restauradores da cor do dente e outros de cor diferente. A escolha depende do dente tratado, do tamanho da perda e da indicação do dentista. Na avaliação, a equipe explica as opções possíveis para o seu caso, com as vantagens e os limites de cada uma."
+   ],
+   [
+    "O dente restaurado pode ter cárie de novo?",
+    "O dente restaurado continua sujeito à cárie, inclusive nas bordas da restauração. Escovar com creme dental com flúor, limpar entre os dentes todos os dias e manter as consultas de revisão ajuda a acompanhar a restauração e a perceber problemas cedo."
+   ],
+   [
+    "É normal sentir sensibilidade depois da restauração?",
+    "Pode haver sensibilidade ao frio, ao calor ou ao mastigar depois do atendimento. Se ela continuar, ou se a mordida parecer alta, avise a clínica para revisar a restauração. Só a avaliação mostra a causa e define se é preciso algum ajuste."
+   ],
+   [
+    "Restauração dentária",
+    "Uma restauração recompõe a parte do dente que perdeu estrutura. O tamanho e a posição da lesão, a mordida e a condição do restante do dente influenciam o que é possível preservar.\nConte se percebeu um pedaço quebrado, alimento prendendo ou dor ao mastigar. O exame ajuda a diferenciar uma lesão nova, problema junto a uma restauração antiga ou necessidade de outro cuidado.\nObserve o conforto ao mastigar e avise se o ponto de contato parece alto ou se aparece dor persistente. Nas revisões, o dentista avalia a integridade do material e a higiene ao redor.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
+   ],
+   [
+    "Uma restauração conserta qualquer trinca?",
+    "O tipo, a profundidade e a localização da trinca influenciam a opção de cuidado. Mostre quando percebeu a mudança e se há dor ao mastigar. O exame define se restaurar é viável."
+   ],
+   [
+    "O que fazer se parte da restauração caiu?",
+    "Procure avaliação odontológica para verificar quanto do dente ficou exposto e se existe dor ou fratura. Evite colar o fragmento em casa. O dentista explica se a restauração pode ser reparada ou precisa ser refeita."
+   ],
+   [
+    "Uma restauração que ficou alta ao morder deve ser ajustada em casa?",
+    "Procure o profissional que fez a restauração para conferir a mordida. Conte onde sente o contato primeiro e se há dor. Um ajuste exige exame e instrumentos apropriados."
+   ],
+   [
+    "Cárie pode aparecer antes de o dente doer?",
+    "Sim. Lesões iniciais podem passar despercebidas e ter mais opções de controle quando avaliadas cedo. Mantenha a revisão combinada com o dentista e avise se encontrar mudança visível ou desconforto."
+   ],
+   [
+    "A resina de uma restauração pode perder parte do contorno sem causar dor?",
+    "Pode. Um desgaste ou uma fratura pequena pode mudar o contato com o dente vizinho ou favorecer retenção de alimento. Mostre a mudança em avaliação para saber se requer polimento, reparo ou outra conduta."
+   ],
+   [
+    "Meu dente quebrou ao morder algo macio. A escolha da restauração muda?",
+    "A causa e a quantidade de estrutura restante precisam ser examinadas. Informe se já havia uma restauração grande ou canal e se surgiu dor. O dentista avalia quais opções conseguem proteger e recuperar a função do dente."
+   ],
+   [
+    "Faceta ou restauração em resina para reparar um dente da frente?",
+    "A escolha depende do que precisa ser reparado e da quantidade de dente preservada. Na avaliação, o dentista pode explicar se é possível restaurar apenas a região afetada ou se a cobertura da face da frente faria sentido. A restauração direta aplica material na região a reconstruir. A faceta recobre a face visível do dente e pode ser de resina ou cerâmica. A indicação depende da extensão do dano, da mordida, das condições do dente e do que precisaria ser removido para cada opção. Pergunte quais alternativas preservam mais estrutura no seu caso e como é a manutenção."
+   ]
+  ],
+  "links": [
+   "/conteudo/avaliacao-do-dente-para-restaurar",
+   "/conteudo/carie-inicial-e-restauracao-dental",
+   "/conteudo/opcoes-de-materiais-para-restaurar",
+   "/conteudo/preservacao-da-estrutura-em-restauracoes",
+   "/conteudo/restauracoes-dos-dentes-da-frente",
+   "/conteudo/reconstrucao-de-molares-e-pre-molares",
+   "/conteudo/organizar-a-sessao-de-restauracao",
+   "/conteudo/retorno-apos-restauracao-dental",
+   "/conteudo/manutencao-de-restauracoes-no-dia-a-dia",
+   "/conteudo/falhas-de-restauracao-e-contato-com-a-clinica",
+   "/conteudo/o-que-conferir-no-plano-de-restauracao",
+   "/conteudo/dor-de-dente-a-noite",
+   "/conteudo/dente-sensivel-ao-gelado"
+  ],
+  "refs": {
+   "https://www.nidcr.nih.gov/health-info/tooth-decay": "nidcr.nih.gov · health info / tooth decay",
+   "https://www.mouthhealthy.org/all-topics-a-z/dental-filling-options": "mouthhealthy.org · all topics a z / dental filling options",
+   "https://www.mouthhealthy.org/all-topics-a-z/veneers": "mouthhealthy.org · all topics a z / veneers"
+  }
+ },
+ "urgencia-odontologica": {
+  "title": "Urgência odontológica na Vila Bruna, região da Freguesia do Ó",
+  "lead": "A JP Clínica Integrada Odontológica atende urgências de segunda a sexta, 09:00 às 18:00. Fale com a recepção pelo WhatsApp ou pelo telefone antes de vir.",
+  "blocks": [
+   [
+    "O que costuma ser urgência",
+    "Dor de dente forte, que acorda a pessoa ou não melhora. Inchaço na gengiva, no rosto ou no pescoço. Dente quebrado, trincado ou que saiu do lugar depois de uma batida. Sangramento na boca que continua. Restauração, coroa ou prótese que soltou e machuca. Gosto ruim na boca com pus. Em muitos desses casos a causa é cárie profunda, infecção na raiz ou na gengiva, ou trauma. Só o exame com o dentista mostra o que está acontecendo."
+   ],
+   [
+    "Quando a dor ou o inchaço não podem esperar",
+    "Fique atento a dor que dura mais de 2 dias, que não melhora com analgésico ou que vem com febre, gosto ruim, gengiva vermelha ou dor ao morder. Esses sinais pedem avaliação do dentista sem demora. Inchaço que cresce, que chega perto do olho ou do pescoço, ou que atrapalha respirar, engolir ou falar é mais sério e exige serviço de urgência médica."
+   ],
+   [
+    "Atendimento na JP",
+    "A JP Clínica atende urgência odontológica de segunda a sexta, das 9h às 18h. O contato principal é o WhatsApp (11) 97616-5117: descreva o que está sentindo para a recepção orientar o atendimento. O telefone fixo (11) 3975-9902 é o canal secundário. A clínica fica na R. Rio Verde, 1029, Vila Bruna, Freguesia do Ó, São Paulo. A conduta de cada caso é definida pelo dentista, depois do exame."
+   ],
+   [
+    "Fora do horário",
+    "Fora do horário de atendimento da clínica, se a dor estiver forte ou houver inchaço, procure uma UPA ou um pronto-socorro. Se houver dificuldade para respirar ou engolir, inchaço que se espalha pelo rosto ou pescoço, desmaio ou trauma grave, ligue para o SAMU, no 192. Depois, procure o dentista para tratar a causa, já que o pronto-socorro costuma aliviar o quadro, mas nem sempre trata o dente."
+   ],
+   [
+    "Sinais de alarme",
+    "Procure um pronto-socorro ou ligue para o SAMU (192) sem esperar a clínica abrir se houver: inchaço no rosto, na boca ou no pescoço que dificulte respirar, engolir ou falar; inchaço ou dor no olho; dificuldade de abrir a boca; febre alta junto com dor ou inchaço; sangramento que não para; ou batida forte na cabeça ou no rosto, com desmaio, tontura ou vômito."
+   ]
+  ],
+  "faq": [
+   [
+    "Urgência odontológica em São Paulo",
+    "Dor forte, trauma e inchaço podem exigir avaliação sem demora. Dificuldade para respirar ou engolir, sangramento que não para e trauma grave pedem emergência médica imediata. Procure pronto-socorro ou ligue para o SAMU 192.\nSe a dor persiste, piora ou vem com febre ou inchaço, procure atendimento. Ao telefonar, conte quando começou e se houve batida. O exame é necessário para identificar a causa.\nO site da clínica informa urgência de segunda a sexta, das 9h às 18h, na Rua Rio Verde, 1029. Confirme a disponibilidade com a recepção. Fora do horário, procure o serviço de urgência disponível e, em sinais graves, busque emergência imediatamente."
+   ],
+   [
+    "O horário de urgência começa junto com a abertura da clínica?",
+    "O site informa início da urgência às 9h nos dias úteis e abertura regular às 8h. Em situação grave, procure atendimento de emergência imediatamente. A disponibilidade na clínica depende da equipe no dia."
+   ],
+   [
+    "Surgiu um sintoma novo antes do retorno. Espero o dia marcado?",
+    "Comunique a mudança à equipe para saber se precisa antecipar a avaliação. Se houver dificuldade para respirar ou engolir, procure emergência médica imediatamente. Uma data de retorno não substitui atendimento de urgência."
+   ],
+   [
+    "Inchaço na boca com dificuldade para respirar pode esperar mensagem da clínica?",
+    "Procure emergência médica imediatamente ou ligue para o SAMU 192. A dificuldade para respirar pode indicar risco grave. Não espere resposta de mensagem nem a abertura da clínica."
+   ],
+   [
+    "Dor de dente com febre precisa de atenção rápida?",
+    "Procure avaliação odontológica sem demora. Febre com dor ou inchaço pode exigir cuidado urgente. Se houver dificuldade para engolir, respirar ou inchaço próximo aos olhos ou pescoço, vá a uma emergência médica."
+   ],
+   [
+    "Um sangramento na boca que não para deve aguardar a próxima consulta?",
+    "Procure atendimento de urgência imediatamente. Avise se houve batida, procedimento recente ou uso de medicamentos que afetam a coagulação. Um sangramento persistente precisa de avaliação presencial."
+   ],
+   [
+    "O inchaço está chegando perto do olho. É suficiente marcar um dentista?",
+    "Procure uma emergência médica imediatamente. Inchaço próximo ao olho ou no pescoço pode precisar de atendimento hospitalar. Informe quando começou e se houve febre ou dificuldade para engolir."
+   ],
+   [
+    "A dor melhorou sozinha depois de um inchaço. Ainda preciso de avaliação?",
+    "Sim. Alívio da dor não esclarece nem resolve necessariamente a causa. Marque avaliação odontológica prontamente, sobretudo se ficou gosto ruim, inchaço ou febre. Sinais de gravidade exigem emergência."
+   ],
+   [
+    "Posso usar o antibiótico que sobrou de outro tratamento para dor de dente?",
+    "Evite iniciar medicamento por conta própria. Dor de dente tem causas diferentes e pode exigir tratamento local. Procure avaliação para definir a conduta e informe ao profissional tudo o que já utilizou."
+   ],
+   [
+    "Como explicar uma urgência ao telefone sem tentar fazer o diagnóstico?",
+    "Diga quando começou, onde dói, se houve trauma, febre, sangramento ou aumento de volume. Informe se consegue respirar e engolir. Em sinais graves, procure emergência médica imediatamente."
+   ],
+   [
+    "Um abscesso dental pode ser resolvido só espremendo a gengiva?",
+    "Procure avaliação odontológica urgente. Manipular a região em casa não trata a origem da infecção. Se houver febre, aumento do inchaço ou dificuldade para respirar ou engolir, procure emergência conforme a gravidade."
+   ],
+   [
+    "Uma pessoa com dor de dente está ficando confusa e muito abatida. Busco uma consulta comum?",
+    "Procure avaliação de emergência imediatamente. Alteração da consciência ou piora importante do estado geral exige atenção médica, ainda que a primeira queixa tenha sido dental. Informe ao serviço quando esses sinais começaram."
+   ],
+   [
+    "Depois de passar pelo pronto-socorro por dor dental, como retomar o cuidado da causa?",
+    "Leve à avaliação odontológica as orientações de alta e informe o que foi feito no serviço de urgência. O alívio inicial pode exigir continuidade para tratar a origem do problema. Se surgirem novos sinais de gravidade, retorne à emergência."
+   ]
+  ],
+  "links": [
+   "/conteudo/tratamento-de-canal",
+   "/conteudo/gengiva-sangrando",
+   "/conteudo/siso-precisa-extrair",
+   "/conteudo/dor-na-mandibula-dtm",
+   "/conteudo/dente-quebrado-guardar-fragmento",
+   "/conteudo/trauma-rosto-ou-dente",
+   "/conteudo/como-buscar-urgencia-dentaria-na-freguesia-do-o",
+   "/conteudo/quando-dor-de-dente-pede-atendimento-prioritario",
+   "/conteudo/inchaco-febre-e-sinais-de-emergencia-dentaria",
+   "/conteudo/pancada-na-boca-e-avaliacao-de-trauma",
+   "/conteudo/dente-que-saiu-ou-quebrou-em-acidente",
+   "/conteudo/sangramento-na-boca-quando-procurar-ajuda",
+   "/conteudo/aparelho-coroa-e-protese-em-urgencia",
+   "/conteudo/sinais-e-prioridades-na-urgencia-infantil",
+   "/conteudo/historico-de-saude-na-urgencia-odontologica",
+   "/conteudo/depois-do-atendimento-odontologico-de-urgencia"
+  ],
+  "refs": {
+   "https://www.nhs.uk/conditions/toothache/": "Toothache (dor de dente): quando procurar dentista e quando ir ao pronto-socorro",
+   "https://www.nhs.uk/conditions/dental-abscess/": "nhs.uk · conditions / dental abscess",
+   "https://www.nhs.uk/symptoms/toothache/": "nhs.uk · symptoms / toothache",
+   "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/": "gov.br · samu 192 / samu 192"
+  }
+ }
+}

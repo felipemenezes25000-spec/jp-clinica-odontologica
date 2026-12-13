@@ -56,6 +56,8 @@ const FIXAS = [
   "/sobre",
   "/urgencia-odontologica",
   "/como-chegar",
+  "/convenios",
+  "/duvidas",
   "/politica-de-privacidade",
   "/carreiras",
 ];
@@ -217,6 +219,19 @@ const textoDaFonte = (caminho: string): string =>
 const assinar = (dados: unknown, arquivos: readonly string[]): string =>
   impressaoDigital(JSON.stringify([dados, arquivos.map(textoDaFonte)]));
 
+/** As páginas estáticas vêm do HTML publicado. Só o texto do conteúdo principal conta. */
+function assinarPaginaEstatica(slug: string): string {
+  const html = readFileSync(join(process.cwd(), "olympus/dist", slug, "index.html"), "utf8");
+  const corpo = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/u)?.[1];
+  if (!corpo) throw new Error("Conteúdo principal ausente em /" + slug);
+  return impressaoDigital(
+    corpo
+      .replace(/<[^>]+>/gu, " ")
+      .replace(/\s+/gu, " ")
+      .trim(),
+  );
+}
+
 const SECOES_DA_HOME = [
   "src/routes/index.tsx",
   "src/components/site/home/TopoHome.tsx",
@@ -307,6 +322,8 @@ const FONTES: Record<string, () => string> = {
       ],
     ),
   "/politica-de-privacidade": () => assinar([CLINICA], ["src/routes/politica-de-privacidade.tsx"]),
+  "/convenios": () => assinarPaginaEstatica("convenios"),
+  "/duvidas": () => assinarPaginaEstatica("duvidas"),
   "/sobre": () =>
     assinar(
       [CLINICA, DESAMBIGUACAO, HISTORIA_EM_FRASES, MISSAO, RESPONSAVEL_TECNICA, EQUIPE],

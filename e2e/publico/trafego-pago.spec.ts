@@ -28,14 +28,7 @@ import { expect, test, type Page } from "@playwright/test";
 const URL_ANUNCIO =
   "/implante-dentario?utm_source=google&utm_medium=cpc&utm_campaign=implante_search&utm_content=a01&gclid=TEST123";
 
-/**
- * O PAR "MESMA PÁGINA, OUTRO MODO" É ORTODONTIA.
- *
- * Desde 7f7b09a, `/tratamentos/implantes-dentarios` também serve a landing
- * premium de implante (e `implante-ads.spec.ts` confere as duas URLs). Para
- * provar que o modo anúncio, e não a página, é o que corta as saídas, a
- * comparação usa a LP curta de ortodontia contra a orgânica dela.
- */
+// A rota curta usa a landing de anúncio e a canônica usa a interface pública.
 const LP_CURTA = "/ortodontia";
 const ORGANICA = "/tratamentos/ortodontia";
 
@@ -153,9 +146,12 @@ test.describe("a landing page de anúncio", () => {
     await page.goto(LP_CURTA);
     await expect(page.getByText("Outros caminhos de cuidado")).toHaveCount(0);
 
-    // E a orgânica continua oferecendo — o modo é o que muda, não a página.
+    await expect(page.locator('header a[href^="/tratamentos/"]')).toHaveCount(0);
     await page.goto(ORGANICA);
-    await expect(page.getByText("Outros caminhos de cuidado")).toHaveCount(1);
+    await expect(
+      page.locator('#treat-menu a[href="/tratamentos/implantes-dentarios"]'),
+    ).toHaveCount(1);
+    await expect(page.locator('main a[href="/tratamentos"]').first()).toBeVisible();
   });
 });
 
@@ -264,7 +260,7 @@ test.describe("o modo anúncio da landing de implante", () => {
 
     // Na orgânica ela continua: quem chegou pela busca pode estar comparando.
     await page.goto(ORGANICA);
-    await expect(page.getByRole("link", { name: /todos os tratamentos/iu })).toHaveCount(1);
+    await expect(page.locator('#nav a[href="/tratamentos"]')).toHaveText(/todos os tratamentos/iu);
   });
 
   test("o cabeçalho da LP paga não serve os seis caminhos de fuga", async ({ page }) => {
@@ -287,11 +283,14 @@ test.describe("o modo anúncio da landing de implante", () => {
   });
 
   test("a home e a orgânica continuam com a navegação completa", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator('nav[aria-label="Navegação principal"]')).toHaveCount(1);
-
-    await page.goto(ORGANICA);
-    await expect(page.locator('nav[aria-label="Navegação principal"]')).toHaveCount(1);
+    for (const rota of ["/", ORGANICA]) {
+      await page.goto(rota);
+      const nav = page.locator('nav[aria-label="Principal"]');
+      await expect(nav).toHaveCount(1);
+      for (const destino of ["/tratamentos", "/carreiras", "/conteudo"]) {
+        await expect(nav.locator(`a[href="${destino}"]`)).toHaveCount(1);
+      }
+    }
   });
 
   test("nenhuma promessa de resultado entrou na LP", async ({ page }) => {
@@ -322,7 +321,7 @@ test.describe("a atribuição da campanha", () => {
 
   test("limpa o registro de atribuição de uma visita anterior", async ({ page }) => {
     await page.addInitScript(() => sessionStorage.setItem("jp:atribuicao", "legado"));
-    await page.goto("/tratamentos/implantes-dentarios");
+    await page.goto(URL_ANUNCIO);
     await esperarEvento(page, "treatment_view");
     expect(await page.evaluate(() => sessionStorage.getItem("jp:atribuicao"))).toBeNull();
   });
@@ -458,58 +457,36 @@ test.describe("nada disso pode impedir o paciente de falar com a clínica", () =
     await expect(aviso).toHaveCount(0);
 
     // E não volta a perguntar na próxima página.
-    await page.goto("/tratamentos/implantes-dentarios");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await page.goto("/politica-de-privacidade");
+    await expect(page.locator("#aviso-cookies")).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem("jp:consentimento"))).toBe("aceito");
   });
 
-  test("o formulário da home abre o WhatsApp mesmo com o CRC fora do ar", async ({ page }) => {
-    await page.goto("/#fale");
-
-    /*
-     * PRIMEIRO A PROVA DE QUE O CRC ESTÁ MESMO FORA.
-     *
-     * Sem isto o teste passaria num ambiente com banco configurado e não
-     * provaria nada. O 503 é a resposta deliberada de `/api/crc/lead` sem banco
-     * — ele prefere o erro honesto a um "recebemos" que ninguém recebeu.
-     */
-    const resposta = await page.request.post("/api/crc/lead", {
-      data: { nome: "Teste E2E", telefone: "11999999999", mensagem: "x", url: "/", empresa: "" },
+  test("o formulário da home oferece WhatsApp mesmo com o CRC fora do ar", async ({ page }) => {
+    // Simula o 503 sem criar um lead no ambiente contra o qual a suíte rodar.
+    let envios = 0;
+    await page.route("**/api/crc/lead", (route) => {
+      envios++;
+      return route.fulfill({ status: 503, json: { ok: false } });
     });
-    expect([503, 500]).toContain(resposta.status());
-
-    // O aviso de cookies fica na base da tela e cobriria o botão de enviar.
-    // Recusar é o caminho mais duro: o formulário tem de funcionar assim.
-    await page.getByRole("button", { name: "Rejeitar" }).click();
-
-    await page.locator("form input[name='name']").fill("Maria Teste");
-    await page.locator("form input[name='tel']").fill("11999999999");
-
-    /*
-     * O BOTÃO É LOCALIZADO PELO `type=submit` DENTRO DO FORM, e não pelo nome.
-     * Um `getByRole("button", {name: /agendar/})` casava antes com o botão de
-     * FECHAR do CTA flutuante, cujo rótulo acessível é "Fechar convite para
-     * agendar" — e o teste clicava em fechar achando que enviava.
-     */
     await page
       .context()
       .route("https://wa.me/**", (route) =>
         route.fulfill({ status: 200, body: "Contato simulado" }),
       );
-    const [popup] = await Promise.all([
-      page.waitForEvent("popup", { timeout: 15_000 }),
-      page.locator("form button[type='submit']").click(),
-    ]);
-
-    /*
-     * `wa.me` REDIRECIONA para `api.whatsapp.com`, e a asserção precisa aceitar
-     * os dois. Na primeira execução deste teste ele reprovou com a URL final na
-     * mensagem de erro — o CTA tinha funcionado, e a asserção é que era estreita
-     * demais. Prender um teste a um domínio que é implementação do WhatsApp o
-     * faria quebrar no dia em que eles mudassem o destino.
-     */
-    expect(popup.url()).toMatch(/wa\.me|whatsapp\.com/u);
-    // O `+` é espaço em querystring, e `decodeURIComponent` não o converte —
-    // por isso a troca antes de procurar o nome.
+    await page.goto("/politica-de-privacidade");
+    await page.getByRole("button", { name: "Rejeitar" }).click();
+    await page.goto("/#ligacao");
+    await page.getByLabel("Seu nome").fill("Maria Teste");
+    await page.getByLabel("Telefone com DDD").fill("11999999999");
+    await page.getByRole("button", { name: "Solicitar ligação" }).click();
+    const alternativa = page.locator('#retorno-alternativas a[href^="https://wa.me/"]');
+    await expect(alternativa).toBeVisible();
+    expect(envios).toBe(2);
+    await expect(page.locator("#retorno-status")).toContainText("Não conseguimos confirmar");
+    const [popup] = await Promise.all([page.waitForEvent("popup"), alternativa.click()]);
+    await popup.waitForLoadState("domcontentloaded");
+    expect(new URL(popup.url()).hostname).toBe("wa.me");
     expect(decodeURIComponent(popup.url()).replace(/\+/gu, " ")).not.toMatch(/Maria|11999999999/u);
   });
 });
@@ -537,4 +514,78 @@ test.describe("as outras sete rotas pagas", () => {
       await expect(page.locator("h1")).toHaveCount(1);
     });
   }
+});
+
+test.describe("sinais locais das páginas públicas", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      const sinais: unknown[] = [];
+      Object.assign(window, { sinais });
+      document.addEventListener("jp:metric", (e) => sinais.push((e as CustomEvent).detail));
+      document.addEventListener("click", (e) => {
+        if (
+          e.target instanceof Element &&
+          e.target.closest('a[href^="tel:"], a[href^="https://wa.me/"]')
+        ) {
+          e.preventDefault();
+        }
+      });
+    });
+  });
+
+  async function sinais(page: Page): Promise<Record<string, unknown>[]> {
+    return page.evaluate(() => (window as unknown as { sinais: Record<string, unknown>[] }).sinais);
+  }
+
+  test("a página orgânica não identifica o tratamento nem grava parâmetros de campanha", async ({
+    page,
+  }) => {
+    await page.goto("/tratamentos/implantes-dentarios?utm_medium=cpc&gclid=TESTE_PRIVADO");
+    const visitas = (await sinais(page)).filter((e) => e["event"] === "view_service");
+    expect(visitas).toEqual([{ event: "view_service", kind: "service", channel: "cpc" }]);
+    expect(await page.evaluate(() => sessionStorage.getItem("jp:atribuicao"))).toBeNull();
+    expect(await eventos(page)).toEqual([]);
+    await expect(
+      page.locator('script[src*="googletagmanager"], script[src*="facebook.net"]'),
+    ).toHaveCount(0);
+  });
+
+  test("a prévia pode ser editada e só o clique registra contato, sem dados da consulta", async ({
+    page,
+  }) => {
+    await page.goto("/?utm_medium=social&gclid=TESTE_PRIVADO#fale");
+    const form = page.locator("#schedule");
+    const previa = page.locator("#fale .prepare");
+    await form.getByLabel("Tipo de consulta").selectOption({ label: "Retorno" });
+    await form.getByLabel("Modalidade").selectOption({ label: "SulAmérica" });
+    await form.getByText("Tarde", { exact: true }).click();
+    await form.getByRole("button", { name: "Revisar mensagem" }).click();
+    await expect(previa.locator("h4")).toBeFocused();
+    await expect(previa.locator("p")).toContainText(/retorno.*SulAmérica.*tarde/iu);
+    await previa.getByRole("button", { name: "Editar preferências" }).click();
+    await expect(form.getByLabel("Tipo de consulta")).toBeFocused();
+    await form.getByLabel("Modalidade").selectOption({ label: "Particular" });
+    await form.getByRole("button", { name: "Revisar mensagem" }).click();
+    const link = previa.getByRole("link", { name: "Abrir WhatsApp" });
+    const texto = new URL((await link.getAttribute("href")) ?? "").searchParams.get("text");
+    expect(texto).toBe(await previa.locator("p").innerText());
+    expect(texto).toMatch(/retorno.*particular.*tarde/iu);
+    expect(texto).not.toMatch(/SulAmérica|TESTE_PRIVADO|gclid|utm_medium/iu);
+    expect((await sinais(page)).filter((e) => e["event"] === "click_whatsapp")).toHaveLength(0);
+
+    await link.click();
+    await page.locator('#contato a[href^="tel:"]').first().click();
+    const lista = await sinais(page);
+    expect(lista.filter((e) => e["event"] === "form_start")).toHaveLength(1);
+    expect(lista.filter((e) => e["event"] === "form_submit")).toHaveLength(2);
+    for (const event of ["click_whatsapp", "click_phone"]) {
+      expect(lista.filter((e) => e["event"] === event)).toEqual([
+        { event, kind: "home", channel: "social", placement: "contact" },
+      ]);
+    }
+    expect(JSON.stringify(lista)).not.toMatch(
+      /retorno|particular|tarde|SulAmérica|TESTE_PRIVADO|97616/iu,
+    );
+    expect(await eventos(page)).toEqual([]);
+  });
 });

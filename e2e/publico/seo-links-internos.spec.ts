@@ -108,6 +108,14 @@ test.describe("malha de links internos", () => {
     page,
     request,
   }) => {
+    // A edição atual integra parte das leituras ao corpo, antes das perguntas.
+    const secoes: Record<string, string> = {
+      "/conteudo/transferencia-tratamento-ortodontico": "Alinhe o período de transição",
+      "/conteudo/levar-o-bebe-ao-dentista": "Durante a conversa",
+      "/conteudo/medo-de-dentista-combinar-pausas": "Quando marcar o retorno",
+      "/conteudo/dor-de-dente-a-noite": "Quando procurar avaliação",
+      "/urgencia-odontologica": "Sinais de alarme",
+    };
     for (const [origem, link] of Object.entries(linksContextuais)) {
       if (!link) continue;
       const resposta = await request.get(origem);
@@ -115,17 +123,22 @@ test.describe("malha de links internos", () => {
       const trechoEncontrado = await page.evaluate(
         ({ html, link }) => {
           const doc = new DOMParser().parseFromString(html, "text/html");
-          const ancoras = [...doc.querySelectorAll<HTMLAnchorElement>("main a[href]")].filter(
-            (a) => a.getAttribute("href") === link.destino && a.textContent?.trim() === link.ancora,
+          const ancoras = [
+            ...doc.querySelectorAll<HTMLAnchorElement>("main article a[href]"),
+          ].filter(
+            (a) =>
+              a.getAttribute("href") === link.destino &&
+              a.textContent?.trim().toLowerCase() === link.ancora.toLowerCase(),
           );
           if (ancoras.length !== 1) return false;
-          const bloco = ancoras[0]?.closest("details, li, section");
-          const titulo = bloco?.querySelector("summary, h2, h3")?.cloneNode(true) as
-            Element | undefined;
-          titulo?.querySelectorAll('[aria-hidden="true"]').forEach((no) => no.remove());
-          return titulo?.textContent?.trim() === link.trecho;
+          const ancora = ancoras[0]!;
+          const pergunta = ancora.closest("details")?.querySelector("summary");
+          if (pergunta) return pergunta.textContent?.trim() === link.trecho;
+          let anterior = ancora.closest("p")?.previousElementSibling;
+          while (anterior?.matches("p")) anterior = anterior.previousElementSibling;
+          return anterior?.matches("h2") && anterior.textContent?.trim() === link.trecho;
         },
-        { html: await resposta.text(), link },
+        { html: await resposta.text(), link: { ...link, trecho: secoes[origem] ?? link.trecho } },
       );
       expect(trechoEncontrado, origem + " → " + link.destino).toBe(true);
     }
@@ -144,13 +157,28 @@ test.describe("malha de links internos", () => {
   }) => {
     const limpeza = await (await request.get("/tratamentos/limpeza-profilaxia")).text();
     expect(limpeza).toContain('href="/conteudo/gengiva-sangrando"');
-    expect(limpeza).toContain("Dúvidas de saúde bucal sobre");
+    expect(limpeza).toMatch(
+      /<section class="wrap related">[\s\S]*?href="\/conteudo\/gengiva-sangrando"/u,
+    );
 
     const ortodontia = await (await request.get("/tratamentos/ortodontia")).text();
-    expect(ortodontia).not.toContain("Dúvidas de saúde bucal sobre");
+    expect(ortodontia).toContain('class="wrap related"');
     const guiasPublicados = JSON.parse(
       readFileSync(join(process.cwd(), "src/lib/conteudo/guias-clinicos-publicados.json"), "utf8"),
     ) as { caminho: string; tema: { caminho: string } }[];
+    // Além do índice completo, os guias de cada tratamento continuam acessíveis por tema.
+    for (const pagina of new Set(guiasPublicados.map((guia) => guia.tema.caminho))) {
+      const resposta = await request.get(pagina);
+      expect(resposta.status(), pagina).toBe(200);
+      const links = pegar(
+        await resposta.text(),
+        /<a class="guidelink" href="(\/conteudo\/[^"]+)"/gu,
+      );
+      const esperados = guiasPublicados
+        .filter((guia) => guia.tema.caminho === pagina)
+        .map((guia) => guia.caminho);
+      expect(links, pagina).toEqual(expect.arrayContaining(esperados));
+    }
     const guiasDeOrtodontia = guiasPublicados
       .filter(({ tema }) => tema.caminho === "/tratamentos/ortodontia")
       .map(({ caminho }) => caminho);
@@ -161,7 +189,8 @@ test.describe("malha de links internos", () => {
 
     // O artigo leva ao tratamento relacionado e ao índice; /conteudo traz um link por card.
     const artigo = await (await request.get("/conteudo/gengiva-sangrando")).text();
-    expect(artigo).toContain('href="/tratamentos/limpeza-profilaxia"');
+    expect(artigo).toContain('class="context" href="/tratamentos/periodontia"');
+    expect(artigo).toContain('href="/conteudo"');
     const indice = await (await request.get("/conteudo")).text();
     for (const slug of [
       "tratamento-de-canal",

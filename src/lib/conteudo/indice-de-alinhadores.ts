@@ -45,8 +45,8 @@ export const CAPITULOS_DE_ALINHADORES = [
     titulo: "Como limpar os alinhadores e cuidar do estojo",
   },
   {
-    caminho: "/conteudo/adaptacao-sono-esporte-e-viagens-com-alinhadores",
-    titulo: "Alinhadores no sono, no treino e em viagem",
+    caminho: "/conteudo/sono-e-viagens-com-alinhadores",
+    titulo: "Alinhadores na hora de dormir e em viagens",
   },
   {
     caminho: "/conteudo/desconfortos-e-incidentes-com-alinhadores",

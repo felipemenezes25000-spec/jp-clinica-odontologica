@@ -1,0 +1,994 @@
+{
+ "/conteudo/alcance-da-escovacao": {
+  "id": "000",
+  "description": "Escova junto à gengiva dos dentes do fundo em um modelo de arcada dentária"
+ },
+ "/conteudo/consulta-sangramento-gengival": {
+  "id": "001",
+  "description": "Mulher faz anotações em um caderno ao lado do fio dental"
+ },
+ "/conteudo/primeiro-molar-permanente": {
+  "id": "002",
+  "description": "Menino de camiseta amarela aponta para o sorriso"
+ },
+ "/conteudo/planejar-contencao-ortodontica": {
+  "id": "003",
+  "description": "Contenção ortodôntica removível em estojo aberto"
+ },
+ "/conteudo/protese-que-machuca": {
+  "id": "004",
+  "description": "Mulher idosa leva a mão ao rosto durante a refeição"
+ },
+ "/conteudo/restauracao-apos-canal": {
+  "id": "005",
+  "description": "Coroa de cerâmica ao lado de um modelo de gesso dos dentes"
+ },
+ "/conteudo/comunicacao-na-consulta": {
+  "id": "006",
+  "description": "Paciente faz gestos com as mãos durante conversa com a dentista"
+ },
+ "/conteudo/conferir-etapas-convenio": {
+  "id": "007",
+  "description": "Mão segura um cartão verde junto a documentos e caneta"
+ },
+ "/conteudo/como-explicar-queixa": {
+  "id": "008",
+  "description": "Paciente aponta para a boca enquanto conversa com a dentista"
+ },
+ "/conteudo/boca-seca-na-alimentacao": {
+  "id": "009",
+  "description": "Homem idoso bebe água durante a refeição"
+ },
+ "/conteudo/trauma-rosto-ou-dente": {
+  "id": "010",
+  "description": "Jovem segura uma compressa contra o rosto"
+ },
+ "/conteudo/fio-dental-ou-escova-interdental": {
+  "id": "011",
+  "description": "Fio dental e duas escovas interdentais de tamanhos diferentes"
+ },
+ "/conteudo/creme-dental-com-fluor": {
+  "id": "012",
+  "description": "Pessoa examina o verso de uma embalagem de creme dental"
+ },
+ "/conteudo/quando-trocar-a-escova": {
+  "id": "013",
+  "description": "Duas escovas em um copo, uma delas com as cerdas abertas"
+ },
+ "/conteudo/acucar-entre-as-refeicoes": {
+  "id": "014",
+  "description": "Café, cubos de açúcar e um biscoito de chocolate"
+ },
+ "/conteudo/bebidas-acidas-e-erosao-dentaria": {
+  "id": "015",
+  "description": "Copo de bebida com gás e fatias de frutas cítricas"
+ },
+ "/conteudo/enxaguante-bucal-quando-usar": {
+  "id": "016",
+  "description": "Enxaguante bucal derramado em uma tampa dosadora"
+ },
+ "/conteudo/placa-bacteriana-ou-tartaro": {
+  "id": "017",
+  "description": "Espelho odontológico reflete os dentes de um modelo de arcada"
+ },
+ "/conteudo/higiene-da-lingua": {
+  "id": "018",
+  "description": "Raspador de língua de metal sobre uma toalha verde"
+ },
+ "/conteudo/levar-o-bebe-ao-dentista": {
+  "id": "019",
+  "description": "Mulher com bebê no colo em consulta odontológica"
+ },
+ "/conteudo/ajudar-crianca-a-escovar": {
+  "id": "020",
+  "description": "Um adulto acompanha uma menina enquanto ela escova os dentes"
+ },
+ "/conteudo/selante-em-molares": {
+  "id": "021",
+  "description": "Criança com óculos de proteção olha para um espelho no consultório"
+ },
+ "/conteudo/verniz-fluoretado-em-criancas": {
+  "id": "022",
+  "description": "Profissional mergulha um pequeno aplicador em um recipiente de verniz"
+ },
+ "/conteudo/dente-de-leite-perdido-cedo": {
+  "id": "023",
+  "description": "Criança sorrindo com espaço entre os dentes da frente"
+ },
+ "/conteudo/mordida-cruzada-na-infancia": {
+  "id": "024",
+  "description": "Menina morde uma fatia de pera"
+ },
+ "/conteudo/dente-quebrado-guardar-fragmento": {
+  "id": "025",
+  "description": "Pequeno fragmento de dente em recipiente transparente"
+ },
+ "/conteudo/dente-permanente-arrancado-inteiro": {
+  "id": "026",
+  "description": "Rapaz segura um lenço junto à boca enquanto fala ao telefone"
+ },
+ "/conteudo/ferida-na-boca-que-nao-cicatriza": {
+  "id": "027",
+  "description": "Mulher observa o lábio inferior no espelho"
+ },
+ "/conteudo/tabaco-e-saude-da-boca": {
+  "id": "028",
+  "description": "Cigarro partido ao meio sobre uma superfície verde"
+ },
+ "/conteudo/diabetes-e-saude-gengival": {
+  "id": "029",
+  "description": "Medidor de glicose e tiras de teste ao lado de uma escova de dentes e uma maçã"
+ },
+ "/conteudo/medicamentos-antes-da-consulta": {
+  "id": "030",
+  "description": "Mulher organiza comprimidos ao lado de um caderno aberto"
+ },
+ "/conteudo/anticoagulante-e-procedimento-dentario": {
+  "id": "031",
+  "description": "Paciente mostra uma cartela de comprimidos à dentista"
+ },
+ "/conteudo/radiografia-odontologica-indicacao": {
+  "id": "032",
+  "description": "Radiografia de dentes posteriores vista contra a luz"
+ },
+ "/conteudo/segunda-opiniao-em-odontologia": {
+  "id": "033",
+  "description": "Dentista e paciente observam juntos um tablet"
+ },
+ "/conteudo/consentimento-para-tratamento-odontologico": {
+  "id": "034",
+  "description": "Paciente com caneta na mão faz uma pergunta durante a consulta"
+ },
+ "/conteudo/pedir-copia-de-documentacao-odontologica": {
+  "id": "035",
+  "description": "Entrega de envelope com uma radiografia odontológica"
+ },
+ "/conteudo/reembolso-odontologico": {
+  "id": "036",
+  "description": "Mulher confere um recibo ao lado do computador"
+ },
+ "/conteudo/carencia-em-plano-odontologico": {
+  "id": "037",
+  "description": "Calendário de mesa ao lado de um cartão verde"
+ },
+ "/conteudo/coparticipacao-odontologica": {
+  "id": "038",
+  "description": "Pessoa usa calculadora ao lado de moedas e documentos"
+ },
+ "/conteudo/rede-credenciada-por-produto": {
+  "id": "039",
+  "description": "Homem consulta o celular em uma rua de São Paulo"
+ },
+ "/conteudo/ajuste-aparelho-que-machuca": {
+  "id": "040",
+  "description": "Jovem examina o aparelho ortodôntico no espelho"
+ },
+ "/conteudo/higiene-de-aparelho-fixo": {
+  "id": "041",
+  "description": "Escova interdental junto aos bráquetes de um modelo de aparelho fixo"
+ },
+ "/conteudo/transferencia-tratamento-ortodontico": {
+  "id": "042",
+  "description": "Jovem com aparelho ortodôntico segura uma pasta no consultório"
+ },
+ "/conteudo/ponte-fixa-como-higienizar": {
+  "id": "043",
+  "description": "Ponte dentária de três elementos ao lado de um fio dental"
+ },
+ "/conteudo/como-guardar-dentadura": {
+  "id": "044",
+  "description": "Prótese removível em estojo aberto ao lado de uma escova"
+ },
+ "/conteudo/coroa-dentaria-soltou": {
+  "id": "045",
+  "description": "Coroa dentária solta em um estojo azul"
+ },
+ "/conteudo/restauracao-antiga-quando-reavaliar": {
+  "id": "046",
+  "description": "Dentista examina os dentes de um homem idoso com um espelho"
+ },
+ "/conteudo/mancha-branca-no-esmalte": {
+  "id": "047",
+  "description": "Mancha branca no esmalte de um dos dentes da frente"
+ },
+ "/conteudo/clareamento-e-restauracoes-visiveis": {
+  "id": "048",
+  "description": "Coroas dentárias junto a amostras de diferentes tons de esmalte"
+ },
+ "/conteudo/sensibilidade-durante-clareamento": {
+  "id": "049",
+  "description": "Mulher segura uma moldeira transparente e toca a bochecha"
+ },
+ "/conteudo/anestesia-local-no-dentista": {
+  "id": "050",
+  "description": "Paciente conversa com a dentista sobre seu histórico de saúde"
+ },
+ "/conteudo/medo-de-dentista-combinar-pausas": {
+  "id": "051",
+  "description": "Paciente levanta a mão para pedir uma pausa na consulta"
+ },
+ "/conteudo/higiene-bucal-com-cuidador": {
+  "id": "052",
+  "description": "Cuidadora oferece uma escova de dentes a uma idosa"
+ },
+ "/conteudo/quando-procurar-ubs-saude-bucal": {
+  "id": "053",
+  "description": "Homem consulta o celular perto da entrada de uma unidade de saúde"
+ },
+ "/conteudo/como-funcionam-os-alinhadores": {
+  "id": "054",
+  "description": "Alinhador transparente visto de cima entre dedos enluvados"
+ },
+ "/conteudo/comparar-alinhadores-e-aparelhos": {
+  "id": "055",
+  "description": "Modelo de aparelho fixo metálico ao lado de um alinhador removível"
+ },
+ "/conteudo/mordida-e-limites-dos-alinhadores": {
+  "id": "056",
+  "description": "Vista lateral da mordida em um modelo de arcadas dentárias"
+ },
+ "/conteudo/alinhadores-nas-fases-da-vida": {
+  "id": "057",
+  "description": "Mulher, adolescente e menino sorriem juntos"
+ },
+ "/conteudo/avaliacao-e-planejamento-digital": {
+  "id": "058",
+  "description": "Profissional usa um scanner intraoral durante a avaliação"
+ },
+ "/conteudo/confeccao-e-acessorios": {
+  "id": "059",
+  "description": "Modelo de arcada dentária em uma impressora 3D"
+ },
+ "/conteudo/trocas-acompanhamento-e-refinamentos": {
+  "id": "060",
+  "description": "Sequência de alinhadores transparentes sobre tecido verde"
+ },
+ "/conteudo/conclusao-e-contencao": {
+  "id": "061",
+  "description": "Contenção ortodôntica removível com fio metálico em estojo aberto"
+ },
+ "/conteudo/alimentacao-e-bebidas-com-alinhadores": {
+  "id": "062",
+  "description": "Café, croissant e estojo de alinhador sobre a mesa"
+ },
+ "/conteudo/higiene-e-estojo-dos-alinhadores": {
+  "id": "063",
+  "description": "Mãos enxáguam um alinhador com água corrente"
+ },
+ "/conteudo/sono-e-viagens-com-alinhadores": {
+  "id": "064",
+  "description": "Alinhador no estojo aberto junto à escova em uma nécessaire de viagem"
+ },
+ "/conteudo/desconfortos-e-incidentes-com-alinhadores": {
+  "id": "065",
+  "description": "Homem examina um alinhador transparente perto da janela"
+ },
+ "/conteudo/avaliacao-de-clareamento-na-freguesia-do-o": {
+  "id": "066",
+  "description": "Paciente conversa com o dentista na cadeira do consultório"
+ },
+ "/conteudo/como-comparar-orcamentos-de-clareamento": {
+  "id": "067",
+  "description": "Pessoa compara dois orçamentos com caneta e calculadora"
+ },
+ "/conteudo/tecnicas-de-clareamento-e-seus-limites": {
+  "id": "068",
+  "description": "Moldeiras transparentes e aplicador de gel clareador"
+ },
+ "/conteudo/quando-adiar-o-clareamento-dental": {
+  "id": "069",
+  "description": "Gestante sentada na recepção com a mão na barriga"
+ },
+ "/conteudo/desconforto-e-ajustes-no-clareamento": {
+  "id": "070",
+  "description": "Homem com um copo de água gelada leva a mão ao rosto"
+ },
+ "/conteudo/cor-dos-dentes-e-expectativas-do-clareamento": {
+  "id": "071",
+  "description": "Comparação de uma amostra de cor com os dentes da frente"
+ },
+ "/conteudo/planejamento-de-clareamento-com-restauracoes-e-proteses": {
+  "id": "072",
+  "description": "Pinça segura uma faceta acima de um modelo de gesso"
+ },
+ "/conteudo/cronograma-e-retornos-do-clareamento": {
+  "id": "073",
+  "description": "Mulher fala ao telefone com a agenda aberta sobre a mesa"
+ },
+ "/conteudo/manutencao-da-cor-apos-clareamento": {
+  "id": "074",
+  "description": "Mulher sorrindo ao ar livre com uma garrafa de água"
+ },
+ "/conteudo/clareadores-da-internet-e-seguranca": {
+  "id": "075",
+  "description": "Celular exibe tiras clareadoras ao lado de uma encomenda aberta"
+ },
+ "/conteudo/avaliacao-de-implantes-na-freguesia-do-o": {
+  "id": "076",
+  "description": "Dentista apresenta um modelo de implante ao paciente"
+ },
+ "/conteudo/alternativas-para-repor-dentes-ausentes": {
+  "id": "077",
+  "description": "Ponte dentária de três elementos sobre modelo de gesso"
+ },
+ "/conteudo/exames-e-planejamento-de-implantes": {
+  "id": "078",
+  "description": "Profissional aponta uma região da radiografia panorâmica na tela"
+ },
+ "/conteudo/implantes-e-condicoes-de-saude": {
+  "id": "079",
+  "description": "Profissional mede a pressão arterial de uma paciente"
+ },
+ "/conteudo/enxerto-osseo-e-seio-maxilar": {
+  "id": "080",
+  "description": "Modelo anatômico em corte mostra o seio maxilar acima dos dentes"
+ },
+ "/conteudo/implante-pos-extracao-e-carga-imediata": {
+  "id": "081",
+  "description": "Implante metálico e coroa dentária lado a lado"
+ },
+ "/conteudo/etapas-e-preparo-da-cirurgia-de-implante": {
+  "id": "082",
+  "description": "Paciente chega à recepção da clínica com um acompanhante"
+ },
+ "/conteudo/primeiros-dias-depois-da-cirurgia-de-implante": {
+  "id": "083",
+  "description": "Homem em repouso mantém uma compressa sobre a bochecha"
+ },
+ "/conteudo/provisorios-e-provas-em-implantes": {
+  "id": "084",
+  "description": "Paciente observa o sorriso no espelho durante a consulta"
+ },
+ "/conteudo/tipos-de-proteses-sobre-implantes": {
+  "id": "085",
+  "description": "Prótese de arcada completa ao lado de uma coroa sobre implante"
+ },
+ "/conteudo/higiene-e-manutencao-de-implantes": {
+  "id": "086",
+  "description": "Demonstração da escova interdental em modelo com implantes"
+ },
+ "/conteudo/planejamento-de-custos-e-continuidade-dos-implantes": {
+  "id": "087",
+  "description": "Casal analisa documentos ao lado do computador"
+ },
+ "/conteudo/avaliacao-para-limpeza-dental-na-freguesia-do-o": {
+  "id": "088",
+  "description": "Paciente conversa com o dentista antes da limpeza"
+ },
+ "/conteudo/placa-e-calculo-na-limpeza-dentaria": {
+  "id": "089",
+  "description": "Dentes inferiores e depósitos amarelados junto à gengiva vistos com espelho odontológico"
+ },
+ "/conteudo/o-que-acontece-na-profilaxia-dentaria": {
+  "id": "090",
+  "description": "Taça de borracha e pasta de polimento em bandeja odontológica"
+ },
+ "/conteudo/conforto-e-historico-na-limpeza-dental": {
+  "id": "091",
+  "description": "Dentista escuta o relato do paciente durante a consulta"
+ },
+ "/conteudo/depois-da-limpeza-dental-o-que-observar": {
+  "id": "092",
+  "description": "Mulher confere os dentes da frente no espelho do banheiro"
+ },
+ "/conteudo/manutencao-entre-limpezas-dentarias": {
+  "id": "093",
+  "description": "Pai e filha escovam os dentes juntos"
+ },
+ "/conteudo/limpeza-dental-em-areas-de-acesso-dificil": {
+  "id": "094",
+  "description": "Escovas interdentais de tamanhos variados e escova de tufo único"
+ },
+ "/conteudo/fluor-e-prevencao-na-consulta-de-limpeza": {
+  "id": "095",
+  "description": "Microaplicador com uma gota de verniz sobre recipiente de dose individual"
+ },
+ "/conteudo/habitos-e-mancha-na-avaliacao-de-limpeza": {
+  "id": "096",
+  "description": "Xícara de café sobre um pires com grãos torrados"
+ },
+ "/conteudo/orcamento-e-retorno-da-profilaxia": {
+  "id": "097",
+  "description": "Paciente conversa com a atendente na recepção da clínica"
+ },
+ "/conteudo/avaliacao-do-dente-para-restaurar": {
+  "id": "098",
+  "description": "Dentista usa espelho bucal durante o exame de um paciente"
+ },
+ "/conteudo/carie-inicial-e-restauracao-dental": {
+  "id": "099",
+  "description": "Modelo de gesso da arcada dentária ao lado de um espelho bucal"
+ },
+ "/conteudo/opcoes-de-materiais-para-restaurar": {
+  "id": "100",
+  "description": "Escala de cores e três coroas dentárias sobre tecido azul"
+ },
+ "/conteudo/preservacao-da-estrutura-em-restauracoes": {
+  "id": "101",
+  "description": "Mão enluvada segura um modelo ampliado de molar com raízes"
+ },
+ "/conteudo/restauracoes-dos-dentes-da-frente": {
+  "id": "102",
+  "description": "Detalhe dos dentes da frente no sorriso de uma mulher"
+ },
+ "/conteudo/reconstrucao-de-molares-e-pre-molares": {
+  "id": "103",
+  "description": "Molares e pré-molares em um modelo de arcada inferior"
+ },
+ "/conteudo/organizar-a-sessao-de-restauracao": {
+  "id": "104",
+  "description": "Mulher chega à recepção da clínica com uma bolsa no ombro"
+ },
+ "/conteudo/retorno-apos-restauracao-dental": {
+  "id": "105",
+  "description": "Paciente aponta para a mandíbula enquanto conversa com o dentista"
+ },
+ "/conteudo/manutencao-de-restauracoes-no-dia-a-dia": {
+  "id": "106",
+  "description": "Fio dental e escova ao lado de um copo de água na pia"
+ },
+ "/conteudo/falhas-de-restauracao-e-contato-com-a-clinica": {
+  "id": "107",
+  "description": "Mulher toca a bochecha ao se observar no espelho"
+ },
+ "/conteudo/o-que-conferir-no-plano-de-restauracao": {
+  "id": "108",
+  "description": "Duas pessoas comparam documentos ao lado de um modelo dentário"
+ },
+ "/conteudo/primeira-avaliacao-para-proteses-dentarias": {
+  "id": "109",
+  "description": "Paciente de barba branca conversa com o dentista na cadeira odontológica"
+ },
+ "/conteudo/proteses-para-perdas-em-locais-diferentes": {
+  "id": "110",
+  "description": "Modelo de gesso com espaço entre os dentes de uma das laterais"
+ },
+ "/conteudo/ponte-fixa-e-dentes-de-apoio": {
+  "id": "111",
+  "description": "Ponte dentária com três coroas unidas sobre uma superfície verde"
+ },
+ "/conteudo/proteses-parciais-encaixe-e-manuseio": {
+  "id": "112",
+  "description": "Prótese parcial removível com dois dentes e grampo metálico"
+ },
+ "/conteudo/provas-e-ajustes-da-protese-dentaria": {
+  "id": "113",
+  "description": "Profissional examina uma prótese dentária na bancada do laboratório"
+ },
+ "/conteudo/comer-e-falar-com-protese-removivel": {
+  "id": "114",
+  "description": "Mulher conversa à mesa durante uma refeição ao ar livre"
+ },
+ "/conteudo/higienizacao-e-armazenamento-da-protese": {
+  "id": "115",
+  "description": "Estojo aberto e escova para prótese sobre a bancada do banheiro"
+ },
+ "/conteudo/adesivos-e-estabilidade-de-proteses": {
+  "id": "116",
+  "description": "Prótese total superior e bisnaga branca sobre uma toalha"
+ },
+ "/conteudo/consertos-e-reembasamento-de-protese": {
+  "id": "117",
+  "description": "Profissional examina com uma lupa a parte interna de uma prótese"
+ },
+ "/conteudo/planejar-orcamento-e-retornos-de-protese": {
+  "id": "118",
+  "description": "Homem de óculos e mulher leem um documento juntos"
+ },
+ "/conteudo/primeira-avaliacao-ortodontica-na-freguesia-do-o": {
+  "id": "119",
+  "description": "Paciente segura uma radiografia panorâmica dos dentes"
+ },
+ "/conteudo/momento-de-iniciar-aparelho-em-cada-idade": {
+  "id": "120",
+  "description": "Menino acompanhado por um adulto durante a consulta odontológica"
+ },
+ "/conteudo/mordida-encaixe-e-documentacao-ortodontica": {
+  "id": "121",
+  "description": "Modelos de gesso das duas arcadas montados em um articulador"
+ },
+ "/conteudo/escolher-aparelho-fixo-e-outros-dispositivos": {
+  "id": "122",
+  "description": "Alinhador transparente ao lado de um modelo com aparelho fixo"
+ },
+ "/conteudo/ativacoes-elasticos-e-controle-do-aparelho": {
+  "id": "123",
+  "description": "Paciente sorri com aparelho metálico e ligaduras azuis"
+ },
+ "/conteudo/higiene-ortodontica-por-regiao-da-boca": {
+  "id": "124",
+  "description": "Duas escovas interdentais ao lado de um estojo de fio dental"
+ },
+ "/conteudo/alimentacao-e-adaptacao-ao-aparelho-fixo": {
+  "id": "125",
+  "description": "Tigela de creme de abóbora e fatias de abacate"
+ },
+ "/conteudo/pecas-ortodonticas-soltas-e-sinais-de-atencao": {
+  "id": "126",
+  "description": "Modelo com bráquetes metálicos ao lado de um estojo de cera ortodôntica"
+ },
+ "/conteudo/contencao-ortodontica-na-rotina": {
+  "id": "127",
+  "description": "Contenção transparente em estojo verde sobre a mesa de cabeceira"
+ },
+ "/conteudo/orcamento-e-continuacao-do-tratamento-ortodontico": {
+  "id": "128",
+  "description": "Dentista conversa com paciente ao lado de um modelo com aparelho fixo"
+ },
+ "/conteudo/preparar-a-primeira-visita-de-odontopediatria": {
+  "id": "129",
+  "description": "Menina chega ao consultório de mãos dadas com uma adulta e abraça um ursinho"
+ },
+ "/conteudo/fluor-e-rotina-de-escovacao-na-infancia": {
+  "id": "130",
+  "description": "Escova infantil laranja com creme dental nas cerdas"
+ },
+ "/conteudo/alimentacao-infantil-e-risco-de-carie": {
+  "id": "131",
+  "description": "Lancheira com frutas e sanduíche ao lado de uma garrafa de água"
+ },
+ "/conteudo/erupcao-infantil-sintomas-e-observacao": {
+  "id": "132",
+  "description": "Bebê segura um mordedor e sorri com dois dentinhos inferiores"
+ },
+ "/conteudo/troca-de-dentes-e-espaco-na-infancia": {
+  "id": "133",
+  "description": "Menino sorri e mostra o espaço deixado pelos dentes de leite"
+ },
+ "/conteudo/prevencao-infantil-com-selantes-e-verniz": {
+  "id": "134",
+  "description": "Aplicador odontológico próximo a um molar em modelo de demonstração"
+ },
+ "/conteudo/decisoes-sobre-carie-e-tratamento-infancia": {
+  "id": "135",
+  "description": "Dentista conversa com uma menina e seu acompanhante no consultório"
+ },
+ "/conteudo/pancadas-na-boca-em-casa-e-na-escola": {
+  "id": "136",
+  "description": "Adulta apoia um pano branco junto ao lábio de um menino na escola"
+ },
+ "/conteudo/ansiedade-infantil-e-comunicacao-na-consulta": {
+  "id": "137",
+  "description": "Dentista mostra um espelho bucal a uma menina na cadeira odontológica"
+ },
+ "/conteudo/conversa-sobre-sedacao-consciente-infantil": {
+  "id": "138",
+  "description": "Profissional apresenta uma máscara de inalação a uma mulher no consultório"
+ },
+ "/conteudo/conversa-inicial-sobre-harmonizacao-orofacial": {
+  "id": "139",
+  "description": "Mulher observa o perfil no espelho de mão e toca o contorno da mandíbula"
+ },
+ "/conteudo/historico-de-saude-antes-de-procedimentos-faciais": {
+  "id": "140",
+  "description": "Homem de óculos preenche uma ficha na sala de espera"
+ },
+ "/conteudo/verificacao-de-profissional-e-local-para-harmonizacao": {
+  "id": "141",
+  "description": "Consultório com cadeira odontológica verde e refletor junto à janela"
+ },
+ "/conteudo/comparar-toxina-preenchedores-e-indicacoes": {
+  "id": "142",
+  "description": "Três frascos de vidro com tampas metálicas sobre uma bandeja"
+ },
+ "/conteudo/como-conferir-produto-e-rastreabilidade-facial": {
+  "id": "143",
+  "description": "Mãos enluvadas aproximam um leitor do código de barras de uma embalagem"
+ },
+ "/conteudo/orientacoes-e-retorno-apos-estetica-facial": {
+  "id": "144",
+  "description": "Paciente e recepcionista consultam uma agenda no balcão da clínica"
+ },
+ "/conteudo/sinais-de-urgencia-apos-preenchedor-facial": {
+  "id": "145",
+  "description": "Mulher toca a bochecha enquanto fala ao telefone"
+ },
+ "/conteudo/toxina-botulinica-alertas-e-prioridades": {
+  "id": "146",
+  "description": "Mulher observa a região da sobrancelha no espelho"
+ },
+ "/conteudo/retorno-e-observacao-apos-harmonizacao": {
+  "id": "147",
+  "description": "Homem mostra à profissional uma foto do rosto no celular"
+ },
+ "/conteudo/decisao-informada-e-orcamento-de-estetica-facial": {
+  "id": "148",
+  "description": "Mão com caneta sobre um documento na prancheta"
+ },
+ "/conteudo/avaliacao-gengival-na-freguesia-do-o": {
+  "id": "149",
+  "description": "Dentista com lupa e máscara ao lado de paciente na cadeira odontológica"
+ },
+ "/conteudo/como-entender-o-exame-periodontal": {
+  "id": "150",
+  "description": "Sonda periodontal graduada e espelho bucal sobre tecido verde"
+ },
+ "/conteudo/mudancas-na-gengiva-que-merecem-avaliacao": {
+  "id": "151",
+  "description": "Homem afasta o lábio inferior para observar a gengiva no espelho"
+ },
+ "/conteudo/fatores-de-risco-para-periodontite": {
+  "id": "152",
+  "description": "Cigarro partido ao meio com tabaco espalhado sobre a mesa"
+ },
+ "/conteudo/periodontia-diabetes-gestacao-e-medicamentos": {
+  "id": "153",
+  "description": "Medidor de glicose e tiras de teste ao lado de um modelo de gengiva"
+ },
+ "/conteudo/higiene-em-casa-durante-o-tratamento-periodontal": {
+  "id": "154",
+  "description": "Escovas interdentais, fio dental e escova de dentes"
+ },
+ "/conteudo/etapas-da-raspagem-periodontal": {
+  "id": "155",
+  "description": "Ponta curva de aparelho de ultrassom odontológico sobre bandeja"
+ },
+ "/conteudo/reavaliacao-e-opcoes-no-tratamento-periodontal": {
+  "id": "156",
+  "description": "Dentista mostra a uma paciente um modelo de dentes e gengiva"
+ },
+ "/conteudo/gengiva-ao-redor-de-implantes-na-periodontia": {
+  "id": "157",
+  "description": "Modelo de gengiva transparente com implante entre dois dentes"
+ },
+ "/conteudo/manutencao-apos-tratamento-periodontal": {
+  "id": "158",
+  "description": "Homem passa fio dental diante do espelho do banheiro"
+ },
+ "/conteudo/avaliacao-de-canal-na-freguesia-do-o": {
+  "id": "159",
+  "description": "Mão enluvada segura uma radiografia de molares contra a luz"
+ },
+ "/conteudo/sintomas-que-levam-a-avaliar-a-polpa": {
+  "id": "160",
+  "description": "Homem com expressão de dor toca a bochecha e segura um copo com gelo"
+ },
+ "/conteudo/testes-e-exames-para-investigar-canal": {
+  "id": "161",
+  "description": "Pinça com uma pequena bolinha de algodão sobre a bandeja odontológica"
+ },
+ "/conteudo/trincas-e-preservacao-do-dente": {
+  "id": "162",
+  "description": "Modelo de molar com uma trinca visível na coroa"
+ },
+ "/conteudo/como-e-planejado-o-tratamento-de-canal": {
+  "id": "163",
+  "description": "Dentista mostra os canais da raiz em um modelo de dente em corte"
+ },
+ "/conteudo/provisoria-e-restauracao-depois-do-canal": {
+  "id": "164",
+  "description": "Duas coroas de molar vistas por fora e por dentro"
+ },
+ "/conteudo/retorno-e-recuperacao-apos-canal": {
+  "id": "165",
+  "description": "Paciente de óculos conversa com o dentista na cadeira odontológica"
+ },
+ "/conteudo/quando-reavaliar-para-retratamento-de-canal": {
+  "id": "166",
+  "description": "Dentista observa no monitor uma radiografia de molar com canais tratados"
+ },
+ "/conteudo/preservar-ou-extrair-em-endodontia": {
+  "id": "167",
+  "description": "Mão enluvada segura um modelo de molar ao lado de uma bandeja com fórceps"
+ },
+ "/conteudo/como-comparar-orcamentos-de-canal": {
+  "id": "168",
+  "description": "Pasta com documentos e radiografia dentária ao lado de calculadora"
+ },
+ "/conteudo/preparacao-para-avaliacao-clinica-geral": {
+  "id": "169",
+  "description": "Mulher guarda um caderno na bolsa"
+ },
+ "/conteudo/como-definir-prioridades-na-avaliacao-odontologica": {
+  "id": "170",
+  "description": "Paciente gesticula durante a conversa com o dentista"
+ },
+ "/conteudo/quando-exames-complementam-a-clinica-geral": {
+  "id": "171",
+  "description": "Aparelho de radiografia panorâmica em sala de exames"
+ },
+ "/conteudo/como-descrever-dor-e-sensibilidade-na-consulta": {
+  "id": "172",
+  "description": "Mulher indica na bochecha o local do incômodo durante a consulta"
+ },
+ "/conteudo/avaliacao-de-manchas-e-desgastes-nos-dentes": {
+  "id": "173",
+  "description": "Detalhe de sorriso com variações de cor no esmalte dos dentes"
+ },
+ "/conteudo/avaliacao-de-alteracoes-na-boca-e-nos-labios": {
+  "id": "174",
+  "description": "Mulher toca o lábio inferior com a ponta do dedo"
+ },
+ "/conteudo/historico-medico-na-clinica-geral": {
+  "id": "175",
+  "description": "Frasco e cartela de comprimidos ao lado de um estetoscópio"
+ },
+ "/conteudo/continuidade-entre-clinica-geral-e-especialidades": {
+  "id": "176",
+  "description": "Paciente e dentista sorriem no corredor da clínica"
+ },
+ "/conteudo/o-que-comparar-em-planos-de-tratamento-odontologico": {
+  "id": "177",
+  "description": "Casal compara documentos ao lado de um computador portátil"
+ },
+ "/conteudo/acompanhamento-da-saude-bucal-na-clinica-geral": {
+  "id": "178",
+  "description": "Mão com caneta verde marca uma data no calendário"
+ },
+ "/conteudo/avaliacao-de-facetas-sem-pressa": {
+  "id": "179",
+  "description": "Profissional fotografa o sorriso de uma paciente na cadeira odontológica"
+ },
+ "/conteudo/alternativas-para-forma-e-posicao-do-sorriso": {
+  "id": "180",
+  "description": "Rapaz observa no espelho o sorriso com espaço entre os dentes da frente"
+ },
+ "/conteudo/resina-e-ceramica-na-escolha-de-facetas": {
+  "id": "181",
+  "description": "Duas facetas dentárias ao lado de um aplicador de resina"
+ },
+ "/conteudo/preservacao-do-esmalte-no-planejamento-de-facetas": {
+  "id": "182",
+  "description": "Detalhes do esmalte dos incisivos refletidos no espelho bucal"
+ },
+ "/conteudo/cor-contorno-e-prova-do-sorriso": {
+  "id": "183",
+  "description": "Escala de cores dentárias junto ao sorriso de uma mulher"
+ },
+ "/conteudo/saude-bucal-antes-de-fazer-facetas": {
+  "id": "184",
+  "description": "Mulher escova os dentes diante do espelho"
+ },
+ "/conteudo/etapas-entre-avaliacao-e-fixacao-de-faceta": {
+  "id": "185",
+  "description": "Pinça posiciona uma faceta em um modelo de gesso dos dentes"
+ },
+ "/conteudo/cuidado-e-higiene-apos-colocar-facetas": {
+  "id": "186",
+  "description": "Escova elétrica e fio dental na bancada do banheiro"
+ },
+ "/conteudo/faceta-lascada-desadaptada-ou-solta": {
+  "id": "187",
+  "description": "Faceta dentária em um estojo aberto ao lado de um celular"
+ },
+ "/conteudo/orcamento-e-decisoes-antes-de-fazer-facetas": {
+  "id": "188",
+  "description": "Paciente conversa com a dentista junto a uma escala de cores dentárias"
+ },
+ "/conteudo/avaliacao-de-dtm-na-freguesia-do-o": {
+  "id": "189",
+  "description": "Homem pressiona a lateral da mandíbula perto da orelha"
+ },
+ "/conteudo/articulacao-musculos-e-exame-da-mandibula": {
+  "id": "190",
+  "description": "Profissional examina os dois lados da mandíbula de um paciente"
+ },
+ "/conteudo/ruido-travamento-e-limites-da-mandibula": {
+  "id": "191",
+  "description": "Mulher toca a região próxima à orelha enquanto abre a boca"
+ },
+ "/conteudo/apertamento-acordado-e-rotina": {
+  "id": "192",
+  "description": "Mulher toca a mandíbula durante uma pausa no trabalho"
+ },
+ "/conteudo/bruxismo-do-sono-e-investigacao": {
+  "id": "193",
+  "description": "Homem com a mão no rosto ao acordar"
+ },
+ "/conteudo/alimentacao-e-habitos-com-dor-na-mandibula": {
+  "id": "194",
+  "description": "Creme de abóbora com sementes e colher à mesa"
+ },
+ "/conteudo/placas-e-protecao-para-bruxismo-e-dtm": {
+  "id": "195",
+  "description": "Placa dentária transparente em estojo verde aberto"
+ },
+ "/conteudo/abordagem-conservadora-da-dtm": {
+  "id": "196",
+  "description": "Paciente observa um modelo das arcadas apresentado pelo dentista"
+ },
+ "/conteudo/dor-na-mandibula-e-outras-causas": {
+  "id": "197",
+  "description": "Homem indica com o dedo a região à frente da orelha"
+ },
+ "/conteudo/acompanhamento-do-tratamento-de-dtm": {
+  "id": "198",
+  "description": "Mulher faz anotações a lápis em um caderno"
+ },
+ "/conteudo/avaliacao-odontologica-da-pessoa-idosa": {
+  "id": "199",
+  "description": "Paciente idoso sorri na cadeira odontológica durante a consulta"
+ },
+ "/conteudo/cuidado-bucal-da-pessoa-idosa-em-casa": {
+  "id": "200",
+  "description": "Mulher idosa escova os dentes diante do espelho"
+ },
+ "/conteudo/saude-bucal-da-pessoa-idosa-com-alzheimer": {
+  "id": "201",
+  "description": "Mulher mostra uma escova de dentes a uma senhora no banheiro"
+ },
+ "/conteudo/uso-de-protese-removivel-na-pessoa-idosa": {
+  "id": "202",
+  "description": "Prótese dentária removível junto a um copo de água e uma toalha"
+ },
+ "/conteudo/boca-seca-na-rotina-da-pessoa-idosa": {
+  "id": "203",
+  "description": "Homem idoso bebe água na varanda"
+ },
+ "/conteudo/mastigacao-e-degluticao-na-pessoa-idosa": {
+  "id": "204",
+  "description": "Senhora com um garfo de brócolis durante a refeição"
+ },
+ "/conteudo/cuidado-com-dentes-e-raizes-na-terceira-idade": {
+  "id": "205",
+  "description": "Detalhe do sorriso e dos dentes de uma mulher idosa"
+ },
+ "/conteudo/medicamentos-e-historico-na-odontologia-da-pessoa-idosa": {
+  "id": "206",
+  "description": "Mãos de uma pessoa idosa organizam cartelas de medicamentos"
+ },
+ "/conteudo/sinais-na-boca-e-na-protese-da-pessoa-idosa": {
+  "id": "207",
+  "description": "Senhora observa a boca em um espelho de mão"
+ },
+ "/conteudo/acompanhamento-odontologico-e-autonomia-da-pessoa-idosa": {
+  "id": "208",
+  "description": "Homem de cabelos grisalhos mostra um cartão na recepção"
+ },
+ "/conteudo/preparo-de-consulta-odontologica-acessivel": {
+  "id": "209",
+  "description": "Rampa de acesso com corrimãos junto à entrada de vidro"
+ },
+ "/conteudo/autonomia-e-consentimento-em-odontologia-acessivel": {
+  "id": "210",
+  "description": "Paciente gesticula enquanto conversa com a dentista no consultório"
+ },
+ "/conteudo/comunicacao-na-consulta-para-pessoa-surda-ou-com-perda-auditiva": {
+  "id": "211",
+  "description": "Detalhe de um aparelho auditivo atrás da orelha"
+ },
+ "/conteudo/conforto-e-orientacao-odontologica-para-pessoas-com-baixa-visao": {
+  "id": "212",
+  "description": "Homem com bengala branca caminha ao lado de uma profissional no corredor"
+ },
+ "/conteudo/consulta-odontologica-com-adaptacoes-sensoriais": {
+  "id": "213",
+  "description": "Paciente usa fones de ouvido na cadeira odontológica"
+ },
+ "/conteudo/mobilidade-e-posicionamento-no-dentista": {
+  "id": "214",
+  "description": "Homem em cadeira de rodas e dentista no consultório"
+ },
+ "/conteudo/higiene-bucal-com-apoio-e-adaptacoes": {
+  "id": "215",
+  "description": "Escova de dentes com cabo engrossado por espuma azul"
+ },
+ "/conteudo/linguagem-simples-e-comunicacao-alternativa-no-dentista": {
+  "id": "216",
+  "description": "Pessoa aponta para um dos cartões de comunicação por figuras"
+ },
+ "/conteudo/historico-de-saude-e-articulacao-odontologica-acessivel": {
+  "id": "217",
+  "description": "Dois profissionais de saúde consultam juntos uma pasta de documentos"
+ },
+ "/conteudo/continuidade-e-encaminhamento-odontologico-acessivel": {
+  "id": "218",
+  "description": "Pessoa com bengala e recepcionista trocam um envelope no balcão"
+ },
+ "/conteudo/como-buscar-urgencia-dentaria-na-freguesia-do-o": {
+  "id": "219",
+  "description": "Mulher toca o rosto enquanto fala ao celular"
+ },
+ "/conteudo/quando-dor-de-dente-pede-atendimento-prioritario": {
+  "id": "220",
+  "description": "Homem de olhos fechados pressiona a lateral do rosto na cozinha"
+ },
+ "/conteudo/inchaco-febre-e-sinais-de-emergencia-dentaria": {
+  "id": "221",
+  "description": "Mulher com a bochecha avermelhada mede a temperatura na testa"
+ },
+ "/conteudo/pancada-na-boca-e-avaliacao-de-trauma": {
+  "id": "222",
+  "description": "Homem toca o lábio superior com a ponta do dedo"
+ },
+ "/conteudo/dente-que-saiu-ou-quebrou-em-acidente": {
+  "id": "223",
+  "description": "Fragmento de dente sobre gaze ao lado de um espelho odontológico"
+ },
+ "/conteudo/sangramento-na-boca-quando-procurar-ajuda": {
+  "id": "224",
+  "description": "Mulher segura uma gaze junto ao canto da boca"
+ },
+ "/conteudo/aparelho-coroa-e-protese-em-urgencia": {
+  "id": "225",
+  "description": "Coroa dentária ao lado de uma pinça em bandeja verde"
+ },
+ "/conteudo/sinais-e-prioridades-na-urgencia-infantil": {
+  "id": "226",
+  "description": "Menino com a mão na bochecha recebe o abraço de um adulto na sala de espera"
+ },
+ "/conteudo/historico-de-saude-na-urgencia-odontologica": {
+  "id": "227",
+  "description": "Paciente mostra uma cartela e um frasco de medicamento à profissional"
+ },
+ "/conteudo/depois-do-atendimento-odontologico-de-urgencia": {
+  "id": "228",
+  "description": "Calendário com uma data marcada ao lado de uma radiografia dentária"
+ },
+ "/conteudo/tratamento-de-canal": {
+  "id": "229",
+  "description": "Limas de endodontia em suporte metálico ao lado de um modelo de molar"
+ },
+ "/conteudo/gengiva-sangrando": {
+  "id": "230",
+  "description": "Cerdas da escova junto à gengiva dos dentes da frente"
+ },
+ "/conteudo/siso-precisa-extrair": {
+  "id": "231",
+  "description": "Profissional aponta para os molares em uma radiografia panorâmica"
+ },
+ "/conteudo/dentadura-ou-protocolo": {
+  "id": "232",
+  "description": "Dentadura ao lado de um modelo de prótese sobre implantes"
+ },
+ "/conteudo/dor-na-mandibula-dtm": {
+  "id": "233",
+  "description": "Profissional com luva examina a região da mandíbula de uma paciente"
+ },
+ "/conteudo/dor-de-dente-a-noite": {
+  "id": "234",
+  "description": "Homem sentado na cama à noite com a mão na bochecha"
+ },
+ "/conteudo/mau-halito-gengiva": {
+  "id": "235",
+  "description": "Mulher aproxima a mão da boca para verificar o hálito"
+ },
+ "/conteudo/ranger-os-dentes-bruxismo": {
+  "id": "236",
+  "description": "Detalhe de um homem com os dentes apertados"
+ },
+ "/conteudo/boca-seca-carie": {
+  "id": "237",
+  "description": "Mulher leva um copo de água aos lábios"
+ },
+ "/conteudo/gestante-no-dentista": {
+  "id": "238",
+  "description": "Gestante conversa com a dentista na cadeira do consultório"
+ },
+ "/conteudo/carie-no-dente-de-leite": {
+  "id": "239",
+  "description": "Dentista examina os dentes de uma menina com um espelho bucal"
+ },
+ "/conteudo/quanto-custa-implante-dentario": {
+  "id": "240",
+  "description": "Modelo de implante dentário ao lado de uma calculadora e de um orçamento"
+ },
+ "/conteudo/como-saber-se-um-dentista-e-bom": {
+  "id": "241",
+  "description": "Dentista ouve um paciente durante a consulta"
+ },
+ "/conteudo/clareamento-caseiro-ou-no-consultorio": {
+  "id": "242",
+  "description": "Moldeira de clareamento com estojo verde e aplicador de gel"
+ },
+ "/conteudo/implante-dentario-como-funciona-e-dor": {
+  "id": "243",
+  "description": "Mão enluvada segura uma coroa acoplada a um implante"
+ },
+ "/conteudo/cuidados-depois-do-implante-dentario": {
+  "id": "244",
+  "description": "Homem repousa no sofá com uma compressa na bochecha"
+ },
+ "/conteudo/dente-sensivel-ao-gelado": {
+  "id": "245",
+  "description": "Mulher toca a bochecha enquanto segura um copo de água com gelo"
+ },
+ "/conteudo/dente-amarelado-e-clareamento": {
+  "id": "246",
+  "description": "Homem sorri com uma xícara de café na mão"
+ },
+ "/conteudo/retracao-gengival-tem-tratamento": {
+  "id": "247",
+  "description": "Sonda periodontal junto à gengiva de um canino superior"
+ }
+}

@@ -60,7 +60,8 @@ test.describe("foco visível no site público", () => {
     await expect(atalho).toHaveText("Pular para o conteúdo");
     await expect(atalho).toBeInViewport();
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/#conteudo$/u);
+    await expect(page).toHaveURL(/#principal$/u);
+    await expect(page.locator("main#principal")).toBeInViewport();
     // O <main> não é focável: o salto move o PONTO DE PARTIDA do Tab, então o
     // próximo Tab precisa cair dentro do conteúdo, não de volta no cabeçalho.
     await page.keyboard.press("Tab");
@@ -112,17 +113,11 @@ test.describe("marcos e nomes (landmarks)", () => {
 });
 
 test.describe("painel do menu móvel: Tab, Shift+Tab e foco de volta", () => {
-  test.skip(({ isMobile }) => !isMobile, "O painel só existe abaixo de 1280 px.");
+  test.skip(({ isMobile }) => !isMobile, "O painel do site abre até 1020 px.");
 
-  /** Foco dentro do conjunto do menu: o botão ou algo no painel. */
+  /** A marca e o agendamento continuam disponíveis acima do painel aberto. */
   const dentroDoMenu = (page: Page) =>
-    page.evaluate(() => {
-      const el = document.activeElement;
-      return (
-        el !== null &&
-        (el.getAttribute("aria-controls") === "menu-mobile" || el.closest("#menu-mobile") !== null)
-      );
-    });
+    page.evaluate(() => !!document.activeElement?.closest("body.menushow #top"));
 
   async function abrir(page: Page): Promise<Locator> {
     await page.goto("/tratamentos/ortodontia");
@@ -130,15 +125,22 @@ test.describe("painel do menu móvel: Tab, Shift+Tab e foco de volta", () => {
     const botao = page.getByRole("button", { name: "Abrir menu" });
     await botao.click();
     await expect(page.getByRole("button", { name: "Fechar menu" })).toBeVisible();
-    return page.locator("#menu-mobile");
+    const painel = page.getByRole("navigation", { name: "Principal" });
+    await expect(painel.getByRole("button", { name: "A clínica" })).toBeFocused();
+    return painel;
   }
 
   test("ao abrir, o foco vai para o primeiro item do painel", async ({ page }) => {
     const painel = await abrir(page);
-    await expect
-      .poll(() => page.evaluate(() => document.activeElement?.closest("#menu-mobile") !== null))
-      .toBe(true);
-    await expect(painel.locator("a[href]:focus")).toHaveCount(1);
+    const grupo = painel.getByRole("button", { name: "A clínica" });
+    await page.keyboard.press("Enter");
+    await expect(grupo).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Tab");
+    await expect(painel.getByRole("link", { name: "Sua visita à JP" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(grupo).toBeFocused();
+    await expect(grupo).toHaveAttribute("aria-expanded", "false");
+    await expect(painel).toBeVisible();
   });
 
   test("Tab nunca escapa para a página atrás e dá a volta", async ({ page }) => {
@@ -151,16 +153,19 @@ test.describe("painel do menu móvel: Tab, Shift+Tab e foco de volta", () => {
     }
     // Deu a volta: passou por vários itens e repetiu.
     expect(paradas.size).toBeGreaterThan(3);
+    expect(paradas.size).toBeLessThan(24);
+    await page.getByRole("button", { name: "Fechar menu" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("#top .brand")).toBeFocused();
   });
 
-  test("Shift+Tab a partir do botão vai para o último item e o ciclo se mantém", async ({
+  test("Shift+Tab a partir da marca vai para o botão de fechar e o ciclo se mantém", async ({
     page,
   }) => {
     await abrir(page);
-    await page.getByRole("button", { name: "Fechar menu" }).focus();
+    await page.locator("#top .brand").focus();
     await page.keyboard.press("Shift+Tab");
-    expect(await dentroDoMenu(page)).toBe(true);
-    await expect(page.locator("#menu-mobile a:focus")).toHaveCount(1);
+    await expect(page.getByRole("button", { name: "Fechar menu" })).toBeFocused();
     for (let i = 0; i < 24; i++) {
       await page.keyboard.press("Shift+Tab");
       expect(await dentroDoMenu(page), `Shift+Tab #${String(i + 1)} escapou`).toBe(true);
@@ -169,21 +174,21 @@ test.describe("painel do menu móvel: Tab, Shift+Tab e foco de volta", () => {
 
   test("Escape fecha e devolve o foco ao botão; a rolagem é liberada", async ({ page }) => {
     await abrir(page);
-    expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+    await expect(page.locator("body")).toHaveCSS("overflow-y", "hidden");
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Abrir menu" })).toBeFocused();
-    expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
+    await expect(page.locator("body")).not.toHaveCSS("overflow-y", "hidden");
   });
 
-  test("fora do painel aberto os itens não entram no Tab (tabindex -1 fechado)", async ({
-    page,
-  }) => {
+  test("os itens do painel fechado ficam fora da ordem do Tab", async ({ page }) => {
     await page.goto("/tratamentos/ortodontia");
     await page.waitForLoadState("networkidle");
-    const itens = page.locator("#menu-mobile a[href]");
-    const n = await itens.count();
-    expect(n).toBeGreaterThan(0);
-    for (let i = 0; i < n; i++) await expect(itens.nth(i)).toHaveAttribute("tabindex", "-1");
+    await expect(page.locator("#nav")).toBeHidden();
+    await page.locator("#top .brand").focus();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("#top .navcta")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Abrir menu" })).toBeFocused();
   });
 });
 
@@ -197,12 +202,11 @@ test.describe("alvos de toque do contato", () => {
     await page.waitForLoadState("networkidle");
     for (const seletor of ['a[href^="tel:"]:visible', 'a[href*="wa.me"]:visible']) {
       const links = page.locator(seletor);
-      const n = Math.min(await links.count(), 6);
+      const n = await links.count();
       expect(n, seletor).toBeGreaterThan(0);
       for (let i = 0; i < n; i++) {
         const caixa = await links.nth(i).boundingBox();
-        if (caixa === null) continue;
-        expect(caixa.height, `${seletor} #${String(i)}`).toBeGreaterThanOrEqual(24);
+        expect(caixa?.height ?? 0, `${seletor} #${String(i)}`).toBeGreaterThanOrEqual(44);
       }
     }
   });

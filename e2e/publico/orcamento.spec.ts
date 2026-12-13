@@ -33,42 +33,48 @@ test.describe("orçamento de carregamento", () => {
       const js = [
         ...new Set(
           [
-            // `[`, `,` e `s.src=`: a lista do carregador da home, que pede o JS
-            // depois da primeira pintura (src/lib/js-depois-da-pintura.ts).
+            // Arquivos locais da página, incluindo os da raiz e a lista do carregador TanStack.
             ...html.matchAll(
-              /(?:modulepreload" href=|<script[^>]*src=|[[,]|s\.src=)"(\/assets\/[^"]+\.js)"/gu,
+              /(?:<link\b(?=[^>]*\srel="modulepreload")[^>]*\shref=|<script\b[^>]*\ssrc=|[[,]|s\.src=)"(\/(?!\/)[^"\s]+\.js(?:\?[^"\s]*)?)"/gu,
             ),
           ].map((m) => m[1] ?? ""),
         ),
       ];
       const css = [
         ...new Set(
-          [...html.matchAll(/<link rel="stylesheet" href="(\/assets\/[^"]+\.css)"/gu)].map(
-            (m) => m[1] ?? "",
-          ),
+          [
+            ...html.matchAll(
+              /<link\b(?=[^>]*\srel="stylesheet")[^>]*\shref="(\/(?!\/)[^"\s]+\.css(?:\?[^"\s]*)?)"/gu,
+            ),
+          ].map((m) => m[1] ?? ""),
         ),
       ];
       // Lista vazia = a regex parou de casar: 0 KB passaria em qualquer teto.
       expect(js.length, `${rota}: nenhum .js achado no HTML (medição zerada)`).toBeGreaterThan(0);
       expect(css.length, `${rota}: nenhum .css achado no HTML (medição zerada)`).toBeGreaterThan(0);
-      const kb = async (lista: string[]) => {
+      const kb = async (lista: string[], javascript = false) => {
         let total = 0;
-        for (const a of lista) total += gzipSync(await (await request.get(a)).body()).length;
-        return Math.round(total / 1024);
-      };
-      // O corpo dos artigos só pode estar no pacote de /conteudo/<slug>.
-      if (!/^\/conteudo\/[^/]+$/u.test(rota)) {
-        for (const a of js) {
-          const texto = (await (await request.get(a)).body()).toString("utf8");
+        for (const a of lista) {
+          const arquivo = await request.get(a);
+          expect(arquivo.status(), a).toBe(200);
+          expect(arquivo.headers()["content-type"], a).toMatch(
+            javascript ? /javascript/iu : /text\/css/iu,
+          );
+          const corpo = await arquivo.body();
+          total += gzipSync(corpo).length;
+          // O corpo dos artigos só pode estar no pacote de /conteudo/<slug>.
+          if (!javascript || /^\/conteudo\/[^/]+$/u.test(rota)) continue;
+          const texto = corpo.toString("utf8");
           for (const marca of MARCAS_DO_CORPO)
             expect(
               texto,
               `${rota}: ${a} não pode conter o corpo dos artigos (${marca})`,
             ).not.toContain(marca);
         }
-      }
+        return Math.round(total / 1024);
+      };
       const medido = {
-        jsKbGz: await kb(js),
+        jsKbGz: await kb(js, true),
         cssKbGz: await kb(css),
         htmlKbGz: Math.round(gzipSync(html).length / 1024),
       };

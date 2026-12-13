@@ -27,6 +27,7 @@ const ROTAS = [
   "/",
   "/tratamentos/ortodontia",
   "/tratamentos/implantes-dentarios",
+  "/tratamentos/alinhadores-transparentes",
   "/implante-dentario",
   "/conteudo",
   "/conteudo/tratamento-de-canal",
@@ -73,7 +74,8 @@ function relatar(violacoes: readonly Result[]): string {
  * aciona o que carrega sob demanda (o carrossel de avaliações, por exemplo).
  */
 async function prepararParaMedir(page: Page, rota: string): Promise<void> {
-  await page.goto(rota);
+  const resposta = await page.goto(rota);
+  expect(resposta?.status(), rota).toBe(200);
   await page.locator("main, [role='main']").first().waitFor({ state: "visible" });
   // Hidratação feita: o botão do formulário (quando existe) já liga.
   await page.waitForLoadState("networkidle");
@@ -81,10 +83,10 @@ async function prepararParaMedir(page: Page, rota: string): Promise<void> {
   await page.evaluate(async () => {
     const passo = Math.max(200, Math.floor(window.innerHeight * 0.8));
     for (let y = 0; y < document.documentElement.scrollHeight; y += passo) {
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, behavior: "instant" });
       await new Promise((r) => setTimeout(r, 60));
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
   });
 
   await page.evaluate(async () => {
@@ -143,25 +145,44 @@ async function exigirSemGraves(page: Page, onde: string): Promise<void> {
 }
 
 test.describe("estados abertos (UX-01.a)", () => {
-  test("home com a faixa de cookies visível: axe sem critical/serious", async ({ page }) => {
-    await prepararParaMedir(page, "/");
+  test("política com a faixa de cookies visível: axe sem critical/serious", async ({ page }) => {
+    await prepararParaMedir(page, "/politica-de-privacidade");
     const faixa = page.locator("#aviso-cookies");
     await expect(faixa).toBeVisible();
     await expect(faixa).toHaveAttribute("role", "dialog");
-    await exigirSemGraves(page, "/ com a faixa de cookies");
+    await exigirSemGraves(page, "/politica-de-privacidade com a faixa de cookies");
+  });
+
+  test("home com o pedido de ligação aberto: axe sem critical/serious", async ({ page }) => {
+    await prepararParaMedir(page, "/");
+    await page.locator("#ligacao summary").click();
+    await expect(page.locator("#form-retorno button[type=submit]")).toBeEnabled();
+    await expect(page.getByLabel("Telefone com DDD")).toBeVisible();
+    await exigirSemGraves(page, "/ com o pedido de ligação aberto");
+  });
+
+  test("home com o agendamento aberto: axe sem critical/serious", async ({ page }) => {
+    await prepararParaMedir(page, "/");
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: /^Agendar/u })
+      .click();
+    const dialogo = page.getByRole("dialog", { name: "Agende sua visita" });
+    await expect(dialogo).toBeVisible();
+    await expect(dialogo).toHaveCSS("opacity", "1");
+    await exigirSemGraves(page, "/ com o agendamento aberto");
   });
 
   for (const rota of ["/", "/tratamentos/ortodontia", "/conteudo"]) {
     test(`${rota}: menu móvel aberto, axe sem critical/serious`, async ({ page, isMobile }) => {
-      test.skip(!isMobile, "O painel só existe abaixo de 1280 px.");
+      test.skip(!isMobile, "O painel do site abre até 1020 px.");
       await prepararParaMedir(page, rota);
       await page.getByRole("button", { name: "Abrir menu" }).click();
       await expect(page.getByRole("button", { name: "Fechar menu" })).toBeVisible();
-      // Espera a cortina do painel terminar: o axe lê a cor computada.
-      await expect(page.locator("#menu-mobile")).toHaveCSS(
-        "clip-path",
-        /inset\(0(px)? 0(px)? 0%?\)/u,
-      );
+      // Os itens entram em sequência. O axe deve medir a última linha já opaca.
+      const menu = page.getByRole("navigation", { name: "Principal" });
+      await expect(menu).toHaveCSS("opacity", "1");
+      await expect(menu.getByRole("link", { name: /Rua Rio Verde/u })).toHaveCSS("opacity", "1");
       await exigirSemGraves(page, `${rota} com o menu aberto`);
     });
   }
@@ -173,7 +194,7 @@ test.describe("atalho para o aviso de cookies (CA-10)", () => {
     isMobile,
   }) => {
     test.skip(isMobile, "Navegação por Tab é cenário de teclado (desktop).");
-    await page.goto("/");
+    await page.goto("/politica-de-privacidade");
     await expect(page.locator("#aviso-cookies")).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-aviso", "");
 

@@ -22,7 +22,6 @@ const TEMAS = [
       "enxaguante-bucal-quando-usar",
       "placa-bacteriana-ou-tartaro",
       "higiene-da-lingua",
-      "protetor-bucal-no-esporte",
       "mancha-branca-no-esmalte",
     ],
   },

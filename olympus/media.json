@@ -1,0 +1,461 @@
+{
+  "/conteudo/confeccao-e-acessorios": {
+    "path": "/conteudo/confeccao-e-acessorios",
+    "treatment": "/tratamentos/alinhadores-transparentes",
+    "title": "O que aparece no kit inicial de alinhadores?",
+    "src": "/midias/invisalign/kit-inicial.mp4",
+    "poster": "/midias/invisalign/kit-inicial-poster.webp",
+    "w": 720,
+    "h": 1280,
+    "caption": "A animação, sem áudio, lista quatro itens de um exemplo de kit Invisalign. Aparecem bolsa, manual, estojo e alinhadores. Confirme com a equipe quais itens acompanham seu tratamento. Material ilustrativo da campanha Invisalign®, da Align Technology.",
+    "transcript": []
+  },
+  "/conteudo/avaliacao-de-clareamento-na-freguesia-do-o": {
+    "path": "/conteudo/avaliacao-de-clareamento-na-freguesia-do-o",
+    "treatment": "/tratamentos/clareamento-dental",
+    "title": "O que avaliar antes de clarear os dentes",
+    "src": "/midias/guias-de-tratamentos/clareamento-avaliacao.mp4",
+    "poster": "/midias/guias-de-tratamentos/clareamento-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados mostram o que o dentista observa antes de indicar o clareamento.",
+    "transcript": [
+      "Primeiro, a avaliação. O dentista examina dentes e gengiva antes de indicar o clareamento. O que mudou na cor? Conte quando a cor mudou e se algum dente escureceu após uma pancada. Fale da sensibilidade. Avise se seus dentes já incomodam com frio ou doce. Dentes e restaurações. No clareamento, coroas e restaurações mantêm a cor. Pergunte como isso entra no plano.",
+      "Um dente ao lado de uma lupa. Três amostras de tons dentários naturais. Um dente e uma gota, com traços que chamam a atenção para o desconforto. Um dente natural e outro com uma coroa ilustrada."
+    ]
+  },
+  "/conteudo/manutencao-da-cor-apos-clareamento": {
+    "path": "/conteudo/manutencao-da-cor-apos-clareamento",
+    "treatment": "/tratamentos/clareamento-dental",
+    "title": "Clareamento dental e acompanhamento",
+    "src": "/midias/guias-de-tratamentos/clareamento-acompanhamento.mp4",
+    "poster": "/midias/guias-de-tratamentos/clareamento-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "O vídeo explica o que alinhar com o dentista ao planejar o tratamento e o retorno.",
+    "transcript": [
+      "Combine o acompanhamento. Pergunte como o dentista orienta o tratamento e em que momento avaliar a evolução. Avise se incomodar. Se sentir sensibilidade ou irritação na gengiva, conte ao dentista para receber orientação. A cor pode mudar. Café, chá e tabaco podem contribuir para novas manchas com o tempo. Converse antes de retocar. Se quiser clarear de novo, leve essa dúvida à próxima avaliação.",
+      "Um calendário com um retorno marcado. Um balão de mensagem e um dente. Uma xícara e um dente. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/avaliacao-de-implantes-na-freguesia-do-o": {
+    "path": "/conteudo/avaliacao-de-implantes-na-freguesia-do-o",
+    "treatment": "/tratamentos/implantes-dentarios",
+    "title": "O que conversar na avaliação de implantes",
+    "src": "/midias/guias-de-tratamentos/implante-avaliacao.mp4",
+    "poster": "/midias/guias-de-tratamentos/implante-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro ilustrações explicam a indicação, os componentes, a saúde geral e as etapas do implante dentário.",
+    "transcript": [
+      "Quando considerar um implante? É uma opção para repor dentes perdidos. A indicação depende da avaliação. Implante e prótese. O implante fica no osso e dá suporte à prótese que repõe o dente. Conte seu histórico de saúde. Informe suas condições de saúde e se fuma. Isso ajuda a estimar a recuperação. Pergunte sobre as etapas. Peça para entender as alternativas, os riscos e o tempo de recuperação estimado para você.",
+      "Dois dentes e um espaço entre eles. Corte esquemático do osso, da gengiva, do implante e da coroa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha."
+    ]
+  },
+  "/conteudo/higiene-e-manutencao-de-implantes": {
+    "path": "/conteudo/higiene-e-manutencao-de-implantes",
+    "treatment": "/tratamentos/implantes-dentarios",
+    "title": "Como cuidar dos implantes no dia a dia",
+    "src": "/midias/guias-de-tratamentos/implante-manutencao.mp4",
+    "poster": "/midias/guias-de-tratamentos/implante-manutencao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "O vídeo mostra cuidados gerais, acompanhamento e sinais que merecem atenção da equipe.",
+    "transcript": [
+      "Aprenda onde limpar. Peça ao dentista para mostrar como limpar junto à gengiva e ao redor da prótese. Mantenha as revisões. Nas consultas de acompanhamento, a equipe examina a gengiva e verifica a prótese. Observe a gengiva. Se notar sangramento ao limpar ou inchaço ao redor do implante, avise a equipe. Avise se ficar frouxo. Avise a equipe logo se sentir dor ou perceber que o implante ou a prótese se mexe.",
+      "Uma escova posicionada ao lado de um dente. Um calendário com um retorno marcado. Um dente junto a uma faixa que representa a gengiva. Um balão de mensagem e um dente."
+    ]
+  },
+  "/conteudo/avaliacao-para-limpeza-dental-na-freguesia-do-o": {
+    "path": "/conteudo/avaliacao-para-limpeza-dental-na-freguesia-do-o",
+    "treatment": "/tratamentos/limpeza-profilaxia",
+    "title": "Avaliação para limpeza dental na Freguesia do Ó",
+    "src": "/midias/guias-clinicos/limpeza-profilaxia-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/limpeza-profilaxia-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Avaliação para limpeza dental na Freguesia do Ó. Veja como descrever sua rotina e seus sintomas antes da avaliação para limpeza dental e o que conferir ao marcar atendimento na Vila Bruna. Como descrevo meu objetivo ao pedir uma limpeza? Explique se busca prevenção, se percebe depósitos ou se há algum desconforto. Vale avisar que só posso comparecer entre dois compromissos? Avise a recepção do tempo de que você dispõe ao marcar a visita preventiva. Tenho desconforto com o gosto de produtos. Devo mencionar no agendamento? Sim. Descreva o que incomoda e deixe a equipe saber se você teve uma reação a algum produto.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/manutencao-entre-limpezas-dentarias": {
+    "path": "/conteudo/manutencao-entre-limpezas-dentarias",
+    "treatment": "/tratamentos/limpeza-profilaxia",
+    "title": "Como manter a higiene entre limpezas",
+    "src": "/midias/guias-clinicos/limpeza-profilaxia-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/limpeza-profilaxia-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Como manter a higiene entre limpezas. Organize a escovação e a limpeza entre os dentes nos dias comuns e descubra o que observar para ajustar a rotina após a profilaxia. Se costumo faltar na escovação da noite, como organizar um lembrete que posso cumprir? Associe a escovação a um hábito já regular, como guardar o celular antes de dormir. Para que levar uma escova que já estou usando em vez de comprar outra antes de voltar ao consultório? Mostre a escova atual e explique se a cabeça cabe confortavelmente nas regiões do fundo. O que comparar entre dois retornos para saber se minha rotina ficou mais fácil de seguir? Observe se consegue manter os horários e alcançar os pontos que a equipe indicou.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/avaliacao-do-dente-para-restaurar": {
+    "path": "/conteudo/avaliacao-do-dente-para-restaurar",
+    "treatment": "/tratamentos/restauracoes",
+    "title": "O que o dentista avalia antes de restaurar",
+    "src": "/midias/guias-clinicos/restauracoes-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/restauracoes-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "O que o dentista avalia antes de restaurar. Saiba o que contar na primeira avaliação de um dente que perdeu estrutura ou já foi restaurado e que exames podem ajudar a explicar sua queixa. Como descrevo um dente que parece áspero quando passo a língua? Informe de que lado percebe a aspereza e quando ela começou. Pode ser necessário observar tanto a área escura quanto a mordida? Sim. Junto com a inspeção da superfície, pode ser útil avaliar onde os dentes encostam. Onde peço uma avaliação de restauração na região da Freguesia do Ó? A JP atende na Vila Bruna, na região da Freguesia do Ó. O contato está na página do tratamento.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/manutencao-de-restauracoes-no-dia-a-dia": {
+    "path": "/conteudo/manutencao-de-restauracoes-no-dia-a-dia",
+    "treatment": "/tratamentos/restauracoes",
+    "title": "Cuidados para acompanhar dentes restaurados",
+    "src": "/midias/guias-clinicos/restauracoes-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/restauracoes-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Cuidados para acompanhar dentes restaurados. Aprenda o que observar ao limpar, comer e acompanhar um dente restaurado e quais mudanças valem uma conversa na revisão odontológica. Devo usar a escova também na margem entre o dente e o material restaurador? Sim. Escove os dentes e as áreas junto à gengiva com o cuidado orientado pelo dentista. Por que levar a placa de bruxismo para uma consulta depois de restaurar um dente? A equipe pode verificar se a placa ainda encaixa após a mudança no contorno dental. Tenho dificuldade para manter a limpeza de um dente atrás do último molar. Como discutir isso? Conte onde a escova não chega e peça ajuda para verificar o que é alcançável na prática.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/primeira-avaliacao-para-proteses-dentarias": {
+    "path": "/conteudo/primeira-avaliacao-para-proteses-dentarias",
+    "treatment": "/tratamentos/proteses-dentarias",
+    "title": "Avaliação para prótese dentária",
+    "src": "/midias/guias-clinicos/proteses-dentarias-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/proteses-dentarias-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Avaliação para prótese dentária. Veja como organizar uma consulta para discutir reposição de dentes, relatar dificuldades do dia a dia e avaliar a condição dos tecidos de apoio. Na consulta, vale demonstrar como a prótese atual se move na boca? Sim. Explique em quais movimentos sente a peça perder a estabilidade, sem forçar. O que o dentista observa na gengiva antes de planejar uma dentadura nova? Ele pode examinar a forma da base de apoio, os tecidos e a presença de áreas irritadas. Por que a equipe pode perguntar se tenho como voltar para provas e ajustes? A confecção e a adaptação de uma prótese podem exigir diferentes visitas.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/higienizacao-e-armazenamento-da-protese": {
+    "path": "/conteudo/higienizacao-e-armazenamento-da-protese",
+    "treatment": "/tratamentos/proteses-dentarias",
+    "title": "Cuidados de limpeza e guarda da prótese",
+    "src": "/midias/guias-clinicos/proteses-dentarias-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/proteses-dentarias-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Cuidados de limpeza e guarda da prótese. Veja o que observar na higiene da peça e da boca, na escolha de produtos compatíveis e na organização dos cuidados fora de casa. Devo lavar a dentadura antes de colocá-la de volta após usar uma solução de limpeza? Siga a orientação de higiene e enxágue a peça antes de colocar na boca. Quem tem dificuldade de enxergar resíduos na peça pode pedir um jeito simples de verificar a limpeza? Sim. Peça que a equipe mostre áreas que costumam acumular resíduos e como inspecioná-las. Como saber se uma mancha na dentadura pode ser removida na consulta? Mostre a peça e descreva como você a limpa, sem raspar a mancha em casa.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/primeira-avaliacao-ortodontica-na-freguesia-do-o": {
+    "path": "/conteudo/primeira-avaliacao-ortodontica-na-freguesia-do-o",
+    "treatment": "/tratamentos/ortodontia",
+    "title": "Como se preparar para uma avaliação ortodôntica",
+    "src": "/midias/guias-clinicos/ortodontia-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/ortodontia-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Como se preparar para uma avaliação ortodôntica. Entenda o que levar à consulta ortodôntica, como registrar suas prioridades e quais pontos discutir antes de escolher um aparelho. Onde encontro o endereço da JP para uma avaliação de ortodontia? Consulte o endereço e o mapa na página de atendimento da clínica antes de se deslocar. Cárie aparente deve ser mencionada quando eu marco uma avaliação ortodôntica? Sim. Informe o que percebeu e quando notou, especialmente se houve dor ou perda de restauração. Que informações anoto ao sair da primeira consulta ortodôntica? Anote seus objetivos, os registros solicitados e quais aspectos da saúde bucal serão resolvidos antes da decisão.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/contencao-ortodontica-na-rotina": {
+    "path": "/conteudo/contencao-ortodontica-na-rotina",
+    "treatment": "/tratamentos/ortodontia",
+    "title": "Contenção ortodôntica na rotina",
+    "src": "/midias/guias-clinicos/ortodontia-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/ortodontia-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Contenção ortodôntica na rotina. Conheça as diferenças entre contenção fixa e removível, como organizar o uso e o que relatar quando o encaixe ou a higiene mudarem. A contenção fixa de baixo substitui toda orientação de uso da de cima? Cada arco tem um plano. Siga as orientações prescritas para a parte de cima e para a de baixo. O que observar se uma ponta da contenção fixa ficou áspera? Relate se a borda nova arranha a língua ou se um ponto do fio parece movimentar quando você come. Como organizar a contenção removível para não confundir com outro dispositivo? Guarde em estojo identificado e confirme a sequência de uso quando recebe uma peça nova.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/preparar-a-primeira-visita-de-odontopediatria": {
+    "path": "/conteudo/preparar-a-primeira-visita-de-odontopediatria",
+    "treatment": "/tratamentos/odontopediatria",
+    "title": "Como preparar a primeira visita de odontopediatria",
+    "src": "/midias/guias-clinicos/odontopediatria-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/odontopediatria-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Como preparar a primeira visita de odontopediatria. Organize as informações da família para a primeira consulta odontológica da criança, da rotina de higiene às dúvidas sobre alimentação. Onde verifico o endereço da JP para levar meu filho à odontopediatria? Use a página de localização da clínica para consultar o endereço e a referência do trajeto. O que mostrar se estou em dúvida sobre a pasta que uso no primeiro dente? Leve a embalagem ou uma foto legível do rótulo e descreva quanto costuma usar. Qual é a pergunta mais útil para organizar o retorno após uma consulta preventiva infantil? Pergunte em que momento retornar e quais sinais pedem uma avaliação antes da data prevista.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/fluor-e-rotina-de-escovacao-na-infancia": {
+    "path": "/conteudo/fluor-e-rotina-de-escovacao-na-infancia",
+    "treatment": "/tratamentos/odontopediatria",
+    "title": "Flúor e rotina de escovação na infância",
+    "src": "/midias/guias-clinicos/odontopediatria-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/odontopediatria-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Flúor e rotina de escovação na infância. Veja como adaptar escova e creme dental à fase da criança, conferir a higiene e pedir orientação quando ela ainda não consegue cuspir. O que muda na escovação se a criança ainda engole o creme dental? Peça orientação sobre a pequena quantidade indicada e supervisione a escovação. Controle o tubo de pasta. O acompanhante deve colocar a pasta quando a criança começa a escovar sozinha? A supervisão inclui colocar uma pequena quantidade conforme a orientação para a fase e observar o uso. Se meu filho usa água fluoretada, ainda converso sobre flúor na consulta? Sim. Conte de onde vem a água, qual pasta usa e se já recebeu aplicação profissional.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/conversa-inicial-sobre-harmonizacao-orofacial": {
+    "path": "/conteudo/conversa-inicial-sobre-harmonizacao-orofacial",
+    "treatment": "/tratamentos/harmonizacao-orofacial",
+    "title": "Como conversar sobre harmonização orofacial",
+    "src": "/midias/guias-clinicos/harmonizacao-orofacial-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/harmonizacao-orofacial-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Como conversar sobre harmonização orofacial. Saiba o que levar à avaliação estética facial, como descrever sua prioridade e quais limites esclarecer antes de decidir se deseja tratar. Onde encontro informações para marcar uma avaliação de harmonização na Freguesia do Ó? O site da JP informa como falar com a clínica e consultar a unidade da Vila Bruna. Como diferenciar uma preocupação estética de um sintoma ao descrever minha queixa? Informe separadamente o que vê no espelho e o que sente, como dor ou limitação ao falar. Qual é a utilidade de discutir quando não vale a pena começar um plano estético? Você pode esclarecer quais situações pedem investigação, adiamento ou escolha de outra abordagem.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/como-conferir-produto-e-rastreabilidade-facial": {
+    "path": "/conteudo/como-conferir-produto-e-rastreabilidade-facial",
+    "treatment": "/tratamentos/harmonizacao-orofacial",
+    "title": "Rastreabilidade de produtos de estética facial",
+    "src": "/midias/guias-clinicos/harmonizacao-orofacial-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/harmonizacao-orofacial-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Rastreabilidade de produtos de estética facial. Aprenda a pedir nome, registro, lote e validade e a guardar informações úteis para caso o atendimento precise ser acompanhado depois. Qual informação devo pedir para localizar um produto no sistema da Anvisa? Peça a identificação completa, fabricante ou detentor e número de registro, quando aplicável. Que diferença existe entre vigência do registro e validade de um lote? O registro diz respeito à situação regulatória do produto. A validade se refere à unidade apresentada. Como evitar confundir o lote anotado com o número de registro sanitário? Peça que os campos sejam claramente identificados e que indiquem qual aparece na unidade usada.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/avaliacao-gengival-na-freguesia-do-o": {
+    "path": "/conteudo/avaliacao-gengival-na-freguesia-do-o",
+    "treatment": "/tratamentos/periodontia",
+    "title": "Avaliação da gengiva na Freguesia do Ó",
+    "src": "/midias/guias-clinicos/periodontia-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/periodontia-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Avaliação da gengiva na Freguesia do Ó. Saiba como descrever mudanças na gengiva, em que situações agendar uma avaliação e quais informações ajudam a organizar a consulta. Devo contar que só noto alteração na gengiva depois de mastigar? Sim. Informe a região, o alimento e com que frequência isso acontece. Quem está agendando pela região da Freguesia do Ó deve conferir qual entrada da JP no mapa? Confira o endereço da Rua Rio Verde, 1029, na Vila Bruna, pela página de localização. Se notar inchaço crescendo e também tenho revisão marcada, espero pela data da revisão? Procure orientação odontológica com prontidão em vez de esperar pela revisão prevista.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/manutencao-apos-tratamento-periodontal": {
+    "path": "/conteudo/manutencao-apos-tratamento-periodontal",
+    "treatment": "/tratamentos/periodontia",
+    "title": "Manutenção após tratamento periodontal",
+    "src": "/midias/guias-clinicos/periodontia-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/periodontia-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Manutenção após tratamento periodontal. Aprenda a entender o objetivo das consultas de manutenção, reagir a mudanças entre retornos e combinar um plano de acompanhamento viável. O que perguntar para entender por que meu intervalo de manutenção difere do de outra pessoa? Peça que o dentista explique quais fatores de risco e achados orientam sua frequência. Se a manutenção ficou difícil por mudança de horário no trabalho, como conversar com a recepção? Informe a disponibilidade e confirme com a equipe o prazo mais adequado para marcar. Qual é um bom registro pessoal para levar ao retorno de manutenção periodontal? Anote sintomas que mudaram, acessórios que não conseguiu usar e dúvidas sobre o intervalo.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/avaliacao-de-canal-na-freguesia-do-o": {
+    "path": "/conteudo/avaliacao-de-canal-na-freguesia-do-o",
+    "treatment": "/tratamentos/endodontia",
+    "title": "Avaliação de canal na Freguesia do Ó",
+    "src": "/midias/guias-clinicos/endodontia-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/endodontia-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Avaliação de canal na Freguesia do Ó. Saiba o que relatar na primeira consulta, como organizar exames anteriores e por que um diagnóstico vem antes de escolher o tratamento de canal. Posso agendar só a avaliação de um dente que talvez precise de canal? Sim. Peça à recepção uma avaliação e informe qual dente incomoda, desde quando e se há inchaço. Como descrever para a recepção que um dente dói quando solto a mordida? Diga se dói ao apertar, ao soltar ou nos dois momentos e qual alimento desencadeia a sensação. A recepção consegue dizer por telefone se vou fazer canal no mesmo dia? A recepção pode explicar a agenda. A avaliação define se o tratamento é indicado e como será planejado.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/retorno-e-recuperacao-apos-canal": {
+    "path": "/conteudo/retorno-e-recuperacao-apos-canal",
+    "treatment": "/tratamentos/endodontia",
+    "title": "Evolução e retorno depois do canal",
+    "src": "/midias/guias-clinicos/endodontia-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/endodontia-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Evolução e retorno depois do canal. Saiba quais mudanças relatar após a consulta de canal e como organizar o acompanhamento da mordida, do inchaço e da restauração. É útil comparar a dor após o canal com a dor que eu tinha antes? Sim. Informe se a dor ficou mais forte, mudou de lugar, aparece ao morder ou surgiu em repouso. Como me preparo para o retorno quando o canal foi iniciado por causa de uma urgência? Leve o que recebeu no atendimento, diga quais sintomas persistiram e se o provisório segue firme. Que informações ajudam se a dor reaparecer semanas depois de um canal? Anote a data de retorno, gatilhos, presença de inchaço e qualquer alteração no provisório ou coroa.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/preparacao-para-avaliacao-clinica-geral": {
+    "path": "/conteudo/preparacao-para-avaliacao-clinica-geral",
+    "treatment": "/tratamentos/clinica-geral",
+    "title": "Como se preparar para a avaliação geral",
+    "src": "/midias/guias-clinicos/clinica-geral-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/clinica-geral-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Como se preparar para a avaliação geral. Veja como registrar suas dúvidas, informar o histórico e organizar o que levar a uma avaliação de clínica geral na Freguesia do Ó. Faz sentido ir à avaliação se mudei de cidade e ainda não tenho uma queixa? Sim. Você pode conhecer a situação atual da boca e perguntar qual acompanhamento faz sentido. Uso uma peça removível só em alguns dias. Devo levá-la à avaliação geral? Leve a peça e descreva quando usa e por que às vezes deixa de usá-la. Qual detalhe sobre tratamento em curso é importante se vou consultar outro profissional? Diga o que já foi feito, onde e quando está previsto o próximo passo.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/acompanhamento-da-saude-bucal-na-clinica-geral": {
+    "path": "/conteudo/acompanhamento-da-saude-bucal-na-clinica-geral",
+    "treatment": "/tratamentos/clinica-geral",
+    "title": "Quando voltar à clínica geral",
+    "src": "/midias/guias-clinicos/clinica-geral-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/clinica-geral-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Quando voltar à clínica geral. Saiba como acompanhar seus cuidados, registrar sintomas novos e conversar sobre um intervalo de revisão coerente com a saúde da boca. Se a última avaliação foi tranquila, quem define quando preciso voltar? Combine o retorno com o dentista depois de conversar sobre o seu risco e as necessidades atuais. É possível escolher um ponto de atenção entre revisões em vez de tentar mudar todos os hábitos de uma vez? Sim. Combine com a equipe uma prioridade prática para tentar manter até a próxima revisão. Vale mudar as informações do meu resumo de acompanhamento depois de trocar de escova ou creme? Anote o que mudou e conte se a rotina ficou mais fácil ou se percebeu algo novo.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/avaliacao-de-facetas-sem-pressa": {
+    "path": "/conteudo/avaliacao-de-facetas-sem-pressa",
+    "treatment": "/tratamentos/facetas",
+    "title": "Como organizar a avaliação para facetas",
+    "src": "/midias/guias-clinicos/facetas-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/facetas-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Como organizar a avaliação para facetas. Entenda o que ajuda a transformar uma expectativa estética em perguntas que o dentista pode examinar sobre dentes, gengiva e função. Onde posso avaliar facetas na região da Freguesia do Ó sem decidir o tratamento no mesmo dia? A JP oferece avaliação na unidade da Vila Bruna. A página de facetas indica como conversar com a clínica. Vale pedir que o dentista descreva qual problema pretende resolver com cada faceta proposta? Sim. Pergunte qual alteração vai ser tratada em cada dente incluído no plano. Posso pedir um resumo do que precisa de cuidado antes de voltar a decidir sobre facetas? Sim. Peça que listem as condições observadas, os próximos passos e o que ainda falta esclarecer.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/cuidado-e-higiene-apos-colocar-facetas": {
+    "path": "/conteudo/cuidado-e-higiene-apos-colocar-facetas",
+    "treatment": "/tratamentos/facetas",
+    "title": "Cuidados diários e revisão das facetas",
+    "src": "/midias/guias-clinicos/facetas-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/facetas-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Cuidados diários e revisão das facetas. Veja como manter a higiene das margens, proteger a estrutura de forças excessivas e relatar mudanças precoces entre as consultas de revisão. Tenho facetas só nos dentes da frente. Por que a rotina de limpeza dos outros dentes continua relevante? Mantenha a limpeza da boca toda e peça orientação para as áreas mais difíceis. Por que observar a margem onde o fio começou a prender depois de colocar faceta? A mudança pode ser útil para localizar uma área de contorno que merece avaliação. O que contar se um dente com faceta ficou diferente no encaixe após uma mudança de aparelho ou placa? Explique qual acessório mudou e leve-o à avaliação, se tiver.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/avaliacao-de-dtm-na-freguesia-do-o": {
+    "path": "/conteudo/avaliacao-de-dtm-na-freguesia-do-o",
+    "treatment": "/tratamentos/dtm",
+    "title": "Avaliação de dor na mandíbula na Freguesia do Ó",
+    "src": "/midias/guias-clinicos/dtm-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/dtm-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Avaliação de dor na mandíbula na Freguesia do Ó. Prepare o primeiro atendimento de dor, travamento ou limitação na mandíbula. A avaliação considera o que mudou na rotina e os achados do exame. Posso marcar uma avaliação para mandíbula dolorida mesmo sem estalos? Sim. Informe à recepção qual movimento incomoda e se a dor está atrapalhando a alimentação. Como descrever uma limitação de abertura sem medir com a régua? Conte quais atividades ficaram mais difíceis, como morder um sanduíche ou escovar os dentes do fundo. Posso ir à avaliação de DTM mesmo que o desconforto tenha diminuído no dia? Sim. Leve um registro de episódios e diga o que estava fazendo em cada um.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/acompanhamento-do-tratamento-de-dtm": {
+    "path": "/conteudo/acompanhamento-do-tratamento-de-dtm",
+    "treatment": "/tratamentos/dtm",
+    "title": "Acompanhamento de dor, movimento e função mandibular",
+    "src": "/midias/guias-clinicos/dtm-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/dtm-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Acompanhamento de dor, movimento e função mandibular. Compare tarefas do dia a dia, frequência de episódios e o que mudou após as orientações. Combine os sinais que justificam antecipar a revisão. O que registrar numa semana para descobrir se a mandíbula está melhorando? Anote dias com dor, atividades limitadas e episódios de travamento, sem testar além do confortável. Como sei se devo pedir uma referência para outro profissional durante o acompanhamento de DTM? Pergunte se houve progresso e se algum sintoma persistente precisa de investigação em outra área. Qual pergunta ajuda a saber se a etapa atual de cuidado da mandíbula pode ser encerrada? Pergunte quais metas foram alcançadas, o que manter e em que sinais procurar a equipe novamente.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/avaliacao-odontologica-da-pessoa-idosa": {
+    "path": "/conteudo/avaliacao-odontologica-da-pessoa-idosa",
+    "treatment": "/tratamentos/atendimento-a-idosos",
+    "title": "Avaliação odontológica da pessoa idosa",
+    "src": "/midias/guias-clinicos/atendimento-a-idosos-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/atendimento-a-idosos-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Avaliação odontológica da pessoa idosa. Saiba como preparar a consulta, registrar alterações percebidas e preservar as preferências da pessoa idosa durante a avaliação odontológica. O que a pessoa idosa pode escolher relatar primeiro na avaliação odontológica? Pode começar pelo que mais interfere em sua vida, como conforto ao comer ou uso de uma prótese. Qual é a unidade da JP para avaliação da pessoa idosa na região da Freguesia do Ó? Confira a Rua Rio Verde, 1029, na Vila Bruna, pela página de localização da JP. Um familiar pode contar uma observação sem substituir o relato da pessoa idosa? Sim. Pergunte se ela quer ajuda e deixe que fale primeiro sempre que for possível.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/cuidado-bucal-da-pessoa-idosa-em-casa": {
+    "path": "/conteudo/cuidado-bucal-da-pessoa-idosa-em-casa",
+    "treatment": "/tratamentos/atendimento-a-idosos",
+    "title": "Cuidado bucal da pessoa idosa em casa",
+    "src": "/midias/guias-clinicos/atendimento-a-idosos-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/atendimento-a-idosos-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Cuidado bucal da pessoa idosa em casa. Veja adaptações para continuar cuidando da boca com autonomia, facilitar a escovação e identificar quando a rotina precisa de revisão. Como preparar os materiais se me canso antes de começar a higiene? Organize escova, creme e os acessórios que usa num local fácil de alcançar. Se tenho dificuldade de enxergar a escova ou o creme dental, que adaptação posso experimentar? Use boa iluminação e deixe os itens em lugares fixos, onde você consiga distingui-los. Como saber se a adaptação da escova escolhida para a pessoa idosa está ajudando? Observe se a pessoa segura a escova com conforto e alcança mais áreas sem se cansar tanto.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/preparo-de-consulta-odontologica-acessivel": {
+    "path": "/conteudo/preparo-de-consulta-odontologica-acessivel",
+    "treatment": "/atendimento-acessivel",
+    "title": "Como preparar uma consulta odontológica acessível",
+    "src": "/midias/guias-clinicos/atendimento-acessivel-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/atendimento-acessivel-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Como preparar uma consulta odontológica acessível. Saiba que informações passar ao marcar uma consulta odontológica acessível e o que confirmar sobre a chegada, o atendimento e o apoio. Por onde começo para conversar com a JP sobre uma consulta que precisa de adaptações? Use os contatos oficiais da clínica e descreva o que facilita sua chegada, sua comunicação e o exame. O que mencionar se preciso de tempo maior para me organizar ao entrar no consultório? Informe por que esse tempo é importante, como instalar um comunicador ou acomodar um apoio postural. O que combino antes se preciso de acompanhante para deslocamento mas não para a conversa clínica? Explique quando o acompanhante precisa estar presente e quais momentos você prefere conduzir em particular.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/linguagem-simples-e-comunicacao-alternativa-no-dentista": {
+    "path": "/conteudo/linguagem-simples-e-comunicacao-alternativa-no-dentista",
+    "treatment": "/atendimento-acessivel",
+    "title": "Linguagem simples e comunicação alternativa no dentista",
+    "src": "/midias/guias-clinicos/atendimento-acessivel-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/atendimento-acessivel-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Linguagem simples e comunicação alternativa no dentista. Descubra como combinar recursos de comunicação alternativa, explicar etapas e dar tempo para respostas durante uma consulta odontológica. Posso levar uma prancha de comunicação que já uso fora do consultório? Pode. Mostre à equipe como sua prancha é usada e quais símbolos ajudam a falar de dor e conforto. O que informar se app de comunicação precisa ficar em um lugar específico para ser usado? Mostre sua posição de uso e diga quais movimentos consegue fazer durante o exame. Como dar continuidade se o recurso de comunicação habitual ficar indisponível no dia? Avise a equipe e use uma alternativa que a pessoa reconheça. Se não for suficiente, avalie quais etapas podem esperar.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/quando-dor-de-dente-pede-atendimento-prioritario": {
+    "path": "/conteudo/quando-dor-de-dente-pede-atendimento-prioritario",
+    "treatment": "/urgencia-odontologica",
+    "title": "Quando a dor de dente precisa de avaliação prioritária",
+    "src": "/midias/guias-clinicos/urgencia-odontologica-avaliacao.mp4",
+    "poster": "/midias/guias-clinicos/urgencia-odontologica-avaliacao.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Quando a dor de dente precisa de avaliação prioritária. A duração, a intensidade e os sinais associados ajudam a escolher o tipo de atendimento necessário. O que informar se a dor de dente me impede de dormir? Diga que a dor interrompe o sono, indique quando começou e se percebeu inchaço, febre ou dificuldade de abrir. Como saber se a dor ao mastigar merece antecipar a consulta já marcada? Avise a equipe se piorou, se ficou difícil comer ou se surgiram febre ou inchaço. Dor que desapareceu depois que saiu líquido da gengiva indica que o problema acabou? Procure avaliação mesmo se houve alívio. Relate a saída de líquido e se ainda há inchaço.",
+      "Um dente ao lado de uma lupa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  },
+  "/conteudo/depois-do-atendimento-odontologico-de-urgencia": {
+    "path": "/conteudo/depois-do-atendimento-odontologico-de-urgencia",
+    "treatment": "/urgencia-odontologica",
+    "title": "Depois da urgência odontológica, como planejar a continuidade",
+    "src": "/midias/guias-clinicos/urgencia-odontologica-acompanhamento.mp4",
+    "poster": "/midias/guias-clinicos/urgencia-odontologica-acompanhamento.webp",
+    "w": 720,
+    "h": 900,
+    "caption": "Quatro cartões ilustrados. Três respostas com fontes do guia.",
+    "transcript": [
+      "Depois da urgência odontológica, como planejar a continuidade. O atendimento inicial pode resolver a fase mais urgente. Leve o que recebeu, registre a evolução e combine o retorno para acompanhar a causa. O problema ficou sem dor depois do plantão. Como saber se ainda preciso de retorno? Confirme a orientação recebida e pergunte se falta tratar a causa, conferir o dente ou remover um provisório. O que vale confirmar sobre alimentação depois de um atendimento provisório? Pergunte se há restrições para aquela região e como retomar a mastigação conforme avançar o cuidado. Quando sinalizar que as instruções após a urgência ficaram difíceis de entender? Fale com a equipe assim que perceber e peça um resumo dos próximos passos numa linguagem clara.",
+      "Um calendário com um retorno marcado. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha. Um dente envolvido por uma seta circular."
+    ]
+  }
+}

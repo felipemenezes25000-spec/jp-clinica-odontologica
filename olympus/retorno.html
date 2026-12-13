@@ -1,0 +1,56 @@
+<details id="ligacao">
+  <summary class="uline" id="ligacao-titulo">Prefiro solicitar uma ligação</summary>
+  <form
+    id="form-retorno"
+    class="form-contato"
+    method="post"
+    action="/api/crc/lead"
+    aria-labelledby="ligacao-titulo"
+    data-rastreio-proprio
+    novalidate
+    hidden
+  >
+    <label for="retorno-nome">Seu nome</label>
+    <input
+      id="retorno-nome"
+      name="name"
+      type="text"
+      required
+      minlength="2"
+      maxlength="120"
+      autocomplete="name"
+      placeholder="Como podemos te chamar?"
+      aria-describedby="erro-nome"
+    />
+    <span id="erro-nome" class="retorno-erro"></span>
+    <label for="retorno-telefone">Telefone com DDD</label>
+    <input
+      id="retorno-telefone"
+      name="tel"
+      type="tel"
+      inputmode="tel"
+      required
+      minlength="10"
+      maxlength="30"
+      autocomplete="tel"
+      placeholder="(11) 90000-0000"
+      aria-describedby="erro-telefone"
+    />
+    <span id="erro-telefone" class="retorno-erro"></span>
+    <input type="hidden" name="empresa" value="" />
+    <small>
+      A clínica usa seu nome e telefone para responder à solicitação.
+      Consulte a <a href="/politica-de-privacidade">Política de Privacidade</a>.
+    </small>
+    <button type="submit" class="btn solid" disabled>Solicitar ligação</button>
+  </form>
+  <p id="retorno-status" role="status" tabindex="-1"></p>
+  <small id="retorno-alternativas">
+    <a
+      href="https://wa.me/5511976165117?text=Ol%C3%A1%2C%20JP%21%20Gostaria%20de%20solicitar%20uma%20liga%C3%A7%C3%A3o%20da%20recep%C3%A7%C3%A3o."
+      target="_blank"
+      rel="noopener noreferrer"
+    >Pedir uma ligação pelo WhatsApp</a>
+    ou <a href="tel:+5511976165117">ligar para (11) 97616-5117</a>.
+  </small>
+</details>

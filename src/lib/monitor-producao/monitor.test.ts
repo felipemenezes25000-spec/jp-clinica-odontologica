@@ -183,6 +183,8 @@ describe("canonical e JSON-LD", () => {
     expect(tiposEsperados("/conteudo")).toEqual(["CollectionPage"]);
     expect(tiposEsperados("/tratamentos")).toEqual(["CollectionPage"]);
     expect(tiposEsperados("/como-chegar")).toEqual(["WebPage"]);
+    expect(tiposEsperados("/convenios")).toEqual(["WebPage"]);
+    expect(tiposEsperados("/duvidas")).toEqual(["WebPage"]);
     expect(tiposEsperados("/urgencia-odontologica")).toEqual(["WebPage"]);
     // sem JSON-LD de propósito (lista vazia) x rota que ninguém mapeou (undefined)
     expect(tiposEsperados("/carreiras")).toEqual([]);

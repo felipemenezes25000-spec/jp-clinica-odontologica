@@ -9,8 +9,7 @@ import { expect, test } from "@playwright/test";
  * São dois cabeçalhos enxutos. As LPs curtas (`/ortodontia`, `/limpeza-dental`…)
  * mantêm o menu móvel, só que sem os caminhos de fuga. As experiências dedicadas
  * de implante e clareamento (6334b23) nem têm menu: o lugar dele é do WhatsApp.
- * A comparação orgânica usa ortodontia porque, desde 7f7b09a,
- * `/tratamentos/implantes-dentarios` também serve a landing de implante.
+ * Na versão orgânica, desktop e celular compartilham o mesmo elemento nav.
  */
 const SAIDAS = [
   "/#clinica",
@@ -55,12 +54,23 @@ test.describe("menu móvel da landing paga", () => {
   });
 
   test("a página orgânica continua com a navegação móvel completa", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/tratamentos/ortodontia");
+    await page.locator("#toggle").click();
+    const menuMovel = page.locator("#nav");
+    await expect(menuMovel).toBeVisible();
+    await menuMovel.getByRole("button", { name: "Tratamentos" }).click();
+    await expect(menuMovel.locator('a[href="/tratamentos"]')).toBeVisible();
+    await menuMovel.getByRole("button", { name: "A clínica" }).click();
+    await expect(menuMovel.locator('a[href="/carreiras"]')).toBeVisible();
+    await expect(menuMovel.locator('a[href="/#contato"]')).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await expect(menuMovel).toBeHidden();
 
-    const menuMovel = page.locator('nav[aria-label="Navegação móvel"]');
-    await expect(menuMovel.locator('a[href="/tratamentos"]')).toHaveCount(1);
-    await expect(menuMovel.locator('a[href="/carreiras"]')).toHaveCount(1);
-    await expect(menuMovel.locator('a[href^="tel:"]')).toHaveCount(1);
-    await expect(menuMovel.locator('a[href*="wa.me"]')).toHaveCount(1);
+    // Na versão móvel os dois canais diretos ficam na barra de contato.
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+    await expect(page.locator('.quick a[href^="tel:"]')).toBeInViewport();
+    await expect(page.locator('.quick a[href*="wa.me"]')).toBeInViewport();
   });
 });

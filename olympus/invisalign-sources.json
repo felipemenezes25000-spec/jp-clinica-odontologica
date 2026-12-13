@@ -1,0 +1,255 @@
+{
+  "videos": {
+    "overbite.mp4": {
+      "source": "https://www.invisalign.com.br/tratamentos",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/236v4drIZbigR6MvoF83FV/e5ae5694fb76028c2f2612b8f4d42715/video-resources-overbite-timelapse.mp4",
+      "codec_name": "h264",
+      "width": 1968,
+      "height": 1278,
+      "duration": 2.5,
+      "title": "Sobremordida",
+      "audio": "silencioso"
+    },
+    "underbite.mp4": {
+      "source": "https://www.invisalign.com.br/tratamentos",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/1Q5ZopD2NN8QejfyWG2fzi/3696b6533ab864ef046c2dfa7b303925/video-resources-underbite-timelapse.mp4",
+      "codec_name": "h264",
+      "width": 1968,
+      "height": 1278,
+      "duration": 2.5,
+      "title": "Prognatismo",
+      "audio": "silencioso"
+    },
+    "crossbite.mp4": {
+      "source": "https://www.invisalign.com.br/tratamentos",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/3Bvv4lc2toUGk7kIVCCQYh/4999902bb08d932f002ea928e48949ee/video-resources-crossbite-timelapse.mp4",
+      "codec_name": "h264",
+      "width": 1968,
+      "height": 1278,
+      "duration": 2.5,
+      "title": "Mordida cruzada",
+      "audio": "silencioso"
+    },
+    "gap-teeth.mp4": {
+      "source": "https://www.invisalign.com.br/tratamentos",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/4EUZZ9EFT6pEAxFB3YXfmB/ce852d509cab6f4c4fd50501c09cd552/video-resources-gap-teeth-timelapse.mp4",
+      "codec_name": "h264",
+      "width": 1968,
+      "height": 1278,
+      "duration": 2.5,
+      "title": "Diastema",
+      "audio": "silencioso"
+    },
+    "openbite.mp4": {
+      "source": "https://www.invisalign.com.br/tratamentos",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/42bCcWscz2ZvC8t1weSNqf/2862efc6ff7acfdd82a3cc03dd49dadb/video-resources-openbite-timelapse.mp4",
+      "codec_name": "h264",
+      "width": 1968,
+      "height": 1278,
+      "duration": 2.5,
+      "title": "Mordida aberta",
+      "audio": "silencioso"
+    },
+    "crowded-teeth.mp4": {
+      "source": "https://www.invisalign.com.br/tratamentos",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/3D5olWXeBTWARkBRSewN53/33cdf307257e25c4c7b38702fadac240/video-resources-crowded-teeth-timelapse.mp4",
+      "codec_name": "h264",
+      "width": 1968,
+      "height": 1278,
+      "duration": 2.5,
+      "title": "Dentes apinhados",
+      "audio": "silencioso"
+    },
+    "baby-and-permanent-teeth.mp4": {
+      "source": "https://www.invisalign.com.br/tratamentos",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/1t7R5ddV6ysE0KntIzEKNH/1a610dbb3c39bbdd6f825f242cb50eff/video-resources-baby-and-permanent-teeth-time-lapse.mp4",
+      "codec_name": "h264",
+      "width": 986,
+      "height": 606,
+      "duration": 4.27,
+      "title": "Dentição mista",
+      "audio": "silencioso"
+    },
+    "straighter-teeth.mp4": {
+      "source": "https://www.invisalign.com.br/tratamentos",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/6KyoPWSRmRuFrkSokhJYdf/0c287d2508259627ca39b6c7677aaf96/video-resources-straighter-teeth-timelapse.mp4",
+      "codec_name": "h264",
+      "width": 1968,
+      "height": 1278,
+      "duration": 2.5,
+      "title": "Alinhamento geral",
+      "audio": "silencioso"
+    },
+    "flower.mp4": {
+      "source": "https://www.invisalign.com.au/",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/3b5cYwRQsqB504rKvNomBW/14e22e3be4264304e49ca86f52a4ef52/video-hero-aligner-technology-flower-reduced.mp4",
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1080,
+      "duration": 11.16,
+      "title": "Alinhador Invisalign e estojo",
+      "audio": "silencioso"
+    },
+    "scanner.mp4": {
+      "source": "https://www.invisalign.com.br/como-funciona",
+      "url": "https://videos.ctfassets.net/vh25xg5i1h5l/4tvsrxn3doP2TWxW9JFV0m/ce0c22862342a24675a3830b9c5f2c90/video-teeth-scanner.mp4",
+      "codec_name": "h264",
+      "width": 1222,
+      "height": 1134,
+      "duration": 3.2,
+      "title": "Escaneamento digital",
+      "audio": "silencioso"
+    }
+  },
+  "fotos": {
+    "alinhador.webp": {
+      "dimensions": "990x990",
+      "pages": [
+        "https://www.invisalign.com.br/"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/35OCpjDbV8jsFeSIA9iTjM/8ec42008815316b3f3ca51d005bd32c0/photo-hero-invisalign-aligners-flower-reduced.jpg"
+    },
+    "colocacao.webp": {
+      "dimensions": "980x980",
+      "pages": [
+        "https://www.invisalign.com.br/por-que-invisalign/adultos"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/5zEf3UCv4CbbO46VPN4MEp/4ccafc1fa789abaddb6d0aa5cde902dd/photo-hero-br-woman-green-shirt-putting-in-invisalign-aligners.jpg"
+    },
+    "avaliacao.webp": {
+      "dimensions": "674x675",
+      "pages": [
+        "https://www.invisalign.com.br/por-que-invisalign/adolescentes"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/4iCB4cq8g8SIRYbE1AwBw/ad04ab0009a91ad4691db0a63a1e4386/Photo-find-a-doctor-female-doctor-showing-male-patient-aligners.webp"
+    },
+    "consultorio.webp": {
+      "dimensions": "990x990",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona/invisalign-digital-experience"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/5eEcFBYonnDPdGNP3Tbb6X/c49b5bdb692b2d49321460f811576578/Photo-hero-male-doctor-showing-female-patient-smile-potential-on-itero.webp"
+    },
+    "estojo.webp": {
+      "dimensions": "1104x1104",
+      "pages": [
+        "https://www.invisalign.com.br/sobre-a-align-technology",
+        "https://www.invisalign.com.br/",
+        "https://www.invisalign.com.br/por-que-invisalign/adultos"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/zwwjJYMOYYOJ6VFWVDArl/2553e65437d2e848974340dbbf7ccbac/Photo-innovation-aligners-and-black-open-case.webp"
+    },
+    "placa.webp": {
+      "dimensions": "811x652",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/6ccSQW8shSSvLCczvaJnJn/076692ad4ed34eb7a78e05b650341c8e/Photo-innovation-Invisalign-clear-aligners-blue-background.webp"
+    },
+    "material.webp": {
+      "dimensions": "674x675",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona/invisalign-digital-experience"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/5GL8YlA6tLxqPIjjmMl9YV/d41b1a57e33e755c4edf495e4f814227/Photo-text-media-engineered-smarttrack-material-grey-gradient-background.webp"
+    },
+    "infancia.webp": {
+      "dimensions": "674x675",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona/invisalign-digital-experience"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/1XHL0pvLkguGR7T3gGblZg/677956f8ef2d871a2ad1e4694ce9d626/Photo-text-media-girl-smiling-holding-invisalign-by-itero.webp"
+    },
+    "cuidado.webp": {
+      "dimensions": "674x675",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/2pLkbbWdcdRxyPJwZ2L4MF/55bcc609148a9b9364f4ff8a3f6c2c36/Photo-text-media-Invisalign-aligners-in-orange-case.webp"
+    },
+    "acessorios.webp": {
+      "dimensions": "674x675",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona/invisalign-digital-experience"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/3W8xmGqGQvWXplC2SpDIjq/6eac7fa566ebe4642122a40a5cdf6147/Photo-text-media-Smartforce-attachments-blue-background.webp"
+    },
+    "mordida.webp": {
+      "dimensions": "650x603",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/6GzHz0mlhtE00yC6zdihzD/e4a54f8ef496da903443a06a262929e8/Photo-text-media-teeth-scanner.webp"
+    },
+    "marca.svg": {
+      "pages": [
+        "https://www.invisalign.com.br/"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/zix2MazjqyXvYC2P9RxAp/ee843a74684df86705548517f8f72ef8/logo-invisalign-primary-blue-RGB.svg"
+    },
+    "escaneamento.webp": {
+      "dimensions": "674x675",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/4Zv26dkWUwdKfUNRe5PDzK/871e5cb4a765155e8453cc435f0421a9/Photo-text-media-female-patient-pointing-at-itero.webp"
+    },
+    "planejamento.webp": {
+      "dimensions": "674x675",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona/invisalign-digital-experience"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/346OvoIkXMdLer8ISpIECM/e1ae7e7b714bd9154c562c0dd6e32765/Photo-text-media-clincheck-software.webp"
+    },
+    "lima.webp": {
+      "dimensions": "499x529",
+      "pages": [
+        "https://www.invisalign.com.br/por-que-invisalign/adolescentes",
+        "https://www.invisalign.com.br/"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/7HOywDR3vBugz568CcL8fR/87ac28dea9f2e2019cac5e8be13a6357/Photo-innovation-green-aligner-case.webp"
+    },
+    "ajuste.webp": {
+      "dimensions": "450x450",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona/invisalign-digital-experience"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/2GFfLBAENBJ4z2poK2eHnW/8ed4003682ae36bcabac37676c11866d/Photo-text-media-woman-smiling-holding-aligners-and-case.webp"
+    },
+    "encaixe.webp": {
+      "dimensions": "266x265",
+      "pages": [
+        "https://www.invisalign.com.br/como-funciona/invisalign-digital-experience"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/5DxHvrlFOxmVjXXCJeWEmY/fd8e2b11c6d3a49cf4ad540e3b4e51e1/Photo-3-up-Smarttrack-material-fitted-to-teeth-black-background.webp"
+    },
+    "transparencia.webp": {
+      "dimensions": "1577x1576",
+      "pages": [
+        "https://www.invisalign.com.br/perguntas-frequentes"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/Gfz8oU0Xjh0P8z4xUCR3I/7235cb939f52bbe44c6ac57095a7479d/photo-faq-invisalign-clear-aligner-overhead.png"
+    },
+    "estojo-azul.webp": {
+      "dimensions": "265x265",
+      "pages": [
+        "https://www.invisalign.com.br/"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/5nufX8geyLeILzfWnjboU0/b6964649ad4e456b7658ccdd9fa2f867/photo-3up-es-woman-in-blue-sweater-holding-aligners-and-case.webp"
+    },
+    "demonstracao.webp": {
+      "dimensions": "266x265",
+      "pages": [
+        "https://www.invisalign.com.br/"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/2msD6Yy7EdYq2JmAHBkZwj/96296392b04a6046a958716839f981a5/Photo-3-up-woman-smiling-holding-orange-aligners-case.webp"
+    },
+    "scanner-3d.webp": {
+      "dimensions": "675x675",
+      "pages": [
+        "https://www.invisalign.com.br/"
+      ],
+      "origin": "https://images.ctfassets.net/vh25xg5i1h5l/2mJVmoL3rmIAn7belwnpVV/dc79f59de4e784f385cf7a6c1a7e60f7/photo-docloc-br-doctor-holding-aligner-standing-by-itero.jpg"
+    }
+  }
+}

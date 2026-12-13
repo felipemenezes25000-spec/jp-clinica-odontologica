@@ -16,9 +16,11 @@ import { expect, test, type Page } from "@playwright/test";
 
 const ROTAS = [
   "/",
+  "/#ligacao",
   "/tratamentos",
   "/tratamentos/ortodontia",
   "/tratamentos/implantes-dentarios",
+  "/tratamentos/alinhadores-transparentes",
   "/implante-dentario",
   "/conteudo",
   "/conteudo/tratamento-de-canal",
@@ -91,15 +93,17 @@ for (const largura of [320, 640]) {
       page,
     }) => {
       await page.setViewportSize({ width: largura, height: 700 });
-      await page.goto(rota);
+      const resposta = await page.goto(rota);
+      expect(resposta?.status(), rota).toBe(200);
+      if (rota === "/#ligacao") await expect(page.locator("#form-retorno")).toBeVisible();
       await page.waitForLoadState("networkidle");
       await page.evaluate(async () => {
         const passo = Math.max(200, Math.floor(window.innerHeight * 0.8));
         for (let y = 0; y < document.documentElement.scrollHeight; y += passo) {
-          window.scrollTo(0, y);
+          window.scrollTo({ top: y, behavior: "instant" });
           await new Promise((r) => setTimeout(r, 40));
         }
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: "instant" });
       });
       const m = await medir(page, largura);
       expect(m.raiz, "a raiz rola na horizontal").toBeLessThanOrEqual(m.janela);

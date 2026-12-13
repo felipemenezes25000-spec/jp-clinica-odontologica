@@ -66,14 +66,18 @@ for (const rota of ROTAS) {
       // depois da primeira pintura (src/lib/js-depois-da-pintura.ts).
       [
         ...html.matchAll(
-          /(?:modulepreload" href=|<script[^>]*src=|[[,]|s\.src=)"(\/assets\/[^"]+\.js)"/gu,
+          /(?:<link\b(?=[^>]*\srel="modulepreload")[^>]*\shref=|<script\b[^>]*\ssrc=|[[,]|s\.src=)"(\/(?!\/)[^"\s]+\.js(?:\?[^"\s]*)?)"/gu,
         ),
       ].map((m) => m[1]),
     ),
   ];
   const css = [
     ...new Set(
-      [...html.matchAll(/<link rel="stylesheet" href="(\/assets\/[^"]+\.css)"/gu)].map((m) => m[1]),
+      [
+        ...html.matchAll(
+          /<link\b(?=[^>]*\srel="stylesheet")[^>]*\shref="(\/(?!\/)[^"\s]+\.css(?:\?[^"\s]*)?)"/gu,
+        ),
+      ].map((m) => m[1]),
     ),
   ];
   // Lista vazia = a regex parou de casar (ou a página saiu sem script/estilo): não é "0 KB".

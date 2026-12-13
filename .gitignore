@@ -83,3 +83,6 @@ social/instagram/JP_REELS_SET_OUT_2026/JP_REELS_01_A_17.zip
 # Pesquisa interna e rascunhos de saúde aguardando revisão humana.
 /docs/content-review
 /docs/seo-aeo-geo
+
+# Catálogo de imagens extraído no build.
+/public/assets/revista/

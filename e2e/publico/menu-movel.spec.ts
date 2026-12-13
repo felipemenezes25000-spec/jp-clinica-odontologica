@@ -8,24 +8,21 @@ test("menu desktop não invade a marca nem a área de contato do cabeçalho", as
   for (const width of [1280, 1680, 1792]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/conteudo");
-    const menu = page.getByRole("navigation", { name: "Navegação principal" });
-    const primeiro = await menu.getByRole("link", { name: "A Clínica" }).boundingBox();
-    const ultimo = await menu.getByRole("link", { name: "Carreiras" }).boundingBox();
-    const marca = await page
-      .getByRole("banner")
-      .getByRole("link", { name: /— início$/u })
-      .boundingBox();
-    const telefone = await page
-      .getByRole("link", { name: /^Ligar para a clínica:/u })
-      .boundingBox();
-    if (!primeiro || !ultimo || !marca || !telefone) throw new Error("Cabeçalho incompleto");
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const cabecalho = page.getByRole("banner");
+    const menu = cabecalho.getByRole("navigation", { name: "Principal" });
+    const primeiro = await menu.getByRole("button", { name: "A clínica" }).boundingBox();
+    const ultimo = await menu.getByRole("link", { name: "Contato", exact: true }).boundingBox();
+    const marca = await cabecalho.getByRole("link", { name: /página inicial$/u }).boundingBox();
+    const agenda = await cabecalho.getByRole("link", { name: /^Agendar/u }).boundingBox();
+    if (!primeiro || !ultimo || !marca || !agenda) throw new Error("Cabeçalho incompleto");
     expect(primeiro.x, `${width}px: o menu começa depois da marca`).toBeGreaterThanOrEqual(
       marca.x + marca.width,
     );
     expect(
       ultimo.x + ultimo.width,
       `${width}px: o menu termina antes do contato`,
-    ).toBeLessThanOrEqual(telefone.x);
+    ).toBeLessThanOrEqual(agenda.x);
   }
 });
 
@@ -40,68 +37,92 @@ test("menu desktop não invade a marca nem a área de contato do cabeçalho", as
  * tela e os links dá para tocar?
  */
 test.describe("menu móvel abre de verdade", () => {
-  test.skip(({ isMobile }) => !isMobile, "O painel só existe abaixo de 1280 px.");
+  test.skip(({ isMobile }) => !isMobile, "O painel do site abre até 1020 px.");
 
   test("WhatsApp e navegação permanecem disponíveis em uma tela de 320 px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto("/conteudo");
     const cabecalho = page.getByRole("banner");
-    const whatsapp = cabecalho.getByRole("link", { name: "Agendar avaliação no WhatsApp" });
-    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/[1-9]\d+\?/u);
-    await expect(whatsapp).toBeInViewport({ ratio: 1 });
-    await whatsapp.click({ trial: true });
+    const agendar = cabecalho.getByRole("link", { name: /^Agendar/u });
+    // Sem o script o próprio link já abre o WhatsApp. Com ele abre a revisão.
+    await expect(agendar).toHaveAttribute("href", /^https:\/\/wa\.me\/5511976165117\?/u);
+    await expect(agendar).toBeInViewport({ ratio: 1 });
+    await agendar.click({ trial: true });
 
     await cabecalho.getByRole("button", { name: "Abrir menu" }).click();
-    const navegacao = page.getByRole("navigation", { name: "Navegação móvel" });
-    await expect(navegacao.getByRole("link", { name: "Guias" })).toHaveAttribute(
-      "href",
-      "/conteudo",
-    );
-    await expect(navegacao.getByRole("link", { name: "Falar no WhatsApp" })).toHaveAttribute(
-      "href",
-      (await whatsapp.getAttribute("href")) ?? "",
-    );
+    const navegacao = page.getByRole("navigation", { name: "Principal" });
+    const guias = navegacao.getByRole("link", { name: "Guias" });
+    await expect(guias).toHaveAttribute("href", "/conteudo");
+    await guias.click({ trial: true });
+
+    await agendar.click();
+    await expect(navegacao).toBeHidden();
+    const dialogo = page.getByRole("dialog", { name: "Agende sua visita" });
+    await dialogo.getByRole("button", { name: "Revisar mensagem" }).click();
+    const whatsapp = dialogo.getByRole("link", { name: "Abrir WhatsApp" });
+    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/5511976165117\?text=.+/u);
+    await whatsapp.click({ trial: true });
+    await page.keyboard.press("Escape");
+    await expect(agendar).toBeFocused();
   });
 
   for (const rota of ["/", "/tratamentos/ortodontia", "/conteudo", "/ortodontia"]) {
     test(`${rota}: o painel cobre a tela e os contatos ficam ao alcance`, async ({ page }) => {
+      const anuncio = rota === "/ortodontia";
       await page.goto(rota);
       const abrir = page.getByRole("button", { name: "Abrir menu" });
       const fechar = page.getByRole("button", { name: "Fechar menu" });
-      // O botão sai no HTML servido antes de o React ligar o onClick. UM toque,
-      // sem repetir: o toque dado antes da hidratação precisa ser lembrado e
-      // aplicado quando o React chegar (SCRIPT_CLIQUES_ANTES). Repetir o toque
-      // até funcionar mascarava justamente essa perda.
       await abrir.click();
       await expect(fechar).toBeVisible({ timeout: 15_000 });
 
-      const painel = page.locator("#menu-mobile");
-      // Espera a cortina (clip-path) terminar antes de medir.
-      await expect(painel).toHaveCSS("clip-path", /inset\(0(px)? 0(px)? 0%?\)/u);
+      // As páginas de anúncio mantêm o menu enxuto do React.
+      const painel = page.locator(anuncio ? "#menu-mobile" : "#nav");
+      await expect(painel).toBeVisible();
+      if (anuncio) {
+        await expect(painel).toHaveCSS("clip-path", /inset\(0(px)? 0(px)? 0%?\)/u);
+      } else {
+        await expect(painel).toHaveCSS("opacity", "1");
+      }
       const caixa = await painel.boundingBox();
       const altura = page.viewportSize()?.height ?? 0;
       expect(caixa, "painel sem caixa").not.toBeNull();
-      expect(
-        caixa?.height ?? 0,
-        "painel encolhido: está preso dentro do cabeçalho?",
-      ).toBeGreaterThan(altura * 0.6);
+      expect(caixa?.height ?? 0, "painel preso no cabeçalho").toBeGreaterThan(altura * 0.6);
 
-      const nav = page.getByRole("navigation", { name: "Navegação móvel" });
-      const tel = nav.locator('a[href^="tel:"]');
-      const wa = nav.locator('a[href*="wa.me"]');
-      await expect(tel).toBeInViewport();
-      await expect(wa).toBeInViewport();
-      // `trial` confere se o toque chegaria ao link (nada por cima), sem navegar.
-      await tel.click({ trial: true });
-      await wa.click({ trial: true });
-      if (rota !== "/ortodontia") {
-        await expect(nav.getByRole("link", { name: "Tratamentos" })).toBeInViewport();
+      if (anuncio) {
+        const nav = page.getByRole("navigation", { name: "Navegação móvel" });
+        const tel = nav.locator('a[href^="tel:"]');
+        const wa = nav.locator('a[href*="wa.me"]');
+        await expect(tel).toBeInViewport();
+        await expect(wa).toBeInViewport();
+        await tel.click({ trial: true });
+        await wa.click({ trial: true });
+      } else {
+        const tratamentos = painel.getByRole("button", { name: "Tratamentos" });
+        await expect(tratamentos).toBeInViewport();
+        await tratamentos.click({ trial: true });
+        const agendar = page.getByRole("banner").getByRole("link", { name: /^Agendar/u });
+        await expect(agendar).toBeInViewport();
+        await expect(agendar).toHaveAttribute("href", /^https:\/\/wa\.me\/5511976165117\?/u);
+        await agendar.click({ trial: true });
+        const contato = painel.getByRole("link", { name: "Contato", exact: true });
+        await expect(contato).toBeInViewport();
+        await expect(contato).toHaveAttribute("href", "/#contato");
+        await contato.click({ trial: true });
       }
 
-      // Escape fecha e devolve o foco ao botão.
       await page.keyboard.press("Escape");
       await expect(abrir).toBeFocused();
-      await expect(painel).toHaveCSS("visibility", "hidden");
+      await expect(painel).toBeHidden();
+
+      if (!anuncio) {
+        await abrir.click();
+        await painel.getByRole("link", { name: "Contato", exact: true }).click();
+        await expect(page).toHaveURL(/\/#contato$/u);
+        await expect(painel).toBeHidden();
+        const telefone = page.locator('#contato .contactitem a[href="tel:+5511976165117"]');
+        await expect(telefone).toBeInViewport();
+        await telefone.click({ trial: true });
+      }
     });
   }
 });
@@ -123,7 +144,7 @@ test.describe("menu móvel: o primeiro toque antes da hidratação", () => {
       await route.continue();
     });
 
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/politica-de-privacidade", { waitUntil: "commit" });
     const abrir = page.getByRole("button", { name: "Abrir menu" });
     await expect(abrir).toBeVisible();
     // Antes do React: o aviso de cookies ainda não existe.
@@ -155,7 +176,7 @@ test.describe("menu móvel: o primeiro toque antes da hidratação", () => {
       await porta;
       await route.continue();
     });
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/politica-de-privacidade", { waitUntil: "commit" });
     const abrir = page.getByRole("button", { name: "Abrir menu" });
     await abrir.click();
     await abrir.click();

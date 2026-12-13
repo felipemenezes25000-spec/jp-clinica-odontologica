@@ -37,11 +37,22 @@ test.describe("entidade local", () => {
 
     const blocos = pegar(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/gu);
     expect(blocos.length).toBeGreaterThan(0);
-    const nos = blocos.flatMap((b) => JSON.parse(b) as Record<string, unknown>[]);
-    const tipos = nos.map((n) => JSON.stringify(n["@type"]));
-    expect(tipos).toContain('"WebPage"');
-    expect(tipos).toContain('["Dentist","MedicalClinic","MedicalBusiness"]');
-    expect(nos.find((n) => n["@id"] === `${SITE}/#clinica`)?.["telephone"]).toBe("+5511976165117");
+    const nos = blocos.flatMap((b) => {
+      const grafo = JSON.parse(b) as { "@graph": Record<string, unknown>[] };
+      return grafo["@graph"];
+    });
+    expect(nos).toContainEqual(
+      expect.objectContaining({ "@type": "WebPage", url: `${SITE}/como-chegar` }),
+    );
+    const clinica = nos.find((n) => n["@id"] === `${SITE}/#clinica`);
+    expect(clinica?.["@type"]).toEqual(
+      expect.arrayContaining(["Dentist", "MedicalClinic", "MedicalBusiness"]),
+    );
+    expect(clinica?.["telephone"]).toBe("+5511976165117");
+    expect(clinica?.["address"]).toMatchObject({
+      streetAddress: "R. Rio Verde, 1029",
+      postalCode: "02934-201",
+    });
     // Nunca avaliação autorreferente.
     expect(JSON.stringify(nos)).not.toMatch(/aggregateRating|"review"/u);
   });

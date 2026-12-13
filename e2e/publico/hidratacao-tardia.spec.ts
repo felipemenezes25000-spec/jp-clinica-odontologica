@@ -1,28 +1,14 @@
 /**
- * HIDRATAÇÃO TARDIA DA HOME — o que o paciente faz antes de o JS chegar.
+ * O contato da home funciona por links nativos antes de carregarem os scripts
+ * deferidos. O site registra sinais locais. As landings de anúncio ainda usam
+ * a fila de cliques anterior à hidratação do React e o dataLayer.
  *
- * ============================================================================
- *  POR QUE ESTE ARQUIVO EXISTE.
- *
- *  Desde 04/12/2026 a home só carrega o JS depois da primeira pintura (ver
- *  `src/lib/js-depois-da-pintura.ts`). O ganho de PageSpeed é real, mas abre
- *  uma janela em que a página está visível e o React ainda não existe. Nessa
- *  janela o paciente já toca no WhatsApp, no telefone, rola a página e, às
- *  vezes, no menu. Os testes unitários provam a reescrita do HTML; nenhum
- *  provava o que acontece COM o navegador dentro dessa janela.
- *
- *  O ATRASO É DETERMINÍSTICO, NÃO UM `sleep`. O JS fica retido numa porta
- *  (`Promise`) que o teste abre quando quiser: o que vem antes dela é "antes
- *  da hidratação" por construção, e não por sorte de tempo. Há uma trava de
- *  segurança para a porta nunca prender a suíte.
- *
- *  NADA AQUI ENVIA DADO REAL: os links de WhatsApp são interceptados e
- *  respondidos com uma página vazia; `tel:` não sai do navegador.
- * ============================================================================
+ * Cada teste retém o JS por uma promessa e intercepta o WhatsApp localmente.
  */
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 
 const HOME = "/";
+const LANDING = "/implante-dentario";
 const ASSET_JS = "**/assets/*.js";
 
 type Porta = { aberta: Promise<void>; abrir: () => void };
@@ -38,9 +24,9 @@ function criarPorta(ms = 25_000): Porta {
   return { aberta, abrir };
 }
 
-/** Retém todo o JS de `/assets/` até a porta abrir. */
-async function segurarJs(page: Page, porta: Porta): Promise<void> {
-  await page.route(ASSET_JS, async (route) => {
+/** O primeiro script retido também segura todos os scripts deferidos seguintes. */
+async function segurarJs(page: Page, porta: Porta, recurso = ASSET_JS): Promise<void> {
+  await page.route(recurso, async (route) => {
     await porta.aberta;
     await route.continue();
   });
@@ -109,31 +95,23 @@ async function esperarHidratacao(page: Page): Promise<void> {
 /** O primeiro contato VISÍVEL do tipo pedido (no celular, o do cabeçalho some). */
 const contatoVisivel = (page: Page, seletor: string) => page.locator(`${seletor}:visible`).first();
 
-test.describe("HTML servido da home", () => {
-  test("sem modulepreload, com o carregador, e a página inteira sem nenhum JS", async ({
-    page,
-    request,
-  }) => {
-    const resposta = await request.get(HOME);
-    expect(resposta.status()).toBe(200);
-    const html = await resposta.text();
-    expect(html).not.toMatch(/rel="modulepreload"/u);
-    expect(html).toContain("PerformanceObserver");
-    // O script de entrada NÃO vem como tag: só o carregador o cria.
-    expect(html).not.toMatch(/<script type="module" async="" src="\/assets\//u);
-    expect(html).toMatch(/s\.src="\/assets\/[\w.-]+\.js"/u);
+test.describe("HTML público antes da execução dos scripts", () => {
+  for (const rota of [HOME, "/conteudo", "/tratamentos/ortodontia"]) {
+    test(`${rota} entrega conteúdo e contato sem depender do JavaScript`, async ({ page }) => {
+      await page.route("**/*.js*", (route) => route.abort());
+      const resposta = await page.goto(rota);
+      expect(resposta?.status()).toBe(200);
+      await expect(page.locator('link[rel="modulepreload"]')).toHaveCount(0);
+      await expect(page.locator('script[src="/site.js"][defer]')).toHaveCount(1);
+      await expect(page.locator("script[src]:not([defer])")).toHaveCount(0);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.locator("main")).toBeVisible();
+      await expect(contatoVisivel(page, 'a[href*="wa.me"]')).toBeVisible();
+    });
+  }
 
-    // Todo o JS de /assets/ abortado: o conteúdo do SSR segue visível.
-    await page.route(ASSET_JS, (route) => route.abort());
-    await page.goto(HOME);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator("main")).toBeVisible();
-  });
-
-  test("a rota de conteúdo e os tratamentos mantêm o script de entrada normal", async ({
-    request,
-  }) => {
-    for (const rota of ["/conteudo", "/tratamentos/ortodontia"]) {
+  test("as páginas em React mantêm o script de entrada e o preload", async ({ request }) => {
+    for (const rota of [LANDING, "/politica-de-privacidade"]) {
       const html = await (await request.get(rota)).text();
       expect(html, rota).toMatch(/<script type="module" async="" src="\/assets\/[\w.-]+\.js">/u);
       expect(html, rota).toMatch(/rel="modulepreload"/u);
@@ -158,7 +136,7 @@ test.describe("sem JS nenhum", () => {
   });
 });
 
-test.describe("clique antes da hidratação", () => {
+test.describe("clique na landing antes da hidratação", () => {
   test("WhatsApp abre como link nativo e gera exatamente um generate_lead depois", async ({
     page,
     context,
@@ -169,9 +147,9 @@ test.describe("clique antes da hidratação", () => {
     await segurarJs(page, porta);
     await emularRedeLenta(page);
 
-    await page.goto(HOME, { waitUntil: "domcontentloaded" });
+    await page.goto(LANDING, { waitUntil: "commit" });
     // O WhatsApp que pede avaliação é o que a campanha conta como lead.
-    const wa = page.locator('a[href*="wa.me"][href*="agendar"]:visible').first();
+    const wa = page.locator('#hero-implantes a[href*="wa.me"]:visible').first();
     await expect(wa).toBeVisible();
     // Prova de que o React ainda não existe: o aviso de cookies depende dele.
     await expect(page.locator("#aviso-cookies")).toHaveCount(0);
@@ -199,7 +177,7 @@ test.describe("clique antes da hidratação", () => {
     await observarCliques(page);
     const porta = criarPorta();
     await segurarJs(page, porta);
-    await page.goto(HOME, { waitUntil: "domcontentloaded" });
+    await page.goto(LANDING, { waitUntil: "commit" });
     const tel = contatoVisivel(page, 'a[href^="tel:"]');
     await expect(tel).toBeVisible();
     await expect(page.locator("#aviso-cookies")).toHaveCount(0);
@@ -220,22 +198,22 @@ test.describe("clique antes da hidratação", () => {
   });
 });
 
-test.describe("rolagem antes da hidratação", () => {
+test.describe("rolagem da home antes dos scripts deferidos", () => {
   for (const reduzir of [false, true]) {
     test(`a posição rolada é preservada (reducedMotion=${String(reduzir)})`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: reduzir ? "reduce" : "no-preference" });
       const porta = criarPorta();
-      await segurarJs(page, porta);
-      await page.goto(HOME, { waitUntil: "domcontentloaded" });
+      await segurarJs(page, porta, "**/site.js");
+      await page.goto(HOME, { waitUntil: "commit" });
       await expect(page.locator("main")).toBeVisible();
       await page.evaluate(() => window.scrollTo(0, 4000));
       await expect
         .poll(() => page.evaluate(() => Math.round(window.scrollY)))
         .toBeGreaterThan(3900);
-      await expect(page.locator("#aviso-cookies")).toHaveCount(0);
+      await expect(page.locator("#form-retorno button")).toBeDisabled();
 
       porta.abrir();
-      await esperarHidratacao(page);
+      await expect(page.locator("#form-retorno button")).toBeEnabled();
       // Olha por um instante depois de hidratar: a rolagem não pode voltar ao topo.
       for (let i = 0; i < 8; i++) {
         expect(await page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(3500);
@@ -245,61 +223,48 @@ test.describe("rolagem antes da hidratação", () => {
   }
 });
 
-test.describe("o que dispara o carregamento do JS", () => {
-  /** Sem FCP observável: a corrida cai para toque/tecla ou para o teto de 3 s. */
-  async function semFcp(page: Page, como: "indefinido" | "mudo"): Promise<void> {
-    await page.addInitScript((modo) => {
-      if (modo === "indefinido") {
-        (window as unknown as { PerformanceObserver?: unknown }).PerformanceObserver = undefined;
-      } else {
-        (window as unknown as { PerformanceObserver: unknown }).PerformanceObserver = class {
-          observe() {
-            /* nunca avisa */
-          }
-          disconnect() {
-            /* nada */
-          }
-        };
-      }
-    }, como);
-  }
-
-  /** Marca quando o primeiro JS de /assets/ foi pedido, em ms desde o início. */
-  async function marcarPedido(page: Page): Promise<() => number | null> {
-    let pedido: number | null = null;
-    let inicio = 0;
-    page.on("request", (r) => {
-      if (pedido === null && /\/assets\/[\w.-]+\.js$/u.test(new URL(r.url()).pathname)) {
-        pedido = Date.now() - inicio;
-      }
+test.describe("carregamento da home", () => {
+  for (const modo of ["indefinido", "mudo"] as const) {
+    test(`sem PerformanceObserver útil (${modo}), o contato inicia sem interação`, async ({
+      page,
+    }) => {
+      await page.addInitScript((tipo) => {
+        Object.defineProperty(window, "PerformanceObserver", {
+          configurable: true,
+          value:
+            tipo === "indefinido"
+              ? undefined
+              : class {
+                  observe() {}
+                  disconnect() {}
+                },
+        });
+      }, modo);
+      const pedido = page.waitForRequest("**/site.js", { timeout: 3000 });
+      await page.goto(HOME, { waitUntil: "commit" });
+      await pedido;
+      await expect(page.locator("#form-retorno button")).toBeEnabled();
+      await expect(page.locator(".navcta")).toHaveAttribute("aria-haspopup", "dialog");
     });
-    inicio = Date.now();
-    return () => pedido;
   }
 
-  test("primeira tecla carrega o JS sem esperar os 3 s", async ({ page }) => {
-    await semFcp(page, "mudo");
-    const pedido = await marcarPedido(page);
-    await page.goto(HOME, { waitUntil: "domcontentloaded" });
-    await expect(page.locator("main")).toBeVisible();
-    expect(pedido(), "o JS não deveria ter sido pedido sozinho").toBeNull();
-    const t0 = Date.now();
-    await page.keyboard.press("Shift");
-    await expect.poll(() => pedido(), { timeout: 2_000 }).not.toBeNull();
-    expect(Date.now() - t0).toBeLessThan(2_000);
-    await esperarHidratacao(page);
+  test("a primeira tecla permite usar o link de contato antes de chegar o JS", async ({
+    page,
+    context,
+  }) => {
+    await simularWhatsApp(context);
+    const porta = criarPorta();
+    await segurarJs(page, porta, "**/site.js");
+    await page.goto(HOME, { waitUntil: "commit" });
+    const agendar = page.locator(".navcta");
+    await expect(agendar).toBeVisible();
+    await expect(agendar).not.toHaveAttribute("aria-haspopup", "dialog");
+    await agendar.focus();
+    const [aba] = await Promise.all([context.waitForEvent("page"), page.keyboard.press("Enter")]);
+    await aba.waitForLoadState("domcontentloaded");
+    expect(new URL(aba.url()).hostname).toBe("wa.me");
+    porta.abrir();
+    await expect(agendar).toHaveAttribute("aria-haspopup", "dialog");
+    await expect(page.locator(".bookmodal")).toBeHidden();
   });
-
-  for (const como of ["indefinido", "mudo"] as const) {
-    test(`sem PerformanceObserver útil (${como}) o teto de 3 s carrega o JS`, async ({ page }) => {
-      await semFcp(page, como);
-      const pedido = await marcarPedido(page);
-      await page.goto(HOME, { waitUntil: "domcontentloaded" });
-      await expect.poll(() => pedido(), { timeout: 8_000 }).not.toBeNull();
-      // Nada antes do teto (folga de 400 ms para o relógio do teste)...
-      expect(pedido() ?? 0).toBeGreaterThan(2_600);
-      // ...e ele chega: a página hidrata mesmo sem interação.
-      await esperarHidratacao(page);
-    });
-  }
 });

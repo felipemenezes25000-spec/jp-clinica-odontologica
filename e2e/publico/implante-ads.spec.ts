@@ -53,7 +53,10 @@ test.describe("landing premium de implantes para Ads", () => {
     await expect(page.locator("#video-implante")).toContainText(/animação ilustrativa/i);
 
     await page.goto("/tratamentos/implantes-dentarios");
-    await expect(page.locator("#video-implante video")).toHaveCount(1);
+    const filme = page.locator('main video[aria-label*="Implantes"]');
+    await expect(filme).toHaveCount(1);
+    await expect(filme).toHaveAttribute("src", /implantes-dentarios-filme\.mp4$/u);
+    await expect(filme).toHaveJSProperty("controls", true);
   });
 
   test("não desvia o clique pago para outros tratamentos (o modo orgânico os oferece)", async ({
@@ -62,10 +65,12 @@ test.describe("landing premium de implantes para Ads", () => {
     await page.goto(URL_ANUNCIO);
     await expect(page.getByText("Outros caminhos de cuidado")).toHaveCount(0);
 
-    // A URL orgânica canônica (SEO-01) passou ao modo orgânico: ali os outros
-    // caminhos existem de propósito. Quem não pode ter saída é a landing paga.
+    await expect(page.locator('header a[href^="/tratamentos/"]')).toHaveCount(0);
+
+    // O menu completo e o índice de tratamentos pertencem à página orgânica.
     await page.goto("/tratamentos/implantes-dentarios");
-    await expect(page.getByText("Outros caminhos de cuidado")).toHaveCount(1);
+    await expect(page.locator('main a[href="/tratamentos"]').first()).toBeVisible();
+    await expect(page.locator('#treat-menu a[href="/tratamentos/ortodontia"]')).toHaveCount(1);
   });
 
   test("um clique no CTA do hero gera exatamente um lead comercial", async ({ page }) => {

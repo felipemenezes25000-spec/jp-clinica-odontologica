@@ -38,11 +38,6 @@ export const DESTINOS_COMPLEMENTARES_PUBLICADOS: readonly DestinoComplementarPub
     revisadoEm: "2026-12-12",
   },
   {
-    caminho: "/tratamentos/odontologia-do-esporte",
-    titulo: "Odontologia do esporte",
-    revisadoEm: "2026-12-12",
-  },
-  {
     caminho: "/tratamentos/dtm",
     titulo: "Dor na mandíbula e DTM",
     revisadoEm: "2026-12-12",
@@ -195,11 +190,6 @@ export const DESTINOS_COMPLEMENTARES_PUBLICADOS: readonly DestinoComplementarPub
   {
     caminho: "/conteudo/dente-permanente-arrancado-inteiro",
     titulo: "Dente permanente saiu inteiro após uma pancada. Onde pedir socorro?",
-    revisadoEm: "2026-12-12",
-  },
-  {
-    caminho: "/conteudo/protetor-bucal-no-esporte",
-    titulo: "Como escolher e ajustar um protetor bucal para prática esportiva?",
     revisadoEm: "2026-12-12",
   },
   {

@@ -314,7 +314,7 @@
         "secoes": [
           {
             "titulo": "Atuação na equipe",
-            "texto": "A página Sobre apresenta atuação em distúrbios de ATM, ortopedia esportiva e osteopatia. O registro informado é de fisioterapia. Ao marcar, explique se procura avaliação fisioterapêutica ou orientação odontológica."
+            "texto": "A página Sobre apresenta atuação em distúrbios de ATM e osteopatia. O registro informado é de fisioterapia. Ao marcar, explique se procura avaliação fisioterapêutica ou orientação odontológica."
           },
           {
             "titulo": "Preparar uma consulta",
@@ -2443,46 +2443,6 @@
       }
     ]
   },
-  "/tratamentos/odontologia-do-esporte": {
-    "revisadoEm": "2026-12-12",
-    "perguntas": [
-      {
-        "pergunta": "Esportes sem contato entre atletas podem justificar proteção para a boca?",
-        "resposta": "Sim, quando há possibilidade de queda ou impacto por objeto, mesmo sem adversário. Descreva a atividade e o equipamento que usa. O dentista pode explicar se há indicação de protetor e qual adaptação é necessária.",
-        "fontes": ["https://www.mouthhealthy.org/all-topics-a-z/mouthguards"]
-      },
-      {
-        "pergunta": "O protetor bucal pode ficar na mochila ao sol durante treinos longos?",
-        "resposta": "Pergunte como armazenar o material para evitar deformação. Calor excessivo pode alterar a adaptação de certos protetores. Guarde-o conforme as orientações do fabricante e da equipe e verifique o encaixe antes de usar novamente.",
-        "fontes": ["https://www.mouthhealthy.org/all-topics-a-z/mouthguards"]
-      }
-    ],
-    "textos": [
-      {
-        "titulo": "Odontologia do esporte",
-        "introducao": "Quem pratica esportes pode discutir como proteger dentes e tecidos da boca em situações de impacto. O risco depende da modalidade, do equipamento e de condições como aparelho ou troca de dentes.",
-        "secoes": [
-          {
-            "titulo": "Avaliar proteção compatível",
-            "texto": "Conte com que frequência treina, se usa aparelho e se já sofreu trauma. Um protetor precisa se adaptar à boca e permitir respiração. Leve o dispositivo que utiliza para mostrar pontos de desconforto."
-          },
-          {
-            "titulo": "Rever o encaixe",
-            "texto": "Mudanças da arcada e do aparelho podem exigir reavaliação. Combine quando verificar a adaptação e o que fazer após uma batida. Trauma importante merece atenção imediata, especialmente se houver perda de consciência."
-          },
-          {
-            "titulo": "Atendimento e condições",
-            "texto": "Antes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
-          }
-        ],
-        "fontes": [
-          "https://www.mouthhealthy.org/all-topics-a-z/mouthguards",
-          "https://www.jpclinicaodontologica.com.br/tratamentos",
-          "https://www.jpclinicaodontologica.com.br/urgencia-odontologica"
-        ]
-      }
-    ]
-  },
   "/tratamentos/dtm": {
     "revisadoEm": "2026-12-12",
     "perguntas": [
@@ -3525,7 +3485,7 @@
         "secoes": [
           {
             "titulo": "Quando o próximo passo é uma urgência odontológica",
-            "texto": "Se o impacto quebrou ou deslocou um dente ou fez um dente sair inteiro, procure atendimento odontológico de urgência imediatamente. Conte se o acidente foi uma queda, colisão ou batida durante esporte. A ausência de dor intensa não revela a extensão da lesão."
+            "texto": "Se o impacto quebrou ou deslocou um dente ou fez um dente sair inteiro, procure atendimento odontológico de urgência imediatamente. Conte se o acidente foi uma queda, uma colisão ou uma batida. A ausência de dor intensa não revela a extensão da lesão."
           },
           {
             "titulo": "O que informar à equipe",
@@ -3718,7 +3678,7 @@
         "secoes": [
           {
             "titulo": "Reconheça os intervalos do seu dia",
-            "texto": "Pense em um dia comum. O café é adoçado diversas vezes? Há refrigerante, bebida esportiva ou chá pronto entre as refeições? Um registro dos horários pode mostrar padrões que passam despercebidos quando a conversa se limita aos doces da sobremesa. Inclua também o que costuma beber fora de casa."
+            "texto": "Pense em um dia comum. O café é adoçado diversas vezes? Há refrigerante ou chá pronto entre as refeições? Um registro dos horários pode mostrar padrões que passam despercebidos quando a conversa se limita aos doces da sobremesa. Inclua também o que costuma beber fora de casa."
           },
           {
             "titulo": "Escolha uma mudança possível",
@@ -3759,7 +3719,7 @@
         "secoes": [
           {
             "titulo": "O que observar na rotina",
-            "texto": "Refrigerantes, sucos cítricos e algumas bebidas esportivas podem ser ácidos. Anote quando costuma consumi-los, se os mantém na boca e se surgiu sensibilidade. O desgaste também pode ter relação com ácidos de origem gástrica. Conte ao profissional sobre refluxo ou vômitos recorrentes para que a avaliação considere as diferentes fontes."
+            "texto": "Refrigerantes e sucos cítricos podem ser ácidos. Anote quando costuma consumi-los, se os mantém na boca e se surgiu sensibilidade. O desgaste também pode ter relação com ácidos de origem gástrica. Conte ao profissional sobre refluxo ou vômitos recorrentes para que a avaliação considere as diferentes fontes."
           },
           {
             "titulo": "Como reduzir o contato",
@@ -4274,64 +4234,6 @@
         "fontes": [
           "https://www.nhs.uk/conditions/knocked-out-tooth/",
           "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/"
-        ]
-      }
-    ]
-  },
-  "/conteudo/protetor-bucal-no-esporte": {
-    "revisadoEm": "2026-12-12",
-    "perguntas": [
-      {
-        "pergunta": "Quando vale conversar sobre um protetor bucal para esporte?",
-        "resposta": "Se o esporte envolve contato, quedas ou objetos que podem atingir o rosto, procure orientação sobre proteção. O profissional avalia encaixe, fala e respiração, inclusive quando há aparelho.",
-        "fontes": ["https://www.mouthhealthy.org/all-topics-a-z/mouthguards"]
-      },
-      {
-        "pergunta": "Um protetor bucal esportivo substitui a contenção ortodôntica?",
-        "resposta": "Os dispositivos têm objetivos distintos. O protetor busca reduzir lesões durante o esporte e a contenção mantém o resultado ortodôntico. Mostre seus aparelhos ao dentista para planejar como usá-los.",
-        "fontes": ["https://www.mouthhealthy.org/all-topics-a-z/mouthguards"]
-      },
-      {
-        "pergunta": "Preciso rever o protetor bucal durante a troca dos dentes?",
-        "resposta": "Sim, o encaixe pode mudar com crescimento e erupção dentária. Se ficar apertado, solto ou dificultar a respiração, peça avaliação antes de voltar a usá-lo na atividade.",
-        "fontes": ["https://www.mouthhealthy.org/all-topics-a-z/mouthguards"]
-      },
-      {
-        "pergunta": "Como conciliar aparelho infantil e educação física?",
-        "resposta": "Conte ao dentista quais atividades a criança pratica e se há risco de impacto. Peça orientação sobre protetor adequado ao aparelho e sobre revisão do encaixe durante o crescimento.",
-        "fontes": [
-          "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/primeira-infancia/saude-bucal",
-          "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/"
-        ]
-      },
-      {
-        "pergunta": "Um protetor que solta quando abro a boca continua adequado para o jogo?",
-        "resposta": "Peça avaliação do encaixe antes de contar com a proteção. O dispositivo deve ficar estável e permitir respirar durante a atividade. Informe a modalidade praticada e leve o protetor atual para verificar ajuste ou substituição.",
-        "fontes": ["https://www.mouthhealthy.org/all-topics-a-z/mouthguards"]
-      },
-      {
-        "pergunta": "Uso aparelho fixo e mudei de modalidade esportiva. Preciso rever o protetor?",
-        "resposta": "Vale rever o dispositivo, porque o risco de impacto e o espaço necessário ao redor do aparelho podem mudar. Pergunte se o modelo preserva a proteção sem pressionar os componentes ou dificultar a respiração.",
-        "fontes": ["https://www.mouthhealthy.org/all-topics-a-z/mouthguards"]
-      }
-    ],
-    "textos": [
-      {
-        "titulo": "Como escolher e ajustar um protetor bucal para prática esportiva?",
-        "introducao": "Um protetor bucal adequado ao esporte deve ficar firme e permitir respirar e falar durante a prática. O ajuste é tão importante quanto o modelo. Quem usa aparelho, tem dentes em troca ou reabilitações fixas deve conversar com o dentista antes de escolher o tamanho e o tipo de proteção.",
-        "secoes": [
-          {
-            "titulo": "Compare os modelos pelo encaixe",
-            "texto": "Há protetores prontos, moldáveis e feitos individualmente. Leve o modelo à avaliação se precisar apertar os dentes para mantê-lo no lugar, se ele interfere na respiração ou se machuca a gengiva. Informe qual esporte pratica, a intensidade do contato e se usa outros equipamentos de proteção no rosto."
-          },
-          {
-            "titulo": "Inspecione antes de voltar ao treino",
-            "texto": "Lave conforme as instruções e guarde em recipiente que permita ventilação. Observe rachaduras, deformações e mudanças de encaixe. Em crianças e adolescentes, o crescimento e a troca de dentes exigem atenção. Se ocorrer uma pancada com dor, mobilidade ou mudança na mordida, procure avaliação mesmo que estivesse usando o protetor."
-          }
-        ],
-        "fontes": [
-          "https://www.mouthhealthy.org/all-topics-a-z/mouthguards",
-          "https://www.nhs.uk/conditions/chipped-broken-or-cracked-tooth/"
         ]
       }
     ]

@@ -13,6 +13,8 @@ const PAGINAS_FIXAS = [
   { caminho: "/tratamentos", titulo: "Tratamentos (índice)" },
   { caminho: "/sobre", titulo: "Sobre a clínica (história, equipe, responsável técnica)" },
   { caminho: "/como-chegar", titulo: "Como chegar" },
+  { caminho: "/convenios", titulo: "Convênios odontológicos" },
+  { caminho: "/duvidas", titulo: "Perguntas frequentes sobre a clínica" },
   { caminho: "/urgencia-odontologica", titulo: "Urgência odontológica (horário e contato)" },
   { caminho: "/politica-de-privacidade", titulo: "Política de privacidade" },
   { caminho: "/carreiras", titulo: "Vagas" },

@@ -123,3 +123,7 @@ apresentacao
 # Pesquisa interna e rascunhos de saúde aguardando revisão humana.
 /docs/content-review
 /docs/seo-aeo-geo
+
+/olympus/dist
+/public/assets/revista
+/olympus/__pycache__
