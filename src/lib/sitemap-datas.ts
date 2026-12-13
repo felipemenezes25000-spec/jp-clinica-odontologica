@@ -16,7 +16,7 @@
  */
 export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assinatura: string }>> = {
   "/": { lastmod: "2026-12-12", assinatura: "183e60eef59d04" },
-  "/tratamentos": { lastmod: "2026-12-12", assinatura: "110fd193e96fd0" },
+  "/tratamentos": { lastmod: "2026-12-12", assinatura: "1da3c56c596dea" },
   "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-12", assinatura: "0bab90f6943acf" },
   "/tratamentos/clareamento-dental": { lastmod: "2026-12-12", assinatura: "0647db9549986e" },
   "/tratamentos/restauracoes": { lastmod: "2026-12-12", assinatura: "02963c218bef16" },

@@ -698,6 +698,16 @@
           "https://www.nidcr.nih.gov/health-info/tooth-decay",
           "https://www.jpclinicaodontologica.com.br/tratamentos/restauracoes"
         ]
+      },
+      {
+        "id": "faceta-ou-restauracao-em-resina",
+        "pergunta": "Faceta ou restauração em resina para reparar um dente da frente?",
+        "resposta": "A escolha depende do que precisa ser reparado e da quantidade de dente preservada. Na avaliação, o dentista pode explicar se é possível restaurar apenas a região afetada ou se a cobertura da face da frente faria sentido.\n\nA restauração direta aplica material na região a reconstruir. A faceta recobre a face visível do dente e pode ser de resina ou cerâmica. A indicação depende da extensão do dano, da mordida, das condições do dente e do que precisaria ser removido para cada opção. Pergunte quais alternativas preservam mais estrutura no seu caso e como é a manutenção.",
+        "fontes": [
+          "https://www.mouthhealthy.org/all-topics-a-z/dental-filling-options",
+          "https://www.mouthhealthy.org/all-topics-a-z/veneers",
+          "https://www.jpclinicaodontologica.com.br/tratamentos/facetas"
+        ]
       }
     ],
     "textos": [
@@ -2394,6 +2404,16 @@
         "fontes": [
           "https://www.nhs.uk/tests-and-treatments/braces/",
           "https://www.jpclinicaodontologica.com.br/tratamentos/ortodontia"
+        ]
+      },
+      {
+        "id": "orcamento-de-alinhadores",
+        "pergunta": "O que conferir no orçamento de alinhadores?",
+        "resposta": "O preço depende da avaliação e das etapas propostas. Peça à clínica uma proposta por escrito, com o sistema de alinhadores indicado e o que está incluído no acompanhamento.\n\nCompare os itens das propostas. Confira se a avaliação, os exames indicados, as placas, eventuais ajustes do planejamento e a contenção estão no valor apresentado ou serão cobrados separadamente. Pergunte também como funciona a substituição de uma placa perdida. Se algum item não estiver claro, peça que a equipe explique antes de aceitar.",
+        "fontes": [
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://www.jpclinicaodontologica.com.br/conteudo/comparar-alinhadores-e-aparelhos#duvida-8"
         ]
       }
     ],
