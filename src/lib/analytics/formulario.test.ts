@@ -32,18 +32,18 @@ describe("rastrearEnvioDeFormulario", () => {
     expect(camada[1]?.["channel"]).toBe("formulario");
   });
 
-  it("numa página de tratamento, o lead leva o tratamento", () => {
+  it("numa página de tratamento, o evento preserva a privacidade do tratamento", () => {
     const camada = emPagina("/tratamentos/ortodontia");
     rastrearEnvioDeFormulario(form);
     expect(camada.filter((i) => i["event"] === "generate_lead")).toHaveLength(1);
-    expect(camada[1]?.["treatment"]).toBe("ortodontia");
+    expect(camada[1]).not.toHaveProperty("treatment");
   });
 
   it("candidatura não é lead: vira career_apply", () => {
     const camada = emPagina("/trabalhe-conosco", "?vaga=recepcao");
     rastrearEnvioDeFormulario(form);
     expect(eventos(camada)).toEqual(["form_submit", "career_apply"]);
-    expect(camada[1]?.["vaga"]).toBe("recepcao");
+    expect(camada[1]).not.toHaveProperty("vaga");
   });
 
   it.each(["/rh", "/rh/vagas", "/crc", "/crc/inbox"])(

@@ -44,7 +44,6 @@ const texto: Rascunho = {
       fonte: "Ministério da Saúde",
     },
   ],
-  tratamentoRelacionado: "restauracoes",
 };
 
 export default texto;

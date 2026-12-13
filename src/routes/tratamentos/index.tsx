@@ -7,7 +7,7 @@ import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
 import { Trilha } from "@/components/site/conteudo/Trilha";
 import { RESUMOS } from "@/components/site/tratamento/resumos";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { NOME_DO_HUB, dadosEstruturadosDoHubDeTratamentos } from "@/lib/dadosEstruturados";
 import { CLINICA, CUIDADOS_COMPLEMENTARES, HISTORIA, SITE_URL, TRATAMENTOS } from "@/lib/jp";
 import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/tratamentos/")({
 });
 
 function IndiceDeTratamentos() {
-  const wa = useContatoWhatsApp("orientacao");
+  const wa = contatoWhatsApp("orientacao");
 
   return (
     <div className="site min-h-dvh">

@@ -2,7 +2,7 @@ import { FloatingCTA } from "@/components/site/FloatingCTA";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import type { Artigo } from "@/lib/conteudo/artigos";
 import { NOME_DO_INDICE } from "@/lib/conteudo/resumo";
 import { outrosArtigos, tratamentoDoArtigo } from "@/lib/conteudo/relacionados";
@@ -26,7 +26,7 @@ export function PaginaDeArtigo({ artigo }: { artigo: Artigo }) {
   // Mensagem NEUTRA de propósito: não cita o tema de saúde do artigo. Quem lê
   // sobre canal ou DTM não deve ver o assunto gravado na conversa só por ter
   // clicado; a recepção pergunta o motivo.
-  const wa = useContatoWhatsApp("agendar");
+  const wa = contatoWhatsApp("agendar");
   const revisor =
     artigo.revisorExterno ??
     (artigo.revisor === RESPONSAVEL_TECNICA.nome ? RESPONSAVEL_TECNICA : null);

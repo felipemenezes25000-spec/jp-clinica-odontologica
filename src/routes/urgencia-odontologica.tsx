@@ -7,7 +7,7 @@ import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
 import { LINK_DA_ROTA } from "@/components/site/comoChegar/dados";
 import { Trilha } from "@/components/site/conteudo/Trilha";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 // Alias de propósito: o índice leve (sem o corpo dos artigos) entra com o nome ARTIGOS, para o
 // corpo do arquivo seguir igual (a assinatura do sitemap lê o corpo e o lastmod não pode mudar).
 import { INDICE_DE_ARTIGOS as ARTIGOS } from "@/lib/conteudo/indice";
@@ -68,7 +68,7 @@ export const Route = createFileRoute("/urgencia-odontologica")({
 });
 
 function Urgencia() {
-  const wa = useContatoWhatsApp("urgencia");
+  const wa = contatoWhatsApp("urgencia");
 
   return (
     <div className="site min-h-dvh">

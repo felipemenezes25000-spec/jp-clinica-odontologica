@@ -16,5 +16,5 @@ import foto1200 from "@/assets/consultorio-implantes-1.webp";
 export const FOTO_DO_TOPO = {
   src: foto1200,
   srcSet: `${foto640} 640w, ${foto720} 720w, ${foto900} 900w, ${foto1200} 1200w`,
-  sizes: "(min-width: 1024px) 40vw, 92vw",
+  sizes: "(min-width: 1360px) 544px, (min-width: 1024px) 40vw, (min-width: 592px) 544px, 92vw",
 };

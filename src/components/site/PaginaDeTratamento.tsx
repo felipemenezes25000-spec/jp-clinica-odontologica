@@ -23,7 +23,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingCTA } from "@/components/site/FloatingCTA";
 import { SkipLink } from "@/components/site/SkipLink";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { TRATAMENTOS } from "@/lib/jp";
 import {
   Avaliacoes,
@@ -69,12 +69,7 @@ export function PaginaDeTratamento({
   const index = TRATAMENTOS.findIndex((item) => item.slug === slug);
   const tratamento = TRATAMENTOS[index];
 
-  /*
-   * O HOOK VEM ANTES DO `return` DE PÁGINA INEXISTENTE, e não por estilo: a
-   * regra dos hooks proíbe chamada condicional, e um `useContatoWhatsApp` depois
-   * do early return quebraria a ordem entre um render e o seguinte.
-   */
-  const wa = useContatoWhatsApp("agendar", tratamento?.titulo);
+  const wa = contatoWhatsApp("agendar");
   const anuncio = modo === "anuncio";
 
   if (!tratamento) {
@@ -127,7 +122,7 @@ export function PaginaDeTratamento({
       {/* O CTA que acompanha a rolagem fala do MESMO tratamento que a página.
           Sem isto, a barra flutuante da página de implante abria o WhatsApp com
           a mensagem genérica do site — e é ela que a pessoa usa depois de ler. */}
-      <FloatingCTA assunto={tratamento.titulo} />
+      <FloatingCTA />
     </div>
   );
 }

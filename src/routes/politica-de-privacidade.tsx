@@ -208,15 +208,9 @@ function PoliticaDePrivacidade() {
 
             <Secao id="dados-recebidos">
               <p>
-                No formulário de contato, recebemos os dados que você preenche: nome, telefone,
-                forma de contato preferida, assunto de interesse, melhor período e, se você optar
-                por escrever, o conteúdo da mensagem.
-              </p>
-              <p>
-                Quando o acesso ao site contém parâmetros de campanha, também podemos registrar a
-                página de origem e identificadores de atribuição presentes na URL — por exemplo UTM,
-                gclid ou fbclid — para entender qual divulgação trouxe o contato. Esses parâmetros
-                só são registrados quando já estão presentes no endereço acessado.
+                O formulário solicita seu nome e telefone para a recepção responder ao contato. O
+                botão abre o WhatsApp com uma saudação. Na conversa, você escolhe o que compartilhar
+                com a clínica.
               </p>
               <p>
                 No portal de carreiras, são tratados os dados informados na candidatura e os dados
@@ -244,12 +238,9 @@ function PoliticaDePrivacidade() {
                 perguntar.
               </p>
               <p>
-                Independentemente de cookies, quando o endereço acessado já contém parâmetros de
-                campanha (UTM, <em>gclid</em>, <em>fbclid</em> e equivalentes), o site registra
-                esses parâmetros durante a sessão para saber qual divulgação trouxe o contato. São
-                identificadores de campanha, não de pessoa: nome, telefone, e-mail e qualquer
-                conteúdo que você escreva <strong>não entram</strong> nesse registro nem são
-                enviados às ferramentas de análise ou de anúncios.
+                Nas páginas institucionais elegíveis, a medição depende da sua escolha. O site
+                informa ações como um clique de contato e o canal escolhido. Nome, telefone,
+                tratamento e texto da conversa ficam fora desses eventos.
               </p>
             </Secao>
 
@@ -266,7 +257,7 @@ function PoliticaDePrivacidade() {
                   evitar cadastros duplicados e proteger os formulários contra uso automatizado
                   indevido;
                 </li>
-                <li>entender a origem de contatos e a efetividade das divulgações da clínica;</li>
+                <li>acompanhar os cliques de contato nas páginas com medição permitida;</li>
                 <li>conduzir processos seletivos quando você envia uma candidatura.</li>
               </ul>
               <p>

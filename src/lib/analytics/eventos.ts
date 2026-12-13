@@ -1,4 +1,3 @@
-import { atribuicaoDaSessao, camposDeAtribuicao } from "./atribuicao";
 import { ehPaginaSensivel, rotaInterna, tratamentoDaRota } from "./rotas";
 
 /**
@@ -69,20 +68,6 @@ export type DadosDeEvento = Record<string, string>;
  * Todos os eventos passam por consentimento: o Consent Mode do GTM os trata como
  * negados até o "aceito", e o Pixel fica em `fbq('consent','revoke')`.
  */
-const ATRIBUICAO = [
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_content",
-  "utm_term",
-  "gclid",
-  "fbclid",
-  "gbraid",
-  "wbraid",
-  "landing_page",
-] as const;
-const DO_CLIQUE = ["origem", "rotulo", "pagina", "treatment"] as const;
-
 export type EspecificacaoDeEvento = {
   /** Quando o evento é emitido. */
   gatilho: string;
@@ -97,48 +82,48 @@ export const ESPECIFICACAO_DE_EVENTOS: Readonly<Record<Evento, EspecificacaoDeEv
     gatilho:
       "Clique em WhatsApp com pedido de avaliação/valores (lead_stage=intencao) ou envio do formulário (lead_stage=formulario_enviado). A única conversão.",
     meta: "Lead",
-    parametros: [...ATRIBUICAO, "event_id", ...DO_CLIQUE, "formulario", "channel", "lead_stage"],
+    parametros: ["event_id", "channel"],
   },
   contact_click: {
     gatilho: "Clique em WhatsApp sem intenção comercial específica.",
     meta: "Contact",
-    parametros: [...DO_CLIQUE, "channel"],
+    parametros: ["channel"],
   },
   phone_click: {
     gatilho: "Clique em link tel:.",
     meta: "Contact",
-    parametros: [...DO_CLIQUE, "channel"],
+    parametros: ["channel"],
   },
   treatment_view: {
     // Sem `meta` de propósito: o ViewContent na Meta enviaria a URL de uma página
     // de tratamento (interesse de saúde) e nada que otimize Lead precisa dele.
     gatilho:
       "Abertura de página de tratamento (orgânica ou de anúncio), inclusive navegação interna.",
-    parametros: ["pagina", "treatment"],
+    parametros: [],
   },
   form_start: {
     gatilho: "Primeiro foco em campo de um formulário público.",
-    parametros: ["pagina", "formulario"],
+    parametros: [],
   },
   form_submit: {
     gatilho: "Envio de formulário público; acompanha o generate_lead, não é conversão.",
-    parametros: ["pagina", "formulario"],
+    parametros: [],
   },
   map_click: {
     gatilho: "Clique em link do Google Maps (rota).",
-    parametros: [...DO_CLIQUE],
+    parametros: [],
   },
   review_click: {
     gatilho: "Clique no selo/link de avaliações do Google.",
-    parametros: [...DO_CLIQUE],
+    parametros: [],
   },
   career_view: {
     gatilho: "Abertura de /carreiras ou de uma vaga.",
-    parametros: ["pagina", "vaga"],
+    parametros: [],
   },
   career_apply: {
     gatilho: "CTA para /trabalhe-conosco (etapa=cta) ou envio da candidatura (etapa=submit).",
-    parametros: [...DO_CLIQUE, "formulario", "etapa", "vaga"],
+    parametros: [],
   },
 };
 
@@ -165,22 +150,18 @@ export const META_POR_EVENTO: Partial<Record<Evento, string>> = Object.fromEntri
 /**
  * O que a Meta pode receber junto de um evento — e só isto.
  *
- * O `dataLayer` (GTM/GA4) recebe a carga completa, porque é nele que o
- * relatório de funil por tratamento é montado. A Meta, não: `treatment`,
- * `pagina`, `rotulo`, `origem`, `landing_page` e os UTMs (o `utm_term` de
- * busca paga é a própria palavra digitada, como "implante dentário") revelam o
- * interesse de uma pessoa num procedimento de saúde. A otimização de `Lead`
- * não precisa de nenhum deles; ela precisa do evento e do `eventID`.
- *
- * Lista de PERMITIDOS, e não de proibidos: um campo novo adicionado à carga
- * amanhã fica fora da Meta até alguém decidir, de propósito, que ele pode ir.
+ * Tanto GTM quanto Meta recebem apenas campos de vocabulário fechado.
  */
 const CAMPOS_PERMITIDOS_NA_META = new Set(["channel"]);
 
 export function cargaParaMeta(carga: DadosDeEvento): DadosDeEvento {
   const saida: DadosDeEvento = {};
   for (const [chave, valor] of Object.entries(carga)) {
-    if (CAMPOS_PERMITIDOS_NA_META.has(chave)) saida[chave] = valor;
+    if (
+      CAMPOS_PERMITIDOS_NA_META.has(chave) &&
+      ["whatsapp", "telefone", "formulario"].includes(valor)
+    )
+      saida[chave] = valor;
   }
   return saida;
 }
@@ -238,13 +219,11 @@ export function rastrear(evento: Evento, dados: DadosDeEvento = {}): void {
     // medição, mesmo que algum chamador esqueça de checar.
     if (rotaInterna(window.location.pathname)) return;
 
-    // Só a conversão leva a atribuição junto. Pendurá-la em `map_click` encheria
-    // o relatório de colunas repetidas sem responder a pergunta nenhuma.
     const eventId = evento === "generate_lead" ? novoEventId() : null;
-    const carga: DadosDeEvento =
-      eventId !== null
-        ? { ...camposDeAtribuicao(atribuicaoDaSessao()), event_id: eventId, ...dados }
-        : { ...dados };
+    const carga = ESPECIFICACAO_DE_EVENTOS[evento].parametros.includes("channel")
+      ? cargaParaMeta(dados)
+      : {};
+    if (eventId !== null) carga["event_id"] = eventId;
 
     window.dataLayer ??= [];
     window.dataLayer.push({ event: evento, ...carga });

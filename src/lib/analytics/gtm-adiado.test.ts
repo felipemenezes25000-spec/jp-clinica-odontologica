@@ -171,10 +171,6 @@ describe("GTM adiado", () => {
     expect(cliques).toHaveLength(1);
     expect(cliques[0]).toEqual({
       event: "gtm.linkClick",
-      "gtm.element": WHATSAPP,
-      "gtm.elementClasses": "botao botao-acento",
-      "gtm.elementId": "cta-whats",
-      "gtm.elementTarget": "_blank",
       "gtm.elementUrl": "https://wa.me/5511976165117",
     });
     // Sem `gtm.triggers`: o gatilho do contêiner aceita vazio (^$).
@@ -182,16 +178,13 @@ describe("GTM adiado", () => {
     expect(a.anexados).toHaveLength(1);
   });
 
-  it("link sem id, classe ou alvo manda texto vazio, não undefined", () => {
+  it("o clique em telefone informa apenas o destino institucional", () => {
     vi.stubEnv("VITE_GTM_ID", "GTM-ABC1234");
     const a = ambiente("loading");
     rodar(scriptDoGTM() ?? "", a);
     a.disparar("click", dentroDe({ href: "tel:+551139759902" }));
     expect(cliquesNoDataLayer(a)[0]).toMatchObject({
       "gtm.elementUrl": "tel:+551139759902",
-      "gtm.elementId": "",
-      "gtm.elementClasses": "",
-      "gtm.elementTarget": "",
     });
   });
 
@@ -238,9 +231,7 @@ describe("GTM adiado", () => {
     );
     const url = cliquesNoDataLayer(a)[0]?.["gtm.elementUrl"];
     expect(url).toBe("https://wa.me/5511976165117");
-    const tudo = JSON.stringify(
-      (a.w.dataLayer ?? []).map((x) => ({ ...x, "gtm.element": undefined })),
-    );
+    const tudo = JSON.stringify(a.w.dataLayer);
     expect(tudo).not.toMatch(/implante|text=|avalia|IMP-G/iu);
     // O gatilho do contêiner (regex sobre a Click URL) continua casando.
     expect(String(url)).toMatch(/wa\.me|whatsapp/u);

@@ -6,7 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
 import { Trilha } from "@/components/site/conteudo/Trilha";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { dadosEstruturadosDoSobre } from "@/lib/dadosEstruturados";
 import {
   CLINICA,
@@ -62,7 +62,7 @@ export const Route = createFileRoute("/sobre")({
 });
 
 function Sobre() {
-  const wa = useContatoWhatsApp("orientacao");
+  const wa = contatoWhatsApp("orientacao");
 
   return (
     <div className="site min-h-dvh">

@@ -20,7 +20,7 @@ import {
 } from "@/components/site/lp/Secoes";
 import { Topo } from "@/components/site/lp/Topo";
 import { SkipLink } from "@/components/site/SkipLink";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { fotoDoTratamento } from "@/components/site/tratamento/fotos-dos-tratamentos";
 import { DEPOIMENTOS_NO_SITE, PUBLICAR_DEPOIMENTOS, TRATAMENTOS } from "@/lib/jp";
 
@@ -33,8 +33,6 @@ import { DEPOIMENTOS_NO_SITE, PUBLICAR_DEPOIMENTOS, TRATAMENTOS } from "@/lib/jp
  * preço ou desconto: o texto fala de avaliação e de exames, que é o que a
  * clínica pode afirmar.
  */
-
-const ASSUNTO = "Implantes dentários";
 
 // Numa IIFE, e não num `if` solto: o componente é uma `function`, e o
 // TypeScript não leva o estreitamento do módulo para dentro dela.
@@ -110,7 +108,7 @@ export function PaginaImplanteAds({
 }: {
   organico?: { trilha: React.ReactNode; extras: React.ReactNode; rodape: React.ReactNode };
 } = {}) {
-  const wa = useContatoWhatsApp("informacoes", ASSUNTO);
+  const wa = contatoWhatsApp("informacoes");
 
   if (PUBLICAR_DEPOIMENTOS && !DEPOIMENTO_PRINCIPAL) {
     throw new Error("Depoimento esperado não encontrado em DEPOIMENTOS.");
@@ -253,7 +251,6 @@ export function PaginaImplanteAds({
       )}
 
       <FloatingCTA
-        assunto={ASSUNTO}
         intencao="informacoes"
         titulo="Pensando em implante?"
         subtitulo="Veja avaliação, valores, horários e como funcionam as etapas antes de decidir."

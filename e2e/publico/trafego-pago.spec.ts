@@ -88,32 +88,12 @@ function ctaWhatsApp(page: Page) {
   return page.locator('a[href*="wa.me"]:visible').first();
 }
 
-/**
- * A mensagem do primeiro CTA de WhatsApp, esperando a hidratação.
- *
- * A referência de campanha é acrescentada por `useContatoWhatsApp` depois que o
- * componente monta — de propósito, para o HTML servido e o hidratado serem
- * iguais. Ler o `href` no instante do `load` devolveria a versão sem referência,
- * e o teste estaria medindo o primeiro render em vez do que a pessoa clica.
- */
+/** Lê a mensagem pré-preenchida que a recepção receberia. */
 async function mensagemDoPrimeiroCTA(page: Page): Promise<string> {
   const cta = ctaWhatsApp(page);
   await expect(cta).toBeVisible();
   const href = (await cta.getAttribute("href")) ?? "";
   return decodeURIComponent(href.split("text=")[1] ?? "");
-}
-
-/** A atribuição guardada, esperando o efeito que a grava. Mesma corrida de
- *  `esperarEvento`: `registrarEntrada` roda depois da hidratação. */
-async function atribuicaoGuardada(page: Page): Promise<Record<string, string>> {
-  await expect
-    .poll(async () => page.evaluate(() => sessionStorage.getItem("jp:atribuicao")), {
-      timeout: 10_000,
-    })
-    .not.toBeNull();
-
-  const cru = await page.evaluate(() => sessionStorage.getItem("jp:atribuicao"));
-  return JSON.parse(cru ?? "{}") as Record<string, string>;
 }
 
 /**
@@ -236,11 +216,11 @@ test.describe("o modo anúncio da landing de implante", () => {
     await expect(heroCta).toBeVisible();
     expect(((await heroCta.textContent()) ?? "").toLowerCase()).toContain("implante");
 
-    // E a mensagem que ele abre continua falando do tratamento e da campanha.
+    // O rótulo informa sobre a página. A mensagem externa mantém o pedido genérico.
     const msg = decodeURIComponent(
       ((await heroCta.getAttribute("href")) ?? "").split("text=")[1] ?? "",
     );
-    expect(msg.toLowerCase()).toContain("implante");
+    expect(msg.toLowerCase()).not.toMatch(/implante|ref\.:/iu);
   });
 
   test("a localização aparece na primeira dobra, fora do rodapé", async ({ page }) => {
@@ -334,30 +314,17 @@ test.describe("o modo anúncio da landing de implante", () => {
 });
 
 test.describe("a atribuição da campanha", () => {
-  test("captura UTM e gclid, e guarda pela sessão", async ({ page }) => {
+  test("o identificador da campanha fica fora do armazenamento da sessão", async ({ page }) => {
     await page.goto(URL_ANUNCIO);
-
-    const a = await atribuicaoGuardada(page);
-    expect(a["utmSource"]).toBe("google");
-    expect(a["utmMedium"]).toBe("cpc");
-    expect(a["utmCampaign"]).toBe("implante_search");
-    expect(a["utmContent"]).toBe("a01");
-    expect(a["gclid"]).toBe("TEST123");
-    expect(a["tratamento"]).toBe("implantes-dentarios");
-    expect(a["landingPage"]).toBe("/implante-dentario");
+    await esperarEvento(page, "treatment_view");
+    expect(await page.evaluate(() => sessionStorage.getItem("jp:atribuicao"))).toBeNull();
   });
 
-  test("sobrevive à navegação interna — o último clique é sempre interno", async ({ page }) => {
-    await page.goto(URL_ANUNCIO);
-    await atribuicaoGuardada(page);
-
-    // Sair da LP e voltar por uma URL limpa não pode apagar a campanha: se
-    // apagasse, toda conversão pareceria orgânica.
+  test("limpa o registro de atribuição de uma visita anterior", async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem("jp:atribuicao", "legado"));
     await page.goto("/tratamentos/implantes-dentarios");
-
-    const a = await atribuicaoGuardada(page);
-    expect(a["gclid"]).toBe("TEST123");
-    expect(a["utmCampaign"]).toBe("implante_search");
+    await esperarEvento(page, "treatment_view");
+    expect(await page.evaluate(() => sessionStorage.getItem("jp:atribuicao"))).toBeNull();
   });
 
   test("o gclid não vaza para a mensagem do paciente", async ({ page }) => {
@@ -370,58 +337,21 @@ test.describe("a atribuição da campanha", () => {
   });
 });
 
-test.describe("o WhatsApp mantém o contexto do implante", () => {
-  test("o CTA do hero fala de implantes e traz a referência curta", async ({ page }) => {
-    await page.goto(URL_ANUNCIO);
-    /*
-     * O CTA DO HERO, e não o primeiro link visível: na landing de implante o
-     * WhatsApp do cabeçalho aparece em toda largura e vem antes no documento.
-     * A intenção é "informacoes" (6334b23) — quem clica num anúncio de
-     * implante quer saber valor e horário antes de marcar.
-     */
-    const hero = page.locator('main a.button-primary[href*="wa.me"]').first();
-    const mensagemDoHero = async () => {
-      await expect(hero).toBeVisible();
-      return decodeURIComponent(((await hero.getAttribute("href")) ?? "").split("text=")[1] ?? "");
-    };
-    // A referência só existe depois da hidratação — por isso o `poll`.
-    await expect.poll(mensagemDoHero).toContain("Ref.:");
-
-    const mensagem = await mensagemDoHero();
-    expect(mensagem.toLowerCase()).toContain("implante");
-    expect(mensagem).toContain("valores, horários e como funciona a avaliação");
-    // `IMP` = implante, `G` = Google, `A01` = o criativo de `utm_content`.
-    expect(mensagem).toContain("Ref.: IMP-G-A01");
-  });
-
-  test("o CTA que acompanha a rolagem também — era ele que ficava genérico", async ({ page }) => {
-    await page.goto(URL_ANUNCIO);
-    await page.evaluate(() => {
-      window.scrollTo(0, document.body.scrollHeight);
+test.describe("WhatsApp nas páginas de anúncio", () => {
+  for (const destino of [URL_ANUNCIO, "/implante-dentario"]) {
+    test(`mensagens neutras em ${destino}`, async ({ page }) => {
+      await page.goto(destino);
+      const links = page.locator('a[href*="wa.me"]');
+      await expect(links.first()).toBeAttached();
+      for (const href of await links.evaluateAll((itens) =>
+        itens.map((a) => a.getAttribute("href") ?? ""),
+      )) {
+        const mensagem = new URL(href).searchParams.get("text");
+        expect(mensagem).toBeTruthy();
+        expect(mensagem).not.toMatch(/implante|ref\.:|gclid|utm_/iu);
+      }
     });
-
-    const flutuantes = page.locator('a[href*="wa.me"]');
-    const total = await flutuantes.count();
-    expect(total).toBeGreaterThan(1);
-
-    // TODOS os links de WhatsApp da LP falam do mesmo tratamento. É a asserção
-    // que pega o caso de alguém acrescentar um CTA novo sem contexto.
-    for (let i = 0; i < total; i++) {
-      const href = (await flutuantes.nth(i).getAttribute("href")) ?? "";
-      const mensagem = decodeURIComponent(href.split("text=")[1] ?? "");
-      expect(mensagem.toLowerCase()).toContain("implante");
-    }
-  });
-
-  test("sem campanha, a mensagem não ganha referência nenhuma", async ({ page }) => {
-    await page.goto("/implante-dentario");
-    await expect
-      .poll(async () => (await mensagemDoPrimeiroCTA(page)).toLowerCase())
-      .toContain("implante");
-
-    const mensagem = await mensagemDoPrimeiroCTA(page);
-    expect(mensagem).not.toContain("Ref.:");
-  });
+  }
 });
 
 test.describe("dupla contagem — o teste que não pode ficar verde por acaso", () => {
@@ -454,11 +384,11 @@ test.describe("dupla contagem — o teste que não pode ficar verde por acaso", 
 
     const lead = (await eventos(page)).find((e) => e["event"] === "generate_lead");
     expect(lead).toBeDefined();
-    expect(lead?.["treatment"]).toBe("implantes-dentarios");
+    expect(lead).not.toHaveProperty("treatment");
     expect(lead?.["channel"]).toBe("whatsapp");
-    expect(lead?.["utm_campaign"]).toBe("implante_search");
-    expect(lead?.["utm_content"]).toBe("a01");
-    expect(lead?.["gclid"]).toBe("TEST123");
+    expect(lead).not.toHaveProperty("utm_campaign");
+    expect(lead).not.toHaveProperty("utm_content");
+    expect(lead).not.toHaveProperty("gclid");
     // O gancho para a Conversion API: sem `event_id` comum, a Meta contaria o
     // evento do navegador e o do servidor como dois.
     expect(String(lead?.["event_id"] ?? "")).not.toHaveLength(0);
@@ -485,7 +415,7 @@ test.describe("dupla contagem — o teste que não pode ficar verde por acaso", 
 
     const vistas = (await eventos(page)).filter((e) => e["event"] === "treatment_view");
     expect(vistas).toHaveLength(1);
-    expect(vistas[0]?.["treatment"]).toBe("implantes-dentarios");
+    expect(vistas[0]).not.toHaveProperty("treatment");
   });
 });
 
@@ -558,6 +488,11 @@ test.describe("nada disso pode impedir o paciente de falar com a clínica", () =
      * FECHAR do CTA flutuante, cujo rótulo acessível é "Fechar convite para
      * agendar" — e o teste clicava em fechar achando que enviava.
      */
+    await page
+      .context()
+      .route("https://wa.me/**", (route) =>
+        route.fulfill({ status: 200, body: "Contato simulado" }),
+      );
     const [popup] = await Promise.all([
       page.waitForEvent("popup", { timeout: 15_000 }),
       page.locator("form button[type='submit']").click(),
@@ -573,7 +508,7 @@ test.describe("nada disso pode impedir o paciente de falar com a clínica", () =
     expect(popup.url()).toMatch(/wa\.me|whatsapp\.com/u);
     // O `+` é espaço em querystring, e `decodeURIComponent` não o converte —
     // por isso a troca antes de procurar o nome.
-    expect(decodeURIComponent(popup.url()).replace(/\+/gu, " ")).toContain("Maria Teste");
+    expect(decodeURIComponent(popup.url()).replace(/\+/gu, " ")).not.toMatch(/Maria|11999999999/u);
   });
 });
 
@@ -595,7 +530,7 @@ test.describe("as outras sete rotas pagas", () => {
 
       const vistas = (await eventos(page)).filter((e) => e["event"] === "treatment_view");
       expect(vistas).toHaveLength(1);
-      expect(vistas[0]?.["treatment"]).toBe(slug);
+      expect(vistas[0]).not.toHaveProperty("treatment");
 
       await expect(page.locator("h1")).toHaveCount(1);
     });

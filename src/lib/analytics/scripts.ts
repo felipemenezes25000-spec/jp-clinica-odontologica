@@ -23,6 +23,7 @@
  * como sem consentimento.
  */
 
+import { CLINICA } from "@/lib/jp";
 import { ehPaginaSensivel, PREFIXOS_SENSIVEIS, REGEX_ROTA_INTERNA, ROTAS_PAGAS } from "./rotas";
 
 /**
@@ -73,7 +74,7 @@ export const SCRIPT_CONSENTIMENTO = [
   "try{var c=localStorage.getItem('jp:consentimento');",
   // ad_personalization fica negado mesmo com o aceite (site de saúde: nada de
   // remarketing por interesse em tratamento). Ver `sinais()` em consentimento.ts.
-  "if(c==='aceito'){gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'});}",
+  "if(c==='aceito'){gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'denied',ad_personalization:'denied'});}",
   "}catch(e){}",
 ].join("");
 
@@ -168,7 +169,7 @@ export function scriptDoGTM(): string | null {
     // `gtm.start`. A decisão é pela URL real, em tempo de execução.
     `(function(w,d,s,l,i){function I(){return /${REGEX_ROTA_INTERNA.source}/.test((w.location&&w.location.pathname)||'');}if(I())return;`,
     "w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
-    "function c(){if(w.__jpGtm||I())return;w.__jpGtm=1;var j=d.createElement(s);j.async=true;",
+    "function c(){if(w.__jpGtm||I()||(typeof permitido==='function'&&!permitido()))return;w.__jpGtm=1;var j=d.createElement(s);j.async=true;",
     "j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);}",
     "function a(t){(w.requestIdleCallback||function(f){setTimeout(f,1)})(c,{timeout:t});}",
     "var p=0;function g(e){if(w.__jpGtm)return;var x=e&&e.target,k=x&&x.closest&&x.closest('a[href]');",
@@ -176,9 +177,10 @@ export function scriptDoGTM(): string | null {
     "function f(){setTimeout(function(){a(2000);},8000);}",
     "if(d.readyState==='complete')f();else w.addEventListener('load',f);",
     "['pointerdown','keydown','touchstart','scroll'].forEach(function(e){w.addEventListener(e,g,{passive:true,capture:true});});",
-    "function n(e){if(I())return;var m=w.google_tag_manager;if(m&&m[i])return;var x=e&&e.target,k=x&&x.closest&&x.closest('a[href]');if(!k)return;",
-    "w[l].push({event:'gtm.linkClick','gtm.element':k,'gtm.elementClasses':k.className||'','gtm.elementId':k.id||'',",
-    "'gtm.elementTarget':k.target||'','gtm.elementUrl':(k.href||'').split('?')[0].split('#')[0]});c();}",
+    "function n(e){if(I()||(typeof permitido==='function'&&!permitido()))return;var m=w.google_tag_manager;if(m&&m[i])return;var x=e&&e.target,k=x&&x.closest&&x.closest('a[href]');if(!k)return;",
+    "var url=(k.href||'').split('?')[0].split('#')[0];",
+    `if(!${JSON.stringify([CLINICA.whatsappHref, CLINICA.telefoneHref, CLINICA.telefoneFixoHref])}.includes(url))return;`,
+    "w[l].push({event:'gtm.linkClick','gtm.elementUrl':url});c();}",
     "w.addEventListener('click',n,true);",
     `})(window,document,'script','dataLayer','${id}');`,
   ].join("");
@@ -247,16 +249,22 @@ export function scriptDoPixel(): string | null {
 }
 
 /**
- * O `<noscript>` do GTM, em `<body>`.
- *
- * Existe por completude do container: sem JavaScript não há evento nosso para
- * medir — nenhum CTA deste site funciona por formulário puro —, então ele
- * registra a visita e nada mais. Como o `iframe` é um recurso do Google, ele
- * fica fora quando não há ID, e some junto com o resto quando o visitante recusa
- * (aí o GTM não dispara tag nenhuma).
+ * Tags externas só iniciam em uma página institucional limpa e após aceite.
+ * O evento cobre o primeiro aceite na própria página. A escolha já gravada
+ * cobre visitas seguintes e o carregamento falha fechado sem armazenamento.
  */
-export function iframeNoscriptDoGTM(): string | null {
-  const id = idDoGTM();
-  if (id === null) return null;
-  return `https://www.googletagmanager.com/ns.html?id=${id}`;
+export function protegerMedicao(script: string | null): { children: string }[] {
+  if (script === null) return [];
+  const children = [
+    "(function(){var iniciado=false;",
+    "function permitido(){var u=window.location;",
+    "if(!['/','/sobre','/como-chegar'].includes(u.pathname)||u.search||u.hash)return false;",
+    "try{if(localStorage.getItem('jp:consentimento')!=='aceito')return false;",
+    "if(document.referrer){var r=new URL(document.referrer);if(r.pathname!=='/'||r.search)return false;}return true;}catch(e){return false;}}",
+    "function iniciar(){if(iniciado||!permitido())return;iniciado=true;",
+    script,
+    "}",
+    "window.addEventListener('jp:preferencias',iniciar);iniciar();})();",
+  ].join("");
+  return [{ children }];
 }
