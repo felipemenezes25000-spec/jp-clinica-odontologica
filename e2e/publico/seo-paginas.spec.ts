@@ -148,19 +148,51 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(sobra).toBeLessThanOrEqual(0);
   });
 
-  test("/conteudo declara CollectionPage com ItemList e breadcrumb", async ({ request }) => {
-    const html = await (await request.get("/conteudo")).text();
+  test("/conteudo declara CollectionPage com os mesmos artigos e guias do sitemap e do índice visível", async ({
+    request,
+    page,
+  }) => {
+    const indice = await request.get("/conteudo");
+    expect(indice.status()).toBe(200);
+    const html = await indice.text();
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.status()).toBe(200);
+    const urlsPublicadas = pegar(await sitemap.text(), /<loc>([^<]+)<\/loc>/gu).filter((url) =>
+      new URL(url).pathname.startsWith("/conteudo/"),
+    );
+    const artigosAnteriores = ARTIGOS.map((slug) => `/conteudo/${slug}`);
     const [pagina] = jsonLd(html) as [
       {
         "@type": string;
-        mainEntity: { itemListElement: { url: string }[] };
+        mainEntity: {
+          "@type": string;
+          numberOfItems: number;
+          itemListElement: { url: string; name: string; position: number }[];
+        };
         breadcrumb: { itemListElement: { name: string }[] };
       },
     ];
     expect(pagina["@type"]).toBe("CollectionPage");
-    expect(pagina.mainEntity.itemListElement.map((i) => new URL(i.url).pathname)).toEqual(
-      ARTIGOS.map((s) => `/conteudo/${s}`),
-    );
+    expect(pagina.mainEntity["@type"]).toBe("ItemList");
+    const itens = pagina.mainEntity.itemListElement;
+    const urls = itens.map((i) => i.url);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect([...urls].sort()).toEqual([...urlsPublicadas].sort());
+    expect(pagina.mainEntity.numberOfItems).toBe(itens.length);
+    expect(itens.map((i) => i.position)).toEqual(itens.map((_, i) => i + 1));
+    expect(
+      urls.map((u) => new URL(u).pathname).filter((c) => artigosAnteriores.includes(c)),
+    ).toEqual(artigosAnteriores);
+    const cards = await page.evaluate((texto) => {
+      const dom = new DOMParser().parseFromString(texto, "text/html");
+      return Array.from(
+        dom.querySelectorAll(
+          '#artigos + ul a[href^="/conteudo/"], section[aria-labelledby="guias"] a[href^="/conteudo/"]',
+        ),
+        (a) => ({ caminho: a.getAttribute("href"), nome: a.textContent?.trim() }),
+      );
+    }, html);
+    expect(cards).toEqual(itens.map((i) => ({ caminho: new URL(i.url).pathname, nome: i.name })));
     expect(pagina.breadcrumb.itemListElement.map((i) => i.name)).toEqual([
       "Início",
       "Dúvidas de saúde bucal",
