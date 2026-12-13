@@ -108,7 +108,8 @@ test("reduzir movimento desliga a rotação e a rolagem automática", async ({ p
 test("a faixa de convênios tem botão de pausa e retomada", async ({ page }) => {
   await page.goto("/");
   const faixa = page.locator("#convenios .marquee");
-  await faixa.scrollIntoViewIfNeeded();
+  // A faixa se move continuamente. Role até o contêiner fixo e meça a animação da faixa.
+  await page.locator("#convenios .logos").scrollIntoViewIfNeeded();
   const estado = () => faixa.evaluate((el) => el.getAnimations()[0]?.playState);
   await expect.poll(estado).toBe("running");
   await page.getByRole("button", { name: "Pausar rolagem automática" }).click();

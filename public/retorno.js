@@ -17,10 +17,10 @@
   const aviso = document.getElementById("retorno-status");
   const alternativas = document.getElementById("retorno-alternativas");
 
-  function abrir() {
+  function abrir(direto = false) {
     painel.open = true;
     (form.hidden ? aviso : nome).focus({ preventScroll: true });
-    painel.scrollIntoView({ block: "start" });
+    painel.scrollIntoView({ block: "start", behavior: direto === true ? "instant" : "auto" });
   }
 
   atalho?.addEventListener("click", (evento) => {
@@ -128,7 +128,19 @@
   alternativas.hidden = true;
   form.hidden = false;
   botao.disabled = false;
-  if (location.hash === "#ligacao") abrir();
+  if (location.hash === "#ligacao") {
+    // O navegador ainda pode reposicionar o foco ao resolver o fragmento no carregamento.
+    painel.open = true;
+    const focarDestino = () =>
+      requestAnimationFrame(() => {
+        if (location.hash !== "#ligacao" || !painel.open || form.hidden) return;
+        if ([document.body, painel, document.documentElement].includes(document.activeElement)) {
+          abrir(true);
+        }
+      });
+    if (document.readyState === "complete") focarDestino();
+    else window.addEventListener("load", focarDestino, { once: true });
+  }
   window.addEventListener("hashchange", () => {
     if (location.hash === "#ligacao") abrir();
   });

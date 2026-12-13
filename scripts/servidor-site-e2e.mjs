@@ -51,7 +51,8 @@ const ambiente = {
   RH_SESSION_SECRET: "",
 };
 
-const build = spawnSync("npx", ["vite", "build"], {
+// O prebuild gera o catálogo de páginas e as imagens antes de iniciar o Vite.
+const build = spawnSync("npm", ["run", "build"], {
   stdio: "inherit",
   env: ambiente,
   shell: process.platform === "win32",
