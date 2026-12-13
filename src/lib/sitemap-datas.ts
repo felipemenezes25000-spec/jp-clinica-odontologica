@@ -28,7 +28,7 @@ export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assina
   "/sobre": { lastmod: "2026-12-13", assinatura: "0ad8e27f76a02c" },
   "/como-chegar": { lastmod: "2026-12-13", assinatura: "1913c78d72e958" },
   "/convenios": { lastmod: "2026-12-13", assinatura: "0c0ff44c093d87" },
-  "/duvidas": { lastmod: "2026-12-13", assinatura: "13bbb2827df53c" },
+  "/duvidas": { lastmod: "2026-12-13", assinatura: "16d9c7407be896" },
   "/urgencia-odontologica": { lastmod: "2026-12-13", assinatura: "162a4252de5ade" },
   "/politica-de-privacidade": { lastmod: "2026-12-13", assinatura: "12d3a3a7a06fc1" },
 };
