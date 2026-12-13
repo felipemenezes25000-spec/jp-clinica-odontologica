@@ -1,0 +1,2466 @@
+{
+  "/conteudo/avaliacao-de-clareamento-na-freguesia-do-o": {
+    "descricao": "O que levar, o que perguntar e o que o dentista verifica antes de indicar um clareamento.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Onde agendar uma avaliação de clareamento na região da Freguesia do Ó?",
+        "resposta": "Você pode falar com a recepção da JP pelo botão de WhatsApp na página do tratamento. A unidade fica na Vila Bruna, na região da Freguesia do Ó. A recepção pode confirmar o canal, o endereço e os horários para a primeira avaliação.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+          "https://www.jpclinicaodontologica.com.br/primeira-consulta"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Posso marcar uma avaliação mesmo sem saber qual técnica quero?",
+        "resposta": "Sim. Diga o que gostaria de mudar e se já fez algum clareamento. A indicação depende do exame, da origem da mudança de cor e da conversa sobre a sua rotina.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O que o dentista examina antes de liberar o clareamento?",
+        "resposta": "Ele avalia dentes, gengiva e trabalhos já feitos, como restaurações. Também pede informações sobre dor, sensibilidade e mudanças de cor. Esses dados ajudam a identificar quando a estética pode ser planejada e quando a prioridade é outra.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Ainda tenho exames antigos. Vale levá-los à avaliação?",
+        "resposta": "Sim, leve os exames que já tem e informe quando foram feitos. O dentista verifica se eles ajudam a responder à dúvida atual antes de decidir se precisa de uma nova imagem.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Preciso fazer radiografia só porque quero clarear os dentes?",
+        "resposta": "A necessidade é individual. O dentista decide depois de revisar o histórico e examinar a boca. Uma imagem tem valor quando pode esclarecer um achado e mudar a conduta.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "O que contar se já passei mal com um produto odontológico?",
+        "resposta": "Informe qual produto foi usado, qual foi a reação e quando aconteceu. Leve o nome ou a embalagem se tiver. O histórico permite avaliar risco de nova exposição e decidir se é preciso investigar a reação primeiro.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Vale levar foto antiga do sorriso para mostrar como a cor mudou?",
+        "resposta": "Sim, como registro da época em que você percebeu a diferença. A cor atual será avaliada no exame. Uma foto antiga ajuda a contar a história, enquanto luz, câmera e edição podem alterar o tom registrado.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Preciso chegar com uma limpeza marcada antes da avaliação de clareamento?",
+        "resposta": "Comece informando quando foi sua última limpeza e marque a avaliação. Se houver necessidade de limpeza, o dentista orienta a sequência. Placa, manchas superficiais e sinais de inflamação podem mudar a prioridade do atendimento.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.nhs.uk/conditions/gum-disease/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Se eu tiver pouco tempo, consigo começar o clareamento na primeira visita?",
+        "resposta": "Confirme a disponibilidade com a recepção. O início depende do exame, da indicação e da preparação exigida pelo método. Alguns planos precisam de etapas prévias, como tratar a gengiva ou preparar uma moldeira individual.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "O que posso perguntar se fico ansioso no consultório?",
+        "resposta": "Peça que a equipe explique as etapas, como você pode pedir uma pausa e o que observar depois da consulta. Combinar a comunicação permite organizar a avaliação de uma forma confortável para você.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/primeira-consulta"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "Como conferir se o dentista tem registro antes de agendar?",
+        "resposta": "Pesquise o nome ou o número de registro na consulta pública do CFO. Se houver dúvida sobre quem atenderá, confirme com a clínica. O cadastro oficial permite consultar a inscrição profissional em todo o Brasil.",
+        "fontes": [
+          "https://busca-profissionais.cfo.org.br/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Avaliação de clareamento na Freguesia do Ó",
+        "introducao": "Se você busca clareamento na região da Freguesia do Ó, o primeiro passo na JP é a avaliação. A equipe considera a saúde dos dentes e da gengiva, o histórico de sensibilidade e o que você espera mudar.",
+        "secoes": [],
+        "fontes": [
+          "https://busca-profissionais.cfo.org.br/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.jpclinicaodontologica.com.br/primeira-consulta",
+          "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+          "https://www.nhs.uk/conditions/gum-disease/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ],
+    "video": {
+      "titulo": "O que avaliar antes de clarear os dentes",
+      "descricao": "Quatro cartões ilustrados mostram o que o dentista observa antes de indicar o clareamento.",
+      "arquivo": "/midias/guias-de-tratamentos/clareamento-avaliacao.mp4",
+      "poster": "/midias/guias-de-tratamentos/clareamento-avaliacao.webp",
+      "largura": 720,
+      "altura": 900,
+      "duracao": 28,
+      "publicadoEm": "2026-12-13",
+      "transcricao": [
+        "Primeiro, a avaliação. O dentista examina dentes e gengiva antes de indicar o clareamento. O que mudou na cor? Conte quando a cor mudou e se algum dente escureceu após uma pancada. Fale da sensibilidade. Avise se seus dentes já incomodam com frio ou doce. Dentes e restaurações. No clareamento, coroas e restaurações mantêm a cor. Pergunte como isso entra no plano.",
+        "Um dente ao lado de uma lupa. Três amostras de tons dentários naturais. Um dente e uma gota, com traços que chamam a atenção para o desconforto. Um dente natural e outro com uma coroa ilustrada."
+      ]
+    }
+  },
+  "/conteudo/como-comparar-orcamentos-de-clareamento": {
+    "descricao": "O que define o valor e quais itens confirmar antes de contratar clareamento dental.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Como saber quanto custa o clareamento dental na JP?",
+        "resposta": "Peça à recepção informações sobre a avaliação e a forma de apresentar o orçamento. O valor do plano deve ser confirmado conforme a indicação para o seu caso. Modalidade, materiais e acompanhamentos podem variar entre propostas.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Quando o orçamento vem por sessão, o que devo conferir?",
+        "resposta": "Pergunte quantas sessões estão previstas, em que momento o plano será reavaliado e como seria uma sessão adicional. Duas propostas por visita podem ter custos totais diferentes quando o planejamento exige mais de uma etapa.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Como saber se a moldeira individual está incluída na proposta?",
+        "resposta": "Peça uma lista explícita dos itens. Se a modalidade usa moldeira individual, confirme se confecção, entrega e ajustes fazem parte do preço apresentado. A moldeira é um componente próprio do método domiciliar supervisionado e pode aparecer separadamente no orçamento.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Preciso perguntar se o gel do clareamento entra no valor inicial?",
+        "resposta": "Sim, se a proposta incluir gel para uso orientado. Confirme o que será entregue, como a reposição é combinada e se pode haver cobrança adicional. O material faz parte do protocolo escolhido. A necessidade de reposição deve ser decidida na avaliação ou no acompanhamento.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Como descobrir se o retorno de clareamento é cobrado à parte?",
+        "resposta": "Peça que a proposta indique quais revisões estão incluídas e em que condições há custo extra. O retorno serve para discutir o resultado e a tolerância. Saber se ele está previsto ajuda a comparar propostas equivalentes.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Se precisar tratar uma cárie antes, como isso entra na comparação de preços?",
+        "resposta": "Peça que o plano discrimine o tratamento da cárie e o clareamento. Confirme quais etapas precisam acontecer antes e quais serão cobradas separadamente. O exame identifica necessidades de saúde bucal que têm finalidade própria e podem mudar o início do procedimento estético.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Quando o orçamento inclui substituição de uma restauração, o que perguntar?",
+        "resposta": "Pergunte por que a troca foi proposta, em qual etapa ela pode ser feita e como seria avaliada a cor antes de decidir. A restauração tem uma cor própria. A decisão sobre mantê-la ou substituí-la pode depender da integridade e da diferença de tom depois da reavaliação.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Uma oferta de valor fixo serve para comparar técnicas diferentes?",
+        "resposta": "Compare primeiro o que cada oferta descreve. Considere o método, os itens que você recebe, as etapas e a forma de acompanhamento. A comparação pelo total faz mais sentido quando as propostas esclarecem o que está incluído e como o dentista indica a modalidade.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "O que registrar no orçamento se eu resolver interromper o clareamento?",
+        "resposta": "Pergunte como são tratadas as etapas concluídas, os materiais já preparados e uma eventual retomada. Peça as condições por escrito antes de começar. A tolerância pode mudar durante o tratamento. Uma proposta clara ajuda a entender o impacto de uma pausa.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Como confirmar se meu convênio oferece alguma cobertura relacionada ao clareamento?",
+        "resposta": "Consulte o seu plano e confirme com a recepção da clínica se as regras se aplicam à avaliação e ao procedimento pretendido. As condições de atendimento precisam ser verificadas para cada contrato. Uma avaliação e um procedimento estético podem ter regras diferentes.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+          "https://www.jpclinicaodontologica.com.br/primeira-consulta"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "Devo considerar custo de manutenção ao comparar duas propostas de clareamento?",
+        "resposta": "Sim. Pergunte o que o acompanhamento inclui e como seria avaliada uma futura manutenção. O resultado muda ao longo do tempo. O custo de um plano atual e o de uma nova indicação podem ser decisões distintas.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Como comparar orçamentos de clareamento",
+        "introducao": "Uma proposta de clareamento fica mais fácil de avaliar quando descreve o método, os itens previstos e o acompanhamento. Leve a proposta para conversar com o dentista e confirme as condições com a recepção.",
+        "secoes": [],
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.jpclinicaodontologica.com.br/primeira-consulta",
+          "https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/tecnicas-de-clareamento-e-seus-limites": {
+    "descricao": "Entenda os fatores que influenciam a indicação, da moldeira individual ao clareamento no consultório.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Como o gel clareador age sobre a cor do dente?",
+        "resposta": "Produtos com agentes oxidantes podem alterar compostos associados à cor dos dentes naturais. O efeito depende do tipo de mancha e de como o produto é indicado e aplicado.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Por que uma moldeira individual precisa encaixar bem?",
+        "resposta": "O encaixe ajuda a posicionar o material durante o uso e facilita a orientação para evitar contato desnecessário com a gengiva. O dentista avalia o ajuste e pode orientar mudanças se houver irritação ou dificuldade de usar.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Usar luz é indispensável para clarear os dentes no consultório?",
+        "resposta": "A indicação do clareamento profissional pode incluir protocolos com ou sem luz. Peça ao dentista que explique o papel do gel e por que escolheu aquele método. A literatura descreve protocolos diferentes e avalia o ganho da luz separadamente da ação do agente clareador.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "O que os anúncios costumam chamar de clareamento a laser?",
+        "resposta": "A expressão descreve o uso de uma fonte de luz associada ao tratamento no consultório. Pergunte qual técnica e qual agente o dentista pretende usar. O nome comercial sozinho diz pouco sobre as etapas, os efeitos esperados ou a forma de acompanhar a sensibilidade.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Como decidir entre visitas mais concentradas e um plano supervisionado em casa?",
+        "resposta": "Converse sobre sua disponibilidade, seu conforto com a moldeira e o que o exame mostrou. A modalidade de consultório concentra a aplicação na equipe. A modalidade domiciliar supervisionada exige seguir as instruções e combinar retornos.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Quando combinar técnica no consultório e moldeira supervisionada pode entrar na conversa?",
+        "resposta": "Quando o dentista avalia a evolução e considera que as duas etapas podem fazer parte do plano. Peça a finalidade de cada uma. A combinação precisa ter uma razão clara dentro do protocolo e ser compatível com a tolerância e a rotina da pessoa.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Concentração mais alta de clareador é motivo para escolher um método?",
+        "resposta": "Pergunte quais benefícios e efeitos indesejados o dentista considera para o seu caso. A concentração é um entre vários fatores. Produto, forma de aplicação e condições dos dentes influenciam o plano. Doses mais intensas também podem influenciar a sensibilidade.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Gel de peróxido de carbamida e de hidrogênio são nomes da mesma substância?",
+        "resposta": "São ingredientes diferentes. O peróxido de carbamida é uma fonte que libera peróxido de hidrogênio. Produtos com rótulos distintos podem exigir formas de uso diferentes. A avaliação ajuda a interpretar essa diferença.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9431&cod_modulo=310&link=S&numeroAto=00000923&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2024"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "O que muda se eu quiser clarear apenas um arco, como os dentes de cima?",
+        "resposta": "O dentista avalia onde está a alteração de cor e como os arcos aparecem juntos quando você sorri e fala. Tratar áreas distintas pode produzir diferenças de tom. Converse sobre o resultado que seria aceitável para você.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "A escovação com pasta clareadora serve para substituir um tratamento com gel?",
+        "resposta": "A pasta pode ajudar a remover manchas superficiais. O gel profissional é avaliado quando o objetivo envolve a cor do dente natural. Os mecanismos são diferentes. O dentista pode reconhecer o tipo de alteração antes de sugerir qual abordagem tem sentido.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "Posso escolher a técnica pela experiência de uma pessoa conhecida?",
+        "resposta": "Use o relato para preparar perguntas e decida junto com o dentista depois do exame. Duas pessoas podem ter tipos de mancha, condições gengivais e tolerância diferentes, mesmo com preferências parecidas.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Técnicas de clareamento e como escolher",
+        "introducao": "Os métodos de clareamento diferem em local de aplicação, organização das sessões e acompanhamento. A decisão começa pela avaliação da cor, dos dentes, da gengiva e da rotina de quem vai tratar.",
+        "secoes": [],
+        "fontes": [
+          "https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9431&cod_modulo=310&link=S&numeroAto=00000923&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2024",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/quando-adiar-o-clareamento-dental": {
+    "descricao": "Entenda quais situações mudam a prioridade da avaliação e o que conversar antes de clarear.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Por que a cárie muda a ordem do plano de clareamento?",
+        "resposta": "Uma cárie precisa ser avaliada e pode ser tratada antes de qualquer procedimento estético. O exame é a etapa que permite identificar lesões e decidir quando os dentes estão em condições de receber o clareamento.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Minha gengiva sangra ao passar fio dental. Devo comentar antes de começar?",
+        "resposta": "Sim. Conte em que locais o sangramento aparece e com que frequência. O dentista examina a gengiva antes de indicar clareamento. Sangramento pode acompanhar inflamação gengival. É preciso esclarecer a condição antes de colocar material clareador em contato com a região.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.nhs.uk/conditions/gum-disease/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "A gengiva retraiu e deixou parte da raiz aparente. Isso muda a avaliação?",
+        "resposta": "Muda. Mostre onde a raiz está exposta e se a região reage ao frio ou ao toque. A superfície exposta pode ter características e sensação diferentes do esmalte. O dentista precisa avaliar o risco de desconforto.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Clareamento estético é recomendado durante a gravidez?",
+        "resposta": "As fontes consultadas desaconselham o clareamento durante a gestação. Converse com o dentista sobre quando reavaliar e mantenha o cuidado bucal indicado. O procedimento é eletivo. A avaliação odontológica de outras necessidades continua sendo uma decisão à parte.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.aapd.org/research/oral-health-policies--recommendations/use-of-dental-bleaching-for-child-and-adolescent-patients/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "E se eu estiver amamentando?",
+        "resposta": "Informe que está amamentando e converse com o dentista sobre adiar o procedimento estético. O NHS também desaconselha o clareamento durante a amamentação. A recomendação de adiar se refere ao clareamento. A consulta pode seguir para tratar saúde bucal e planejar o futuro.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Na adolescência, o que precisa ser avaliado antes de pedir clareamento?",
+        "resposta": "Um dentista deve examinar o estágio de desenvolvimento dos dentes, a origem da alteração de cor e o motivo do pedido, com participação do responsável quando aplicável. A orientação pediátrica desencoraja clareamento cosmético da arcada inteira na dentição mista e na dentição de leite.",
+        "fontes": [
+          "https://www.aapd.org/research/oral-health-policies--recommendations/use-of-dental-bleaching-for-child-and-adolescent-patients/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Se vi uma rachadura no dente, clarear antes da consulta atrapalha?",
+        "resposta": "Marque a avaliação antes de usar qualquer clareador. Conte se há dor, trauma recente ou incômodo ao morder. O exame precisa esclarecer se é alteração superficial, dano que requer cuidado ou outra situação que mude o plano.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Quem tem boca seca precisa avisar na avaliação de clareamento?",
+        "resposta": "Sim. Informe há quanto tempo percebe a secura e quais medicamentos já usa. O histórico permite avaliar a saúde da boca e planejar o atendimento com mais segurança, inclusive quanto à tolerância do material.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Quando uma reação prévia a clareador pesa na decisão de adiar?",
+        "resposta": "Quando houve irritação importante ou uma reação cuja causa ainda é desconhecida. Leve as informações do produto para avaliação. Sinais parecidos podem ter origens diferentes. Entender o episódio ajuda a decidir se há um método aceitável ou se o clareamento deve esperar.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Estou com dor forte e inchaço. Devo marcar clareamento ou procurar atendimento para dor?",
+        "resposta": "Procure atendimento odontológico de urgência. Em caso de dificuldade para respirar ou engolir, procure emergência imediatamente. Dor forte associada a inchaço pode exigir avaliação rápida. Esse atendimento vem antes de uma consulta estética.",
+        "fontes": [
+          "https://www.nhs.uk/conditions/Dental-abscess/"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "Se o dentista disser que meu caso precisa esperar, posso combinar uma nova avaliação?",
+        "resposta": "Sim. Pergunte qual condição precisa ser resolvida e em que momento faz sentido conferir novamente a saúde bucal. A decisão depende do exame e da evolução clínica, por isso é melhor esclarecer o critério de retorno do que assumir um prazo.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Quando adiar o clareamento dental",
+        "introducao": "A indicação de clareamento depende da saúde bucal e do momento de vida. A consulta permite decidir se vale começar, tratar algo antes ou retomar o assunto em outro momento.",
+        "secoes": [],
+        "fontes": [
+          "https://www.aapd.org/research/oral-health-policies--recommendations/use-of-dental-bleaching-for-child-and-adolescent-patients/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.nhs.uk/conditions/Dental-abscess/",
+          "https://www.nhs.uk/conditions/gum-disease/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/desconforto-e-ajustes-no-clareamento": {
+    "descricao": "Aprenda a relatar sintomas, organizar o acompanhamento e reconhecer quando interromper o uso até falar com a equipe.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Como descrever o incômodo de um jeito útil para o dentista?",
+        "resposta": "Informe onde dói, quando começou, quanto tempo dura e o que dispara a sensação, como frio ou toque. Diga em qual etapa do tratamento você está. O padrão do sintoma ajuda o dentista a diferenciar um efeito do protocolo de um problema que pede outra avaliação.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "O que significa a sensibilidade aparecer no mesmo dia da sessão?",
+        "resposta": "Pode estar relacionada ao tratamento. Registre a intensidade e avise a equipe se o sintoma incomodar ou persistir. É possível sentir sensibilidade durante ou após o clareamento. O histórico orienta se haverá ajuste antes de uma próxima etapa.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Se o incômodo aparece somente quando bebo algo frio, o que contar?",
+        "resposta": "Diga quanto tempo a sensação dura depois que o frio passa e se é em um ponto ou em vários dentes. O estímulo e a duração ajudam a equipe a entender o sintoma e decidir se precisa examinar o dente.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Preciso falar com a equipe se a dor está atrapalhando o sono?",
+        "resposta": "Sim. Uma dor importante ou persistente merece avaliação. Se estiver usando clareador orientado em casa, deixe a próxima aplicação para depois da orientação. É preciso examinar a origem da dor antes de atribuí-la à sensibilidade esperada do procedimento.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.nhs.uk/conditions/Dental-abscess/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Que informação ajuda quando vejo uma região da gengiva esbranquiçada após usar gel?",
+        "resposta": "Conte quando ela apareceu e se há ardor ou ferida. Suspenda a próxima aplicação até receber orientação da equipe. A mudança pode ocorrer por irritação no local de contato. O dentista pode avaliar o ajuste e outras causas antes de orientar a continuidade.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Sensibilidade anterior ao clareamento garante que o tratamento será desconfortável?",
+        "resposta": "A reação varia. Informe seu histórico e o que costuma desencadear a sensibilidade para o dentista avaliar o risco. A conversa antes de começar ajuda a ajustar a indicação, mas o sintoma prévio sozinho não determina a resposta ao procedimento.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Posso perguntar sobre creme dental dessensibilizante antes de começar?",
+        "resposta": "Sim. Pergunte se faz sentido no seu caso, qual produto usar e como ele entra no plano de higiene. O recurso pode ser discutido se houver sensibilidade. A escolha depende da avaliação do sintoma e de suas causas.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "O que faço se a moldeira ficou desconfortável depois de uma restauração?",
+        "resposta": "Guarde a moldeira e peça conferência do encaixe antes de voltar a usar. O ajuste depende do formato atual dos dentes. Um encaixe diferente pode alterar o contato com a gengiva e a posição do material.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Se eu pausei porque senti desconforto, devo compensar no fim de semana?",
+        "resposta": "Converse com a equipe sobre como retomar. Use somente o calendário orientado para você. Alterar a frequência ou acumular aplicações pode aumentar a exposição e dificultar a avaliação do que causou o sintoma.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Um ponto dolorido ao mastigar durante o clareamento merece avaliação?",
+        "resposta": "Sim. Conte qual região dói e em que situação a sensação aparece, e aguarde orientação antes de usar o clareador de novo. Dor provocada pela mordida merece investigação própria. O dentista pode avaliar dentes e restaurações para identificar a causa.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.nhs.uk/conditions/Dental-abscess/"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "Como separar desconforto dos dentes de ardor na gengiva ao relatar o problema?",
+        "resposta": "Aponte se a sensação vem do dente com frio ou doce, ou se fica na gengiva e piora no contato com a moldeira. Dentes sensíveis e tecidos irritados podem exigir ajustes diferentes. Descrever o local facilita a avaliação.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Desconforto e ajustes durante o clareamento",
+        "introducao": "Sensibilidade e irritação podem aparecer no clareamento. Um relato claro da região, do momento e da intensidade ajuda a equipe a avaliar se o plano precisa de ajustes.",
+        "secoes": [],
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.nhs.uk/conditions/Dental-abscess/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/cor-dos-dentes-e-expectativas-do-clareamento": {
+    "descricao": "Como o tipo de mancha, a idade, a iluminação e a distribuição de cor influenciam a conversa sobre resultado.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Qual a diferença entre uma mancha superficial e uma alteração de cor dentro do dente?",
+        "resposta": "A primeira fica na superfície. A segunda envolve a estrutura que contribui para a cor do dente. O dentista usa essa distinção para decidir se avalia limpeza e polimento, clareamento ou outra abordagem.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Por que os dentes podem escurecer com a idade mesmo com higiene em dia?",
+        "resposta": "A aparência dos tecidos muda com o tempo, e manchas superficiais também podem se acumular. Parte da cor vem da dentina, que fica por baixo do esmalte. Uma cor mais escura por si só não informa se há doença.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Meus caninos são naturalmente de outra cor. Posso pedir que o dentista compare com os dentes da frente?",
+        "resposta": "Sim. Mostre quais dentes chamam sua atenção quando sorri e peça que a diferença seja registrada. O clareamento pode mudar a cor dos dentes naturais, mas a resposta pode diferir entre dentes e entre tipos de manchas.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Uma mancha branca localizada some se o restante do dente clarear?",
+        "resposta": "Depende da origem da marca. Peça ao dentista que avalie a diferença de cor antes de decidir o tratamento. Uma alteração branca localizada pode ter causa diferente daquela que deixa o dente inteiro amarelado. O resultado deve ser discutido no exame.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Manchas em faixas associadas a remédios antigos reagem da mesma forma que manchas de café?",
+        "resposta": "O aspecto e a própria história da cor precisam ser avaliados. Alterações internas ligadas a certos medicamentos podem responder de forma diferente. Manchas de superfície e alterações formadas na estrutura do dente são mecanismos distintos.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "A fluorose é um tipo de mancha que vale investigar antes do clareamento?",
+        "resposta": "Sim, se houver suspeita. O dentista precisa examinar a distribuição da cor e identificar se a fluorose explica o aspecto. O diagnóstico permite discutir quais abordagens podem melhorar a aparência e que tipo de resultado é realista.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Por que a parte perto da gengiva pode parecer mais amarela que a borda do dente?",
+        "resposta": "A percepção depende da região do dente, da espessura dos tecidos e do contraste. Peça ao dentista que confira se a diferença é natural ou merece investigação. O aspecto da cor pode variar entre regiões do mesmo dente. Identificar a origem vem antes da decisão estética.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Tenho marcas de café que voltam. Como saber se uma limpeza resolve parte da queixa?",
+        "resposta": "Peça que o dentista avalie quanto da mancha está na superfície e quanto faz parte da cor de base. Uma limpeza pode ajudar com depósitos e manchas superficiais. A cor natural envolve outras características do dente.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Vale comparar o resultado em duas fotos feitas uma no sol e outra em ambiente interno?",
+        "resposta": "Para comparar, prefira condições parecidas de luz e registro. Se puder, peça ao dentista uma referência de cor na consulta. Iluminação e câmera influenciam a aparência. Padronizar a comparação ajuda a perceber uma mudança real ao longo do tratamento.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Posso esperar que um dente com canal mude junto com toda a arcada?",
+        "resposta": "Peça avaliação do dente com canal antes de escolher o método. A origem da alteração de cor pode exigir outra forma de investigação e planejamento. Clareamento externo e técnicas para dentes tratados endodonticamente têm indicações diferentes.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.aapd.org/research/oral-health-policies--recommendations/use-of-dental-bleaching-for-child-and-adolescent-patients/"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "Como combinar uma meta de cor que faça sentido para mim?",
+        "resposta": "Explique se busca aparência mais uniforme, menos manchas ou mudança discreta de tom. Peça para discutir o que é possível com suas condições iniciais. Metas concretas ajudam a decidir se a evolução é suficiente sem transformar uma referência de cor em promessa.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Cor dos dentes e expectativas de clareamento",
+        "introducao": "A cor que você vê pode vir de manchas de superfície, de características internas do dente ou de mais de uma causa. O exame ajuda a entender que mudança faz sentido esperar e como compará-la.",
+        "secoes": [],
+        "fontes": [
+          "https://www.aapd.org/research/oral-health-policies--recommendations/use-of-dental-bleaching-for-child-and-adolescent-patients/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      }
+    ]
+  },
+  "/conteudo/planejamento-de-clareamento-com-restauracoes-e-proteses": {
+    "descricao": "Como registrar cores, decidir a sequência e avaliar a harmonia entre dentes naturais e materiais restauradores.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "A coroa sobre implante acompanha a mudança nos dentes naturais?",
+        "resposta": "A cor da coroa permanece a do material. Na avaliação, o dentista verifica como ela aparece ao lado dos dentes que podem mudar de tom. Clareadores alteram a cor de dentes naturais. A coroa tem características próprias de material e acabamento.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Quando vale registrar a cor de uma coroa antes de começar?",
+        "resposta": "Quando ela aparece no sorriso ou fica ao lado de dentes que podem clarear. Mostre ao dentista onde percebe contraste. A avaliação prévia permite comparar o aspecto e decidir se será útil rever a harmonia no fim.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Tenho uma restauração pequena perto da borda. Ela sempre precisa ser refeita depois?",
+        "resposta": "A decisão depende da integridade, da localização e do contraste que ficar. Peça que a região seja examinada antes de planejar uma troca. A restauração mantém seu tom. O tamanho, a posição e a percepção da pessoa influenciam se a diferença importa.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "O que muda no planejamento se a restauração antiga estiver quebrada?",
+        "resposta": "A fratura merece avaliação clínica e pode precisar ser tratada antes de planejar o clareamento. O estado do dente e da restauração pode mudar a prioridade. A avaliação da aparência é uma parte do plano.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Se vou trocar uma coroa por outro motivo, vale discutir clareamento antes da cor final?",
+        "resposta": "Sim. Converse com o dentista sobre a ordem das etapas e confirme quando a cor da nova coroa será registrada. A cor do material será escolhida em relação aos dentes naturais. Quando eles mudam de tom, o contexto visual também muda.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Uma faceta anterior deve ser considerada mesmo se o clareamento for nos outros dentes?",
+        "resposta": "Sim. Mostre como ela aparece no sorriso para que o dentista avalie a relação de cores antes de começar. A tonalidade da faceta permanece a do material. O efeito visual depende da cor dos dentes vizinhos.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Posso decidir pela troca de resina pela cor que vi imediatamente depois de clarear?",
+        "resposta": "Combine uma reavaliação antes de decidir. O dentista pode usar um registro comparável e avaliar a condição e a cor do dente. A decisão considera o resultado revisado, a saúde da restauração e o quanto a diferença de cor é relevante para você.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Como planejar clareamento quando estou usando uma coroa provisória?",
+        "resposta": "Informe ao profissional que acompanha a prótese que deseja clarear. Peça que expliquem como conciliar a etapa provisória com a escolha de cor definitiva. Um provisório pode fazer parte de um cuidado em andamento. A cor e o momento da restauração final precisam ser coordenados.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Um dente com restauração metálica pode parecer escuro sem estar manchado por fora?",
+        "resposta": "Pode. A restauração e a estrutura do dente podem influenciar a aparência. O exame permite investigar a origem. Nem toda alteração visível vem de pigmentos superficiais. O material existente e a área restaurada integram a avaliação.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Posso pedir clareamento quando estou planejando facetas em apenas alguns dentes?",
+        "resposta": "Sim, você pode trazer a dúvida antes do tratamento. O dentista avalia os dentes que ficarão naturais e a cor desejada para o conjunto. A sequência precisa considerar que os materiais das facetas conservam seu próprio tom depois de instalados.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "Se uso prótese removível, levo na consulta de clareamento?",
+        "resposta": "Leve a prótese e diga se você costuma usá-la ao falar e sorrir. Isso ajuda a avaliar a aparência do conjunto. O material protético não acompanha o clareamento dos dentes naturais. O dentista pode considerar a prótese na conversa sobre cor.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Clareamento com restaurações, facetas e próteses",
+        "introducao": "Quando já existe uma restauração ou uma prótese, a conversa sobre cor inclui o dente natural, o material e a saúde da região. Planejar as etapas em conjunto ajuda a antecipar diferenças de tom.",
+        "secoes": [],
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/cronograma-e-retornos-do-clareamento": {
+    "descricao": "Planeje o intervalo entre avaliação, aplicação e revisão sem prender o tratamento a uma data fixa.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "O que perguntar sobre o prazo se tenho uma festa marcada?",
+        "resposta": "Informe a data logo no início e pergunte se há tempo para avaliação, tratamento e retorno. Combine o que é realista antes de agendar as etapas. Modalidade, preparo e tolerância interferem no calendário. Planejar com antecedência evita concentrar decisões perto do evento.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "A duração de uma sessão é igual ao tempo total de tratamento?",
+        "resposta": "A duração da sessão descreve uma visita. O plano total pode incluir preparação e reavaliação em outras datas. Avaliar, aplicar o método e conferir o resultado são etapas diferentes, com duração variável.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O que pode alongar o tratamento mesmo depois de o dentista definir o plano?",
+        "resposta": "A necessidade de tratar algo antes, ajustar a moldeira, investigar desconforto ou reavaliar a evolução pode mudar o prazo. O cronograma é adaptado ao exame e ao que acontece ao longo do tratamento.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Por que a cor inicial costuma ser registrada antes da primeira aplicação?",
+        "resposta": "O registro serve como referência para comparar a evolução no retorno. Avaliar sob condições comparáveis ajuda a observar o efeito do plano e discutir se a meta combinada foi alcançada.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Quando o dentista decide que o plano já atingiu um bom ponto para encerrar?",
+        "resposta": "Quando a evolução, o conforto e a meta combinada são revistos em conjunto. Peça para entender os critérios diante do seu caso. A resposta varia e pode chegar a um ponto em que insistir oferece pouco benefício para aquela pessoa.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "O que combinar sobre os retornos se eu tiver uma viagem no meio do tratamento?",
+        "resposta": "Avise antes de começar e pergunte se o melhor é adiar o início, ajustar uma visita ou planejar uma pausa. O calendário precisa deixar espaço para avaliar desconfortos e acompanhar a evolução sem improvisar uso.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Preciso de visita separada para conferir a moldeira antes da aplicação em casa?",
+        "resposta": "Isso depende de como a equipe organiza o atendimento. Pergunte quando a moldeira será entregue e em que momento o uso será explicado e seu ajuste confirmado. A instrução e a avaliação do encaixe integram o método supervisionado e precisam estar previstas.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Qual é o objetivo da consulta depois que terminei de usar o clareador?",
+        "resposta": "O dentista confere a cor, pergunta sobre a tolerância e avalia se há alguma etapa que ainda precisa ser decidida. A revisão permite comparar o resultado e combinar cuidados futuros, principalmente quando existem tratamentos restauradores em planejamento.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Se perdi a consulta de retorno, o que devo informar ao remarcar?",
+        "resposta": "Informe a data da última aplicação, se continuou ou interrompeu o uso e se ficou algum desconforto. Esses dados ajudam a equipe a escolher o próximo passo e interpretar a cor observada no exame.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Se a diferença de cor apareceu rápido, ainda vale fazer o retorno?",
+        "resposta": "Sim. Confirme com o dentista antes de alterar o plano ou dispensar a avaliação. O retorno serve tanto para verificar o resultado quanto para avaliar sensibilidade e orientar manutenção.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "Por que duas pessoas podem receber cronogramas diferentes para a mesma técnica?",
+        "resposta": "O dentista considera a condição inicial, o tipo de mancha, a tolerância e a evolução de cada uma. O método é apenas uma parte do planejamento, e a resposta individual influencia quando a equipe reavalia ou encerra.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Cronograma e retornos do clareamento",
+        "introducao": "Da avaliação ao retorno, cada etapa tem uma finalidade. Antes de organizar a agenda, pergunte o que depende do exame, o que pode acontecer entre visitas e quando será possível comparar a cor.",
+        "secoes": [],
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/manutencao-da-cor-apos-clareamento": {
+    "descricao": "Como acompanhar a mudança de cor e decidir com o dentista quando vale fazer uma manutenção.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "O que fazer primeiro se percebi que a cor voltou a escurecer?",
+        "resposta": "Observe se a mudança é geral ou localizada e comente no retorno. Conte também se mudou algum hábito ou produto de higiene. O dentista pode distinguir manchas superficiais, variação da cor e alterações que merecem investigação.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Existe uma data fixa para decidir por um retoque?",
+        "resposta": "A decisão vem da avaliação da cor, da saúde bucal e da experiência com o clareamento anterior. A duração varia e o tratamento de manutenção precisa ter uma indicação atual.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Como comparar o tom atual com o que ficou no fim do clareamento?",
+        "resposta": "Se tiver um registro feito no retorno, leve-o para a consulta. Peça uma comparação em condições parecidas de iluminação. Uma referência anterior facilita avaliar se o tom mudou e se vale investigar manchas ou outro fator.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Quem toma café todo dia precisa abandonar esse hábito para manter a cor?",
+        "resposta": "Converse sobre a frequência e os hábitos associados ao seu caso. O café pode contribuir para mancha superficial ao longo do tempo. O resultado depende de vários fatores. O dentista pode ajudar a escolher cuidados que caibam na rotina.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "A chamada dieta branca é indispensável enquanto faço clareamento orientado?",
+        "resposta": "Uma revisão de estudos clínicos não encontrou vantagem clara de restringir alimentos pigmentados para a mudança de cor durante o tratamento. Siga as orientações específicas da sua equipe. A cor obtida durante o protocolo é uma questão diferente de como hábitos ao longo dos anos podem acumular manchas.",
+        "fontes": [
+          "https://pubmed.ncbi.nlm.nih.gov/39557282/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Qual é a importância de limpar entre os dentes depois do clareamento?",
+        "resposta": "A limpeza entre os dentes ajuda a manter a saúde da gengiva e a remover resíduos em áreas que a escova alcança menos. O clareamento trata de cor. A higiene cotidiana cuida do biofilme e ajuda a reduzir riscos para a saúde bucal.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/home-care"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Posso pedir ao dentista que reavalie a escovação se a gengiva irrita depois do tratamento?",
+        "resposta": "Sim. Informe seus hábitos de escovação e o que sente para receber orientações adequadas. A revisão permite examinar a gengiva e escolher meios de higiene que respeitem a região afetada.",
+        "fontes": [
+          "https://www.nhs.uk/conditions/gum-disease/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/home-care"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Como o tabagismo entra na conversa sobre a cor depois do clareamento?",
+        "resposta": "Conte ao dentista se você usa tabaco. Ele pode discutir como isso se relaciona com manchas e outros cuidados de saúde bucal. O tabaco está associado a manchas ao longo do tempo. A orientação de manutenção considera o conjunto de hábitos.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Encontrei uma seringa do tratamento anterior. O que devo verificar antes de decidir se serve para manutenção?",
+        "resposta": "Mostre ao dentista a embalagem, a validade e as condições de armazenamento conhecidas. Aguarde avaliação antes de usar. O profissional precisa conferir se o material é identificável e se ainda existe indicação para aquele tipo de produto.",
+        "fontes": [
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Como saber se uma limpeza profissional basta no retorno, ou se vale avaliar novo clareamento?",
+        "resposta": "Peça que sejam avaliados os depósitos, as manchas externas e a cor que permanece depois do cuidado indicado. A limpeza e o clareamento têm finalidades distintas. Identificar o que está causando a mudança orienta a escolha.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "Preciso avisar que comecei a usar aparelho ou contenção desde o clareamento anterior?",
+        "resposta": "Sim. Informe quais dispositivos usa e leve a moldeira antiga se estiver pensando em uma manutenção. Mudanças na posição ou no formato dos dentes podem alterar o encaixe e tornar necessária outra avaliação antes de indicar o uso.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Manutenção da cor após o clareamento",
+        "introducao": "O efeito do clareamento muda com o tempo. Uma rotina de higiene e um plano de reavaliação ajudam a cuidar dos dentes e interpretar mudanças sem repetir aplicações por conta própria.",
+        "secoes": [],
+        "fontes": [
+          "https://pubmed.ncbi.nlm.nih.gov/39557282/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/home-care",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/tooth-whitening/",
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening",
+          "https://www.nhs.uk/conditions/gum-disease/",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ],
+    "video": {
+      "titulo": "Clareamento dental e acompanhamento",
+      "descricao": "O vídeo explica o que alinhar com o dentista ao planejar o tratamento e o retorno.",
+      "arquivo": "/midias/guias-de-tratamentos/clareamento-acompanhamento.mp4",
+      "poster": "/midias/guias-de-tratamentos/clareamento-acompanhamento.webp",
+      "largura": 720,
+      "altura": 900,
+      "duracao": 28,
+      "publicadoEm": "2026-12-13",
+      "transcricao": [
+        "Combine o acompanhamento. Pergunte como o dentista orienta o tratamento e em que momento avaliar a evolução. Avise se incomodar. Se sentir sensibilidade ou irritação na gengiva, conte ao dentista para receber orientação. A cor pode mudar. Café, chá e tabaco podem contribuir para novas manchas com o tempo. Converse antes de retocar. Se quiser clarear de novo, leve essa dúvida à próxima avaliação.",
+        "Um calendário com um retorno marcado. Um balão de mensagem e um dente. Uma xícara e um dente. Um dente envolvido por uma seta circular."
+      ]
+    }
+  },
+  "/conteudo/clareadores-da-internet-e-seguranca": {
+    "descricao": "Como interpretar ofertas de kits, tiras e produtos anunciados como naturais e quais informações levar ao dentista.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Que limite de peróxido de hidrogênio exige prescrição para clareadores no Brasil?",
+        "resposta": "Nos dispositivos cobertos pela RDC nº 923/2024, a dispensação exige prescrição se o teor passar de 3% de peróxido de hidrogênio, presente ou liberado por outros componentes. A regra determina a entrega mediante receita de profissional habilitado e prevê identificação da venda sob prescrição na embalagem desses produtos.",
+        "fontes": [
+          "https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9431&cod_modulo=310&link=S&numeroAto=00000923&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2024",
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Um clareador de venda livre já é uma boa opção para mim?",
+        "resposta": "A forma de venda não informa se o produto se encaixa na sua necessidade. Peça avaliação da mancha e da saúde bucal. Cárie, problemas de gengiva e restaurações podem mudar a decisão mesmo quando o produto é encontrado no varejo.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Que dados da embalagem ajudam a conversar sobre um clareador que vi na internet?",
+        "resposta": "Separe nome, fabricante, ingredientes, concentração informada, instruções em português e dados de regularização quando aplicável. Essas informações ajudam a identificar o que está sendo oferecido e a esclarecer a regra de venda e os riscos.",
+        "fontes": [
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
+          "https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9431&cod_modulo=310&link=S&numeroAto=00000923&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2024"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "O que fazer se o gel foi vendido sem embalagem identificável?",
+        "resposta": "Evite usar até conseguir identificar o produto e leve ao dentista as informações disponíveis. Sem origem e composição claras, fica difícil checar a concentração, a validade, as orientações e a regularização.",
+        "fontes": [
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
+          "https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9431&cod_modulo=310&link=S&numeroAto=00000923&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2024"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Um kit importado aproveita autorização de venda de outro país aqui?",
+        "resposta": "Confirme a regra brasileira e procure a identificação do produto na Anvisa quando aplicável. Converse com o dentista antes de usar um clareador importado. A oferta pela internet pode informar regras de outro mercado. O que importa para a dispensação no Brasil está na regulamentação nacional.",
+        "fontes": [
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
+          "https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9431&cod_modulo=310&link=S&numeroAto=00000923&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2024"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Tiras clareadoras mudam a avaliação de quem tem restauração nos dentes da frente?",
+        "resposta": "A presença de restauração deve ser avaliada antes de usar tiras ou outro clareador. O material da restauração mantém sua cor. Uma mudança nos dentes naturais pode tornar o contraste mais visível.",
+        "fontes": [
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "A ponteira de LED de um kit online mostra que o gel funciona?",
+        "resposta": "A presença de uma luz, por si só, não comprova a eficácia ou a adequação do produto para você. Avalie a composição e o protocolo com o dentista. A ação do agente clareador e o papel de uma fonte de luz precisam ser analisados separadamente.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Carvão ativado oferece o mesmo tipo de efeito que um clareador odontológico?",
+        "resposta": "A evidência é insuficiente para tratar carvão como opção segura e eficaz de clareamento. Peça avaliação para identificar a causa das manchas. A aparência após remover resíduos superficiais é diferente de alterar a cor que vem da estrutura do dente.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Por que receitas com limão ou ingredientes de cozinha preocupam?",
+        "resposta": "Evite usar misturas ácidas ou abrasivas para clarear. Procure avaliação se já usou e percebeu dor, aspereza ou irritação. Misturas sem controle podem agredir a superfície do dente e a gengiva, e a origem da mudança de cor continua precisando ser avaliada.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Uma caneta clareadora anunciada como natural é garantia de que não vai irritar?",
+        "resposta": "O termo natural não permite concluir como a gengiva ou os dentes vão reagir. Peça ao dentista que examine a fórmula e a indicação. Irritação e sensibilidade dependem da composição, do contato com o tecido e da condição da boca.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal"
+        ]
+      },
+      {
+        "id": "duvida-11",
+        "pergunta": "O que faço se o clareador comprado online provocou ardor que continua?",
+        "resposta": "Suspenda o uso e procure avaliação odontológica. Leve a embalagem ou as informações da compra e conte quando os sintomas começaram. Identificar o produto e o tempo de exposição ajuda o profissional a investigar de onde veio o ardor.",
+        "fontes": [
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Clareadores da internet e segurança",
+        "introducao": "Produtos online prometem resultados com formatos e ingredientes muito diferentes. Antes de decidir pelo anúncio, identifique o produto, confira as informações e converse com um dentista sobre o motivo da mudança de cor.",
+        "secoes": [],
+        "fontes": [
+          "https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&cod_menu=9431&cod_modulo=310&link=S&numeroAto=00000923&orgao=RDC%2FDC%2FANVISA%2FMS&seqAto=000&tipo=RDC&valorAno=2024",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/whitening/",
+          "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/oferta-de-tratamentos-odontologicos-caseiros-na-internet-pode-esconder-perigos-para-a-saude-bucal",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-whitening",
+          "https://www.nhs.uk/tests-and-treatments/teeth-whitening/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/avaliacao-de-implantes-na-freguesia-do-o": {
+    "descricao": "O que levar à primeira consulta de implantes e como planejar as visitas na Vila Bruna, em São Paulo.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Onde fica a JP Clínica para avaliar implantes na Freguesia do Ó?",
+        "resposta": "A unidade da JP fica na Rua Rio Verde, 1029, na Vila Bruna, região da Freguesia do Ó, em São Paulo. Use o contato exibido na página de implantes para confirmar o agendamento e confira o trajeto até esse endereço antes de sair.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Que documentos ajudam na primeira conversa se já comecei a investigar meu caso?",
+        "resposta": "Leve os laudos, imagens e planos que já tem. Conte quando foram feitos e se houve extração, dor, tratamento de gengiva ou outra mudança depois deles. O histórico ajuda o dentista a entender a evolução e a decidir se a documentação ainda responde à pergunta atual.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+          "https://adanews.ada.org/ada-news/2026/january/new-ada-recommendations-confirm-dental-imaging-most-effectively-used-in-moderation/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Como explicar na consulta que minha prioridade é voltar a mastigar de um lado?",
+        "resposta": "Diga em qual lado sente dificuldade e dê exemplos de alimentos que evita. Informe se usa uma prótese e quando a mastigação piorou. A queixa funcional ajuda a definir o objetivo da reabilitação e a comparar soluções que você consiga usar e manter.",
+        "fontes": [
+          "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Consigo pedir a avaliação antes de saber se aceitaria uma cirurgia?",
+        "resposta": "Sim. A avaliação pode ser usada para entender a situação e discutir caminhos com e sem cirurgia antes de tomar uma decisão. O dentista pode explicar alternativas, benefícios, limites e cuidados que mudam com cada opção.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Como verifico quem fará cada etapa do meu tratamento?",
+        "resposta": "Peça o nome e o número de CRO dos profissionais que participarão da avaliação, cirurgia e prótese. Para conferir o cadastro, use a consulta pública do CFO. Saber quem responde por cada etapa facilita tirar dúvidas e encontrar o contato certo durante o acompanhamento.",
+        "fontes": [
+          "https://busca-profissionais.cfo.org.br/",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Vale perguntar como voltar para as revisões antes de marcar o procedimento?",
+        "resposta": "Sim. Pergunte quais revisões devem ser presenciais e como entrar em contato se a sua rotina dificultar algum retorno. A cicatrização e o ajuste da prótese podem exigir encontros em momentos diferentes. Esse planejamento evita perder etapas importantes.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Quais dados posso deixar anotados se vou à avaliação por causa de um dente que perdi?",
+        "resposta": "Anote quando e por que perdeu o dente, o que usou para repô-lo até hoje e o que espera conseguir com o tratamento. Esses detalhes ajudam a relacionar a história do espaço com as condições atuais do osso, da gengiva e da mordida.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "O que vale pedir por escrito no fim da primeira consulta de implantes?",
+        "resposta": "Peça um resumo das opções discutidas, do que ainda depende de investigação e do próximo passo combinado. Um resumo ajuda a levar as dúvidas para a próxima conversa e a separar uma possibilidade inicial de uma indicação final.",
+        "fontes": [
+          "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-implant",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Moro em outro bairro de São Paulo. Como decido se a distância até a JP funciona para mim?",
+        "resposta": "Confira a rota até a unidade e pergunte à recepção como a equipe organiza consultas e revisões. Considere o trajeto de ida e volta ao longo do tratamento. Uma reabilitação pode envolver avaliação, cirurgia, etapas de prótese e retornos. O tempo de deslocamento faz parte dessa decisão.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Onde avaliar implantes dentários na Freguesia do Ó",
+        "introducao": "Uma avaliação ajuda a esclarecer o que falta saber antes de escolher uma forma de repor dentes. Para quem busca atendimento na Freguesia do Ó, vale alinhar o endereço, os documentos úteis e a possibilidade de voltar para as etapas e revisões.",
+        "secoes": [],
+        "fontes": [
+          "https://adanews.ada.org/ada-news/2026/january/new-ada-recommendations-confirm-dental-imaging-most-effectively-used-in-moderation/",
+          "https://busca-profissionais.cfo.org.br/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant",
+          "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-implant",
+          "https://www.jpclinicaodontologica.com.br/tratamentos/implantes-dentarios",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      }
+    ],
+    "video": {
+      "titulo": "O que conversar na avaliação de implantes",
+      "descricao": "Quatro ilustrações explicam a indicação, os componentes, a saúde geral e as etapas do implante dentário.",
+      "arquivo": "/midias/guias-de-tratamentos/implante-avaliacao.mp4",
+      "poster": "/midias/guias-de-tratamentos/implante-avaliacao.webp",
+      "largura": 720,
+      "altura": 900,
+      "duracao": 28,
+      "publicadoEm": "2026-12-13",
+      "transcricao": [
+        "Quando considerar um implante? É uma opção para repor dentes perdidos. A indicação depende da avaliação. Implante e prótese. O implante fica no osso e dá suporte à prótese que repõe o dente. Conte seu histórico de saúde. Informe suas condições de saúde e se fuma. Isso ajuda a estimar a recuperação. Pergunte sobre as etapas. Peça para entender as alternativas, os riscos e o tempo de recuperação estimado para você.",
+        "Dois dentes e um espaço entre eles. Corte esquemático do osso, da gengiva, do implante e da coroa. Uma ficha com caixas marcadas e linhas. Uma sequência de três etapas representadas por círculos e uma linha."
+      ]
+    }
+  },
+  "/conteudo/alternativas-para-repor-dentes-ausentes": {
+    "descricao": "Compare ponte, prótese removível e outras formas de lidar com um espaço de acordo com sua saúde bucal e rotina.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Quando observar o espaço vazio pode entrar na conversa?",
+        "resposta": "Observar pode entrar na conversa quando o espaço interfere pouco na mastigação e na aparência e o dentista considera viável acompanhar a região. A necessidade de reposição depende da posição do dente, da mordida e dos objetivos. Combine o que observar ao longo do tempo.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Se o dente vizinho já precisa de coroa, isso muda a conversa entre ponte e implante?",
+        "resposta": "Pode mudar. Informe que o vizinho também está em tratamento para que o dentista avalie se ele tem condições de apoiar uma ponte. O suporte de uma ponte depende da saúde dos dentes envolvidos. A decisão também considera o volume de osso e a necessidade de cirurgia para um implante.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.nhs.uk/tests-and-treatments/dentures/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O que significa ponte adesiva na conversa sobre um dente ausente?",
+        "resposta": "É uma ponte que se apoia, por adesão, em uma aleta ligada ao dente vizinho. Pergunte se a mordida e a superfície disponível permitem essa opção no seu caso. Os tipos de ponte usam apoios diferentes. No caso adesivo, o espaço e a forma como os dentes se encontram influenciam a indicação.",
+        "fontes": [
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/resin-bonded-bridges/",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Uma prótese parcial removível pode servir para quem perdeu dentes separados?",
+        "resposta": "Pode. Uma parcial removível pode repor dentes que faltam em mais de uma região da mesma arcada. A avaliação identifica como a peça poderia se apoiar e ser retirada para limpeza. Isso ajuda a comparar a rotina com as opções fixas.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/dentures/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Como comparar as alternativas se tenho pouco espaço entre o dente de cima e o de baixo?",
+        "resposta": "Peça que o dentista mostre a altura disponível para a peça quando você fecha a boca. Cada solução precisa acomodar a prótese, seus apoios e a mordida. Ter osso no local resolve apenas uma parte do planejamento.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "O que muda na decisão quando o espaço aparece muito ao sorrir?",
+        "resposta": "Avalie, junto com o dentista, a linha da gengiva, o volume dos tecidos e o quanto o espaço fica visível no sorriso e na fala. Em áreas muito visíveis, a relação entre a prótese e a gengiva pode pesar tanto quanto a reposição do dente.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://www.mouthhealthy.org/all-topics-a-z/implants"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Como colocar o esforço de limpeza na comparação das alternativas?",
+        "resposta": "Peça uma demonstração de como limpar a ponte, a coroa ou a prótese removível antes de escolher. O acesso para higiene varia com o desenho. Uma rotina que você consiga realizar ajuda a manter dentes, gengiva e implantes saudáveis.",
+        "fontes": [
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/",
+          "https://www.nhs.uk/tests-and-treatments/dentures/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Se estou entre tratar agora e adiar, o que vale monitorar nesse intervalo?",
+        "resposta": "Combine com o dentista o intervalo de reavaliação e relate mudanças na mastigação, no encaixe de uma prótese ou no desconforto. As condições do espaço e da boca podem mudar. Antes de retomar o plano, o dentista verifica se a alternativa inicial continua adequada.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Uma ponte apoiada em implantes pode substituir vários dentes em sequência?",
+        "resposta": "Pode, quando há condições para distribuir os apoios em implantes e acomodar a ponte. O número e a posição dos apoios dependem da extensão da falha, do osso, da mordida e da forma de limpar a peça.",
+        "fontes": [
+          "https://www.mouthhealthy.org/all-topics-a-z/implants",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Alternativas ao implante para repor dentes ausentes",
+        "introducao": "A decisão começa pelo que incomoda no espaço e pelo que os dentes, a gengiva e a rotina permitem. Na consulta, compare o apoio de cada solução, o cuidado diário e o que se ganha ou se perde ao esperar.",
+        "secoes": [],
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://www.bristol.ac.uk/dental/treatment/patient-information/resin-bonded-bridges/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.mouthhealthy.org/all-topics-a-z/implants",
+          "https://www.nhs.uk/tests-and-treatments/dentures/",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/exames-e-planejamento-de-implantes": {
+    "descricao": "Entenda a finalidade da panorâmica, da tomografia e dos registros da mordida ao planejar um implante.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Para que serve a radiografia panorâmica na avaliação inicial de implantes?",
+        "resposta": "Ela dá uma visão geral dos dentes e dos ossos da boca e pode orientar quais regiões precisam de investigação mais detalhada. Uma imagem de visão geral ajuda na triagem. Quando a decisão depende da largura ou da profundidade, a equipe pode lançar mão de um exame tridimensional.",
+        "fontes": [
+          "https://adanews.ada.org/ada-news/2026/january/new-ada-recommendations-confirm-dental-imaging-most-effectively-used-in-moderation/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Que informação a tomografia acrescenta ao planejamento de um implante?",
+        "resposta": "Ela permite medir o volume ósseo em três dimensões e localizar estruturas como raízes vizinhas, nervos ou o seio maxilar, conforme a área avaliada. A medida em profundidade ajuda a escolher a posição e as dimensões do implante em relação às estruturas próximas.",
+        "fontes": [
+          "https://adanews.ada.org/ada-news/2026/january/new-ada-recommendations-confirm-dental-imaging-most-effectively-used-in-moderation/",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Uma radiografia antiga pode ser aproveitada depois que fiz uma extração?",
+        "resposta": "Leve a imagem com a data. O dentista verifica se ela ainda esclarece alguma questão e se é preciso avaliar o local após a extração. O aspecto do local muda com a retirada do dente e a cicatrização. O exame útil é aquele que responde à dúvida atual do plano.",
+        "fontes": [
+          "https://adanews.ada.org/ada-news/2026/january/new-ada-recommendations-confirm-dental-imaging-most-effectively-used-in-moderation/",
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Por que o dentista pede para registrar como meus dentes se encostam?",
+        "resposta": "Esse registro mostra o espaço que sobra para a prótese e como ela poderá participar da mordida. A posição do implante precisa permitir que a restauração encaixe com os dentes da outra arcada e distribua as forças do jeito planejado.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Qual a finalidade de uma moldagem ou de um escaneamento da boca para implantes?",
+        "resposta": "Eles registram o formato dos dentes e das áreas que receberão a prótese. O dentista usa o registro para estudar o encaixe ou transmitir o desenho ao laboratório. Esses registros mostram a superfície da boca e a posição dos componentes. A imagem radiográfica complementa com informações internas.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Se tenho uma coroa metálica perto da falha, por que o dentista pode pedir outro registro?",
+        "resposta": "Materiais densos podem criar distorções na imagem tridimensional. O dentista confere quanto isso interfere na informação de que precisa. O exame clínico e outros registros podem completar a leitura quando uma região fica difícil de interpretar.",
+        "fontes": [
+          "https://adanews.ada.org/ada-news/2026/january/new-ada-recommendations-confirm-dental-imaging-most-effectively-used-in-moderation/",
+          "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "O que significa limitar a área da tomografia ao local do implante?",
+        "resposta": "Significa ajustar a região capturada ao que precisa ser analisado, como um segmento da arcada ou as estruturas próximas. A escolha considera o benefício esperado da imagem e a exposição necessária para obter os dados do planejamento.",
+        "fontes": [
+          "https://adanews.ada.org/ada-news/2026/january/new-ada-recommendations-confirm-dental-imaging-most-effectively-used-in-moderation/",
+          "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Quanto vale planejar a forma da coroa antes de escolher a posição do implante?",
+        "resposta": "Vale planejar o espaço, a forma e a saída da futura coroa desde o início, porque a posição do suporte influencia o resultado protético. A equipe avalia se o implante pode sustentar a peça em um ponto que favoreça mordida, aparência e acesso para higiene.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "O que um guia cirúrgico ajuda a transferir para o dia do implante?",
+        "resposta": "O guia serve de referência para transferir parte do posicionamento planejado para a cirurgia, quando o caso e a técnica permitem. Ele depende dos registros e de um encaixe estável. O profissional ainda verifica a posição e as condições do local durante a operação.",
+        "fontes": [
+          "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf",
+          "https://www.rcseng.ac.uk/-/media/files/rcs/fds/publications/implant-guidelines.pdf"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Radiografias e planejamento de implantes dentários",
+        "introducao": "Cada registro resolve uma parte do planejamento. A radiografia ajuda a ver a região, a tomografia pode mostrar o volume em três dimensões e os registros da boca mostram onde a futura prótese precisa encaixar.",
+        "secoes": [],
+        "fontes": [
+          "https://adanews.ada.org/ada-news/2026/january/new-ada-recommendations-confirm-dental-imaging-most-effectively-used-in-moderation/",
+          "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf",
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802",
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.rcseng.ac.uk/-/media/files/rcs/fds/publications/implant-guidelines.pdf"
+        ]
+      }
+    ]
+  },
+  "/conteudo/implantes-e-condicoes-de-saude": {
+    "descricao": "Entenda por que histórico médico, medicamentos, gengiva e hábitos entram na decisão sobre implantes.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Quem tem diabetes precisa levar resultados recentes à avaliação de implante?",
+        "resposta": "Vale levar os exames recentes e contar como está o acompanhamento da diabetes. O dentista pode precisar conversar com o profissional que acompanha seu controle glicêmico. O controle da glicose entra na avaliação da cicatrização e do risco de inflamação. A análise é feita junto com as condições da boca e do procedimento.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12273748/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Uma doença da gengiva deve ser controlada antes de começar as etapas de implante?",
+        "resposta": "Sim. O dentista avalia se há gengivite ou periodontite ativa e qual cuidado precisa vir primeiro. Estabilizar a doença e estabelecer um plano de manutenção permite planejar o implante com a saúde da gengiva já acompanhada.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Como informar ao dentista que tomo anticoagulante ou antiagregante?",
+        "resposta": "Leve o nome, a dose e o motivo do uso. Mantenha o esquema prescrito até receber uma orientação específica de quem o acompanha. A equipe avalia o risco de sangramento e o de alterar a medicação. Quando necessário, o dentista combina a conduta com o médico responsável.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/oral-anticoagulant-and-antiplatelet-medications-and-dental-procedures"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Medicamentos para osteoporose precisam ser informados mesmo depois de encerrados?",
+        "resposta": "Sim. Conte o nome do medicamento, o motivo do uso, como o recebeu e quando foi a última dose. Alguns medicamentos que agem sobre o osso entram na avaliação do risco de complicações da cicatrização. A indicação depende do histórico e do caso.",
+        "fontes": [
+          "https://www.ada.org/resources/ada-library/oral-health-topics/osteoporosis-medications"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Por que contar que já fiz radioterapia na região da cabeça ou do pescoço?",
+        "resposta": "Informe quais áreas foram tratadas e, se disponível, leve o resumo da radioterapia. O impacto no planejamento depende da região e do histórico. Quando os ossos da boca estiveram na área irradiada, a equipe precisa avaliar riscos de cicatrização e discutir o encaminhamento adequado.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.rcseng.ac.uk/-/media/files/rcs/fds/publications/implant-guidelines.pdf"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Ranger ou apertar os dentes entra no planejamento da prótese sobre implantes?",
+        "resposta": "Sim. Conte se aperta os dentes, acorda com a mandíbula cansada ou já quebrou restaurações. O dentista examina o conjunto e orienta o plano de acompanhamento. Forças repetidas podem influenciar o desenho da prótese e as verificações de mordida ao longo do uso.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12273748/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Por que um adolescente pode ter de aguardar antes de receber um implante definitivo?",
+        "resposta": "Se o crescimento facial continua ativo, o dentista pode recomendar acompanhar e usar outra solução por enquanto. O implante fica ancorado no osso, enquanto os dentes e a face podem continuar mudando de posição. Isso pode alterar o alinhamento final da prótese.",
+        "fontes": [
+          "https://www.rcseng.ac.uk/-/media/files/rcs/fds/publications/implant-guidelines.pdf"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "A idade por si só decide se uma pessoa idosa pode receber implantes?",
+        "resposta": "O estado de saúde, a capacidade de passar pelo tratamento e a rotina de cuidados pesam mais do que um número de idade isolado. A avaliação considera medicamentos, condições clínicas e a possibilidade de manter a higiene e os retornos da futura prótese.",
+        "fontes": [
+          "https://www.rcseng.ac.uk/-/media/files/rcs/fds/publications/implant-guidelines.pdf",
+          "https://www.mouthhealthy.org/all-topics-a-z/implants"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "O que devo esclarecer se a pessoa que fará o implante depende de ajuda para higiene bucal?",
+        "resposta": "Explique de que ajuda a pessoa precisa, quem pode fornecê-la e como costuma funcionar a rotina. Peça que o dentista demonstre o cuidado previsto. O desenho da prótese e a frequência de manutenção precisam funcionar para quem usará e para quem ajudará na limpeza.",
+        "fontes": [
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Implantes dentários e condições de saúde",
+        "introducao": "A decisão sobre implantes considera a região a tratar e o estado de saúde geral. Leve informações sobre tratamentos em curso, medicamentos e cuidados de gengiva para que a equipe discuta os riscos e organize a avaliação.",
+        "secoes": [],
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12273748/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/oral-anticoagulant-and-antiplatelet-medications-and-dental-procedures",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/osteoporosis-medications",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.mouthhealthy.org/all-topics-a-z/implants",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/",
+          "https://www.rcseng.ac.uk/-/media/files/rcs/fds/publications/implant-guidelines.pdf"
+        ]
+      }
+    ]
+  },
+  "/conteudo/enxerto-osseo-e-seio-maxilar": {
+    "descricao": "Saiba o que perguntar sobre volume ósseo, material de enxerto, etapas separadas e região posterior superior.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Como entender a diferença entre faltar largura e faltar altura de osso?",
+        "resposta": "Largura descreve a espessura do osso disponível. Altura descreve quanto osso existe entre a crista e uma estrutura próxima, como o seio maxilar ou o trajeto de um nervo. Cada limite muda de um jeito o espaço para o implante. O planejamento considera as duas medidas e a posição pretendida da prótese.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "O enxerto ósseo pode ter origens diferentes?",
+        "resposta": "Sim. Há materiais obtidos do próprio paciente, de origem humana ou animal processada e materiais sintéticos. Pergunte qual foi proposto e por que se encaixa no plano. A escolha depende da área, do volume a reconstruir e das características da técnica. Informe se tem alguma restrição ou preferência em relação à origem.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/bone-grafting-for-dental-implants/",
+          "https://myoms.org/what-we-do/extractions-and-dentoalveolar-surgery/bone-grafts/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Qual é o papel da membrana que às vezes acompanha um enxerto?",
+        "resposta": "Em algumas técnicas, a membrana protege a região enxertada durante o início da cicatrização. Funciona como uma barreira para separar o espaço do enxerto do tecido mole vizinho enquanto os tecidos se reorganizam.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/bone-grafting-dental-implants",
+          "https://www.cuh.nhs.uk/patient-information/bone-grafting-for-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Quando o dentista discute enxerto antes do implante ou no mesmo procedimento?",
+        "resposta": "Quando há condições para obter suporte inicial no osso existente, alguns planos permitem combinar as etapas. Em outros casos o enxerto é feito primeiro e reavaliado depois. Separar as etapas dá tempo para preparar a área quando a situação inicial oferece menos suporte para posicionar o implante.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/bone-grafting-for-dental-implants/",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "O que é um levantamento de seio maxilar no contexto do implante?",
+        "resposta": "É um procedimento que pode aumentar a altura de suporte ósseo abaixo do seio maxilar, na região dos dentes posteriores de cima. A indicação decorre da relação entre essa cavidade e o volume de osso disponível no ponto onde a prótese precisará de apoio.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/sinus-lift-procedures/",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Devo avisar que já tive cirurgia no seio da face ao avaliar um implante na arcada superior?",
+        "resposta": "Sim. Informe a cirurgia e sintomas nasais recentes e leve documentos se tiver. Esse histórico ajuda o dentista a interpretar os exames e a decidir se precisa esclarecer a saúde do seio maxilar antes de planejar a região.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/sinus-lift-procedures/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "O que perguntar se eu quiser evitar um enxerto proposto?",
+        "resposta": "Pergunte se outras posições de apoio ou uma solução protética diferente são compatíveis com a sua mordida e com o objetivo do tratamento. Cada alternativa troca exigências de cirurgia, sustentação e higiene. O dentista pode explicar o que é viável no seu caso.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/bone-grafting-for-dental-implants/",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.nhs.uk/tests-and-treatments/dentures/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Por que a equipe pode reavaliar o enxerto antes de marcar a colocação do implante?",
+        "resposta": "O profissional verifica se a área cicatrizou conforme esperado e se o suporte final permite seguir com o plano. O intervalo estimado orienta a agenda. A decisão de avançar considera a condição encontrada na revisão.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/bone-grafting-dental-implants",
+          "https://www.cuh.nhs.uk/patient-information/bone-grafting-for-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Se o enxerto usa osso de outra área da boca, o que vale conversar antes?",
+        "resposta": "Peça que expliquem a região de retirada, os cuidados nos dois locais e as opções de material disponíveis para a sua situação. O local de obtenção pode ter recuperação própria. Esses detalhes ajudam a entender o procedimento e a decidir com a equipe.",
+        "fontes": [
+          "https://myoms.org/what-we-do/extractions-and-dentoalveolar-surgery/bone-grafts/",
+          "https://www.guysandstthomas.nhs.uk/health-information/bone-grafting-dental-implants"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Enxerto ósseo e seio maxilar no planejamento de implantes",
+        "introducao": "Quando a equipe propõe enxerto, peça que mostre onde falta suporte e explique a finalidade da etapa. O material empregado, a possibilidade de combinar procedimentos e o acompanhamento dependem do local e do plano.",
+        "secoes": [],
+        "fontes": [
+          "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf",
+          "https://myoms.org/what-we-do/extractions-and-dentoalveolar-surgery/bone-grafts/",
+          "https://www.cuh.nhs.uk/patient-information/bone-grafting-for-dental-implants/",
+          "https://www.cuh.nhs.uk/patient-information/sinus-lift-procedures/",
+          "https://www.guysandstthomas.nhs.uk/health-information/bone-grafting-dental-implants",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.nhs.uk/tests-and-treatments/dentures/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/implante-pos-extracao-e-carga-imediata": {
+    "descricao": "Diferencie o momento da extração, a colocação do implante e a conexão da prótese, com perguntas para discutir cada etapa.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "O que é imediato quando o dentista fala em colocação imediata do implante?",
+        "resposta": "É a colocação do suporte no local do dente no mesmo atendimento em que ele é extraído. O termo descreve o momento da instalação. A data em que uma peça é conectada depende de uma avaliação separada.",
+        "fontes": [
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Qual a diferença entre restauração imediata e carga imediata?",
+        "resposta": "As duas expressões envolvem conectar uma peça cedo. Na classificação do ITI, a carga imediata envolve contato funcional na mordida. A restauração imediata é planejada sem esse contato. Pergunte se a peça terá contato com os dentes opostos e qual condição de uso a equipe adotará.",
+        "fontes": [
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802",
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O formato do local que sobra após a extração pode mudar o plano inicial?",
+        "resposta": "Pode. O dentista reavalia as paredes de osso, a gengiva e a possibilidade de posicionar o implante após a retirada do dente. O espaço remanescente precisa permitir posição e estabilidade compatíveis com a prótese. Um achado pode justificar seguir por etapas.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Por que importa a estabilidade que o implante tem no momento da colocação?",
+        "resposta": "É uma das condições que a equipe considera para decidir se uma peça pode ser conectada logo ou se é melhor dar tempo para a cicatrização. A firmeza no dia da cirurgia é mecânica. A união do osso com a superfície do implante se desenvolve ao longo do tempo.",
+        "fontes": [
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802",
+          "https://www.mouthhealthy.org/all-topics-a-z/implants"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Posso combinar um plano alternativo para o provisório se a carga imediata ficar inviável?",
+        "resposta": "Sim. Pergunte antes quais soluções temporárias seriam possíveis e como elas afetariam a rotina durante a espera. Definir uma alternativa ajuda a equipe a preservar a cicatrização sem depender de uma indicação que só será confirmada durante a cirurgia.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Fazer em etapas pode significar esperar tanto depois da extração quanto depois do implante?",
+        "resposta": "Pode. São intervalos diferentes, ligados à recuperação do local após a extração e à integração do implante depois de instalado. O dentista explica qual intervalo o plano inclui e como saberá que cada fase está pronta para a seguinte.",
+        "fontes": [
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "A cirurgia no mesmo dia muda o que devo perguntar sobre alimentação depois?",
+        "resposta": "Sim. Peça por escrito as orientações para comer durante a cicatrização e confirme quais esforços evitar com a peça temporária. A equipe ajusta os cuidados ao suporte, à mordida e à etapa em que o conjunto está.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant",
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Quando existe enxerto previsto, o calendário da prótese imediata pode mudar?",
+        "resposta": "Pode. A equipe considera a extensão do enxerto, a firmeza que espera obter e a forma de proteger o local. Os protocolos de instalação e uso da prótese são escolhidos para as condições observadas. A proposta pode mudar com o resultado da cirurgia.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://www.cuh.nhs.uk/patient-information/bone-grafting-for-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Por que a gengiva pesa especialmente na decisão de implante imediato nos dentes da frente?",
+        "resposta": "A gengiva participa do contorno do sorriso. A equipe avalia sua forma e espessura junto com o osso e com a posição esperada da coroa. Essa região é muito visível, e alterações do tecido podem afetar a harmonia com os dentes vizinhos durante a cicatrização.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Implante após extração e prótese imediata",
+        "introducao": "A expressão implante imediato costuma aparecer junto a ideias diferentes. Pergunte quando o suporte será instalado, quando entrará uma prótese e quais condições precisam existir para cada decisão.",
+        "secoes": [],
+        "fontes": [
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802",
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://www.cuh.nhs.uk/patient-information/bone-grafting-for-dental-implants/",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.mouthhealthy.org/all-topics-a-z/implants"
+        ]
+      }
+    ]
+  },
+  "/conteudo/etapas-e-preparo-da-cirurgia-de-implante": {
+    "descricao": "Organize perguntas sobre anestesia, acompanhante, mudanças de saúde, cicatrizador e o dia do procedimento.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Para que serve a anestesia local durante a instalação do implante?",
+        "resposta": "Ela é usada para adormecer a área tratada. Pergunte ao dentista como sinalizar se sentir desconforto durante o procedimento. O objetivo é controlar a dor na região enquanto a equipe realiza a etapa planejada.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/insertion-of-dental-implants/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Qual é a diferença entre sedação e anestesia local no dia do implante?",
+        "resposta": "A anestesia local age na sensibilidade da região. A sedação, quando indicada, pode ajudar com a ansiedade ou o conforto e muda a preparação e a recuperação. A combinação depende de avaliação. Se a equipe a discutir, confirme orientação sobre alimentação, acompanhamento e volta para casa.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Como saber se preciso organizar acompanhante ou transporte no dia da cirurgia?",
+        "resposta": "Confirme com a equipe qual anestesia foi planejada, quais regras de saída se aplicam e se é preciso organizar transporte ou acompanhante. O procedimento e a recuperação variam. A sedação costuma exigir um plano de alta diferente de um atendimento sob anestesia local.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Minha saúde mudou desde a avaliação. Quando devo avisar a equipe?",
+        "resposta": "Avise assim que souber de um diagnóstico novo, sintomas recentes ou mudança nos medicamentos. A equipe pode pedir nova avaliação antes da data. A decisão usa o estado de saúde atual. Mudanças podem afetar a preparação, a cicatrização ou a organização do procedimento.",
+        "fontes": [
+          "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+          "https://www.cuh.nhs.uk/patient-information/insertion-of-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "O que o dentista quer dizer com implante em um ou dois tempos cirúrgicos?",
+        "resposta": "Em um tempo, um componente de cicatrização pode ficar visível desde a primeira etapa. Em dois, o implante cicatriza sob a gengiva e é exposto depois para a fase de prótese. Essa escolha depende das condições do local e de como a equipe pretende proteger a cicatrização.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Se vejo uma peça metálica pequena depois da cirurgia, o que ela pode ser?",
+        "resposta": "Pode ser um cicatrizador, componente usado em alguns planos para atravessar a gengiva enquanto os tecidos cicatrizam. Confirme com o dentista o que foi deixado no seu caso. É útil saber o nome e a função da peça para relatar uma mudança de forma, posição ou desconforto na revisão.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.cuh.nhs.uk/patient-information/insertion-of-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Posso pedir que a equipe recapitule os riscos específicos antes de autorizar a cirurgia?",
+        "resposta": "Sim. Peça uma explicação dos riscos ligados à área que será tratada, das alternativas e do que a equipe faria se o plano precisasse mudar. Consentir envolve compreender a proposta e ter oportunidade de perguntar antes de decidir.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "O que devo deixar disponível para consultar quando chegar em casa?",
+        "resposta": "Tenha as orientações do seu caso, o contato de atendimento e a data do retorno. Confira antes de sair como falar com a equipe se surgir uma dúvida fora do horário. Em casa, pode ser difícil lembrar cada detalhe da consulta. Usar o plano escrito ajuda a seguir o cuidado combinado.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant",
+          "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Como combinar o retorno de quem trabalha em horários alternados?",
+        "resposta": "Informe sua escala e confirme um horário de retorno antes da cirurgia. Pergunte se há alguma etapa cuja data depende de uma revisão presencial. A primeira checagem permite avaliar a cicatrização e decidir o cuidado com pontos ou componentes que ficaram no local.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Como se preparar para a cirurgia de implante dentário",
+        "introducao": "Antes do procedimento, confira com a equipe o que acontecerá no dia e quais orientações são específicas para você. A cirurgia instala o suporte em uma etapa que faz parte de um plano maior.",
+        "secoes": [],
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.cuh.nhs.uk/patient-information/insertion-of-dental-implants/",
+          "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant",
+          "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-implant",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      }
+    ]
+  },
+  "/conteudo/primeiros-dias-depois-da-cirurgia-de-implante": {
+    "descricao": "Entenda quais alterações relatar, quando procurar atendimento e como seguir as orientações do retorno.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "A pele ficar roxa perto da região tratada pode acontecer?",
+        "resposta": "Sim. Algumas pessoas apresentam um hematoma após a cirurgia. Informe à equipe se a alteração cresce rapidamente ou vem acompanhada de piora importante de outros sintomas. O contexto e a evolução ajudam o dentista a distinguir uma recuperação possível de um quadro que precisa de exame.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Se o sangramento continua depois de eu seguir as orientações da equipe, como devo agir?",
+        "resposta": "Entre em contato com quem realizou a cirurgia. Se o sangramento for intenso ou persistir sem controle, procure atendimento de urgência. A causa e o volume precisam ser avaliados, especialmente quando há uso de medicamentos que afetam a coagulação.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/oral-anticoagulant-and-antiplatelet-medications-and-dental-procedures"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O que fazer se o inchaço vier com dificuldade para engolir ou respirar?",
+        "resposta": "Procure um serviço de emergência imediatamente. Esses sintomas podem indicar comprometimento de uma região sensível e exigem avaliação urgente.",
+        "fontes": [
+          "https://www.nhs.uk/conditions/Dental-abscess/",
+          "https://sdcepdentalprescribing.nhs.scot/guidance/bacterial-infections/dental-abscess/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Quando relatar dormência ou formigamento depois que o efeito da anestesia passou?",
+        "resposta": "Avise a equipe se perceber dormência ou alteração de sensibilidade que continua além do período previsto pela equipe, especialmente no lábio, no queixo ou na língua. A localização e a duração ajudam na avaliação, principalmente em procedimentos próximos ao trajeto de nervos.",
+        "fontes": [
+          "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+          "https://www.cuh.nhs.uk/patient-information/insertion-of-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "O que vale contar se sinto febre junto de inchaço crescente ou saída de secreção?",
+        "resposta": "Procure avaliação sem esperar a revisão programada. Informe quando os sintomas começaram, se estão aumentando e o que já foi feito conforme as orientações. A combinação pode indicar uma complicação que precisa ser examinada. A conduta depende do que for encontrado.",
+        "fontes": [
+          "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+          "https://www.nhs.uk/conditions/Dental-abscess/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Posso receber instruções específicas sobre limpeza na área dos pontos?",
+        "resposta": "Sim. Pergunte quando limpar diretamente a região, por quais meios e como manter a higiene nas outras áreas da boca. O cuidado precisa proteger os tecidos em recuperação e manter o restante da boca limpo, segundo o procedimento realizado.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Como saber se já posso voltar a usar minha prótese removível após a cirurgia?",
+        "resposta": "Confirme com a equipe se e quando pode usá-la e se será preciso ajustar a peça. Caso ela pressione a área, avise antes de insistir no encaixe. Uma prótese prévia pode encostar na gengiva em cicatrização e precisar ser adaptada para o novo contorno.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "O que é verificado no retorno para olhar os pontos?",
+        "resposta": "A equipe observa a cicatrização, pergunta como a área evoluiu e verifica se os pontos precisam ser removidos ou ainda cumprem sua função. Os pontos podem ter materiais e cuidados diferentes. O exame ajuda a definir a continuidade do pós-operatório.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/insertion-of-dental-implants/",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Como agir se a dor voltar a aumentar depois de uma melhora inicial?",
+        "resposta": "Fale com a equipe e relate a mudança, quando começou e se há inchaço ou outro sintoma junto. A trajetória da dor informa mais do que a intensidade em um único momento. Ela ajuda a decidir se é preciso examinar a área antes da data prevista.",
+        "fontes": [
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Primeiros dias depois da cirurgia de implante",
+        "introducao": "Observe a evolução da área e siga o que foi orientado para o seu caso. A equipe precisa saber quando um sintoma começou, se mudou e se está afetando a fala, a alimentação ou a respiração.",
+        "secoes": [],
+        "fontes": [
+          "https://sdcepdentalprescribing.nhs.scot/guidance/bacterial-infections/dental-abscess/",
+          "https://www.ada.org/resources/ada-library/oral-health-topics/oral-anticoagulant-and-antiplatelet-medications-and-dental-procedures",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.cuh.nhs.uk/patient-information/insertion-of-dental-implants/",
+          "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/after-having-dental-implant",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.nhs.uk/conditions/Dental-abscess/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/provisorios-e-provas-em-implantes": {
+    "descricao": "Entenda como a equipe testa contorno, fala, encaixe, cor, mordida e acesso para limpeza antes da peça final.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Para que o provisório pode ajudar no contorno da gengiva?",
+        "resposta": "Em alguns planos, o formato do provisório ajuda a orientar como a gengiva fica ao redor da futura coroa. A equipe pode ajustar a forma durante as revisões e observar a resposta do tecido antes de finalizar a peça.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "O que testar na fala quando recebo uma prótese provisória maior?",
+        "resposta": "Diga frases comuns e conte quais sons ficaram mais difíceis, em que situações e desde quando. O volume e a posição da peça podem interferir na forma como a língua toca os dentes. Esse relato ajuda a orientar ajustes.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.bsrd.org.uk/File.ashx?id=15191"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Por que o dentista pode testar mais de uma cor antes de finalizar uma coroa de implante?",
+        "resposta": "A cor é escolhida em relação aos dentes próximos e ao aspecto da área quando você sorri. Peça para participar dessa prova quando for possível. Forma, tamanho e cor são partes do desenho da coroa. Uma prova permite comentar preferências ligadas ao conjunto.",
+        "fontes": [
+          "https://www.mouthhealthy.org/all-topics-a-z/implants",
+          "https://www.bsrd.org.uk/File.ashx?id=15191"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "O que devo relatar se o provisório tocar primeiro do que os outros dentes ao fechar?",
+        "resposta": "Avise a equipe e diga em que movimento percebe o toque. Combine como usar a peça até a avaliação. O contato previsto varia com a fase e o objetivo da prótese. A sensação percebida ajuda a revisar a mordida.",
+        "fontes": [
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802",
+          "https://www.bsrd.org.uk/File.ashx?id=15191"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Por que o dentista pede que eu teste a limpeza antes da prótese definitiva?",
+        "resposta": "Para confirmar que você consegue alcançar as áreas próximas à gengiva e sob a peça, quando houver esse espaço. Se o acesso for difícil, a equipe pode considerar mudanças no contorno ou na orientação de higiene enquanto o plano ainda está em ajuste.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/idj.12511"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "E se a altura do dente provisório parecer diferente da dos dentes ao lado?",
+        "resposta": "Diga em qual situação percebe a diferença, como ao sorrir, falar ou morder. O dentista pode comparar o relato com as condições da gengiva, da mordida e da peça. O provisório ajuda a testar proporções e contatos, e algumas escolhas mudam conforme os tecidos se estabilizam.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.mouthhealthy.org/all-topics-a-z/implants"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Quais registros podem ser refeitos antes de o laboratório concluir a peça final?",
+        "resposta": "Podem ser refeitos registros do formato da boca, da posição dos implantes e da mordida se forem necessários para o encaixe. A região pode mudar depois do provisório ou da cicatrização. Atualizar o registro ajuda a levar essas mudanças ao desenho final.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.bsrd.org.uk/File.ashx?id=15191"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "O que levar em conta ao decidir se a prótese está confortável na prova?",
+        "resposta": "Preste atenção à pressão na gengiva, à sensação ao fechar a boca e ao espaço para a língua. Conte se percebe diferença só quando fala ou mastiga. Descrever a situação em que sente o incômodo permite que o dentista o reproduza e avalie a área e o contato.",
+        "fontes": [
+          "https://www.bsrd.org.uk/File.ashx?id=15191",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Por que a equipe pode marcar revisão mesmo depois de entregar a coroa final?",
+        "resposta": "Para observar o uso na rotina, conferir os contatos da mordida, reforçar a limpeza e acompanhar os tecidos próximos ao implante. Questões percebidas em casa podem aparecer só depois do uso. A revisão também ajuda a organizar a manutenção de longo prazo.",
+        "fontes": [
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Provisórios e provas da prótese sobre implantes",
+        "introducao": "Entre a cicatrização e a entrega definitiva, podem existir consultas para registrar o formato da boca, testar peças e discutir ajustes. Você pode ajudar explicando em quais situações percebe diferença.",
+        "secoes": [],
+        "fontes": [
+          "https://network.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802",
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/idj.12511",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://www.bsrd.org.uk/File.ashx?id=15191",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.mouthhealthy.org/all-topics-a-z/implants",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/tipos-de-proteses-sobre-implantes": {
+    "descricao": "Entenda diferenças no uso diário entre coroa parafusada, coroa cimentada, prótese fixa de arcada e prótese de encaixe removível.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "O que muda entre uma coroa parafusada e uma coroa cimentada?",
+        "resposta": "Em um desenho, a coroa é presa por parafuso. Em outro, ela é fixada com cimento sobre um componente que se une ao implante. A escolha considera a inclinação do suporte, a aparência, o acesso para manutenção e o modo de controlar o cimento quando usado.",
+        "fontes": [
+          "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/clinical-performance-of-screw-versus-cement-retained-implant-supported-fixed-reconstructions/1306",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/idj.12511"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "O que é o pequeno ponto restaurado que às vezes fica no centro de uma coroa sobre implante?",
+        "resposta": "Pode ser o fechamento do acesso ao parafuso, quando a coroa usa esse sistema de retenção. O dentista pode mostrar onde fica no seu caso. O acesso permite alcançar o parafuso durante uma intervenção. A posição do ponto depende do desenho da peça e do apoio.",
+        "fontes": [
+          "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/clinical-performance-of-screw-versus-cement-retained-implant-supported-fixed-reconstructions/1306"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O que significa overdenture quando o dentista fala em prótese de encaixe?",
+        "resposta": "É uma prótese removível que pode se prender a componentes instalados sobre implantes. O paciente costuma retirá-la para a higiene conforme orientado. Os encaixes ajudam na retenção, e a possibilidade de remoção muda o cuidado diário em relação a uma peça fixa.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.nhs.uk/tests-and-treatments/dentures/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Se minha prótese de encaixe começou a prender menos, há peças que podem se desgastar?",
+        "resposta": "Sim. Partes do sistema de encaixe podem se desgastar ao longo do uso. Leve a peça para o dentista inspecionar antes de fazer qualquer ajuste. O exame ajuda a distinguir desgaste do encaixe, mudança da adaptação da prótese e outras causas de menor retenção.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "A espessura de uma prótese fixa de arcada inteira depende do espaço disponível?",
+        "resposta": "Sim. O plano considera o espaço para a estrutura de suporte, os dentes protéticos e um contorno que permita a fala e a higiene. O conjunto precisa encaixar na mordida, alcançar o contorno planejado do sorriso e permitir acesso aos pontos de limpeza.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "O que eu posso comparar entre os materiais sugeridos para a prótese?",
+        "resposta": "Pergunte como cada opção se comporta na sua mordida, o que muda na aparência e como funciona um eventual polimento, ajuste ou reparo. O material faz parte do desenho da peça. A decisão também considera espaço, forças durante o uso e etapas de manutenção.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/clinical-performance-of-screw-versus-cement-retained-implant-supported-fixed-reconstructions/1306"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "E se o revestimento da prótese lascar com o uso?",
+        "resposta": "Marque uma avaliação e informe quando percebeu a lasca e se houve algum impacto. A equipe decide se a peça permite reparo ou precisa de outro cuidado. Uma lasca pode alterar o contato da mordida ou deixar uma borda que irrita a boca. O exame também ajuda a verificar a causa.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Uma prótese mais firme em uma arcada muda a avaliação dos dentes da outra?",
+        "resposta": "Pode mudar. No planejamento, o dentista avalia quais dentes, coroas ou próteses vão receber os contatos da peça nova. As duas arcadas trabalham juntas. Verificar os pontos de contato ajuda a definir o desenho e os ajustes necessários.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.bsrd.org.uk/File.ashx?id=15191"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "O que perguntar se me incomoda mostrar a transição entre a prótese e a gengiva?",
+        "resposta": "Peça para avaliar como a transição aparece ao sorrir e falar e se há alternativas de contorno para o seu caso. A linha do sorriso, o formato dos tecidos e o espaço para higienizar influenciam a posição dessa transição.",
+        "fontes": [
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Tipos de próteses sobre implantes",
+        "introducao": "A prótese é a parte que você usa para falar, sorrir e mastigar. O formato, os apoios e o tipo de retenção mudam a adaptação, a forma de higienizar e os ajustes que poderão ser necessários.",
+        "secoes": [],
+        "fontes": [
+          "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/clinical-performance-of-screw-versus-cement-retained-implant-supported-fixed-reconstructions/1306",
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/idj.12511",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://www.bsrd.org.uk/File.ashx?id=15191",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.nhs.uk/tests-and-treatments/dentures/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/higiene-e-manutencao-de-implantes": {
+    "descricao": "Organize a limpeza de coroas, pontes e próteses sobre implantes e saiba o que o dentista observa nas revisões.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Quais áreas costumam merecer atenção extra na limpeza de uma ponte sobre implantes?",
+        "resposta": "A borda junto à gengiva, os espaços entre os apoios e a parte de baixo da ponte merecem atenção. Peça uma demonstração para o seu desenho. Esses locais podem ficar protegidos das cerdas da escova comum. Identificar o acesso ajuda a controlar o acúmulo de placa.",
+        "fontes": [
+          "https://www.efp.org/for-patients/dental-implants/faqs/",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Como escolher entre fio com passa-fio e escova interdental perto de uma prótese fixa?",
+        "resposta": "Peça para o dentista mostrar qual instrumento passa pelos espaços da sua prótese e como usá-lo com conforto. O formato dos espaços e o contorno da peça influenciam o acesso. O instrumento precisa alcançar a região sem exigir força.",
+        "fontes": [
+          "https://www.efp.org/for-patients/dental-implants/faqs/",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Por que é útil mostrar ao dentista onde a escova ou o fio deixam de alcançar?",
+        "resposta": "O relato aponta espaços onde vale experimentar uma adaptação do cuidado ou avaliar o contorno da prótese. Quando a higiene é difícil, a equipe pode ensinar uma alternativa ou reavaliar a peça em vez de apenas repetir a recomendação de limpar.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/idj.12511",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "O que a revisão detecta quando a região do implante parece normal para mim?",
+        "resposta": "O dentista examina como a gengiva responde ao redor do implante, como está a placa e como a prótese funciona. Algumas mudanças inflamatórias podem passar despercebidas no início. Um registro ajuda a comparar a evolução nas visitas seguintes.",
+        "fontes": [
+          "https://www.efp.org/for-patients/dental-implants/faqs/",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Por que o dentista pode medir a gengiva com uma sonda ao redor do implante?",
+        "resposta": "A sondagem ajuda a avaliar a resposta dos tecidos e a comparar a região com medidas de consultas anteriores. A avaliação clínica considera sinais como sangramento e profundidades. Se houver dúvida, o profissional pode complementar com outros registros.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Como uma imagem feita depois da entrega ajuda na manutenção do implante?",
+        "resposta": "Ela pode servir de referência para acompanhar os níveis de osso em exames posteriores, quando houver indicação de novas imagens. Uma comparação no tempo facilita distinguir o aspecto de referência de alterações que merecem avaliação.",
+        "fontes": [
+          "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "O tempo entre as limpezas profissionais é igual para todo mundo que tem implante?",
+        "resposta": "O intervalo é definido conforme a condição da gengiva, a higiene, antecedentes e o tipo de prótese. O dentista reavalia o intervalo quando muda o risco ou quando surgem sinais que precisam ser acompanhados mais de perto.",
+        "fontes": [
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/",
+          "https://www.efp.org/for-patients/dental-implants/faqs/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "O que muda no acompanhamento se eu passar a ter dificuldade com as mãos para fazer a limpeza?",
+        "resposta": "Conte qual parte da rotina ficou difícil e leve os instrumentos que usa. A equipe pode testar uma forma de limpeza que funcione com a sua condição atual. A adaptação pode depender da destreza, do formato dos espaços e, quando necessário, da ajuda de outra pessoa.",
+        "fontes": [
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "O que faço se vejo sangramento repetido ao limpar ao redor de um implante?",
+        "resposta": "Marque uma avaliação e diga se acontece no mesmo ponto e desde quando. Continue os cuidados conforme orientado até receber instruções para a área. Sangramento é uma informação para examinar junto com placa, tecido e prótese. A causa precisa ser investigada.",
+        "fontes": [
+          "https://www.efp.org/for-patients/dental-implants/faqs/",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Higiene e manutenção de implantes dentários",
+        "introducao": "A entrega da prótese dá início a uma rotina de cuidados. A equipe pode demonstrar a limpeza adequada ao desenho, registrar como está a região e ajustar os retornos conforme a sua saúde bucal.",
+        "secoes": [],
+        "fontes": [
+          "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/idj.12511",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://www.efp.org/for-patients/dental-implants/faqs/",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/"
+        ]
+      }
+    ],
+    "video": {
+      "titulo": "Como cuidar dos implantes no dia a dia",
+      "descricao": "O vídeo mostra cuidados gerais, acompanhamento e sinais que merecem atenção da equipe.",
+      "arquivo": "/midias/guias-de-tratamentos/implante-manutencao.mp4",
+      "poster": "/midias/guias-de-tratamentos/implante-manutencao.webp",
+      "largura": 720,
+      "altura": 900,
+      "duracao": 28,
+      "publicadoEm": "2026-12-13",
+      "transcricao": [
+        "Aprenda onde limpar. Peça ao dentista para mostrar como limpar junto à gengiva e ao redor da prótese. Mantenha as revisões. Nas consultas de acompanhamento, a equipe examina a gengiva e verifica a prótese. Observe a gengiva. Se notar sangramento ao limpar ou inchaço ao redor do implante, avise a equipe. Avise se ficar frouxo. Avise a equipe logo se sentir dor ou perceber que o implante ou a prótese se mexe.",
+        "Uma escova posicionada ao lado de um dente. Um calendário com um retorno marcado. Um dente junto a uma faixa que representa a gengiva. Um balão de mensagem e um dente."
+      ]
+    }
+  },
+  "/conteudo/planejamento-de-custos-e-continuidade-dos-implantes": {
+    "descricao": "Entenda como organizar etapas, custos que podem surgir e manutenção por escrito antes de iniciar o tratamento.",
+    "revisadoEm": "2026-12-13",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Quais etapas vale separar para prever os gastos ao longo do tratamento?",
+        "resposta": "Peça para identificar a avaliação, o preparo necessário, a cirurgia, a prótese e o acompanhamento. Confira quando o valor de cada etapa será definido. A reabilitação pode ter fases distintas. Organizar as etapas ajuda a prever o que será pago em cada momento e quais decisões dependem da avaliação.",
+        "fontes": [
+          "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-implant",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Quando o orçamento deve explicar como será cobrada a manutenção depois da entrega?",
+        "resposta": "Antes de autorizar o tratamento, pergunte quais retornos estão previstos e como a clínica explica a cobrança de cuidados posteriores. O uso da prótese requer acompanhamento periódico. Conhecer o plano ajuda a considerar o custo ao longo do tempo.",
+        "fontes": [
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O que pedir se o dentista encontrar um motivo para mudar o plano durante o tratamento?",
+        "resposta": "Peça a razão da mudança, as alternativas, a consequência para o calendário e uma atualização por escrito de eventuais custos. A condição clínica pode modificar a etapa seguinte. Entender o impacto ajuda você a participar da decisão com a equipe.",
+        "fontes": [
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant",
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Se preciso organizar o tratamento em fases por causa do orçamento, o que perguntar?",
+        "resposta": "Pergunte qual fase precisa vir primeiro, se há etapas que podem ficar para outro momento e como a boca será acompanhada nesse intervalo. A sequência clínica pode depender de estabilizar a gengiva, cicatrizar uma área ou manter a função enquanto se aguarda.",
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Como verificar se a proposta explica o que acontece quando um reparo é necessário?",
+        "resposta": "Peça que esclareçam como solicitar uma avaliação, quais reparos têm condições próprias e quem apresenta o orçamento se for preciso trocar uma parte. Componentes da prótese e o suporte no osso podem exigir cuidados diferentes. O diagnóstico define qual parte realmente precisa de intervenção.",
+        "fontes": [
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Como organizar a continuidade se eu me mudar no meio do tratamento?",
+        "resposta": "Converse com a equipe antes da mudança e peça um resumo das etapas realizadas, da situação atual da prótese e da próxima revisão indicada. A clínica que assumir o acompanhamento usa o histórico para avaliar o que já foi concluído e o que precisa ser confirmado antes de continuar.",
+        "fontes": [
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant",
+          "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Por que perguntar sobre os componentes usados antes de escolher entre diferentes soluções?",
+        "resposta": "Conhecer o sistema proposto ajuda a entender quem pode prestar manutenção e quais peças podem ter de ser encontradas no futuro. A disponibilidade de componentes e a documentação importam quando é preciso avaliar, reparar ou trocar parte da prótese.",
+        "fontes": [
+          "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "O que devo confirmar com meu plano odontológico antes de contar com reembolso?",
+        "resposta": "Peça à operadora as regras para as etapas que pretende fazer e quais documentos seriam exigidos. Guarde a resposta com a proposta de atendimento. Condições comerciais dependem do contrato. A confirmação por escrito ajuda a decidir quais custos precisam ser previstos por você.",
+        "fontes": [
+          "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-implant",
+          "https://www.gov.br/ans/pt-br/assuntos/consumidor/o-que-o-seu-plano-de-saude-deve-cobrir-1/reembolso"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Como planejar uma segunda opinião sem perder os detalhes da proposta anterior?",
+        "resposta": "Leve o plano, os exames que tiver e suas prioridades. Peça que expliquem o que entendem de forma semelhante e o que muda na proposta. As diferenças podem vir da indicação, da ordem das etapas ou do desenho da prótese. Uma conversa informada ajuda a entender essas escolhas.",
+        "fontes": [
+          "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-implant",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Planejamento de custos e continuidade dos implantes",
+        "introducao": "O planejamento financeiro de implantes inclui o que começa agora, o que depende da evolução e o cuidado depois da entrega. Peça uma proposta clara e saiba como retomar a conversa se alguma etapa mudar.",
+        "secoes": [],
+        "fontes": [
+          "https://onlinelibrary.wiley.com/doi/10.1111/clr.14137",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+          "https://www.cuh.nhs.uk/patient-information/dental-implants-in-restorative-dentistry/",
+          "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+          "https://www.gov.br/ans/pt-br/assuntos/consumidor/o-que-o-seu-plano-de-saude-deve-cobrir-1/reembolso",
+          "https://www.guysandstthomas.nhs.uk/health-information/dental-implants/having-dental-implant",
+          "https://www.healthdirect.gov.au/procedures/dental-procedures-and-appliances/dental-implant",
+          "https://www.leedsth.nhs.uk/patients/resources/dental-implants/",
+          "https://www.periodontalcare.sdcep.org.uk/guidance/dental-implants/general-care-of-dental-implants/",
+          "https://www.tga.gov.au/resources/explore-topic/cosmetics/five-questions-ask-your-health-professional-you-get-medical-implant"
+        ]
+      }
+    ]
+  }
+}

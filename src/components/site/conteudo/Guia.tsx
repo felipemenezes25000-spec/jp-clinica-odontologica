@@ -9,6 +9,7 @@ import { contatoWhatsApp } from "@/lib/contato";
 import { alinhadores, dadosDoGuia } from "@/lib/conteudo/cabecalho-guia";
 import { Trilha } from "./Trilha";
 import { MidiaDeAlinhadores } from "./MidiaDeAlinhadores";
+import { VideoEducativoDoGuia } from "./VideoEducativoDoGuia";
 import { Revisao, Secoes, Fontes, Perguntas } from "./ComplementoDaPagina";
 
 export function PaginaDeGuia({
@@ -52,6 +53,7 @@ export function PaginaDeGuia({
             </aside>
           )}
           <MidiaDeAlinhadores caminho={caminho} />
+          {conteudo.video && <VideoEducativoDoGuia video={conteudo.video} />}
           <Secoes texto={texto} link={conteudo.linkContextual} />
           <Fontes links={texto.fontes} />
           {guiaInicial && (

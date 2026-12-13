@@ -208,6 +208,16 @@ export function gerarLlmsFullTxt(artigos: readonly Artigo[] = ARTIGOS): string {
       `Revisão do conteúdo: ${pagina.revisadoEm}.`,
       "",
     );
+    if (pagina.video) {
+      l.push(
+        `### Vídeo educativo — ${pagina.video.titulo}`,
+        pagina.video.descricao,
+        `Vídeo: ${SITE_URL}${pagina.video.arquivo}`,
+        "",
+        ...pagina.video.transcricao,
+        "",
+      );
+    }
     for (const texto of pagina.textos) {
       l.push(`### ${texto.titulo}`, texto.introducao, "");
       for (const secao of texto.secoes) l.push(`#### ${secao.titulo}`, secao.texto, "");

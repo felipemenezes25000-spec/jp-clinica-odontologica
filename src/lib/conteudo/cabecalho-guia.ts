@@ -40,7 +40,9 @@ export function headDoGuia(caminho: string, conteudo: ConteudoPublicado) {
   const descricao =
     caminho === alinhadores
       ? "A JP oferece Invisalign na Freguesia do Ó. Veja como planejar o uso dos alinhadores transparentes e quando falar com a equipe sobre o encaixe das placas."
-      : descricaoEntre([texto.introducao]);
+      : conteudo.descricao && conteudo.descricao.length < 110
+        ? descricaoEntre([conteudo.descricao, "Guia da JP Clínica Odontológica."])
+        : descricaoEntre([conteudo.descricao ?? texto.introducao]);
   const pagina = {
     "@context": "https://schema.org",
     "@type":
@@ -62,6 +64,22 @@ export function headDoGuia(caminho: string, conteudo: ConteudoPublicado) {
       identifier: registroComoIdentificador(rt.registro),
     },
     citation: fontes,
+    ...(conteudo.video
+      ? {
+          video: {
+            "@type": "VideoObject",
+            "@id": url + "#video-do-guia",
+            name: conteudo.video.titulo,
+            description: conteudo.video.descricao,
+            thumbnailUrl: SITE_URL + conteudo.video.poster,
+            contentUrl: SITE_URL + conteudo.video.arquivo,
+            uploadDate: conteudo.video.publicadoEm,
+            duration: `PT${conteudo.video.duracao}S`,
+            inLanguage: "pt-BR",
+            transcript: conteudo.video.transcricao.join(" "),
+          },
+        }
+      : {}),
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: trilha.map(({ nome, href }, i) => ({

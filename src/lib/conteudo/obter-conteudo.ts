@@ -13,7 +13,14 @@ export const obterConteudo = createServerFn({ method: "GET" })
     const { linksContextuais } = await import("./links-contextuais");
     const linkContextual = linksContextuais[data];
     const pagina = linkContextual ? { ...conteudo, linkContextual } : conteudo;
-    if (!DESTINOS_COMPLEMENTARES_PUBLICADOS.some((d) => d.caminho === data)) return pagina;
+    if (!DESTINOS_COMPLEMENTARES_PUBLICADOS.some((d) => d.caminho === data)) {
+      if (!data.startsWith("/tratamentos/")) return pagina;
+      const { GUIAS_DE_TRATAMENTOS_PUBLICADOS } = await import("./indice-de-guias-de-tratamentos");
+      const guiasDoTratamento = GUIAS_DE_TRATAMENTOS_PUBLICADOS.filter(
+        (guia) => `/tratamentos/${guia.tratamento}` === data,
+      ).map(({ caminho, titulo }) => ({ caminho, titulo }));
+      return guiasDoTratamento.length ? { ...pagina, guiasDoTratamento } : pagina;
+    }
     const { linksDeLeitura } = await import("./links-de-leitura");
     return { ...pagina, linksDeLeitura: linksDeLeitura(data) };
   });

@@ -5,12 +5,15 @@ import { SITE_URL } from "../jp";
 import { gerarLlmsFullTxt, gerarLlmsTxt } from "../llms";
 import loteAlinhadores from "./alinhadores-publicados.json";
 import base from "./biblioteca.json";
+import novoLote from "./guias-de-tratamentos-conteudo.json";
 import { headDoGuia } from "./cabecalho-guia";
 import { DESTINOS_COMPLEMENTARES_PUBLICADOS as guias } from "./destinos-complementares";
 import {
   CAMINHO_DO_TRATAMENTO_COM_ALINHADORES as tratamento,
   CAPITULOS_DE_ALINHADORES as capitulos,
 } from "./indice-de-alinhadores";
+import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./indice-de-guias-de-tratamentos";
+import indiceDoNovoLote from "./guias-de-tratamentos-publicados.json";
 import { linksDeLeitura } from "./links-de-leitura";
 
 describe("Biblioteca da JP", () => {
@@ -22,6 +25,14 @@ describe("Biblioteca da JP", () => {
     );
     expect(createHash("sha256").update(JSON.stringify(loteAlinhadores)).digest("hex")).toBe(
       "54935ec9c00e0a05dd7ee5b7eb8f5d1a1943d380840471bd46f32d0befefd8ea",
+    );
+    // Revisão clínica e de gestão comunicada por Felipe em 13/12/2026.
+    // Dra. Juliana Pelisser Barbosa, CROSP 75.159, lote 8d56b9030fe7.
+    expect(createHash("sha256").update(JSON.stringify(indiceDoNovoLote)).digest("hex")).toBe(
+      "a001cf3f4392872489296af7cf01c4084a99363abfc746f20850ee5ca9eed67f",
+    );
+    expect(createHash("sha256").update(JSON.stringify(novoLote)).digest("hex")).toBe(
+      "42764d7a4708c43b1ba6919b6f5453befa4ff7aafbbd69345b57a2165728f3e5",
     );
   });
   it("publica o contexto do Schema.org e apenas as respostas da página", () => {
@@ -43,19 +54,41 @@ describe("Biblioteca da JP", () => {
     const paginas = Object.values(acervo);
     const perguntas = paginas.flatMap((p) => p.perguntas);
     const textos = paginas.flatMap((p) => p.textos);
-    expect(paginas).toHaveLength(112);
-    expect(perguntas).toHaveLength(581);
+    const novas = Object.values(novoLote) as (typeof paginas)[number][];
+    expect(paginas).toHaveLength(112 + novas.length);
+    expect(perguntas).toHaveLength(581 + novas.flatMap((p) => p.perguntas).length);
     expect(new Set(perguntas.map((p) => p.pergunta)).size).toBe(perguntas.length);
-    expect(textos).toHaveLength(111);
+    expect(textos).toHaveLength(111 + novas.flatMap((p) => p.textos).length);
     expect(
       [...perguntas, ...textos].every(
         (t) => t.fontes.length && t.fontes.every((f) => new URL(f).protocol === "https:"),
       ),
     ).toBe(true);
-    expect(new Set(guias.map((g) => g.caminho)).size).toBe(77);
+    expect(new Set(guias.map((g) => g.caminho)).size).toBe(77 + novas.length);
     for (const g of guias) {
       expect(acervo[g.caminho]?.textos[0]?.titulo).toBe(g.titulo);
       expect(acervo[g.caminho]?.revisadoEm).toBe(g.revisadoEm);
+    }
+  });
+
+  it("mantém o índice e a descoberta dos guias de tratamento em sincronia", () => {
+    expect(GUIAS_DE_TRATAMENTOS_PUBLICADOS.map((guia) => guia.caminho).sort()).toEqual(
+      Object.keys(novoLote).sort(),
+    );
+    const resumo = gerarLlmsTxt();
+    const completo = gerarLlmsFullTxt();
+    for (const guia of GUIAS_DE_TRATAMENTOS_PUBLICADOS) {
+      expect(resumo).toContain(SITE_URL + guia.caminho);
+      expect(completo).toContain(SITE_URL + guia.caminho);
+      expect(linksDeLeitura(guia.caminho).map(({ caminho }) => caminho)).toContain(
+        `/tratamentos/${guia.tratamento}`,
+      );
+      const pagina = acervo[guia.caminho]!;
+      if (pagina.video) {
+        const dados = JSON.parse(headDoGuia(guia.caminho, pagina).scripts[0]!.children);
+        expect(dados.video.contentUrl).toBe(SITE_URL + pagina.video.arquivo);
+        expect(completo).toContain(SITE_URL + pagina.video.arquivo);
+      }
     }
   });
 
