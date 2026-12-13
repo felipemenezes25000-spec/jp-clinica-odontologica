@@ -216,7 +216,7 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
               assim o menu centralizado não desliza quando o texto chega. */}
             {!conversaoDireta && (
               <span
-                className="cabecalho-situacao hidden min-[105rem]:inline-flex"
+                className="cabecalho-situacao hidden min-[112rem]:inline-flex"
                 aria-live="polite"
               >
                 {situacao !== null && (

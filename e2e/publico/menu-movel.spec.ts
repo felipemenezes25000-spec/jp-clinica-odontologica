@@ -1,5 +1,34 @@
 import { expect, test } from "@playwright/test";
 
+test("menu desktop não invade a marca nem a área de contato do cabeçalho", async ({
+  isMobile,
+  page,
+}) => {
+  test.skip(isMobile, "A navegação completa é específica do desktop.");
+  for (const width of [1280, 1680, 1792]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/conteudo");
+    const menu = page.getByRole("navigation", { name: "Navegação principal" });
+    const primeiro = await menu.getByRole("link", { name: "A Clínica" }).boundingBox();
+    const ultimo = await menu.getByRole("link", { name: "Carreiras" }).boundingBox();
+    const marca = await page
+      .getByRole("banner")
+      .getByRole("link", { name: /— início$/u })
+      .boundingBox();
+    const telefone = await page
+      .getByRole("link", { name: /^Ligar para a clínica:/u })
+      .boundingBox();
+    if (!primeiro || !ultimo || !marca || !telefone) throw new Error("Cabeçalho incompleto");
+    expect(primeiro.x, `${width}px: o menu começa depois da marca`).toBeGreaterThanOrEqual(
+      marca.x + marca.width,
+    );
+    expect(
+      ultimo.x + ultimo.width,
+      `${width}px: o menu termina antes do contato`,
+    ).toBeLessThanOrEqual(telefone.x);
+  }
+});
+
 /**
  * Regressão de 04/12/2026: no celular o botão do menu virava "X", mas o painel
  * não aparecia. Ele existia no DOM, visível para o CSS e com os links "lá", só
