@@ -121,6 +121,18 @@
       gap: var(--vao-grade);
     }
   }
+  /* Seis cards: o auto-fit dava 5 + 1 (e 4 + 2 em 1024), com uma pessoa
+     sozinha na última linha. Aqui fica 3 + 3 e, a partir de 1280, uma linha só. */
+  @media (min-width: 640px) {
+    .equipe-lista:has(> :nth-child(6):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1280px) {
+    .equipe-lista:has(> :nth-child(6):last-child) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
   .equipe-pessoa {
     display: grid;
     gap: 0.9rem;

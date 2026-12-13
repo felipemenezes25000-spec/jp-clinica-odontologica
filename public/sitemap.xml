@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Ao migrar para o domínio próprio da clínica, substitua https://www.jpclinicaodontologica.com.br pelo domínio final. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.jpclinicaodontologica.com.br/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/limpeza-profilaxia</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/clareamento-dental</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -12,7 +12,7 @@
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/odontopediatria</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/tratamentos/harmonizacao-orofacial</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <!-- lastmod: nas páginas fixas, a data da última mudança de conteúdo registrada em src/lib/sitemap-datas.ts, travada por assinatura; nos artigos, o revisadoEm da aprovação. sitemap.test.ts confere as duas coisas. -->
-  <url><loc>https://www.jpclinicaodontologica.com.br/sobre</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.jpclinicaodontologica.com.br/sobre</loc><lastmod>2026-12-12</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/como-chegar</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/urgencia-odontologica</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.jpclinicaodontologica.com.br/politica-de-privacidade</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>

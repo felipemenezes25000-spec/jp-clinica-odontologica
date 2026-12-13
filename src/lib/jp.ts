@@ -6,6 +6,7 @@ import fotoAnaBeatriz from "@/assets/ana-beatriz.webp";
 import fotoHugo from "@/assets/hugo-leonardo.webp";
 import fotoLeonardoAversa from "@/assets/leonardo-aversa.webp";
 import fotoDanielaMorelloBraga from "@/assets/daniela-morello-braga.webp";
+import fotoAmanda from "@/assets/amanda.webp";
 import fotoNataliaLopes from "@/assets/natalia-lopes.webp";
 
 /**
@@ -625,6 +626,28 @@ export const EQUIPE: MembroEquipe[] = [
     papel: "Fisioterapeuta (não é cirurgiã-dentista)",
     especialidade: "Atua em distúrbios de ATM, ortopedia esportiva e osteopatia",
     foto: fotoNataliaLopes,
+  },
+  {
+    /**
+     * Entrou em 12/12/2026, enviada pelo Felipe com os dados: "Amanda,
+     * Especialista em ortodontia e clínico geral, CRO SP. 169185". Retrato de
+     * jaleco com fundo cinza, recortado para o fundo transparente dos demais,
+     * no mesmo enquadramento. Sem carteira do CRO para conferir o número.
+     *
+     * Só o primeiro nome veio, e sem tratamento (Dr./Dra.): o nome vai como
+     * chegou. "Atua em", e não "especialista", pelo mesmo motivo do Dr. Hugo:
+     * o registro de especialidade no CRO não foi conferido (Resolução CFO
+     * 196/2019; prompt de 04/12/2026, item 2.5).
+     *
+     * Fica no fim da lista, e não junto dos dentistas, porque o kit do
+     * Instagram lê a equipe por índice ({{equipe.N}}). A grade da home já põe
+     * os dentistas antes de quem é de outro conselho, então na tela ela aparece
+     * antes da Dra. Natália do mesmo jeito.
+     */
+    nome: "Amanda",
+    registro: "CROSP 169.185",
+    papel: "Atua em ortodontia e clínica geral",
+    foto: fotoAmanda,
   },
 ];
 
