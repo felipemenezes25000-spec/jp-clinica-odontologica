@@ -7,12 +7,13 @@ import { RESUMOS } from "@/components/site/tratamento/resumos";
 import { RELACIONADOS } from "@/components/site/tratamento/midia";
 
 import { ARTIGOS } from "./conteudo/artigos";
-import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "./conteudo/destinos-complementares";
+import { DESTINOS_PUBLICADOS as DESTINOS_COMPLEMENTARES_PUBLICADOS } from "./conteudo/destinos-publicados";
 import { gerarSitemaps, LANDINGS_DE_ANUNCIO } from "./descoberta-publica";
 import { bibliotecaPublicada } from "./biblioteca-descoberta";
 import { artigosDoTratamento } from "./conteudo/relacionados";
 import { impressaoDigital } from "./conteudo/versao";
 import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./conteudo/indice-de-guias-de-tratamentos";
+import { GUIAS_CLINICOS_PUBLICADOS } from "./conteudo/indice-de-guias-clinicos";
 import {
   ATENDIMENTO,
   AVALIACOES,
@@ -344,8 +345,18 @@ describe("lastmod das páginas fixas: trava por assinatura (sitemap-datas.ts)", 
       const revisoesDosGuias = GUIAS_DE_TRATAMENTOS_PUBLICADOS.filter(
         (guia) => `/tratamentos/${guia.tratamento}` === c,
       ).map((guia) => guia.revisadoEm);
+      const revisoesClinicas = GUIAS_CLINICOS_PUBLICADOS.filter(
+        ({ tema }) => tema.caminho === c,
+      ).map(({ revisadoEm }) => revisadoEm);
       expect(lastmodDe(SITE_URL + c), c).toBe(
-        [lastmod, bibliotecaPublicada[c]?.revisadoEm ?? "", ...revisoesDosGuias].sort().at(-1),
+        [
+          lastmod,
+          bibliotecaPublicada[c]?.revisadoEm ?? "",
+          ...revisoesDosGuias,
+          ...revisoesClinicas,
+        ]
+          .sort()
+          .at(-1),
       );
     }
   });

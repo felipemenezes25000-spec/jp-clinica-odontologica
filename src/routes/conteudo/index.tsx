@@ -64,6 +64,20 @@ function Indice() {
           Respostas curtas e diretas, revisadas por {RESPONSAVEL_TECNICA.nome} (
           {RESPONSAVEL_TECNICA.registro}). Não substituem a avaliação no consultório.
         </p>
+        {!!conteudo?.temasDosGuias?.length && (
+          <nav aria-label="Acervos por tratamento" className="cartao mt-7 p-5">
+            <h2 className="text-frase">Guias por tratamento</h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+              {conteudo.temasDosGuias.map(({ caminho, titulo }) => (
+                <li key={caminho}>
+                  <a href={caminho + "#guias-do-tratamento"} className="link">
+                    {titulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         {GRUPOS_DE_GUIAS.length > 0 && (
           <nav aria-label="Escolha um tema" className="mt-[var(--ritmo-2)]">
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-corpo">

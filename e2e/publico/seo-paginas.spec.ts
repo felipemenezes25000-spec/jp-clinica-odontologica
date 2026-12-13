@@ -148,7 +148,7 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(sobra).toBeLessThanOrEqual(0);
   });
 
-  test("/conteudo declara CollectionPage com os mesmos artigos e guias do sitemap e do índice visível", async ({
+  test("/conteudo liga todo o acervo pelo índice e pelas páginas de tratamento", async ({
     request,
     page,
   }) => {
@@ -177,22 +177,51 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     const itens = pagina.mainEntity.itemListElement;
     const urls = itens.map((i) => i.url);
     expect(new Set(urls).size).toBe(urls.length);
-    expect([...urls].sort()).toEqual([...urlsPublicadas].sort());
     expect(pagina.mainEntity.numberOfItems).toBe(itens.length);
     expect(itens.map((i) => i.position)).toEqual(itens.map((_, i) => i + 1));
     expect(
       urls.map((u) => new URL(u).pathname).filter((c) => artigosAnteriores.includes(c)),
     ).toEqual(artigosAnteriores);
-    const cards = await page.evaluate((texto) => {
+    const { cards, temas } = await page.evaluate((texto) => {
       const dom = new DOMParser().parseFromString(texto, "text/html");
-      return Array.from(
-        dom.querySelectorAll(
-          '#artigos + ul a[href^="/conteudo/"], section[aria-labelledby="guias"] a[href^="/conteudo/"]',
+      return {
+        cards: Array.from(
+          dom.querySelectorAll(
+            '#artigos + ul a[href^="/conteudo/"], section[aria-labelledby="guias"] a[href^="/conteudo/"]',
+          ),
+          (a) => ({ caminho: a.getAttribute("href"), nome: a.textContent?.trim() }),
         ),
-        (a) => ({ caminho: a.getAttribute("href"), nome: a.textContent?.trim() }),
-      );
+        temas: Array.from(dom.querySelectorAll('nav[aria-label="Acervos por tratamento"] a'), (a) =>
+          a.getAttribute("href"),
+        ),
+      };
     }, html);
     expect(cards).toEqual(itens.map((i) => ({ caminho: new URL(i.url).pathname, nome: i.name })));
+    expect(temas.length).toBeGreaterThan(0);
+    expect(new Set(temas).size).toBe(temas.length);
+    const origem = new URL(urlsPublicadas[0]!).origin;
+    const guiasPorTema: string[] = [];
+    for (const tema of temas) {
+      expect(tema).toMatch(/^\/[a-z0-9/-]+#guias-do-tratamento$/u);
+      const caminho = new URL(tema!, origem).pathname;
+      const resposta = await request.get(caminho);
+      expect(resposta.status(), caminho).toBe(200);
+      const guias = await page.evaluate(
+        (texto) => {
+          const dom = new DOMParser().parseFromString(texto, "text/html");
+          return Array.from(
+            dom.querySelectorAll(
+              'section[aria-labelledby="guias-do-tratamento"] a[href^="/conteudo/"]',
+            ),
+            (a) => a.getAttribute("href")!,
+          );
+        },
+        await resposta.text(),
+      );
+      expect(guias.length, caminho).toBeGreaterThan(0);
+      guiasPorTema.push(...guias.map((guia) => new URL(guia, origem).href));
+    }
+    expect([...urls, ...guiasPorTema].sort()).toEqual([...urlsPublicadas].sort());
     expect(pagina.breadcrumb.itemListElement.map((i) => i.name)).toEqual([
       "Início",
       "Dúvidas de saúde bucal",

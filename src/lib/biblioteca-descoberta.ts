@@ -1,6 +1,7 @@
 import conteudo from "./conteudo/biblioteca.json";
 import colecaoDeAlinhadores from "./conteudo/alinhadores-publicados.json";
 import guiasDeTratamentos from "./conteudo/guias-de-tratamentos-conteudo.json";
+import guiasClinicos from "./conteudo/guias-clinicos-conteudo.json";
 
 export type VideoEducativo = {
   titulo: string;
@@ -35,7 +36,11 @@ export type ConteudoPublicado = {
 
 /** O guia introdutório complementa uma página existente. Os demais têm URL própria. */
 const base: Readonly<Record<string, ConteudoPublicado>> = conteudo;
-const publicado: Record<string, ConteudoPublicado> = { ...base, ...guiasDeTratamentos };
+const publicado: Record<string, ConteudoPublicado> = {
+  ...base,
+  ...guiasDeTratamentos,
+  ...guiasClinicos,
+};
 
 for (const [caminho, novo] of Object.entries(colecaoDeAlinhadores)) {
   const anterior = base[caminho];

@@ -3,12 +3,14 @@ import { TRATAMENTOS } from "../jp";
 import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "./destinos-complementares";
 import { CAMINHO_DO_TRATAMENTO_COM_ALINHADORES } from "./indice-de-alinhadores";
 import { TRATAMENTOS_COM_GUIAS } from "./indice-de-guias-de-tratamentos";
+import { GUIAS_CLINICOS_PUBLICADOS } from "./indice-de-guias-clinicos";
 import { GRUPOS_DE_GUIAS } from "./temas-de-guias";
 
 export type LinkDeLeitura = { caminho: string; titulo: string };
 export type ConteudoComLinksDeLeitura = ConteudoPublicado & {
   linksDeLeitura?: LinkDeLeitura[];
-  guiasDoTratamento?: LinkDeLeitura[];
+  guiasDoTratamento?: { titulo: string; destinos: LinkDeLeitura[] };
+  temasDosGuias?: LinkDeLeitura[];
 };
 
 const outrosTratamentos: Record<string, readonly string[]> = {
@@ -45,23 +47,28 @@ export function linksDeLeitura(caminho: string): LinkDeLeitura[] {
       });
   }
   if (!caminho.startsWith("/conteudo/")) return [];
+  const guiaClinico = GUIAS_CLINICOS_PUBLICADOS.find((guia) => guia.caminho === caminho);
   const grupo = GRUPOS_DE_GUIAS.find((g) => g.destinos.some((d) => d.caminho === caminho));
-  if (!grupo) return [];
-  const posicao = grupo.destinos.findIndex((d) => d.caminho === caminho);
+  const destinos = guiaClinico
+    ? GUIAS_CLINICOS_PUBLICADOS.filter((guia) => guia.tema.caminho === guiaClinico.tema.caminho)
+    : grupo?.destinos;
+  if (!destinos) return [];
+  const posicao = destinos.findIndex((d) => d.caminho === caminho);
   // Os guias vizinhos pertencem à mesma seção do índice. Nas pontas, usamos
   // os dois próximos (ou os dois anteriores) para manter a navegação temática.
-  const inicio = Math.max(0, Math.min(posicao - 1, grupo.destinos.length - 3));
-  const vizinhos = grupo.destinos
+  const inicio = Math.max(0, Math.min(posicao - 1, destinos.length - 3));
+  const vizinhos = destinos
     .slice(inicio, inicio + 3)
     .filter((d) => d.caminho !== caminho)
     .map((d) => ({ caminho: d.caminho, titulo: d.titulo }));
-  const tratamento = TRATAMENTOS_COM_GUIAS.find(({ slug }) => slug === grupo.id);
+  if (guiaClinico) return [guiaClinico.tema, ...vizinhos];
+  const tratamento = TRATAMENTOS_COM_GUIAS.find(({ slug }) => slug === grupo?.id);
   if (tratamento)
     return [
       { caminho: `/tratamentos/${tratamento.slug}`, titulo: `${tratamento.titulo} na JP` },
       ...vizinhos,
     ];
-  if (grupo.id === "alinhadores")
+  if (grupo?.id === "alinhadores")
     return [
       {
         caminho: CAMINHO_DO_TRATAMENTO_COM_ALINHADORES,

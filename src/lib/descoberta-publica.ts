@@ -1,10 +1,9 @@
 import { ARTIGOS, type Artigo } from "./conteudo/artigos";
-import {
-  DESTINOS_COMPLEMENTARES_PUBLICADOS,
-  type DestinoComplementarPublicado,
-} from "./conteudo/destinos-complementares";
+import type { DestinoComplementarPublicado } from "./conteudo/destinos-complementares";
+import { DESTINOS_PUBLICADOS } from "./conteudo/destinos-publicados";
 import { bibliotecaPublicada } from "./biblioteca-descoberta";
 import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./conteudo/indice-de-guias-de-tratamentos";
+import { GUIAS_CLINICOS_PUBLICADOS } from "./conteudo/indice-de-guias-clinicos";
 import { SITE_URL, TRATAMENTOS } from "./jp";
 import { ATUALIZACAO_VISUAL_DOS_GUIAS, DATAS_DO_SITEMAP } from "./sitemap-datas";
 
@@ -38,7 +37,7 @@ const interno =
 
 export function paginasDeNavegacao(
   artigos: readonly Artigo[],
-  complementares: readonly DestinoComplementarPublicado[] = DESTINOS_COMPLEMENTARES_PUBLICADOS,
+  complementares: readonly DestinoComplementarPublicado[] = DESTINOS_PUBLICADOS,
 ) {
   for (const { caminho } of complementares) {
     if (interno.test(caminho) || caminhosDeAnuncio.has(caminho)) {
@@ -56,7 +55,7 @@ export function paginasDeNavegacao(
 /** As rotas de página usam estas mesmas coleções de tratamentos e de artigos aprovados. */
 export function paginasCanonicas(
   artigos: readonly Artigo[] = ARTIGOS,
-  complementares: readonly DestinoComplementarPublicado[] = DESTINOS_COMPLEMENTARES_PUBLICADOS,
+  complementares: readonly DestinoComplementarPublicado[] = DESTINOS_PUBLICADOS,
 ) {
   return [
     ...paginasDeNavegacao(artigos, complementares),
@@ -67,7 +66,7 @@ export function paginasCanonicas(
 
 export function gerarSitemaps(
   artigos: readonly Artigo[] = ARTIGOS,
-  complementares: readonly DestinoComplementarPublicado[] = DESTINOS_COMPLEMENTARES_PUBLICADOS,
+  complementares: readonly DestinoComplementarPublicado[] = DESTINOS_PUBLICADOS,
 ): { xml: string; texto: string } {
   const paginas = paginasCanonicas(artigos, complementares);
   const urls = paginas.map(({ caminho }) => SITE_URL + caminho);
@@ -75,12 +74,23 @@ export function gerarSitemaps(
     throw new Error("O catálogo público contém URL repetida.");
   const datas = new Map(Object.entries(DATAS_DO_SITEMAP).map(([c, d]) => [c, d.lastmod]));
   for (const { caminho, revisadoEm } of complementares) datas.set(caminho, revisadoEm);
-  for (const guia of GUIAS_DE_TRATAMENTOS_PUBLICADOS) {
+  const guiasComTratamento = [
+    ...GUIAS_DE_TRATAMENTOS_PUBLICADOS.map((guia) => ({
+      caminho: guia.caminho,
+      pai: `/tratamentos/${guia.tratamento}`,
+      revisadoEm: guia.revisadoEm,
+    })),
+    ...GUIAS_CLINICOS_PUBLICADOS.map((guia) => ({
+      caminho: guia.caminho,
+      pai: guia.tema.caminho,
+      revisadoEm: guia.revisadoEm,
+    })),
+  ];
+  for (const guia of guiasComTratamento) {
     if (!complementares.some(({ caminho }) => caminho === guia.caminho)) continue;
-    const tratamento = `/tratamentos/${guia.tratamento}`;
-    const atualizadoEm = datas.get(tratamento);
+    const atualizadoEm = datas.get(guia.pai);
     if (atualizadoEm && atualizadoEm < guia.revisadoEm) {
-      datas.set(tratamento, guia.revisadoEm);
+      datas.set(guia.pai, guia.revisadoEm);
     }
   }
   for (const a of artigos) datas.set(`/conteudo/${a.slug}`, a.revisadoEm);

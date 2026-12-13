@@ -69,7 +69,8 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
   const buscar: Buscar = op.buscar ?? ((u, i) => fetch(u, i));
   const esperar = op.esperar ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms)));
   const pausaMs = op.pausaMs ?? 150;
-  const maxUrls = op.maxUrls ?? 150;
+  // O sitemap atual tem 285 URLs. A margem preserva a verificação do acervo completo.
+  const maxUrls = op.maxUrls ?? 320;
   const tentativas = op.tentativas ?? 3;
   const sufixo = op.sufixo ?? Math.random().toString(36).slice(2, 8);
   const https = base.startsWith("https://");

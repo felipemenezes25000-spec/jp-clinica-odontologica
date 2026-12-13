@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ConteudoComLinkContextual, LinkContextual } from "@/lib/conteudo/links-contextuais";
 import { LinkNoTrecho } from "./LinkNoTrecho";
+import { GuiasDoTratamento } from "../tratamento/GuiasDoTratamento";
 import type { ConteudoPublicado } from "@/lib/biblioteca-descoberta";
 import { RESPONSAVEL_TECNICA as rt, SITE_URL } from "@/lib/jp";
 import "../home/faq.css";
@@ -153,56 +154,61 @@ export function ComplementoDaPagina({
   inicio?: boolean;
 }) {
   if (!conteudo) return null;
-  const { textos, perguntas } = conteudo;
+  const { textos, perguntas, guiasDoTratamento } = conteudo;
   return (
-    <section
-      id="orientacoes-e-duvidas"
-      aria-label="Orientações e dúvidas"
-      className="mx-auto my-12 w-[min(100%-2rem,48rem)] text-tinta"
-    >
-      <h2 className="text-frase">
-        {inicio ? "Antes de vir à JP" : "Outras dúvidas sobre o assunto"}
-      </h2>
-      <div className="mt-5 grid gap-3">
-        {inicio ? (
-          <>
-            <div className="mb-2 flex flex-wrap gap-x-5 gap-y-3 text-corpo">
-              <a className="link" href="/primeira-consulta">
-                Primeira consulta
-              </a>
-              <a className="link" href="/atendimento-acessivel">
-                Acessibilidade
-              </a>
-              <a className="link" href={alinhadores}>
-                Alinhadores e Invisalign
-              </a>
-              <a className="link" href="/conteudo">
-                Guias de saúde bucal
-              </a>
-            </div>
-            <Item titulo="Localização, contato e agendamento">
-              <Textos textos={textos.slice(0, 2)} />
-              <Perguntas perguntas={perguntas.slice(0, 11)} />
-            </Item>
-            <Item titulo="Convênios, pagamentos e recibos">
-              <Textos textos={[...textos.slice(2, 4), ...textos.slice(11)]} />
-              <Perguntas perguntas={perguntas.slice(11, 17)} />
-            </Item>
-            <Item titulo="Profissionais e equipe">
-              <Textos textos={textos.slice(4, 11)} />
-            </Item>
-            <Item titulo="Dados de contato e uso do site">
-              <Perguntas perguntas={perguntas.slice(17)} />
-            </Item>
-          </>
-        ) : (
-          <>
-            <Textos textos={textos} link={conteudo.linkContextual} />
-            <Perguntas perguntas={perguntas} link={conteudo.linkContextual} />
-          </>
-        )}
-      </div>
-      <Revisao data={conteudo.revisadoEm} />
-    </section>
+    <>
+      {guiasDoTratamento && (
+        <GuiasDoTratamento titulo={guiasDoTratamento.titulo} guias={guiasDoTratamento.destinos} />
+      )}
+      <section
+        id="orientacoes-e-duvidas"
+        aria-label="Orientações e dúvidas"
+        className="mx-auto my-12 w-[min(100%-2rem,48rem)] text-tinta"
+      >
+        <h2 className="text-frase">
+          {inicio ? "Antes de vir à JP" : "Outras dúvidas sobre o assunto"}
+        </h2>
+        <div className="mt-5 grid gap-3">
+          {inicio ? (
+            <>
+              <div className="mb-2 flex flex-wrap gap-x-5 gap-y-3 text-corpo">
+                <a className="link" href="/primeira-consulta">
+                  Primeira consulta
+                </a>
+                <a className="link" href="/atendimento-acessivel">
+                  Acessibilidade
+                </a>
+                <a className="link" href={alinhadores}>
+                  Alinhadores e Invisalign
+                </a>
+                <a className="link" href="/conteudo">
+                  Guias de saúde bucal
+                </a>
+              </div>
+              <Item titulo="Localização, contato e agendamento">
+                <Textos textos={textos.slice(0, 2)} />
+                <Perguntas perguntas={perguntas.slice(0, 11)} />
+              </Item>
+              <Item titulo="Convênios, pagamentos e recibos">
+                <Textos textos={[...textos.slice(2, 4), ...textos.slice(11)]} />
+                <Perguntas perguntas={perguntas.slice(11, 17)} />
+              </Item>
+              <Item titulo="Profissionais e equipe">
+                <Textos textos={textos.slice(4, 11)} />
+              </Item>
+              <Item titulo="Dados de contato e uso do site">
+                <Perguntas perguntas={perguntas.slice(17)} />
+              </Item>
+            </>
+          ) : (
+            <>
+              <Textos textos={textos} link={conteudo.linkContextual} />
+              <Perguntas perguntas={perguntas} link={conteudo.linkContextual} />
+            </>
+          )}
+        </div>
+        <Revisao data={conteudo.revisadoEm} />
+      </section>
+    </>
   );
 }
