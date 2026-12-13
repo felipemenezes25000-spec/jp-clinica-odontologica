@@ -105,48 +105,11 @@ A primeira dobra deve responder rapidamente:
 Agendar avaliação de implantes
 ```
 
-O WhatsApp recebe o contexto do tratamento e, quando houver campanha, uma referência curta de atribuição.
+O rótulo do botão contextualiza o tratamento exibido. O endereço do WhatsApp leva uma saudação institucional e o pedido de informações. A recepção pode perguntar sobre o interesse da pessoa durante a conversa.
 
-Exemplo:
+## 4. Atribuição no candidato de revisão
 
-```text
-Ref.: IMP-G-A01
-```
-
-IDs brutos como `gclid` e `fbclid` não devem aparecer na mensagem enviada pelo paciente.
-
----
-
-## 4. Atribuição já implementada no site
-
-A camada pública captura:
-
-- `utm_source`
-- `utm_medium`
-- `utm_campaign`
-- `utm_content`
-- `utm_term`
-- `gclid`
-- `fbclid`
-- `gbraid`
-- `wbraid`
-- página de entrada
-
-A atribuição é mantida na sessão como **first-touch**.
-
-Navegar para outra página do site não apaga a campanha que trouxe a pessoa.
-
-### Exemplo de URL Google
-
-```text
-https://www.jpclinicaodontologica.com.br/implante-dentario?utm_source=google&utm_medium=cpc&utm_campaign=implante_search&utm_content=a01&utm_term={keyword}
-```
-
-### Exemplo Meta
-
-```text
-https://www.jpclinicaodontologica.com.br/implante-dentario?utm_source=meta&utm_medium=cpc&utm_campaign=implante_meta&utm_content=video01
-```
+As páginas de campanha continuam aceitando links de entrada e mantendo a canonical orgânica. Identificadores de clique, termos e parâmetros de campanha ficam fora do formulário, da mensagem e dos eventos personalizados do site. Os relatórios de campanha da própria plataforma têm outro denominador. Registrar contatos e agendamentos reais pelos mecanismos internos autorizados.
 
 ### Padrão recomendado de nomes
 
@@ -229,16 +192,8 @@ Agora:
 ```json
 {
   "event": "generate_lead",
-  "treatment": "implantes-dentarios",
   "channel": "whatsapp",
-  "origem": "hero",
-  "pagina": "/implante-dentario",
-  "utm_source": "google",
-  "utm_medium": "cpc",
-  "utm_campaign": "implante_search",
-  "utm_content": "a01",
-  "gclid": "...",
-  "event_id": "..."
+  "event_id": "identificador-aleatorio-do-evento"
 }
 ```
 
@@ -255,7 +210,7 @@ Eventos de analytics não devem receber:
 - condição clínica;
 - texto de prontuário.
 
-`treatment="implantes-dentarios"` descreve o contexto da página/campanha. Não é diagnóstico do visitante.
+A medição personalizada exclui tratamento, rótulos livres, caminho da página e identificadores de campanha.
 
 ---
 
@@ -463,29 +418,11 @@ ad_personalization
 analytics_storage
 ```
 
-### Importante: é Consent Mode avançado
+### Carregamento no candidato de revisão
 
-Como a Google Tag/GTM pode carregar com consentimento padrão `denied`, a implementação é do tipo **advanced consent mode**.
+O script de preferência pode rodar localmente antes da escolha. Tags de terceiros só iniciam após aceite nas páginas institucionais elegíveis, com endereço limpo. O código mantém negados os sinais de personalização e utilização de dados de usuário para publicidade. Ao rever cookies, a escolha é revogada e a página é recarregada.
 
-Quando armazenamento é negado:
-
-- cookies de publicidade/analytics não são gravados/lidos de acordo com o sinal negado;
-- personalização fica desativada quando `ad_personalization=denied`;
-- dados pessoais para publicidade ficam desativados quando `ad_user_data=denied`;
-- tags compatíveis podem enviar **pings/medições sem cookies** para modelagem.
-
-Portanto, não documentar como “quem recusa não é medido de forma alguma”.
-
-A formulação correta é:
-
-> Quem recusa não recebe cookies de publicidade/analytics nem entra em personalização/remarketing permitido pelo consentimento; tags Google compatíveis podem enviar sinais sem cookies para modelagem agregada, conforme o Consent Mode avançado.
-
-O WhatsApp deve continuar funcionando independentemente da escolha de consentimento.
-
-Fontes oficiais:
-
-- https://developers.google.com/tag-platform/security/concepts/consent-mode
-- https://support.google.com/tagmanager/answer/13802165
+Antes da publicação, o responsável pela conta deve validar a versão real do contêiner, os gatilhos e o comportamento de rede após aceite e revogação.
 
 ---
 
@@ -683,7 +620,7 @@ Ela verifica, entre outros:
 - ausência da navegação desktop da home;
 - ausência dos links de fuga também no menu móvel pago;
 - preservação de telefone e WhatsApp;
-- UTM + `gclid`;
+- parâmetros de campanha ausentes no evento e no endereço de WhatsApp;
 - first-touch;
 - referência curta no WhatsApp;
 - ausência de IDs brutos na mensagem;
@@ -706,7 +643,7 @@ Ela verifica, entre outros:
 - [x] modo anúncio
 - [x] CTA específico
 - [x] tracking sem dupla contagem
-- [x] atribuição UTM/click IDs
+- [x] mensagens neutras e eventos de contato com dados mínimos
 - [x] consentimento
 - [x] funcionamento sem CRC
 - [x] E2E desktop/mobile no CI
