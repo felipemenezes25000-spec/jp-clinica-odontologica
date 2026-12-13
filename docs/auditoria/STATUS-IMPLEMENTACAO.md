@@ -17,7 +17,7 @@
 > - Conferido com `curl`: os 4 redirects dão 308 e mantêm a query; a barra final redireciona; as URLs sem equivalente dão 404; `llms.txt` e `llms-full.txt` não citam URL removida.
 > - IndexNow: HTTP 200 para as 275 URLs do sitemap (`--tudo`, porque o Olympus regenerou o site inteiro) e para as 13 URLs removidas.
 >
-> **Pendente:** reenviar o sitemap no Search Console. Na última leitura, ainda com 285 páginas, o Google não tinha visto as 275 atuais. Detalhes em `seo-aeo-geo/README.md`. O texto abaixo descreve o estado de 05/12.
+> **Search Console (13/12, conta `authuser=2`):** o sitemap foi reenviado e está "Processado", com 275 páginas encontradas. Pedidos de indexação aceitos para 7 URLs: `/`, `/tratamentos`, `/conteudo`, `/duvidas`, `/convenios`, `/tratamentos/implantes-dentarios` e `/tratamentos/alinhadores-transparentes`. A cota diária acabou em `/urgencia-odontologica`. Na inspeção, `/duvidas`, `/convenios`, implantes e `/como-chegar` aparecem como "Detectada, mas não indexada", e o relatório de páginas mostra só 13 indexadas (dado com atraso). **Próximo dia:** pedir `/urgencia-odontologica`, `/como-chegar`, `/sobre` e `/primeira-consulta`. Detalhes em `seo-aeo-geo/README.md`. O texto abaixo descreve o estado de 05/12.
 
 **Produção:** `dpl_8aCGeek34KS5tUEQfj31sXWjaUXw`, código `c9b1853` (`X-JP-Build: c9b1853c412a`), publicado em 05/12/2026 09:46 pela CLI da Vercel (build remoto), a partir de árvore limpa igual a `origin/main`, com autorização do dono no chat em 05/12. Publica os 5 artigos aprovados pela RT (19 no total), cada texto num pacote próprio. Commits da `main` depois de `c9b1853` são só de documentação: não mudam o site e não exigem deploy.
 

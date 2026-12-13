@@ -73,14 +73,14 @@ Nada novo foi publicado sem fonte. Pendências que já existem no quadro H01–H
 
 ## 7. Backlog externo
 
-| Tarefa                                                                                                       | Acesso necessário            | Prioridade |
-| ------------------------------------------------------------------------------------------------------------ | ---------------------------- | ---------- |
-| Fazer `http://jpclinicaodontologica.com.br` ir direto para `https://www…` (hoje são dois 308)                | painel de domínios da Vercel | P3         |
-| Search Console: enviar de novo o sitemap (275 URLs) e inspecionar as 4 URLs redirecionadas                   | H11, conta `authuser=2`      | P1         |
-| Bing Webmaster com conta da JP, sitemap e IndexNow das URLs alteradas                                        | H13                          | P1         |
-| ~~IndexNow das origens redirecionadas e das páginas alteradas~~: feito em 13/12, HTTP 200 para 275 + 13 URLs | `scripts/indexnow.mjs`       | feito      |
-| Monitor AEO/GEO pago (baseline de 40 a 60 perguntas)                                                         | H10 (chaves e teto)          | P2         |
-| Diretórios e fichas duplicadas                                                                               | H18                          | P2         |
+| Tarefa                                                                                                                                                                          | Acesso necessário            | Prioridade |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------- |
+| Fazer `http://jpclinicaodontologica.com.br` ir direto para `https://www…` (hoje são dois 308)                                                                                   | painel de domínios da Vercel | P3         |
+| Search Console: pedir indexação de `/urgencia-odontologica`, `/como-chegar`, `/sobre` e `/primeira-consulta` (a cota de 13/12 acabou depois de 7 pedidos; sitemap já reenviado) | H11, conta `authuser=2`      | P1         |
+| Bing Webmaster com conta da JP, sitemap e IndexNow das URLs alteradas                                                                                                           | H13                          | P1         |
+| ~~IndexNow das origens redirecionadas e das páginas alteradas~~: feito em 13/12, HTTP 200 para 275 + 13 URLs                                                                    | `scripts/indexnow.mjs`       | feito      |
+| Monitor AEO/GEO pago (baseline de 40 a 60 perguntas)                                                                                                                            | H10 (chaves e teto)          | P2         |
+| Diretórios e fichas duplicadas                                                                                                                                                  | H18                          | P2         |
 
 ## 8. Riscos, decisões e rollback
 
@@ -107,4 +107,4 @@ O deploy foi feito pela CLI, a partir de uma worktree destacada igual a `origin/
 - `llms.txt` e `llms-full.txt` sem URL removida.
 - IndexNow: HTTP 200 para 275 + 13 URLs.
 
-Rollback: `npx vercel promote dpl_HgjxfdvMrMVzYEMidSuYAudPj33K --yes` (`5f40105`). Falta reenviar o sitemap no Search Console (H11).
+Rollback: `npx vercel promote dpl_HgjxfdvMrMVzYEMidSuYAudPj33K --yes` (`5f40105`). **Search Console (13/12, conta `authuser=2`):** o sitemap foi reenviado e está "Processado", com 275 páginas encontradas. Pedidos de indexação aceitos para 7 URLs: `/`, `/tratamentos`, `/conteudo`, `/duvidas`, `/convenios`, `/tratamentos/implantes-dentarios` e `/tratamentos/alinhadores-transparentes`. A cota diária acabou em `/urgencia-odontologica`. Na inspeção, `/duvidas`, `/convenios`, implantes e `/como-chegar` aparecem como "Detectada, mas não indexada", e o relatório de páginas mostra só 13 indexadas (dado com atraso). **Próximo dia:** pedir `/urgencia-odontologica`, `/como-chegar`, `/sobre` e `/primeira-consulta`.
