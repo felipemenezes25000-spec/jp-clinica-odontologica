@@ -1,3 +1,5 @@
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 /**
  * Vitrine de vagas — /carreiras.
  *
@@ -104,7 +106,13 @@ export const Route = createFileRoute("/carreiras/")({
    * de um `new Date()` aqui: em navegação no cliente o loader roda no navegador,
    * e ali o relógio do aparelho voltaria a mandar na conta.
    */
-  loader: () => listarVagasPublicas(),
+  loader: async () => {
+    const [portal, complemento] = await Promise.all([
+      listarVagasPublicas(),
+      obterConteudo({ data: "/carreiras" }),
+    ]);
+    return { portal, complemento };
+  },
   component: PaginaCarreiras,
 });
 
@@ -141,7 +149,8 @@ function PaginaCarreiras() {
   // Tipo explícito, como em carreiras/$slug e rh: inferido, ele atravessa a
   // árvore de rotas inteira, e com a rota /tratamentos (04/12/2026) o
   // TypeScript passou a devolver `any` para `vagas` sem avisar.
-  const { vagas, config, agoraIso }: RespostaPortal = Route.useLoaderData();
+  const { portal, complemento } = Route.useLoaderData();
+  const { vagas, config, agoraIso }: RespostaPortal = portal;
 
   /**
    * REGRA DAS DATAS: um `agora` só para a página inteira, congelado no primeiro
@@ -678,6 +687,7 @@ function PaginaCarreiras() {
             </div>
           </section>
         ) : null}
+        <ComplementoDaPagina conteudo={complemento} />
       </main>
 
       <Footer />

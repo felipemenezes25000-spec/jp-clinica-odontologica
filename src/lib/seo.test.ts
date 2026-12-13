@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { ARTIGOS } from "@/lib/conteudo/artigos";
 import { CLINICA, FAQ_SITE, SITE_URL, TRATAMENTOS, URGENCIA } from "@/lib/jp";
@@ -25,6 +25,16 @@ import {
   tituloLocal,
 } from "./seo";
 
+// O teste dos metadados chama os loaders sem iniciar um servidor Start.
+// Lê a mesma biblioteca local no lugar do transporte HTTP.
+vi.mock("@/lib/conteudo/obter-conteudo", async (original) => {
+  const modulo = await original<typeof import("@/lib/conteudo/obter-conteudo")>();
+  const { bibliotecaPublicada } = await import("./biblioteca-descoberta");
+  return {
+    ...modulo,
+    obterConteudo: async ({ data }: { data: string }) => bibliotecaPublicada[data] ?? null,
+  };
+});
 type Meta = Record<string, string>;
 type Cabecalho = { meta?: Meta[] };
 

@@ -1,3 +1,5 @@
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 
@@ -43,6 +45,7 @@ const SLUGS_RELACIONADOS = [
 const RELACIONADOS = ARTIGOS.filter((a) => SLUGS_RELACIONADOS.includes(a.slug));
 
 export const Route = createFileRoute("/urgencia-odontologica")({
+  loader: () => obterConteudo({ data: "/urgencia-odontologica" }),
   head: () => ({
     meta: [
       { title: TITULO },
@@ -218,6 +221,7 @@ function Urgencia() {
           {RESPONSAVEL_TECNICA.registro}, em 04/12/2026. Não substitui a avaliação de um
           cirurgião-dentista.
         </p>
+        <ComplementoDaPagina conteudo={Route.useLoaderData()} />
       </main>
       <Footer />
     </div>

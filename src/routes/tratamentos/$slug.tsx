@@ -1,10 +1,12 @@
+import { headDoGuia } from "@/lib/conteudo/cabecalho-guia";
 import { createFileRoute } from "@tanstack/react-router";
 
 import ogImage from "@/assets/fachada-2026-previa.jpg";
 import { PaginaClareamentoAds } from "@/components/site/PaginaClareamentoAds";
 import { PaginaImplanteAds } from "@/components/site/PaginaImplanteAds";
 import { PaginaDeTratamento } from "@/components/site/PaginaDeTratamento";
-import { ComplementoDaPagina, PaginaDeGuia, headDoGuia } from "@/components/site/conteudo/Guia";
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { PaginaDeGuia } from "@/components/site/conteudo/Guia";
 import { obterConteudo, carregarGuia } from "@/lib/conteudo/obter-conteudo";
 import { partesOrganicas } from "@/components/site/tratamento/partes-organicas";
 import { CLINICA, SITE_URL, TRATAMENTOS } from "@/lib/jp";

@@ -7,7 +7,12 @@ import { join, relative } from "node:path";
 const raiz = join(import.meta.dirname, "..");
 const pastasPrivadas = ["docs/content-review", "docs/seo-aeo-geo"];
 const marcadores =
-  /docs[/\\](?:content-review|seo-aeo-geo)|faq-250-respostas\.csv|content-review-queue\.csv|JP-FAQ-\d{3}\b/iu;
+  /docs[/\\](?:content-review|seo-aeo-geo)|faq-250-respostas\.csv|content-review-queue\.csv|JP-FAQ-\d{3}\b|JP-INV-(?:P|Q)\d|fila-por-versao\.csv|mapeamento-intencoes-e-termos\.csv/iu;
+// O acervo completo é dado de servidor. As páginas enviam apenas seus próprios itens.
+const paginas = Object.values(
+  JSON.parse(readFileSync(join(raiz, "src/lib/conteudo/biblioteca.json"), "utf8")),
+);
+const amostras = paginas.map((pagina) => pagina.perguntas[0].resposta.slice(0, 75));
 const problemas = [];
 const versionados = execFileSync("git", ["ls-files", "--", ...pastasPrivadas], {
   cwd: raiz,
@@ -32,7 +37,14 @@ function conferir(diretorio) {
     const nome = relative(raiz, caminho);
     if (marcadores.test(nome)) problemas.push(nome);
     if (/\.(?:js|mjs|tsx?|html|xml|csv|json|md|txt)$/iu.test(nome) && !nome.endsWith(".test.ts")) {
-      if (marcadores.test(readFileSync(caminho, "utf8"))) problemas.push(nome);
+      const dados = readFileSync(caminho, "utf8");
+      if (marcadores.test(dados)) problemas.push(nome);
+      if (
+        nome.startsWith(".vercel") &&
+        nome.endsWith(".js") &&
+        amostras.some((t) => dados.includes(t))
+      )
+        problemas.push("O pacote de cliente contém texto da biblioteca: " + nome);
     }
   }
 }

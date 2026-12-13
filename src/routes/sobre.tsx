@@ -1,3 +1,5 @@
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
@@ -40,6 +42,7 @@ const URL = `${SITE_URL}/sobre`;
 const EQUIPE_EM_ORDEM = [...EQUIPE.filter(ehDentista), ...EQUIPE.filter((p) => !ehDentista(p))];
 
 export const Route = createFileRoute("/sobre")({
+  loader: () => obterConteudo({ data: "/sobre" }),
   head: () => ({
     meta: [
       { title: TITULO },
@@ -183,6 +186,7 @@ function Sobre() {
             </a>
           </div>
         </section>
+        <ComplementoDaPagina conteudo={Route.useLoaderData()} />
       </main>
       <Footer />
     </div>

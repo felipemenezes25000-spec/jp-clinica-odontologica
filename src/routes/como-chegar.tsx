@@ -1,3 +1,5 @@
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import ogImage from "@/assets/fachada-2026-previa.jpg";
@@ -17,6 +19,7 @@ const DESCRICAO = descricaoLocal(
 const URL = `${SITE_URL}/como-chegar`;
 
 export const Route = createFileRoute("/como-chegar")({
+  loader: () => obterConteudo({ data: "/como-chegar" }),
   head: () => ({
     meta: [
       { title: TITULO },
@@ -48,6 +51,7 @@ function PaginaComoChegar() {
       <Header />
       <main id="conteudo" className="quadro py-[clamp(2rem,1rem+4vw,5rem)]">
         <ComoChegar />
+        <ComplementoDaPagina conteudo={Route.useLoaderData()} />
       </main>
       <Footer />
     </div>

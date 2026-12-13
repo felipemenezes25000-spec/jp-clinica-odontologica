@@ -5,7 +5,7 @@ import ogImage from "@/assets/fachada-2026-previa.jpg";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
-import { ComplementoDaPagina } from "@/components/site/conteudo/Guia";
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
 import { Trilha } from "@/components/site/conteudo/Trilha";
 import { RESUMOS } from "@/components/site/tratamento/resumos";
 import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "@/lib/conteudo/destinos-complementares";

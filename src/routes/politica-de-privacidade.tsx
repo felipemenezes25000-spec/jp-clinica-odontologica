@@ -1,3 +1,5 @@
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Check, MessageCircle } from "lucide-react";
@@ -102,6 +104,7 @@ function ListaDoSumario({ ativa }: { ativa: string | null }) {
 }
 
 export const Route = createFileRoute("/politica-de-privacidade")({
+  loader: () => obterConteudo({ data: "/politica-de-privacidade" }),
   head: () => ({
     meta: [
       { title: TITULO },
@@ -369,6 +372,7 @@ function PoliticaDePrivacidade() {
             </section>
           </div>
         </div>
+        <ComplementoDaPagina conteudo={Route.useLoaderData()} />
       </main>
 
       <Footer />

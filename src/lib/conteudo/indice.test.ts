@@ -110,9 +110,11 @@ describe("o corpo dos artigos fica fora do JavaScript das páginas", () => {
     expect(culpados).toEqual([]);
   });
 
-  it("em src/lib só artigos.ts, o llms (servidor) e o dado do próprio conteúdo importam o corpo", () => {
+  it("em src/lib só artigos.ts, o sitemap, o llms (servidor) e o dado do próprio conteúdo importam o corpo", () => {
     const permitidos = new Set([
       "src/lib/llms.ts",
+      // Geração no servidor e no build, sem importação pelas rotas visuais.
+      "src/lib/descoberta-publica.ts",
       "src/lib/conteudo/artigos.ts",
       "src/lib/conteudo/rascunhos.ts",
       // A regra de publicação: lê aprovacoes.ts e versao.ts, nunca rascunhos.ts.

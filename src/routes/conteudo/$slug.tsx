@@ -1,7 +1,9 @@
+import { headDoGuia } from "@/lib/conteudo/cabecalho-guia";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Suspense, type ReactNode } from "react";
 
-import { ComplementoDaPagina, PaginaDeGuia, headDoGuia } from "@/components/site/conteudo/Guia";
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { PaginaDeGuia } from "@/components/site/conteudo/Guia";
 import { PaginaDeArtigo } from "@/components/site/conteudo/PaginaDeArtigo";
 import { useArtigo } from "@/lib/conteudo/carregar-artigo";
 import { INDICE_DE_ARTIGOS } from "@/lib/conteudo/indice";

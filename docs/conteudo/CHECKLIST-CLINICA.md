@@ -82,12 +82,14 @@ Cada linha abaixo é uma pergunta do mapa com cobertura "BLOQUEADA PELA CLÍNICA
 
 ### 10. Alinhadores da marca Invisalign e facetas
 
-- **Pergunta exata (alinhadores):** "A clínica tem credenciamento documental para alinhadores da marca Invisalign?" Item de `A_CONFIRMAR`: "Alinhadores da marca Invisalign". Sem contrato, o site diz apenas "alinhadores transparentes".
+- **Oferta confirmada** em 12/12/2026 por Felipe. A JP oferece Invisalign com Amanda, CROSP 169.185, que atua em ortodontia e clínica geral.
+- **Título de especialista em Ortodontia de Amanda** requer registro da especialidade no conselho antes de divulgação.
+- **Credenciamento oficial da unidade ou certificação individual Invisalign de Amanda** depende de comprovante específico emitido pela marca.
 - **Pergunta exata (facetas):** "A clínica faz facetas? De qual material: porcelana, resina ou ambos?"
-- **Situação:** "Facetas" e "Alinhadores transparentes" entraram no site em 15/09/2026 (commit `0cc478a`) na lista de áreas atendidas (`CUIDADOS_COMPLEMENTARES`), a partir do questionário respondido pela Dra. Juliana naquele dia. Não há página nem texto clínico sobre eles. O mapa AEO foi corrigido para refletir isso (a linha de facetas deixou de dizer que "não constam entre os serviços").
+- A versão local inclui guias de alinhadores e facetas com o conteúdo aprovado pela responsável técnica. Os novos materiais de campanha continuam em revisão própria.
 - **Perguntas do mapa envolvidas:** "Faceta dental é a mesma coisa que lente de contato?" (lacuna de conteúdo, que a RT pode redigir) e "Resina ou faceta de porcelana?" (bloqueada: depende do material).
-- **Onde entra:** futuro conteúdo em `/conteudo` e `/tratamentos/ortodontia` (alinhadores).
-- **Fica retido:** a comparação entre materiais e qualquer marca de alinhador. A lista de áreas atendidas mantém "Facetas" e "Alinhadores transparentes" até alguém dizer que estão errados.
+- Os caminhos principais são `/tratamentos/ortodontia` e `/tratamentos/alinhadores-transparentes`.
+- Ainda falta confirmar os materiais das facetas e as credenciais adicionais descritas acima.
 
 ### 11. Preço e parcelamento
 

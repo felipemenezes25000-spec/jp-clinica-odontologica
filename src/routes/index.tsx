@@ -1,3 +1,5 @@
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Header } from "@/components/site/Header";
@@ -31,6 +33,7 @@ const DESCRIPTION = descricaoLocal(
 );
 
 export const Route = createFileRoute("/")({
+  loader: () => obterConteudo({ data: "/" }),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -107,6 +110,7 @@ function Home() {
         <Estrutura />
         <AtendimentoSection />
         <FaqSection />
+        <ComplementoDaPagina conteudo={Route.useLoaderData()} inicio />
         <Contato />
       </main>
 
