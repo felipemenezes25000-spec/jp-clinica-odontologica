@@ -17,6 +17,7 @@ import {
   URGENCIA,
 } from "@/lib/jp";
 import { ARTIGOS, type Artigo } from "@/lib/conteudo/artigos";
+import { paginasDeNavegacao } from "@/lib/descoberta-publica";
 
 /**
  * /llms.txt — um resumo em Markdown dos FATOS que o site já publica.
@@ -46,6 +47,17 @@ export function linhaDaArea(area: string, artigos: readonly Artigo[] = ARTIGOS):
   const mapa = ARTIGO_DA_AREA.find((m) => area.startsWith(m.prefixo));
   const artigo = mapa ? artigos.find((a) => a.slug === mapa.slug) : undefined;
   return artigo ? `${area} — resposta: ${SITE_URL}/conteudo/${artigo.slug}` : area;
+}
+
+function navegacaoPublica(artigos: readonly Artigo[]): string[] {
+  return [
+    "## Páginas",
+    ...paginasDeNavegacao(artigos).map(
+      ({ caminho, titulo }) => `- ${titulo}: ${SITE_URL}${caminho}`,
+    ),
+    `- Sitemap: ${SITE_URL}/sitemap.xml`,
+    `- Lista de URLs em texto: ${SITE_URL}/sitemap.txt`,
+  ];
 }
 
 export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
@@ -116,16 +128,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
     l.push(f.a);
     l.push("");
   }
-  l.push("## Páginas");
-  l.push(`- Início: ${SITE_URL}/`);
-  l.push(`- Tratamentos (índice): ${SITE_URL}/tratamentos`);
-  l.push(`- Política de privacidade: ${SITE_URL}/politica-de-privacidade`);
-  l.push(`- Como chegar: ${SITE_URL}/como-chegar`);
-  l.push(`- Urgência odontológica (horário e contato): ${SITE_URL}/urgencia-odontologica`);
-  l.push(`- Sobre a clínica (história, equipe, responsável técnica): ${SITE_URL}/sobre`);
-  if (artigos.length > 0) l.push(`- Dúvidas de saúde bucal (índice): ${SITE_URL}/conteudo`);
-  l.push(`- Vagas: ${SITE_URL}/carreiras`);
-  l.push(`- Sitemap: ${SITE_URL}/sitemap.xml`);
+  l.push(...navegacaoPublica(artigos));
   l.push(`- Texto integral dos artigos e dos tratamentos: ${SITE_URL}/llms-full.txt`);
   l.push("");
   l.push(
@@ -151,6 +154,7 @@ export function gerarLlmsFullTxt(artigos: readonly Artigo[] = ARTIGOS): string {
     `Mesmo conteúdo das páginas de ${SITE_URL}, reunido em um arquivo. Resumo e contatos em ${SITE_URL}/llms.txt. Endereço: ${CLINICA.endereco}. Telefone: ${CLINICA.telefone}. Horário: ${CLINICA.horario}.`,
   );
   l.push("");
+  l.push(...navegacaoPublica(artigos), "");
   l.push("## Tratamentos");
   for (const t of TRATAMENTOS) {
     l.push(`### ${t.titulo}`);

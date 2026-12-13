@@ -7,7 +7,8 @@
  * mais o texto fixo dos componentes, sem classes CSS, imports e comentários).
  * sitemap.test.ts recalcula a assinatura: se o conteúdo mudou e a data não,
  * o teste falha e diz a assinatura nova. Quem mudar a página atualiza as duas
- * coisas juntas, com a data do dia, aqui e em public/sitemap.xml.
+ * coisas juntas aqui. `npm run descoberta:gerar` reflete os registros nos
+ * sitemaps públicos, como também fazem as etapas de desenvolvimento e build.
  *
  * Ficam de fora os artigos (a data é o `revisadoEm` da aprovação da RT,
  * artigos.ts) e /carreiras, cujas vagas nascem e morrem no painel de RH: um

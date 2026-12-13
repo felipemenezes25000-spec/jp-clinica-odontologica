@@ -5,9 +5,13 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
+    "descoberta:gerar": "node scripts/gerar-sitemaps.mjs",
+    "predev": "npm run descoberta:gerar",
     "dev": "vite dev",
+    "prebuild": "npm run descoberta:gerar",
     "build": "vite build",
     "tour:build": "npm --prefix apresentacao run build",
+    "prebuild:dev": "npm run descoberta:gerar",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",

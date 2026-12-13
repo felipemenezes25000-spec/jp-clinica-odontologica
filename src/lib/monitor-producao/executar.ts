@@ -5,10 +5,9 @@
  *
  * LIMITE DE REQUISIÇÕES: sequencial, com pausa entre pedidos e teto de URLs.
  * Se o sitemap crescer além do teto o monitor REPROVA em vez de pular URLs em
- * silêncio: quem publicar o 60º artigo precisa subir o teto de propósito.
- * Além das URLs do sitemap, o monitor faz ~7 pedidos fixos: 3 slugs 404,
- * robots, llms.txt, llms-full.txt, http→https e (só em https com www) 2 do
- * apex.
+ * silêncio. O limite padrão cobre os 100 destinos do catálogo autorizado.
+ * Também confere os dois sitemaps, 3 slugs 404, robots, llms.txt,
+ * llms-full.txt, http→https e (só em https com www) o apex.
  */
 import { conferirGrafoJsonLd } from "./pagina.ts";
 import {
@@ -22,6 +21,7 @@ import {
   conferirLlms,
   conferirRobots,
   conferirSitemap,
+  conferirSitemapTexto,
   conferirUrlsPrivadas,
   conferirXRobots,
   ehRotaCacheavel,
@@ -69,7 +69,7 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
   const buscar: Buscar = op.buscar ?? ((u, i) => fetch(u, i));
   const esperar = op.esperar ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms)));
   const pausaMs = op.pausaMs ?? 150;
-  const maxUrls = op.maxUrls ?? 60;
+  const maxUrls = op.maxUrls ?? 100;
   const tentativas = op.tentativas ?? 3;
   const sufixo = op.sufixo ?? Math.random().toString(36).slice(2, 8);
   const https = base.startsWith("https://");
@@ -186,7 +186,11 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
     else problemas.push(...conferirCache(r.headers, { rotulo: caminho, cacheavel: false }));
   }
 
-  // 4) robots.txt, llms.txt (indexável) e llms-full.txt (noindex de propósito).
+  // 4) Regras dos robôs e paridade com o índice XML publicado.
+  const mapaTexto = await texto("/sitemap.txt");
+  if (mapaTexto !== null) {
+    problemas.push(...conferirSitemapTexto(mapaTexto.corpo, locs));
+  }
   const robots = await texto("/robots.txt");
   if (robots !== null) problemas.push(...conferirRobots(robots.corpo));
   const llms = await texto("/llms.txt");
@@ -200,6 +204,7 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
   const llmsFull = await texto("/llms-full.txt");
   if (llmsFull !== null) {
     problemas.push(
+      ...conferirLlms(llmsFull.corpo, locs, "llms-full.txt"),
       ...conferirUrlsPrivadas(llmsFull.corpo, "llms-full.txt"),
       ...conferirXRobots(llmsFull.headers, { rotulo: "/llms-full.txt", noindex: true }),
     );

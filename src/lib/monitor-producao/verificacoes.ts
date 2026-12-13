@@ -65,6 +65,20 @@ export function conferirRobots(txt: string): string[] {
   return problemas;
 }
 
+/** O TXT aceita uma URL absoluta por linha e precisa conter a mesma lista pública do XML. */
+export function conferirSitemapTexto(texto: string, locs: readonly string[]): string[] {
+  const linhas = texto.replace(/\r?\n$/u, "").split(/\r?\n/u);
+  const urls = new Set(linhas);
+  if (
+    linhas.length !== locs.length ||
+    urls.size !== locs.length ||
+    locs.some((url) => !urls.has(url))
+  ) {
+    return ["sitemap.txt diverge das URLs canônicas do sitemap.xml"];
+  }
+  return [];
+}
+
 /** Escapa texto para uso literal dentro de uma RegExp. */
 const escaparRe = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 
@@ -78,14 +92,14 @@ function citaUrl(txt: string, url: string): boolean {
  * institucionais: /sobre, /como-chegar, /urgencia-odontologica...) precisam
  * estar listadas no llms.txt. A home aceita com ou sem a barra final.
  */
-export function conferirLlms(txt: string, locs: readonly string[]): string[] {
+export function conferirLlms(txt: string, locs: readonly string[], rotulo = "llms.txt"): string[] {
   const problemas: string[] = [];
-  if (txt.trim() === "") return ["llms.txt vazio"];
+  if (txt.trim() === "") return [`${rotulo} vazio`];
   for (const l of locs) {
     const c = caminhoDe(l);
     if (c === "") continue;
     const achou = citaUrl(txt, l) || (c === "/" && citaUrl(txt, l.replace(/\/+$/u, "")));
-    if (!achou) problemas.push(`llms.txt não lista ${c}`);
+    if (!achou) problemas.push(`${rotulo} não lista ${c}`);
   }
   return problemas;
 }
@@ -317,7 +331,15 @@ export function tiposEsperados(caminho: string): readonly string[] | undefined {
   if (/^\/tratamentos\/[^/]+$/u.test(caminho)) return ["MedicalWebPage"];
   if (caminho === "/tratamentos" || caminho === "/conteudo") return ["CollectionPage"];
   if (caminho === "/sobre") return ["AboutPage"];
-  if (caminho === "/urgencia-odontologica" || caminho === "/como-chegar") return ["WebPage"];
+  if (
+    [
+      "/urgencia-odontologica",
+      "/como-chegar",
+      "/atendimento-acessivel",
+      "/primeira-consulta",
+    ].includes(caminho)
+  )
+    return ["WebPage"];
   // Sem JSON-LD por desenho: texto legal e listagem de vagas (a vaga em si
   // publica JobPosting, mas /carreiras não).
   if (caminho === "/politica-de-privacidade" || caminho === "/carreiras") return [];

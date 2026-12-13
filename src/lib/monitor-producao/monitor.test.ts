@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { ARTIGOS } from "../conteudo/artigos";
 import { CACHE_DE_PAGINA_PUBLICA, comCacheDePaginaPublica } from "../../server";
 import { SITE_URL, TRATAMENTOS } from "../jp";
-import { gerarLlmsTxt } from "../llms";
+import { gerarLlmsFullTxt, gerarLlmsTxt } from "../llms";
 import { verificarProducao } from "./executar";
 import {
   caminhoDe,
@@ -19,6 +19,7 @@ import {
   conferirLlms,
   conferirRobots,
   conferirSitemap,
+  conferirSitemapTexto,
   conferirUrlsPrivadas,
   conferirXRobots,
   ehRotaCacheavel,
@@ -75,6 +76,23 @@ describe("conferirRobots", () => {
     expect(
       conferirRobots("User-agent: *\nDisallow: /rh\nSitemap: https://x.test/sitemap.xml"),
     ).toEqual([]);
+  });
+});
+
+describe("conferirSitemapTexto", () => {
+  const { locs } = conferirSitemap(sitemapReal);
+  it("aceita as URLs canônicas em qualquer ordem, com LF ou CRLF", () => {
+    expect(conferirSitemapTexto([...locs].reverse().join("\r\n") + "\r\n", locs)).toEqual([]);
+  });
+  it("reprova linhas extras, ausentes, duplicadas, privadas e conteúdo que não seja URL", () => {
+    for (const errado of [
+      locs.slice(1),
+      [...locs, locs[0]],
+      [`${SITE_URL}/rh`, ...locs.slice(1)],
+      ["# Título", ...locs],
+    ]) {
+      expect(conferirSitemapTexto(errado.join("\n"), locs)).toHaveLength(1);
+    }
   });
 });
 
@@ -335,6 +353,7 @@ function siteFalso(opcoes: DefeitosDoSite = {}) {
         ? resposta("ok", { status: 200 })
         : resposta(null, { status: 308, headers: { location: `${SITE_URL}/` } });
     if (caminho === "/sitemap.xml") return resposta(sitemapXml, { status: 200 });
+    if (caminho === "/sitemap.txt") return resposta(locs.join("\n") + "\n", { status: 200 });
     if (caminho === "/robots.txt") return resposta(robotsReal, { status: 200 });
     if (caminho === "/llms.txt")
       return resposta(opcoes.llms ?? gerarLlmsTxt(), {
@@ -342,7 +361,7 @@ function siteFalso(opcoes: DefeitosDoSite = {}) {
         headers: { "cache-control": "public, max-age=3600" },
       });
     if (caminho === "/llms-full.txt")
-      return resposta(gerarLlmsTxt(), {
+      return resposta(gerarLlmsFullTxt(), {
         status: 200,
         headers: opcoes.llmsFullSemNoindex === true ? {} : { "x-robots-tag": "noindex" },
       });
@@ -392,9 +411,9 @@ describe("verificarProducao (contrato com o que o repositório publica)", () => 
     const r = await verificarProducao({ base: SITE_URL, buscar: s.buscar, ...rapido });
     expect(r.problemas).toEqual([]);
     expect(r.build).toBe("3783ed0f521c");
-    // uma requisição por URL do sitemap + sitemap + 3 slugs 404 + robots + llms + llms-full
+    // uma requisição por URL + sitemap XML e TXT + 3 slugs 404 + robots + llms + llms-full
     // + http→https + apex (http: 3 saltos; https: 2 saltos)
-    expect(r.verificadas).toBe(s.locs.length + 1 + 3 + 3 + 1 + 5);
+    expect(r.verificadas).toBe(s.locs.length + 2 + 3 + 3 + 1 + 5);
     // cobre todo artigo e todo tratamento publicados em código
     for (const a of ARTIGOS) expect(s.chamadas).toContain(`${SITE_URL}/conteudo/${a.slug}`);
     for (const t of TRATAMENTOS) expect(s.chamadas).toContain(`${SITE_URL}/tratamentos/${t.slug}`);

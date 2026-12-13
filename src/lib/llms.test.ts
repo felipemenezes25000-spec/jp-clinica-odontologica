@@ -84,6 +84,7 @@ describe("paridade /llms.txt x sitemap (SEO-08)", () => {
   /** URLs do llms.txt que não são página indexável, com o motivo. */
   const JUSTIFICADAS = new Set([
     `${SITE_URL}/sitemap.xml`, // o próprio índice
+    `${SITE_URL}/sitemap.txt`, // espelho em texto do índice canônico
     `${SITE_URL}/llms-full.txt`, // arquivo para agentes, noindex
     `${SITE_URL}/politica-de-privacidade`, // está no sitemap, listada por clareza
   ]);
@@ -96,10 +97,11 @@ describe("paridade /llms.txt x sitemap (SEO-08)", () => {
     }
   });
 
-  it("todo tratamento e artigo do sitemap aparece no llms.txt", () => {
-    for (const u of noSitemap) {
-      if (!/\/(tratamentos|conteudo)\/|\/como-chegar$|\/conteudo$/u.test(u)) continue;
-      expect(txt, u).toContain(u);
+  it("cada destino canônico aparece como URL inteira nas duas versões para agentes", () => {
+    for (const arquivo of [txt, gerarLlmsFullTxt()]) {
+      const urls = new Set(urlsDoTexto(arquivo));
+      for (const u of noSitemap) expect(urls, u).toContain(u);
+      expect(urls).toContain(`${SITE_URL}/sitemap.txt`);
     }
   });
 });
@@ -127,7 +129,6 @@ describe("robots.txt", () => {
   it("bloqueia áreas internas para todos", () => {
     const blocos = robots.split(/\n\s*\n/u).filter((b) => /User-agent:/iu.test(b));
     for (const b of blocos) {
-      if (/User-agent:\s*(Twitterbot|facebookexternalhit)/iu.test(b)) continue;
       expect(b, b).toMatch(/Disallow: \/rh/u);
       expect(b, b).toMatch(/Disallow: \/api\//u);
     }

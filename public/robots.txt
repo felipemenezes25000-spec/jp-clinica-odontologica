@@ -7,8 +7,8 @@
 # Robôs de IA (decisão de 02/12/2026, registrada em docs/auditoria/AEO-GEO-ESTRATEGIA.md):
 # os de BUSCA e de acesso a pedido do usuário (OAI-SearchBot, ChatGPT-User,
 # PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, Applebot,
-# DuckAssistBot, MistralAI-User) estão liberados — são eles que fazem a clínica
-# aparecer como fonte numa resposta. Os de TREINAMENTO (GPTBot, ClaudeBot,
+# DuckAssistBot, MistralAI-User) podem consultar o conteúdo público. Os de
+# TREINAMENTO (GPTBot, ClaudeBot,
 # Google-Extended, Applebot-Extended, CCBot) também estão liberados, porque o
 # site só publica informação institucional pública; bloqueá-los é decisão da
 # clínica e basta trocar "Allow: /" por "Disallow: /" no bloco correspondente.
@@ -50,14 +50,15 @@ Disallow: /rh
 Disallow: /api/
 
 User-agent: Twitterbot
-Allow: /
-
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /rh
+Disallow: /api/
 
 User-agent: *
 Allow: /
 Disallow: /rh
 Disallow: /api/
 
+# Índice canônico. O espelho /sitemap.txt contém a mesma lista em texto.
 Sitemap: https://www.jpclinicaodontologica.com.br/sitemap.xml
