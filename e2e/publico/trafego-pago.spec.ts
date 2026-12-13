@@ -376,7 +376,7 @@ test.describe("dupla contagem — o teste que não pode ficar verde por acaso", 
     expect(novos[0]).toBe("generate_lead");
   });
 
-  test("o lead carrega tratamento, canal e a campanha inteira", async ({ page }) => {
+  test("o evento de contato informa o canal sem identificar tratamento ou campanha", async ({ page }) => {
     await page.goto(URL_ANUNCIO);
     await esperarEvento(page, "treatment_view");
     await bloquearNavegacao(page);

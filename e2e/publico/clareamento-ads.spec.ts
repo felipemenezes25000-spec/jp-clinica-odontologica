@@ -115,7 +115,7 @@ test.describe("landing de clareamento para Ads", () => {
     expect(leads[0]).not.toHaveProperty("origem");
   });
 
-  test("o CTA do vídeo gera lead separado com origem própria", async ({ page }) => {
+  test("o CTA do vídeo registra um contato pelo WhatsApp com carga mínima", async ({ page }) => {
     await page.goto(URL_ANUNCIO);
     await impedirSaidaParaWhatsApp(page);
 

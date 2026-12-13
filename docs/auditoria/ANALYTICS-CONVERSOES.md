@@ -47,7 +47,7 @@ Estas são leituras de resumo das páginas, não parecer jurídico. Reavaliar se
 - **Contrato da versão de revisão de 12/12/2026.** Os eventos personalizados enviam o nome da ação, o canal de contato de vocabulário fechado e, no pedido de contato, um identificador aleatório exclusivo do evento. Parâmetros de campanha, identificadores de anúncio, endereço de página e texto de campos ficam fora da carga.
 - **Anotação do snippet** (`gtm.elementUrl` agora sem query) não altera nenhum evento do dicionário abaixo.
 
-## Dicionário de eventos (04/12/2026)
+## Dicionário de eventos do candidato de 12/12/2026
 
 Fonte da verdade: `ESPECIFICACAO_DE_EVENTOS` em `src/lib/analytics/eventos.ts`. O teste `eventos-contrato.test.ts` falha se um evento ou parâmetro do código não aparecer nesta tabela, ou se a tabela citar um que o código não emite. Evento ou parâmetro novo = atualizar o código, esta tabela e passar pela revisão de privacidade.
 
