@@ -5,7 +5,7 @@ import {
 } from "./conteudo/destinos-complementares";
 import { bibliotecaPublicada } from "./biblioteca-descoberta";
 import { SITE_URL, TRATAMENTOS } from "./jp";
-import { DATAS_DO_SITEMAP } from "./sitemap-datas";
+import { ATUALIZACAO_VISUAL_DOS_GUIAS, DATAS_DO_SITEMAP } from "./sitemap-datas";
 
 /** Páginas institucionais publicadas. Os detalhes de vagas são dinâmicos. */
 const PAGINAS_FIXAS = [
@@ -75,6 +75,10 @@ export function gerarSitemaps(
   const datas = new Map(Object.entries(DATAS_DO_SITEMAP).map(([c, d]) => [c, d.lastmod]));
   for (const { caminho, revisadoEm } of complementares) datas.set(caminho, revisadoEm);
   for (const a of artigos) datas.set(`/conteudo/${a.slug}`, a.revisadoEm);
+  for (const [caminho, atualizadoEm] of Object.entries(ATUALIZACAO_VISUAL_DOS_GUIAS)) {
+    const revisadoEm = datas.get(caminho);
+    if (revisadoEm && atualizadoEm > revisadoEm) datas.set(caminho, atualizadoEm);
+  }
   const revisoesDoIndice = [...datas.entries()]
     .filter(([c]) => c.startsWith("/conteudo/"))
     .map(([, d]) => d);

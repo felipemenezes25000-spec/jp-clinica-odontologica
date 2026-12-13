@@ -44,7 +44,7 @@ const GUIAS_PARA_DECIDIR = [
         "Entender a diferença entre Invisalign e outros alinhadores",
         "/conteudo/como-funcionam-os-alinhadores#duvida-1",
       ],
-      ["Comparar propostas de alinhadores", "/conteudo/comparar-alinhadores-e-aparelhos#duvida-8"],
+      ["Comparar propostas de alinhadores", `${caminhoDosAlinhadores}#orcamento-de-alinhadores`],
     ],
   },
   {
@@ -63,7 +63,10 @@ const GUIAS_PARA_DECIDIR = [
     links: [
       ["Avaliar clareamento dental", "/tratamentos/clareamento-dental"],
       ["Avaliar facetas em dentes com restaurações", "/tratamentos/facetas"],
-      ["Entender as opções de restauração", "/tratamentos/restauracoes"],
+      [
+        "Comparar faceta e restauração em resina",
+        "/tratamentos/restauracoes#faceta-ou-restauracao-em-resina",
+      ],
     ],
   },
   {

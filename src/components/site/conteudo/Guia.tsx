@@ -8,6 +8,7 @@ import { CAPITULOS_DE_ALINHADORES } from "@/lib/conteudo/indice-de-alinhadores";
 import { contatoWhatsApp } from "@/lib/contato";
 import { alinhadores, dadosDoGuia } from "@/lib/conteudo/cabecalho-guia";
 import { Trilha } from "./Trilha";
+import { MidiaDeAlinhadores } from "./MidiaDeAlinhadores";
 import { Revisao, Secoes, Fontes, Perguntas } from "./ComplementoDaPagina";
 
 export function PaginaDeGuia({
@@ -50,6 +51,7 @@ export function PaginaDeGuia({
               </div>
             </aside>
           )}
+          <MidiaDeAlinhadores caminho={caminho} />
           <Secoes texto={texto} link={conteudo.linkContextual} />
           <Fontes links={texto.fontes} />
           {guiaInicial && (

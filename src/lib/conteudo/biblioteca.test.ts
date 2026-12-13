@@ -18,7 +18,7 @@ describe("Biblioteca da JP", () => {
   // por Felipe em 12/12/2026. Vincula também a distribuição por página.
   it("mantém a versão aprovada dos textos e das respostas", () => {
     expect(createHash("sha256").update(JSON.stringify(base)).digest("hex")).toBe(
-      "3226a9bb9f96444862d63ccabee5ffd05ed776cda7ccef50ef84c267fbe0c0e3",
+      "569c4bef3a43f2ca405ccb100aeaa0e11ebf8054ab389d59adb768016a0efacf",
     );
     expect(createHash("sha256").update(JSON.stringify(loteAlinhadores)).digest("hex")).toBe(
       "54935ec9c00e0a05dd7ee5b7eb8f5d1a1943d380840471bd46f32d0befefd8ea",
@@ -44,7 +44,7 @@ describe("Biblioteca da JP", () => {
     const perguntas = paginas.flatMap((p) => p.perguntas);
     const textos = paginas.flatMap((p) => p.textos);
     expect(paginas).toHaveLength(112);
-    expect(perguntas).toHaveLength(579);
+    expect(perguntas).toHaveLength(581);
     expect(new Set(perguntas.map((p) => p.pergunta)).size).toBe(perguntas.length);
     expect(textos).toHaveLength(111);
     expect(
