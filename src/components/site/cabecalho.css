@@ -108,6 +108,7 @@
   @media (width < 40rem) {
     .cabecalho-acao[data-icone-celular="sm"] {
       width: 2.75rem;
+      min-height: 2.75rem;
       padding-inline: 0;
       justify-content: center;
     }
@@ -116,6 +117,7 @@
   @media (width < 48rem) {
     .cabecalho-acao[data-icone-celular="md"] {
       width: 2.75rem;
+      min-height: 2.75rem;
       padding-inline: 0;
       justify-content: center;
     }

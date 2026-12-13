@@ -7,9 +7,8 @@ import { CLINICA, NAV } from "@/lib/jp";
 import { contatoWhatsApp } from "@/lib/contato";
 import { tituloDaRota } from "@/lib/analytics/rotas";
 import { NOME_TOQUE_NO_MENU_ANTES } from "@/lib/analytics/scripts";
-import { Movimento } from "@/components/site/sistema/movimento";
 import { MarcaCoroa } from "@/components/site/sistema/Coroa";
-import { pausarRolagem } from "@/components/site/sistema/ambiente";
+import { pausarRolagem, useMovimento } from "@/components/site/sistema/ambiente";
 import { useSituacao } from "@/components/site/sistema/horario";
 
 /**
@@ -25,8 +24,7 @@ import { useSituacao } from "@/components/site/sistema/horario";
  * a home no logotipo e troca o menu móvel por um CTA de WhatsApp. O E2E do
  * funil confere as duas coisas — e confere que o telefone continua no topo.
  *
- * O <Movimento /> mora aqui porque todas as páginas públicas usam este
- * cabeçalho: é o motor de entradas, linhas e rolagem (ver sistema/movimento).
+ * O motor de entradas e rolagem é compartilhado pelas páginas com cabeçalho.
  */
 export function Header({ enxuto = false }: { enxuto?: boolean }) {
   const location = useLocation();
@@ -36,6 +34,7 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
   const botaoRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const situacao = useSituacao();
+  useMovimento();
 
   useEffect(() => {
     let ultimo = window.scrollY;
@@ -166,7 +165,6 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
         data-rolou={rolou ? "" : undefined}
         className="cabecalho sticky top-0 z-[100] w-full"
       >
-        <Movimento />
         <div className="quadro flex h-[var(--altura-cabecalho)] items-center justify-between gap-2 sm:gap-4 xl:gap-8">
           <a
             href={conversaoDireta ? "#conteudo" : "/#inicio"}

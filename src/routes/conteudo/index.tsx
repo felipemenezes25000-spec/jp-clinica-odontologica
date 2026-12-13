@@ -4,14 +4,13 @@ import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPag
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
-import { contatoWhatsApp } from "@/lib/contato";
 import { dadosDoIndice } from "@/lib/conteudo/dados-do-indice";
 import { GRUPOS_DE_GUIAS } from "@/lib/conteudo/temas-de-guias";
 import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { INDICE_DE_ARTIGOS, resumoDoIndice } from "@/lib/conteudo/indice";
 import { tratamentoDoArtigo } from "@/lib/conteudo/relacionados";
 import { NOME_DO_INDICE } from "@/lib/conteudo/resumo";
-import { RESPONSAVEL_TECNICA, SITE_URL } from "@/lib/jp";
+import { CLINICA, RESPONSAVEL_TECNICA, SITE_URL } from "@/lib/jp";
 import { jsonLdSeguro } from "@/lib/jsonLd";
 import { metaImagemSocial } from "@/lib/seo";
 
@@ -69,7 +68,7 @@ function Indice() {
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
           <a
-            href={contatoWhatsApp("duvida")}
+            href={CLINICA.whatsappHref}
             className="botao botao-acento whitespace-normal text-center"
             rel="noreferrer"
           >
@@ -164,7 +163,7 @@ function Indice() {
         <ComplementoDaPagina conteudo={conteudo} />
         <div className="mt-[var(--ritmo-3)]">
           <a
-            href={contatoWhatsApp("agendar")}
+            href={CLINICA.whatsappHref}
             className="botao botao-acento whitespace-normal text-center"
             rel="noreferrer"
           >

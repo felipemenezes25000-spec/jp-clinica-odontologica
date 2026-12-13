@@ -26,8 +26,9 @@ test.describe("Leitura e contato no acervo sem JavaScript", () => {
       const principal = page.getByRole("main");
       const contato = principal.getByRole("link", { name: "Falar pelo WhatsApp", exact: true });
       const agendar = principal.getByRole("link", { name: "Agendar avaliação pelo WhatsApp" });
-      await expect(contato).toHaveAttribute("href", /^https:\/\/wa\.me\/\d+\?text=/u);
-      await expect(agendar).toHaveAttribute("href", /^https:\/\/wa\.me\/\d+\?text=/u);
+      const whatsapp = /^https:\/\/wa\.me\/\d+(?:\?text=|$)/u;
+      await expect(contato).toHaveAttribute("href", whatsapp);
+      await expect(agendar).toHaveAttribute("href", whatsapp);
       expect((await contato.boundingBox())?.y).toBeLessThan((await agendar.boundingBox())?.y ?? 0);
     });
   }

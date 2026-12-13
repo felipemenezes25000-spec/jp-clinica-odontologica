@@ -33,7 +33,7 @@ import {
 import { TelaDeSucesso } from "@/components/site/carreiras/TelaDeSucesso";
 import { rastrearEnvioDeFormulario } from "@/lib/analytics/formulario";
 import { MarcaCoroa, MolduraCoroa } from "@/components/site/sistema/Coroa";
-import { Movimento } from "@/components/site/sistema/movimento";
+import { useMovimento } from "@/components/site/sistema/ambiente";
 import { CLINICA, whatsappLink } from "@/lib/jp";
 import { enviarCandidatura, listarVagasPublicas } from "@/lib/rh/api";
 import type { RespostaPortal } from "@/lib/rh/api";
@@ -351,6 +351,7 @@ export const Route = createFileRoute("/trabalhe-conosco")({
 /* -------------------------------------------------------------------------- */
 
 function PaginaCandidatura() {
+  useMovimento();
   // As duas anotações não são decorativas: este projeto não registra o router
   // no `declare module` do TanStack, então `useLoaderData()` e `useSearch()`
   // chegam como `any`. Sem dizer o tipo aqui, a tela inteira perderia a
@@ -711,7 +712,6 @@ function PaginaCandidatura() {
 
   return (
     <div className="site candidatura min-h-dvh">
-      <Movimento />
       <SkipLink />
 
       <BarraDeCandidatura etapas={etapas} enviado={enviado} />
