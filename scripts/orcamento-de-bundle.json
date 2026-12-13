@@ -3,27 +3,27 @@
   "/": {
     "jsKbGz": 182,
     "cssKbGz": 33,
-    "htmlKbGz": 32
+    "htmlKbGz": 44
   },
   "/tratamentos/implantes-dentarios": {
-    "jsKbGz": 159,
+    "jsKbGz": 161,
     "cssKbGz": 33,
-    "htmlKbGz": 20
+    "htmlKbGz": 23
   },
   "/tratamentos/ortodontia": {
-    "jsKbGz": 159,
+    "jsKbGz": 161,
     "cssKbGz": 33,
-    "htmlKbGz": 14
+    "htmlKbGz": 17
   },
   "/conteudo": {
-    "jsKbGz": 152,
+    "jsKbGz": 154,
     "cssKbGz": 24,
-    "htmlKbGz": 8
+    "htmlKbGz": 13
   },
   "/conteudo/tratamento-de-canal": {
-    "jsKbGz": 160,
+    "jsKbGz": 161,
     "cssKbGz": 24,
-    "htmlKbGz": 9
+    "htmlKbGz": 11
   },
   "/implante-dentario": {
     "jsKbGz": 149,
@@ -31,18 +31,39 @@
     "htmlKbGz": 18
   },
   "/urgencia-odontologica": {
-    "jsKbGz": 158,
+    "jsKbGz": 160,
     "cssKbGz": 24,
-    "htmlKbGz": 9
+    "htmlKbGz": 12
   },
   "/tratamentos/clareamento-dental": {
-    "jsKbGz": 159,
+    "jsKbGz": 161,
     "cssKbGz": 31,
-    "htmlKbGz": 18
+    "htmlKbGz": 20
   },
   "/tratamentos": {
-    "jsKbGz": 155,
+    "jsKbGz": 157,
     "cssKbGz": 24,
     "htmlKbGz": 8
+  },
+  "_integracao_20261212": "100 rotas e 451 respostas. O HTML inclui os textos e as fontes de cada rota sem JavaScript, com 19 textos e 20 perguntas na home. O índice de conteúdo ganhou 55 destinos e seus dados estruturados. O navegador carrega só os controles e dados da página. Os tetos de JS das rotas antigas crescem no máximo 2 KB gzip nos casos medidos. Os limites antigos de CSS e da landing paga são preservados. A medição passa a cobrir também os quatro novos modelos públicos.",
+  "/tratamentos/alinhadores-transparentes": {
+    "jsKbGz": 166,
+    "cssKbGz": 33,
+    "htmlKbGz": 10
+  },
+  "/conteudo/alcance-da-escovacao": {
+    "jsKbGz": 166,
+    "cssKbGz": 25,
+    "htmlKbGz": 9
+  },
+  "/primeira-consulta": {
+    "jsKbGz": 150,
+    "cssKbGz": 25,
+    "htmlKbGz": 10
+  },
+  "/atendimento-acessivel": {
+    "jsKbGz": 150,
+    "cssKbGz": 25,
+    "htmlKbGz": 10
   }
 }
