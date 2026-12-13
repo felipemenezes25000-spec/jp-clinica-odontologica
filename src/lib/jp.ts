@@ -6,6 +6,7 @@ import fotoAnaBeatriz from "@/assets/ana-beatriz.webp";
 import fotoHugo from "@/assets/hugo-leonardo.webp";
 import fotoLeonardoAversa from "@/assets/leonardo-aversa.webp";
 import fotoDanielaMorelloBraga from "@/assets/daniela-morello-braga.webp";
+import fotoAmanda from "@/assets/amanda.webp";
 import fotoNataliaLopes from "@/assets/natalia-lopes.webp";
 
 /**
@@ -626,6 +627,14 @@ export const EQUIPE: MembroEquipe[] = [
     especialidade: "Atua em distúrbios de ATM, ortopedia esportiva e osteopatia",
     foto: fotoNataliaLopes,
   },
+  {
+    // Felipe informou o nome, o CRO e as áreas de atuação em 12/12/2026.
+    // O kit do Instagram usa os índices existentes, por isso Amanda entra ao final.
+    nome: "Amanda",
+    registro: "CROSP 169.185",
+    papel: "Atua em ortodontia e clínica geral",
+    foto: fotoAmanda,
+  },
 ];
 
 export const whatsappLink = (mensagem: string) =>
@@ -1126,7 +1135,7 @@ export const TRATAMENTOS: Tratamento[] = [
     icone: "align",
     kicker: "Mover dentes exige direção.",
     manifesto:
-      "Ortodontia é um processo. O objetivo, o tipo de aparelho e o tempo de acompanhamento dependem do diagnóstico e da resposta de cada paciente.",
+      "A JP oferece aparelhos ortodônticos e alinhadores transparentes Invisalign. A Dra. Amanda atua em ortodontia na clínica. Na avaliação, o dentista examina os dentes e a mordida para conversar com você sobre as opções indicadas para o seu caso.",
     paraQuem: [
       "Quem deseja avaliar alinhamento dentário",
       "Pacientes com alterações de mordida",
@@ -1525,7 +1534,7 @@ export const ATENDIMENTO: PilarDeCuidado[] = [
  * confirmada por quem opera a cadeira, ou não está no site. A própria clínica
  * mandou perguntar para a Ana — então a resposta da Ana é o que falta.
  *
- * Para publicar qualquer um destes: mover o item para `ATENDIMENTO`. Nada mais.
+ * Quando a informação for confirmada, atualize a seção correspondente e retire a pendência.
  */
 export const A_CONFIRMAR = [
   {
@@ -1543,9 +1552,13 @@ export const A_CONFIRMAR = [
       "A clínica informou inglês básico. Só entra no site se for compromisso de atendimento, não simpatia.",
   },
   {
-    item: "Alinhadores da marca Invisalign",
+    item: "Título de especialista em Ortodontia de Amanda",
+    falta: "Registro da especialidade no Conselho de Odontologia para o CROSP 169.185.",
+  },
+  {
+    item: "Credenciamento oficial da unidade ou certificação individual Invisalign de Amanda",
     falta:
-      "Credenciamento documental. A clínica citou o nome sem certeza; sem contrato, o site diz apenas alinhadores transparentes.",
+      "A gestão confirmou a oferta do tratamento. Para anunciar uma credencial, falta documento da Align que identifique a unidade ou a profissional.",
   },
 ];
 

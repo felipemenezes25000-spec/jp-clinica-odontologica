@@ -1,3 +1,4 @@
+import amanda from "@/assets/avatares/amanda-112.webp";
 import anaBeatriz from "@/assets/avatares/ana-beatriz-112.webp";
 import danielaMorelloBraga from "@/assets/avatares/daniela-morello-braga-112.webp";
 import hugo from "@/assets/avatares/hugo-leonardo-112.webp";
@@ -19,6 +20,7 @@ export const AVATAR_POR_NOME: Record<string, string> = {
   "Dr. Hugo Leonardo": hugo,
   "Dr. Leonardo Aversa": leonardoAversa,
   "Daniela Morello Braga": danielaMorelloBraga,
+  Amanda: amanda,
   "Dra. Natália Lopes": nataliaLopes,
 };
 

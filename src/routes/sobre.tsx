@@ -17,6 +17,7 @@ import {
   MISSAO,
   RESPONSAVEL_TECNICA,
   SITE_URL,
+  ehDentista,
 } from "@/lib/jp";
 import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
 
@@ -35,6 +36,8 @@ const DESCRICAO = descricaoLocal(
   "Clínica independente na Vila Bruna, região da Freguesia do Ó.",
 );
 const URL = `${SITE_URL}/sobre`;
+/** Dentistas primeiro, depois quem é de outro conselho — a mesma ordem da grade da home. */
+const EQUIPE_EM_ORDEM = [...EQUIPE.filter(ehDentista), ...EQUIPE.filter((p) => !ehDentista(p))];
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
@@ -109,7 +112,7 @@ function Sobre() {
             Equipe
           </h2>
           <ul className="mt-2 grid gap-3 md:grid-cols-2">
-            {EQUIPE.map((p) => (
+            {EQUIPE_EM_ORDEM.map((p) => (
               <li key={p.nome} className="cartao p-4">
                 <p className="text-corpo font-semibold">{p.nome}</p>
                 {p.papel && <p className="text-pequeno text-tinta-suave">{p.papel}</p>}
