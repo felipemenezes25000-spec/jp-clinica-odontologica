@@ -171,7 +171,16 @@ for url in sorted(urls|{'/404'}):
   f=d/match[1].lstrip('/')
   assert f.is_file() and min(size(match[1]))>100,f
   usage[sha256(f.read_bytes()).digest()].append((url,f.name))
-dupes=[v for v in usage.values() if len(v)>1]
+# O perfil Invisalign e a ficha da equipe identificam a mesma profissional.
+provider=markup(iv).split('id="dra-amanda"',1)[1].split('</section>',1)[0]
+assert 'src="/assets/amanda.webp"' in provider and 'alt="Dra. Amanda,' in provider
+assert 'Agendar com a Dra. Amanda' in provider and '/#perfil-amanda' in provider
+sidebar=markup(iv).split('<aside>',1)[1].split('</aside>',1)[0]
+assert 'src="/assets/invisalign/estojo.webp"' in sidebar.split('<div class="asideinfo">',1)[0]
+assert 'Fale com a equipe' in sidebar and 'Falar com a recepção' in sidebar
+portrait=sha256((d/'assets/amanda.webp').read_bytes()).digest()
+assert sorted(usage[portrait])==[('/', 'amanda.webp'),(iv, 'amanda.webp')]
+dupes=[v for k,v in usage.items() if len(v)>1 and k!=portrait]
 assert not dupes,dupes[:10]
 for link in re.findall(r'<a class="guidelink" href="([^"]+)"',suggested):
  same_card(suggested,link,'/assets/'+aligner_pic(link)+'.webp')

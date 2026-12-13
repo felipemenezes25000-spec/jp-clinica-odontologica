@@ -72,7 +72,16 @@
 .iv-steps .milestones article{min-width:0}
 .iv-provider{background:#eaf6fa;color:var(--iv-night);padding-top:clamp(40px,4vw,100px);overflow:hidden}
 .iv-provider .wrap{display:grid;grid-template-columns:40fr 60fr;gap:6%;align-items:end;max-width:1240px}
-.iv-person img{max-height:500px;object-fit:contain;object-position:center bottom}
+.iv-provider{scroll-margin-top:var(--nav)}
+.iv-person{
+ position:relative;isolation:isolate;align-self:center;justify-self:center;
+ width:min(100%,396px);aspect-ratio: .92;overflow:hidden;
+ border-radius:50% 50% 8% 8% / 46% 46% 7% 7%;
+ background:radial-gradient(ellipse at 32% 29%,#effdff 3%,#bae8ef 49%,#74c3dc 84%,#4fa6c4);
+ box-shadow:0 12px 34px #07567512;margin-bottom:clamp(42px,5vw,90px)
+}
+.iv-person:before{content:"";position:absolute;inset:3%;border:1px solid #ffffff96;border-radius:inherit;z-index:-1}
+.iv-person img{width:100%;height:96%;position:absolute;bottom:0;left:0;object-fit:contain;object-position:center bottom}
 .iv-provider .wrap>div+div{align-self:center;padding-bottom:clamp(42px,5vw,90px)}
 .iv-provider b{font-size:1rem;display:block;font-weight:620;margin-block:14px}
 .iv-provider p{max-width:33em;color:#254d65;margin-bottom:27px}
@@ -155,9 +164,9 @@
  .iv-steps .milestones .iv-controls{bottom:10px}
  .iv-steps .milestones h3{font-size:1.55rem}
  .iv-bites h2,.iv-steps h2,.iv-provider h2{font-size:clamp(2.5rem,8.7vw,3.65rem)}
- .iv-provider .wrap{display:flex;flex-direction:column-reverse;align-items:center}
+ .iv-provider .wrap{display:flex;flex-direction:column;align-items:center;gap:24px}
  .iv-provider .wrap>div+div{padding-bottom:28px}
- .iv-person img{max-height:330px}
+ .iv-person{width:min(65vw,244px);margin:0}
  .iv-page .reading{margin-top:38px}
  .iv-page .iv-provider .btn{padding-inline:18px}
 }
@@ -201,8 +210,6 @@
 .iv-product i{width:72%;border-radius:50%;position:absolute;aspect-ratio:1;border:1px solid #d8ffff73;transform:scale(1.27)}
 .iv-product i:nth-child(2){transform:scale(1)}
 .iv-product i:nth-child(3){transform:scale(.7)}
-.iv-provider .iv-person{align-self:center;padding:0 0 clamp(42px,5vw,90px)}
-.iv-provider .iv-person img{border-radius:50% 50% 36px 36px;max-width:100%;width:auto}
 .iv-page .iv-profile{display:table;margin-top:18px}
 @media(prefers-reduced-motion:no-preference){
  .iv-product img{animation:jp-drift 8.4s ease-in-out infinite alternate}
@@ -212,4 +219,4 @@
 }
 @keyframes jp-drift{from{transform:rotate(-18deg) translateY(-2%)}to{transform:rotate(-8deg) translateY(3%)}}
 @keyframes jp-current{from{opacity:0;transform:scale(.4)}35%{opacity:.65}to{opacity:0;transform:scale(1.48)}}
-@media(max-width:760px){.iv-provider .iv-person{padding-bottom:36px}.iv-promo .iv-product{background:radial-gradient(circle at 66% 42%,#3cc8e7,#00729f 67%,#064c6c);height:clamp(300px,85vw,440px)}}
+@media(max-width:760px){.iv-promo .iv-product{background:radial-gradient(circle at 66% 42%,#3cc8e7,#00729f 67%,#064c6c);height:clamp(300px,85vw,440px)}}

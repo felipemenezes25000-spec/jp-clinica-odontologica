@@ -426,8 +426,8 @@ def invisible_steps():
  <article>{photo('invisalign/colocacao','Mulher colocando um alinhador transparente')}<h3>Usar e acompanhar</h3><p>A equipe orienta a colocação, a limpeza e as trocas. Nas revisões, acompanha o encaixe das placas e explica quando usar a contenção.</p></article></div>
  <p class="iv-note">Imagens e animação da <a href="https://www.invisalign.com.br/como-funciona" {EXT}>Invisalign®</a> sobre o processo de tratamento.</p>
  </div></section>
- <section class="iv-provider"><div class="wrap"><div class="iv-person">{photo('invisalign/estojo','Estojo aberto da Invisalign® com alinhadores')}</div>
- <div>{label("Invisalign® na JP")}<h2>Dra. <em>Amanda</em></h2><b>Cirurgiã-dentista · CROSP 169.185</b>
+ <section class="iv-provider" id="dra-amanda" aria-labelledby="titulo-amanda"><div class="wrap"><div class="iv-person">{photo('amanda','Dra. Amanda, cirurgiã-dentista da JP Clínica Odontológica')}</div>
+ <div>{label("Invisalign® na JP")}<h2 id="titulo-amanda">Dra. <em>Amanda</em></h2><b>Cirurgiã-dentista · CROSP 169.185</b>
  <p>Credenciada no sistema Invisalign®, a Dra. Amanda atende na Freguesia do Ó. Na consulta, converse sobre o que você quer mudar, compare alinhadores e aparelho fixo e tire dúvidas sobre prazo e orçamento.</p>
  {wa("Agendar com a Dra. Amanda","solid",IV_BOOK)}<a href="/#perfil-amanda" class="uline iv-profile">Conhecer a dentista</a></div></div></section>'''
 def aligner_guides(links):
@@ -443,7 +443,7 @@ def aligner_guides(links):
 def aligners_page(d):
  body=invis_cover()+bite_studio()+invisible_steps()
  info=paragraphs(d['blocks'])
- side=photo('invisalign/planejamento','Simulação do sorriso durante o planejamento digital com Invisalign®')
+ side=photo('invisalign/estojo','Estojo aberto da Invisalign® com alinhadores transparentes')
  body+=reading('Fale com a equipe',info,side,d['faq'],refs(d['refs']))
  body+=aligner_guides(d['links'])+band()
  page(IV,'Invisalign® na Freguesia do Ó | Alinhadores na JP Clínica','Conheça o tratamento com alinhadores transparentes Invisalign® na JP, em São Paulo. Explore oito simulações de mordida e agende sua avaliação com a Dra. Amanda.',body,d['faq'],{'@type':'Service','serviceType':'Ortodontia com alinhadores transparentes','name':'Invisalign® na JP Clínica','brand':{'@type':'Brand','name':'Invisalign'},'areaServed':'São Paulo, SP','provider':{'@id':base['@id']}},'invisalign/alinhador',typ='servicepage iv-page')
