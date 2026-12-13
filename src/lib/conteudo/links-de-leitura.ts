@@ -1,6 +1,7 @@
 import type { ConteudoPublicado } from "../biblioteca-descoberta";
 import { TRATAMENTOS } from "../jp";
 import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "./destinos-complementares";
+import { CAMINHO_DO_TRATAMENTO_COM_ALINHADORES } from "./indice-de-alinhadores";
 import { GRUPOS_DE_GUIAS } from "./temas-de-guias";
 
 type LinkDeLeitura = { caminho: string; titulo: string };
@@ -48,8 +49,13 @@ export function linksDeLeitura(caminho: string): LinkDeLeitura[] {
   // Os guias vizinhos pertencem à mesma seção do índice. Nas pontas, usamos
   // os dois próximos (ou os dois anteriores) para manter a navegação temática.
   const inicio = Math.max(0, Math.min(posicao - 1, grupo.destinos.length - 3));
-  return grupo.destinos
+  const vizinhos = grupo.destinos
     .slice(inicio, inicio + 3)
     .filter((d) => d.caminho !== caminho)
     .map((d) => ({ caminho: d.caminho, titulo: d.titulo }));
+  if (grupo.id !== "alinhadores") return vizinhos;
+  return [
+    { caminho: CAMINHO_DO_TRATAMENTO_COM_ALINHADORES, titulo: "Avaliação para alinhadores na JP" },
+    ...vizinhos,
+  ];
 }

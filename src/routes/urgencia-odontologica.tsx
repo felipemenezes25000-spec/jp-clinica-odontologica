@@ -1,4 +1,5 @@
 import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { LinkNoTrecho } from "@/components/site/conteudo/LinkNoTrecho";
 import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -71,6 +72,7 @@ export const Route = createFileRoute("/urgencia-odontologica")({
 });
 
 function Urgencia() {
+  const conteudo = Route.useLoaderData();
   const wa = contatoWhatsApp("urgencia");
 
   return (
@@ -212,7 +214,21 @@ function Urgencia() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="/conteudo/dente-quebrado-guardar-fragmento" className="link">
+                  Como guardar o fragmento de um dente quebrado
+                </a>
+              </li>
+              <li>
+                <a href="/conteudo/trauma-rosto-ou-dente" className="link">
+                  Quando buscar atendimento após um trauma no rosto ou no dente
+                </a>
+              </li>
             </ul>
+            <LinkNoTrecho
+              titulo="Dúvidas revisadas pela responsável técnica"
+              link={conteudo?.linkContextual}
+            />
           </section>
         )}
 
@@ -221,7 +237,7 @@ function Urgencia() {
           {RESPONSAVEL_TECNICA.registro}, em 04/12/2026. Não substitui a avaliação de um
           cirurgião-dentista.
         </p>
-        <ComplementoDaPagina conteudo={Route.useLoaderData()} />
+        <ComplementoDaPagina conteudo={conteudo} />
       </main>
       <Footer />
     </div>

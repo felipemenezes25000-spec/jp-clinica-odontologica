@@ -55,7 +55,7 @@ const CLINICA = [
 ];
 
 const PERMITIDO: Record<string, readonly string[]> = {
-  "Dentist,MedicalClinic": CLINICA,
+  "Dentist,MedicalClinic,MedicalBusiness": CLINICA,
   PostalAddress: [
     "@type",
     "streetAddress",

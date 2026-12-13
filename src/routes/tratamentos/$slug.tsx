@@ -85,9 +85,23 @@ function TreatmentPage() {
   // landings pagas /implante-dentario e /clareamento-dental seguem no padrão
   // "anuncio" e não mudam.
   if (slug === "clareamento-dental")
-    return <PaginaClareamentoAds organico={partesOrganicas(slug, complemento)} />;
+    return (
+      <PaginaClareamentoAds
+        organico={{
+          ...partesOrganicas(slug, complemento),
+          linkContextual: dados.conteudo?.linkContextual,
+        }}
+      />
+    );
   if (slug === "implantes-dentarios")
-    return <PaginaImplanteAds organico={partesOrganicas(slug, complemento)} />;
+    return (
+      <PaginaImplanteAds
+        organico={{
+          ...partesOrganicas(slug, complemento),
+          linkContextual: dados.conteudo?.linkContextual,
+        }}
+      />
+    );
 
   return <PaginaDeTratamento slug={slug} complemento={complemento} />;
 }

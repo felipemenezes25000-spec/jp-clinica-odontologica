@@ -786,10 +786,10 @@
     "urlProposta": null,
     "evidencia": {
       "tipo": "faq-site",
-      "trecho": "Vocês atendem pacientes com necessidades especiais?"
+      "trecho": "A JP atende pessoas que precisam de cuidados adaptados?"
     },
     "aprovador": null,
-    "observacao": "FAQ 'Vocês atendem pacientes com necessidades especiais?'"
+    "observacao": "FAQ 'A JP atende pessoas que precisam de cuidados adaptados?'"
   },
   {
     "estagio": "consideração",
@@ -815,10 +815,10 @@
     "urlProposta": null,
     "evidencia": {
       "tipo": "faq-site",
-      "trecho": "Vocês atendem convênio?"
+      "trecho": "Quais convênios odontológicos a JP atende?"
     },
     "aprovador": null,
-    "observacao": "FAQ 'Vocês atendem convênio?' e lista de convênios"
+    "observacao": "FAQ 'Quais convênios odontológicos a JP atende?' e lista de convênios"
   },
   {
     "estagio": "consideração",
@@ -1213,10 +1213,10 @@
     "urlProposta": null,
     "evidencia": {
       "tipo": "faq-site",
-      "trecho": "Como faço para agendar uma avaliação?"
+      "trecho": "Como marco uma avaliação na JP Clínica?"
     },
     "aprovador": null,
-    "observacao": "FAQ 'Como faço para agendar uma avaliação?'"
+    "observacao": "FAQ 'Como marco uma avaliação na JP Clínica?'"
   },
   {
     "estagio": "agendamento",

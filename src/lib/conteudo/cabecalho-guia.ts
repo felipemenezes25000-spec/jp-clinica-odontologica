@@ -1,4 +1,5 @@
 import type { ConteudoPublicado } from "@/lib/biblioteca-descoberta";
+import { CAMINHO_DO_TRATAMENTO_COM_ALINHADORES } from "@/lib/conteudo/indice-de-alinhadores";
 import { NOME_DO_INDICE } from "@/lib/conteudo/resumo";
 import {
   idPessoa,
@@ -9,7 +10,7 @@ import {
 import { CLINICA, RESPONSAVEL_TECNICA as rt, SITE_URL } from "@/lib/jp";
 import { jsonLdSeguro } from "@/lib/jsonLd";
 import { descricaoEntre, metaImagemSocial, tituloDeArtigo } from "@/lib/seo";
-export const alinhadores = "/tratamentos/alinhadores-transparentes";
+export const alinhadores = CAMINHO_DO_TRATAMENTO_COM_ALINHADORES;
 export function dadosDoGuia(caminho: string, conteudo: ConteudoPublicado) {
   const texto = conteudo.textos[0]!;
   const titulo = caminho === alinhadores ? "Alinhadores transparentes e Invisalign" : texto.titulo;
@@ -23,7 +24,12 @@ export function dadosDoGuia(caminho: string, conteudo: ConteudoPublicado) {
     ...(pai ? [pai] : []),
     { nome: titulo, href: caminho },
   ];
-  const fontes = [...new Set([...texto.fontes, ...conteudo.perguntas.flatMap((p) => p.fontes)])];
+  const fontes = [
+    ...new Set([
+      ...conteudo.textos.flatMap((t) => t.fontes),
+      ...conteudo.perguntas.flatMap((p) => p.fontes),
+    ]),
+  ];
   return { titulo, texto, trilha, fontes };
 }
 
@@ -71,6 +77,7 @@ export function headDoGuia(caminho: string, conteudo: ConteudoPublicado) {
       mainEntity: conteudo.perguntas.map((p) => ({
         "@type": "Question",
         name: p.pergunta,
+        ...(p.id ? { url: url + "#" + p.id } : {}),
         acceptedAnswer: { "@type": "Answer", text: p.resposta },
       })),
     },

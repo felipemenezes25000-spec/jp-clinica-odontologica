@@ -3,118 +3,151 @@
     "revisadoEm": "2026-12-12",
     "perguntas": [
       {
-        "pergunta": "Qual canal devo usar para pedir um agendamento?",
-        "resposta": "O canal principal divulgado pela JP é (11) 97616-5117, para WhatsApp e ligações. Diga se procura primeira consulta ou retorno e aguarde a confirmação da data e do horário.",
+        "pergunta": "O que informo ao pedir uma primeira consulta ou um retorno?",
+        "resposta": "Pelo WhatsApp ou telefone (11) 97616-5117, diga se está vindo pela primeira vez ou voltando depois de um atendimento. Informe os dias em que consegue vir.\n\nNa primeira consulta, a equipe precisa saber que você procura uma avaliação inicial. No retorno, citar a consulta ou o procedimento anterior ajuda a recepção a verificar a agenda correspondente e confirmar o horário.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/#fale",
+          "https://www.jpclinicaodontologica.com.br/"
+        ]
+      },
+      {
+        "pergunta": "Posso agendar por ligação se não uso WhatsApp?",
+        "resposta": "Sim. Ligue para (11) 97616-5117 ou para o fixo (11) 3975-9902.\n\nPela ligação, você pode conferir as opções de horário diretamente com a recepção. Tenha em mãos os dias em que pode ir e anote a data e a hora que forem confirmadas.",
+        "fontes": ["https://www.jpclinicaodontologica.com.br/#fale"]
+      },
+      {
+        "pergunta": "Uma mensagem enviada à noite já reserva a consulta?",
+        "resposta": "Não. Aguarde a confirmação da recepção com a data e o horário. Se houver uma emergência grave, como dificuldade para respirar, ligue 192 imediatamente.\n\nO WhatsApp pode receber sua mensagem com a clínica fechada. Ver que a mensagem foi entregue só indica que ela chegou ao canal. Confira a resposta da recepção e o endereço antes de sair.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/",
+          "https://www.gov.br/saude/pt-br/composicao/saes/samu-192/samu-192/"
+        ]
+      },
+      {
+        "pergunta": "Duas pessoas da mesma família podem marcar para o mesmo dia?",
+        "resposta": "Você pode pedir duas consultas para o mesmo dia. Informe a idade e o motivo da visita de cada pessoa e peça à recepção que confirme os dois horários.\n\nMesmo em família, cada pessoa pode precisar de um profissional ou de um tempo de consulta diferente. Só organize a viagem conjunta depois de saber quando cada uma será atendida.",
         "fontes": ["https://www.jpclinicaodontologica.com.br/"]
       },
       {
-        "pergunta": "Tenho dificuldade com WhatsApp. Posso telefonar?",
-        "resposta": "Sim. A JP divulga o número principal (11) 97616-5117 e o fixo (11) 3975-9902. Tenha sua disponibilidade de dias em mãos para conversar com a recepção.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
+        "pergunta": "Vou me atrasar no caminho. Como peço para remarcar?",
+        "resposta": "Ligue ou escreva para (11) 97616-5117 assim que puder e informe o dia e a hora da sua consulta.\n\nCom essa informação, a recepção consegue localizar a marcação e verificar se ainda há uma opção naquele dia ou em outra data. Guarde o novo horário combinado.",
+        "fontes": ["https://www.jpclinicaodontologica.com.br/#fale"]
       },
       {
-        "pergunta": "Enviei mensagem fora do expediente. Minha consulta está reservada?",
-        "resposta": "Considere a consulta marcada quando a recepção confirmar data e horário. Guarde a confirmação e verifique o endereço. Para sintomas graves, procure o serviço de emergência disponível.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
+        "pergunta": "Posso confirmar minha consulta em um comentário nas redes sociais?",
+        "resposta": "Confirme diretamente com a recepção pelo WhatsApp ou telefone (11) 97616-5117. Informe seu nome e o dia marcado em conversa privada.\n\nOutras pessoas podem ler um comentário público e descobrir seu horário ou o motivo da consulta. Pelo canal privado, você pode esclarecer qual marcação deseja conferir sem expor esses dados.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/#fale",
+          "https://www.jpclinicaodontologica.com.br/politica-de-privacidade"
+        ]
       },
       {
-        "pergunta": "Posso marcar dois parentes na mesma viagem?",
-        "resposta": "Peça à recepção horários para as duas pessoas e confirme cada reserva separadamente. A idade, o motivo da consulta e o profissional envolvido podem exigir agendas diferentes.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
+        "pergunta": "Como descubro em que dia um dentista específico atende?",
+        "resposta": "Diga à recepção o nome do dentista, o tipo de consulta e o dia em que gostaria de ir.\n\nO catálogo mostra quem integra a equipe e quais tratamentos a JP oferece. A agenda do profissional pode variar, por isso espere a confirmação da vaga antes de se deslocar.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/#equipe",
+          "https://www.jpclinicaodontologica.com.br/#fale"
+        ]
       },
       {
-        "pergunta": "Como remarcar em caso de problema no trajeto?",
-        "resposta": "Avise a recepção assim que puder e informe o dia e horário da sua reserva pelo canal oficial. Pergunte quais alternativas estão disponíveis e guarde a nova confirmação.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "Posso confirmar meu atendimento em comentário de rede social?",
-        "resposta": "Prefira o telefone ou o WhatsApp que constam no site oficial. Comentários públicos podem expor nome, horários e motivo da consulta. Faça a confirmação diretamente com a recepção.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "O catálogo informa o profissional disponível em cada dia?",
-        "resposta": "O catálogo apresenta áreas de atendimento. Para reservar com alguém específico, confirme o nome, a data e a modalidade com a recepção. A presença de uma página de tratamento não indica vaga naquele dia.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "O que significa acompanhamento após o fim do procedimento?",
-        "resposta": "É a etapa em que o profissional verifica evolução, conforto e necessidades de manutenção. Peça uma orientação individual sobre quando voltar e em que situações procurar avaliação antes disso.",
+        "pergunta": "Para que serve o retorno depois de um procedimento?",
+        "resposta": "O retorno serve para o dentista avaliar sua recuperação, ouvir como você está se sentindo e indicar os próximos cuidados.\n\nA evolução esperada depende do procedimento que você fez. Antes de sair, pergunte quando voltar e quais mudanças, como um desconforto que piora, justificam entrar em contato mais cedo.",
         "fontes": [
           "https://www.jpclinicaodontologica.com.br/",
           "https://www.nhs.uk/nhs-services/dentists/what-happens-when-you-visit-the-dentist/"
         ]
       },
       {
-        "pergunta": "Perdi minha orientação pós-consulta. Posso usar a de um familiar?",
-        "resposta": "Peça à equipe uma cópia das instruções feitas para você. Procedimentos, medicações e condições de saúde podem exigir cuidados diferentes. Informe o dia do atendimento para localizar a orientação correta.",
+        "pergunta": "Perdi as instruções do dentista. Como recupero as minhas?",
+        "resposta": "Fale com a equipe, informe a data da consulta e peça uma cópia das instruções do seu procedimento.\n\nMesmo que seu familiar tenha feito algo parecido, os medicamentos que cada um usa e as condições de saúde podem mudar os cuidados recomendados. Siga as orientações feitas para você.",
         "fontes": [
           "https://www.jpclinicaodontologica.com.br/",
           "https://www.nhs.uk/nhs-services/dentists/what-happens-when-you-visit-the-dentist/"
         ]
       },
       {
-        "pergunta": "Vou viajar logo depois da consulta. O que combinar com o profissional?",
-        "resposta": "Diga a data da viagem antes de decidir o calendário do tratamento. Pergunte sobre retorno, cuidados durante o deslocamento e onde procurar atendimento se surgir um problema fora da cidade.",
+        "pergunta": "Vou viajar logo depois do tratamento. O que preciso combinar?",
+        "resposta": "Informe ao dentista as datas da viagem antes de acertar o calendário. Pergunte quais cuidados seguir no trajeto e onde buscar atendimento se surgir um problema no destino.\n\nUma etapa pode exigir que o dentista veja você de novo enquanto estiver fora. Com as datas em mãos, vocês conseguem combinar o retorno e avaliar se convém mudar a data do procedimento.",
         "fontes": [
           "https://www.jpclinicaodontologica.com.br/",
           "https://www.nhs.uk/nhs-services/dentists/what-happens-when-you-visit-the-dentist/"
         ]
       },
       {
-        "pergunta": "Como pedir um comprovante de comparecimento?",
-        "resposta": "Informe sua necessidade à recepção e confirme quando solicitar o documento. Pergunte quais dados ele trará e confira data, horário e identificação ao recebê-lo.",
+        "pergunta": "Como peço um comprovante de comparecimento à consulta?",
+        "resposta": "Peça o comprovante à recepção e pergunte quando pode recebê-lo. Se precisa apresentar algum dado específico, informe isso ao pedir.\n\nO comprovante registra sua presença naquela consulta. Confira seu nome, a data e o horário antes de entregá-lo a quem solicitou.",
+        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
+      },
+      {
+        "pergunta": "Até quando vale o orçamento do meu tratamento particular?",
+        "resposta": "Confira na proposta escrita até que data o orçamento vale e quais condições foram combinadas. Se o prazo passou, fale com a recepção antes de aceitar.\n\nSe sua saúde bucal mudou desde a avaliação, o dentista pode precisar rever as etapas previstas. Peça que a equipe confirme também se o valor e as condições de pagamento continuam aplicáveis ao seu caso.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/",
+          "https://www.consumidor.gov.br/pages/conteudo/publico/102"
+        ]
+      },
+      {
+        "pergunta": "Como confirmo se posso parcelar meu tratamento na JP?",
+        "resposta": "Pergunte à recepção se o seu orçamento pode ser parcelado e quais condições estão disponíveis.\n\nSe houver parcelamento, uma parcela pequena pode corresponder a um prazo mais longo ou incluir juros. Confira por escrito o número e o valor das parcelas, os encargos e o total a pagar.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/",
+          "https://www.consumidor.gov.br/pages/conteudo/publico/102"
+        ]
+      },
+      {
+        "pergunta": "Como peço a nota ou o recibo de um atendimento particular?",
+        "resposta": "Peça à recepção o canal para solicitar a nota ou o recibo e os dados necessários para a emissão. Confira a identificação e a data e guarde uma cópia.\n\nSe pretende pedir reembolso, a operadora pode exigir documentação que comprove a despesa. Confira com ela quais documentos deve apresentar para o atendimento que você pagou.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/",
+          "https://www.gov.br/ans/pt-br/assuntos/consumidor/o-que-o-seu-plano-de-saude-deve-cobrir-1/reembolso"
+        ]
+      },
+      {
+        "pergunta": "Preciso pagar um sinal para reservar um procedimento?",
+        "resposta": "Consulte a recepção para saber se o procedimento que você marcou exige sinal e qual seria o valor.\n\nPeça que expliquem o que acontece com o sinal se precisar remarcar. Antes de transferir, confira os dados de quem vai receber pelo contato oficial da JP e guarde o comprovante.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/",
+          "https://www.bcb.gov.br/estabilidadefinanceira/pix-seguranca"
+        ]
+      },
+      {
+        "pergunta": "Recebi uma cobrança por mensagem. Como confirmo que é da JP?",
+        "resposta": "Antes de pagar, ligue para (11) 97616-5117 ou (11) 3975-9902 usando o número publicado pela JP. Pergunte a qual etapa do tratamento se refere a cobrança.\n\nQuem envia uma mensagem pode usar o nome de uma clínica sem representá-la. Confirme o destinatário com a recepção pelo contato oficial e evite enviar documentos ao remetente desconhecido.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/#fale",
+          "https://www.bcb.gov.br/estabilidadefinanceira/pix-seguranca"
+        ]
+      },
+      {
+        "pergunta": "Preciso pausar o tratamento. Como vejo o que falta fazer e pagar?",
+        "resposta": "Converse primeiro com o dentista sobre a pausa. Depois, peça à recepção o que já foi pago, o saldo e as condições para retomar.\n\nAlgumas etapas podem precisar de conclusão ou de acompanhamento mesmo durante a pausa. Identificá-las com o dentista ajuda você a conferir quais serviços foram feitos e quais ainda podem gerar custos.",
         "fontes": [
           "https://www.jpclinicaodontologica.com.br/",
           "https://www.nhs.uk/nhs-services/dentists/what-happens-when-you-visit-the-dentist/"
         ]
       },
       {
-        "pergunta": "Como saber por quanto tempo vale uma proposta particular?",
-        "resposta": "Peça a data de validade por escrito e pergunte quais condições podem mudar. Se passou muito tempo ou houve mudança na sua saúde bucal, converse com a equipe sobre atualizar o planejamento e os valores.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "A JP oferece parcelamento para meu tratamento?",
-        "resposta": "Consulte a recepção sobre as formas de pagamento vigentes e as condições para a sua proposta. Antes de aceitar, confira o valor total, o número de parcelas e eventuais encargos.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "Como solicitar nota ou recibo do atendimento particular?",
-        "resposta": "Peça à recepção o canal para emissão e os dados necessários. Confira se o documento traz a data e a identificação corretas. Guarde uma cópia para seu controle ou eventual solicitação à operadora.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "Preciso dar sinal para reservar um procedimento?",
-        "resposta": "Pergunte à recepção se há sinal na modalidade escolhida, qual é o valor e como funciona em caso de remarcação. Verifique o canal oficial antes de transferir qualquer quantia e guarde o comprovante.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "Como confirmar uma cobrança recebida por mensagem?",
-        "resposta": "Consulte a recepção pelo número publicado no site e identifique a etapa a que se refere a cobrança. Confira os dados do destinatário antes de pagar. Evite enviar documentos em conversas com números desconhecidos.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "Vou interromper o tratamento por alguns meses. Como organizar os custos?",
-        "resposta": "Converse primeiro com o dentista sobre a segurança da pausa e se há etapas que exigem conclusão ou retorno. Depois, peça à recepção a situação dos pagamentos e as condições para retomar a proposta.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "Troquei de telefone durante o tratamento. Como continuar recebendo orientações?",
-        "resposta": "Avise a recepção pelo canal oficial e pergunte como confirmar a atualização do contato. Confira os retornos já marcados e combine a forma preferida de comunicação para evitar perda de avisos.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "O botão de agendamento do site já escolhe um horário para mim?",
-        "resposta": "O botão abre um caminho de contato com a recepção. Diga quais dias você consegue ir e confira a resposta com data, horário e endereço. Salve essa confirmação antes de organizar sua saída.",
-        "fontes": ["https://www.jpclinicaodontologica.com.br/"]
-      },
-      {
-        "pergunta": "Consigo falar com a clínica sem autorizar cookies opcionais?",
-        "resposta": "Sim. Rejeitar a medição opcional preserva os canais de contato da página. Você pode copiar o telefone divulgado e ligar diretamente se preferir conversar fora do navegador.",
+        "pergunta": "Mudei de telefone. Como atualizo meu contato e confirmo os retornos?",
+        "resposta": "Avise a recepção pelo contato oficial, peça que atualize seu telefone e confirme que registrou o novo número.\n\nAvisos podem continuar chegando ao número anterior até a troca no cadastro. Aproveite o contato para conferir a data dos retornos já marcados e dizer por qual canal prefere recebê-los.",
         "fontes": [
           "https://www.jpclinicaodontologica.com.br/",
           "https://www.jpclinicaodontologica.com.br/politica-de-privacidade"
+        ]
+      },
+      {
+        "pergunta": "Clicar em “Agendar avaliação” já escolhe um horário?",
+        "resposta": "O botão abre uma conversa com a recepção. Diga quando pode ir e aguarde a resposta com data e horário.\n\nAo tocar no botão, você ainda não escolheu uma vaga no calendário. Guarde a confirmação e confira o endereço antes de organizar sua ida à clínica.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/#fale",
+          "https://www.jpclinicaodontologica.com.br/"
+        ]
+      },
+      {
+        "pergunta": "Consigo ligar para a JP se eu recusar os cookies opcionais?",
+        "resposta": "Sim. Se preferir, copie o telefone (11) 97616-5117 e ligue diretamente para a recepção.\n\nOs cookies opcionais servem para medir o uso do site. O número de contato continua disponível quando você recusa essa medição.",
+        "fontes": [
+          "https://www.jpclinicaodontologica.com.br/politica-de-privacidade",
+          "https://www.jpclinicaodontologica.com.br/#fale"
         ]
       }
     ],

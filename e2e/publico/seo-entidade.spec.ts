@@ -40,7 +40,7 @@ test.describe("entidade local", () => {
     const nos = blocos.flatMap((b) => JSON.parse(b) as Record<string, unknown>[]);
     const tipos = nos.map((n) => JSON.stringify(n["@type"]));
     expect(tipos).toContain('"WebPage"');
-    expect(tipos).toContain('["Dentist","MedicalClinic"]');
+    expect(tipos).toContain('["Dentist","MedicalClinic","MedicalBusiness"]');
     expect(nos.find((n) => n["@id"] === `${SITE}/#clinica`)?.["telephone"]).toBe("+5511976165117");
     // Nunca avaliação autorreferente.
     expect(JSON.stringify(nos)).not.toMatch(/aggregateRating|"review"/u);

@@ -27,6 +27,55 @@ const DESCRICAO = descricaoLocal(
 );
 const URL = `${SITE_URL}/tratamentos`;
 
+const GUIAS_PARA_DECIDIR = [
+  {
+    titulo: "Implantes e próteses",
+    links: [
+      ["Quanto custa um implante?", "/conteudo/quanto-custa-implante-dentario"],
+      ["Avaliar a falta de um dente", "/tratamentos/implantes-dentarios"],
+      ["Comparar dentadura e prótese protocolo", "/conteudo/dentadura-ou-protocolo"],
+    ],
+  },
+  {
+    titulo: "Alinhadores e ortodontia",
+    links: [
+      ["Avaliar Invisalign na JP", caminhoDosAlinhadores],
+      [
+        "Entender a diferença entre Invisalign e outros alinhadores",
+        "/conteudo/como-funcionam-os-alinhadores#duvida-1",
+      ],
+      ["Comparar propostas de alinhadores", "/conteudo/comparar-alinhadores-e-aparelhos#duvida-8"],
+    ],
+  },
+  {
+    titulo: "Odontopediatria",
+    links: [
+      ["Conhecer o atendimento infantil", "/tratamentos/odontopediatria"],
+      ["Preparar a consulta de uma criança com medo", "/tratamentos/odontopediatria#etapas"],
+      [
+        "Entender quando conversar sobre óxido nitroso",
+        "/tratamentos/odontopediatria#orientacoes-e-duvidas",
+      ],
+    ],
+  },
+  {
+    titulo: "Estética e preservação dental",
+    links: [
+      ["Avaliar clareamento dental", "/tratamentos/clareamento-dental"],
+      ["Avaliar facetas em dentes com restaurações", "/tratamentos/facetas"],
+      ["Entender as opções de restauração", "/tratamentos/restauracoes"],
+    ],
+  },
+  {
+    titulo: "Urgência e tratamento de canal",
+    links: [
+      ["Consultar encaixe por dor de dente", "/urgencia-odontologica#urg-contato"],
+      ["Buscar orientação para dente quebrado", "/urgencia-odontologica#urg-duvidas"],
+      ["Avaliar tratamento de canal", "/tratamentos/endodontia"],
+    ],
+  },
+] as const;
+
 export const Route = createFileRoute("/tratamentos/")({
   loader: () => obterConteudo({ data: "/tratamentos" }),
   head: () => ({
@@ -74,6 +123,28 @@ function IndiceDeTratamentos() {
           {CLINICA.local.bairro}, região da Freguesia do Ó. Veja como funciona cada opção e o que
           conversar com o dentista durante a avaliação.
         </p>
+
+        <section className="mt-6" aria-labelledby="hub-guia-de-decisao">
+          <h2 id="hub-guia-de-decisao" className="text-frase">
+            O que você quer resolver?
+          </h2>
+          <div className="mt-3 grid gap-2 md:grid-cols-2">
+            {GUIAS_PARA_DECIDIR.map(({ titulo, links }) => (
+              <details key={titulo} className="cartao px-4 py-2">
+                <summary className="cursor-pointer py-2 font-semibold">{titulo}</summary>
+                <ul className="text-pequeno space-y-2 pb-3">
+                  {links.map(([rotulo, href]) => (
+                    <li key={rotulo}>
+                      <a className="link" href={href}>
+                        {rotulo}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
 
         <ul className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
           {TRATAMENTOS.map((t) => (

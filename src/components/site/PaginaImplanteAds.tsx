@@ -1,3 +1,4 @@
+import type { LinkContextual } from "@/lib/conteudo/links-contextuais";
 import { Bone, ClipboardList, FileSearch, HeartHandshake, Puzzle, Smile } from "lucide-react";
 
 import consultorioImplantes1Img from "@/assets/consultorio-implantes-1.webp";
@@ -106,7 +107,12 @@ const FOTO_IMPLANTE = fotoDoTratamento("implantes-dentarios");
 export function PaginaImplanteAds({
   organico,
 }: {
-  organico?: { trilha: React.ReactNode; extras: React.ReactNode; rodape: React.ReactNode };
+  organico?: {
+    trilha: React.ReactNode;
+    extras: React.ReactNode;
+    rodape: React.ReactNode;
+    linkContextual?: LinkContextual | undefined;
+  };
 } = {}) {
   const wa = contatoWhatsApp("informacoes");
 
@@ -178,6 +184,7 @@ export function PaginaImplanteAds({
           titulo="Não sabe se é caso de implante?"
           intro="A avaliação existe justamente para entender o que está faltando, quais exames ajudam e quais alternativas precisam ser consideradas."
           itens={DUVIDAS_CHAVE}
+          link={organico?.linkContextual}
           rotulo="Tirar minha dúvida"
           href={wa}
           layout="lista"

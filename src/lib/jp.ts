@@ -1558,7 +1558,7 @@ export const A_CONFIRMAR = [
   {
     item: "Credenciamento oficial da unidade ou certificação individual Invisalign de Amanda",
     falta:
-      "A gestão confirmou a oferta do tratamento. Para anunciar uma credencial, falta documento da Align que identifique a unidade ou a profissional.",
+      "Felipe confirmou o credenciamento de Amanda no sistema Invisalign. O selo institucional da unidade e a comprovação documental da Align são registros distintos.",
   },
 ];
 
@@ -1736,16 +1736,86 @@ export const FAQ = [
   },
 ];
 
-/**
- * A FAQ como o SITE a publica: igual à `FAQ` (que o CRC usa como base de
- * conhecimento), só que sem a pergunta de formas de pagamento (item 2.4) e
- * com a resposta sobre convênio listando os do site (`CONVENIOS_SITE`). A seção de perguntas e o JSON-LD leem esta.
+/** Redações da home aprovadas pela responsável técnica em dezembro de 2026.
+ * A seção visível, o FAQPage e o llms.txt leem estes mesmos pares.
  */
-export const FAQ_SITE = FAQ.filter((item) => item.q !== PERGUNTA_DE_PAGAMENTO).map((item) =>
-  item.a.includes(CONVENIOS_POR_EXTENSO)
-    ? { ...item, a: item.a.replace(CONVENIOS_POR_EXTENSO, CONVENIOS_SITE_POR_EXTENSO) }
-    : item,
-);
+const logradouroDaFaq = ENDERECO.logradouro.replace(/^R\. /u, "Rua ");
+const horarioDaFaq = (horario: string) =>
+  horario
+    .toLowerCase()
+    .replace(", ", ", das ")
+    .replace(/\b0?(\d{1,2}):00\b/gu, "$1h");
+
+export const FAQ_SITE = [
+  {
+    q: "Como marco uma avaliação na JP Clínica?",
+    a: `Fale com a recepção pelo WhatsApp ou telefone ${CLINICA.whatsapp}, pelo fixo ${CLINICA.telefoneFixo} ou pelo formulário do site. A recepção atende de ${horarioDaFaq(CLINICA.horario)}.\n\nO formulário envia seu pedido à recepção. Seu horário fica reservado quando a equipe consulta a agenda e confirma com você o dia e a hora.`,
+  },
+  {
+    q: "Em que horário a JP atende urgência odontológica?",
+    a: `A JP atende urgências de ${horarioDaFaq(URGENCIA.horario)}. Nesse período, ligue para ${CLINICA.whatsapp} ou ${CLINICA.telefoneFixo}. Se tiver dificuldade para respirar, ligue 192 imediatamente.\n\nA recepção abre às 8h, uma hora antes do atendimento de urgência. Fora do horário da JP, a lista da Prefeitura de São Paulo mostra onde buscar urgência odontológica e o horário de cada serviço.`,
+  },
+  {
+    q: "Qual é o endereço da JP Clínica e que referências ajudam a encontrá-la?",
+    a: `A JP fica na ${logradouroDaFaq}, Vila Bruna, Freguesia do Ó, São Paulo, CEP ${ENDERECO.cep}. A Rua Rio Verde é uma travessa da Avenida Edgar Facó, e a clínica fica na esquina do supermercado Violeta.\n\nSe o mapa mostrar o Hospital Geral de Vila Penteado, você está procurando na região certa. Para chegar à porta da clínica, use o número 1029 da Rua Rio Verde como destino.`,
+  },
+  {
+    q: "A JP Clínica Integrada Odontológica faz parte da rede JP Odonto?",
+    a: `Não. A JP Clínica Integrada Odontológica é independente e atende em um único endereço, na ${logradouroDaFaq}, na Freguesia do Ó.\n\nSe encontrar um estabelecimento com nome parecido, confira o CNPJ ${CLINICA.cnpj}, a inscrição ${CLINICA.inscricaoCro} e o domínio jpclinicaodontologica.com.br. Esses dados identificam a clínica com que você está falando.`,
+  },
+  {
+    q: "A JP atende crianças, adultos e idosos?",
+    a: "Sim. A JP atende crianças em odontopediatria e recebe adultos e pessoas idosas. Informe a idade de quem vai à consulta ao marcar.\n\nSe a pessoa precisar de ajuda para se comunicar ou se posicionar na cadeira, explique o que costuma funcionar. A equipe poderá conversar com você sobre esse apoio antes da visita.",
+  },
+  {
+    q: "Tenho medo de ir ao dentista. Quando posso falar disso?",
+    a: "Você pode falar sobre o medo ao agendar e novamente com o dentista antes do exame. Diga o que mais incomoda você, por exemplo, um som ou uma experiência anterior.\n\nSaber o que provoca o receio ajuda o dentista a explicar aquela etapa com antecedência e combinar com você como conduzir o exame.",
+  },
+  {
+    q: "Com que frequência preciso fazer uma revisão odontológica?",
+    a: "O dentista combina com você quando fazer a próxima revisão. O intervalo depende da saúde da sua boca, do seu histórico e do risco de novos problemas.\n\nQuem tem maior risco de cárie ou doença na gengiva pode precisar de revisões mais próximas. Se surgir dor antes da data combinada, entre em contato para avaliar esse sintoma.",
+  },
+  {
+    q: "Preciso escolher o tratamento antes de marcar a primeira consulta?",
+    a: "Não. Marque uma avaliação e explique o que está sentindo ou o que gostaria de tratar.\n\nSintomas parecidos podem ter causas diferentes. O dentista examina sua boca e, se necessário, pede exames complementares antes de explicar quais opções fazem sentido para você.",
+  },
+  {
+    q: "Como saber se a harmonização orofacial é indicada para mim?",
+    a: "Converse com o dentista sobre o que você deseja mudar e sobre seu histórico de saúde. Na avaliação, ele explica se há indicação e quais são os benefícios, os limites e os riscos.\n\nToxina botulínica, preenchimento e skinbooster têm indicações diferentes. No caso do preenchimento, por exemplo, a região a tratar também determina se o produto pode ser usado ali.",
+  },
+  {
+    q: "Quais convênios odontológicos a JP atende?",
+    a: `A JP lista ${CONVENIOS_SITE_POR_EXTENSO}. Para conferir seu plano, fale com a recepção pelo WhatsApp ${CLINICA.whatsapp}.\n\nUma mesma operadora pode ter planos com redes ou coberturas diferentes. Informe o nome exato que aparece na carteirinha e confirme com a operadora se o procedimento previsto está coberto.`,
+  },
+  {
+    q: "A clínica tem barras de apoio? Como combino a acessibilidade da consulta?",
+    a: "Sim. A clínica informa que tem barras de apoio. Antes de ir, conte à recepção de que ajuda você precisa para entrar, circular ou se posicionar na cadeira.\n\nUma barra pode ajudar a se apoiar, mas talvez você precise de outra coisa para chegar ao consultório ou passar para a cadeira. Ao descrever esse trecho, você pode conferir com a equipe como será a visita.",
+  },
+  {
+    q: "A JP atende pessoas que precisam de cuidados adaptados?",
+    a: "Sim. A JP planeja o atendimento de acordo com as necessidades de cada pessoa. Ao agendar, conte como você prefere se comunicar e que apoio costuma ajudar.\n\nSe você entende melhor uma explicação de cada vez ou precisa de mais tempo para responder, dizer isso antes permite à equipe considerar seu ritmo ao organizar a consulta.",
+  },
+  {
+    q: "A JP usa sedação para quem tem medo de dentista?",
+    a: "Na JP, a sedação consciente com óxido nitroso é usada somente no atendimento infantil, quando o dentista a indica. Se você é adulto e sente medo, avise ao marcar para conversar com o dentista antes do exame.\n\nPara uma criança, o medo é apenas uma parte da decisão. O dentista também considera o histórico de saúde, como ela reage durante a consulta e o procedimento que precisa fazer.",
+  },
+  {
+    q: "Quanto custa uma consulta particular na JP?",
+    a: "A JP não informa um preço único no site. Pergunte à recepção quanto custa a avaliação particular e o que está incluído.\n\nSe você precisar de radiografia ou de um procedimento, esses itens podem mudar o total. Peça que o dentista explique o plano e confira o orçamento antes de decidir.",
+  },
+  {
+    q: "Como verifico o registro de um dentista em São Paulo?",
+    a: "Consulte o nome ou o número de inscrição na busca de profissionais do CROSP. O site da JP identifica a responsável técnica e os integrantes da equipe.\n\nO registro permite conferir a situação profissional do dentista. Para escolher com quem se consultar, você também pode ler relatos de pacientes e observar se as opções de tratamento e suas dúvidas são explicadas com clareza.",
+  },
+  {
+    q: "Por que o orçamento para repor um dente varia?",
+    a: "O valor depende da reposição indicada, dos materiais e do número de dentes que precisam ser repostos. Peça o orçamento depois da avaliação.\n\nO estado da gengiva e do osso ajuda o dentista a avaliar opções como prótese ou implante. Se um implante exigir enxerto no seu caso, essa etapa também entra no planejamento e altera o orçamento.",
+  },
+  {
+    q: "Onde consigo atendimento odontológico pelo SUS em São Paulo?",
+    a: "Procure a UBS da sua região para saber como agendar com a equipe de saúde bucal. A JP é uma clínica privada, fora da rede do SUS.\n\nA equipe da UBS faz a avaliação inicial. Se o seu caso precisar de cuidado especializado, ela pode encaminhar você a um Centro de Especialidades Odontológicas.",
+  },
+];
 
 /**
  * O expediente em forma estruturada, para o JSON-LD (`openingHoursSpecification`).

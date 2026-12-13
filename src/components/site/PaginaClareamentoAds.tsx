@@ -1,3 +1,4 @@
+import type { LinkContextual } from "@/lib/conteudo/links-contextuais";
 import { HeartHandshake, ShieldCheck, UserRoundCheck } from "lucide-react";
 
 import consultorio1Img from "@/assets/consultorio-1.webp";
@@ -105,7 +106,12 @@ const FOTO_CLAREAMENTO = fotoDoTratamento("clareamento-dental");
 export function PaginaClareamentoAds({
   organico,
 }: {
-  organico?: { trilha: React.ReactNode; extras: React.ReactNode; rodape: React.ReactNode };
+  organico?: {
+    trilha: React.ReactNode;
+    extras: React.ReactNode;
+    rodape: React.ReactNode;
+    linkContextual?: LinkContextual | undefined;
+  };
 } = {}) {
   const wa = contatoWhatsApp("informacoes");
 
@@ -219,6 +225,7 @@ export function PaginaClareamentoAds({
           titulo="Dúvidas antes de chamar"
           texto="Aqui você encontra o que é geral. A indicação do seu caso depende de avaliação profissional individual."
           itens={FAQ}
+          link={organico?.linkContextual}
           rotulo="Perguntar no WhatsApp"
           href={wa}
         />

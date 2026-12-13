@@ -3,7 +3,8 @@ import { FloatingCTA } from "@/components/site/FloatingCTA";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
-import type { ConteudoComLinksDeLeitura } from "@/lib/conteudo/links-de-leitura";
+import type { ConteudoComLinkContextual } from "@/lib/conteudo/links-contextuais";
+import { CAPITULOS_DE_ALINHADORES } from "@/lib/conteudo/indice-de-alinhadores";
 import { contatoWhatsApp } from "@/lib/contato";
 import { alinhadores, dadosDoGuia } from "@/lib/conteudo/cabecalho-guia";
 import { Trilha } from "./Trilha";
@@ -14,9 +15,10 @@ export function PaginaDeGuia({
   conteudo,
 }: {
   caminho: string;
-  conteudo: ConteudoComLinksDeLeitura;
+  conteudo: ConteudoComLinkContextual;
 }) {
   const { titulo, texto, trilha } = dadosDoGuia(caminho, conteudo);
+  const guiaInicial = caminho === alinhadores ? conteudo.textos[1] : undefined;
   return (
     <div className="site min-h-dvh">
       <SkipLink />
@@ -39,8 +41,8 @@ export function PaginaDeGuia({
               <div className="min-w-[min(100%,15rem)] flex-1">
                 <h2 className="text-frase">Invisalign na JP</h2>
                 <p className="mt-2 text-corpo">
-                  A JP oferece Invisalign com a Dra. Amanda, CROSP 169.185. Ela atua em ortodontia e
-                  clínica geral na Freguesia do Ó.
+                  A Dra. Amanda, CROSP 169.185, é credenciada no sistema Invisalign e atende na JP,
+                  na Freguesia do Ó. Ela atua em ortodontia e clínica geral.
                 </p>
                 <a className="link mt-3 inline-block" href="/tratamentos/ortodontia">
                   Conheça as opções de ortodontia
@@ -48,11 +50,39 @@ export function PaginaDeGuia({
               </div>
             </aside>
           )}
-          <Secoes texto={texto} />
+          <Secoes texto={texto} link={conteudo.linkContextual} />
           <Fontes links={texto.fontes} />
+          {guiaInicial && (
+            <section
+              id="guia-invisalign"
+              aria-labelledby="titulo-guia-invisalign"
+              className="mt-12"
+            >
+              <h2 id="titulo-guia-invisalign" className="text-frase">
+                {guiaInicial.titulo}
+              </h2>
+              <p className="mt-4 text-corpo">{guiaInicial.introducao}</p>
+              <Secoes texto={guiaInicial} interna />
+              <Fontes links={guiaInicial.fontes} />
+              <nav aria-labelledby="capitulos-invisalign" className="cartao mt-8 p-5">
+                <h3 id="capitulos-invisalign" className="text-frase">
+                  Guias de alinhadores por tema
+                </h3>
+                <ol className="mt-4 list-decimal space-y-3 pl-6 text-corpo">
+                  {CAPITULOS_DE_ALINHADORES.map((capitulo) => (
+                    <li key={capitulo.caminho}>
+                      <a className="link" href={capitulo.caminho}>
+                        {capitulo.titulo}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </section>
+          )}
           <section id="duvidas" className="mt-10">
             <h2 className="text-frase mb-4">Perguntas frequentes</h2>
-            <Perguntas perguntas={conteudo.perguntas} />
+            <Perguntas perguntas={conteudo.perguntas} link={conteudo.linkContextual} />
           </section>
           {!!conteudo.linksDeLeitura?.length && (
             <nav aria-labelledby="leituras-relacionadas" className="mt-10">

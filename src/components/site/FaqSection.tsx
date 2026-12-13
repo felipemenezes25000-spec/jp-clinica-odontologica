@@ -75,7 +75,7 @@ export function FaqSection() {
                   <Plus />
                 </span>
               </summary>
-              <p className="faq-resposta">{item.a}</p>
+              <p className="faq-resposta whitespace-pre-line">{item.a}</p>
             </details>
           ))}
         </div>
