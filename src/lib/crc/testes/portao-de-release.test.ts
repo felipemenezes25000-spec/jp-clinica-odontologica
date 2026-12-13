@@ -42,7 +42,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 /**
- * Os nomes de job que a proteção da `main` exige, escritos como o GitHub os vê.
+ * A proteção da `main` exige Quality e Integração. O projeto verifica também o Smoke.
  *
  * MUDAR UM `name:` NO WORKFLOW OBRIGA A MUDAR AQUI **E** NA PROTEÇÃO DO
  * REPOSITÓRIO. É o ponto do teste: tornar a segunda metade impossível de
@@ -53,7 +53,7 @@ const CHECKS_OBRIGATORIOS: readonly { readonly workflow: string; readonly job: s
   { workflow: ".github/workflows/crc-smoke.yml", job: "typecheck, tests and build" },
   {
     workflow: ".github/workflows/crc-integracao.yml",
-    job: "schema do zero, tenant, concorrência, recovery e navegador",
+    job: "schema do zero, tenant, concorrência e recovery",
   },
 ];
 
