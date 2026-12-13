@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { Footer } from "@/components/site/Footer";
 import { BlocosOrganicos, TrilhaDoTratamento } from "./Organico";
 
@@ -6,10 +8,15 @@ import { BlocosOrganicos, TrilhaDoTratamento } from "./Organico";
  * `organico` de `PaginaImplanteAds` e `PaginaClareamentoAds`: a trilha no topo, os
  * blocos antes do fim da `main` e o rodapé completo do site no lugar do enxuto.
  */
-export function partesOrganicas(slug: string) {
+export function partesOrganicas(slug: string, complemento?: ReactNode) {
   return {
     trilha: <TrilhaDoTratamento slug={slug} className="mb-3" />,
-    extras: <BlocosOrganicos slug={slug} />,
+    extras: (
+      <>
+        {complemento}
+        <BlocosOrganicos slug={slug} />
+      </>
+    ),
     rodape: <Footer />,
   };
 }

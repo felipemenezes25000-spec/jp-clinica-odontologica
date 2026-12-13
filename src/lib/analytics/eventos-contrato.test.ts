@@ -198,9 +198,9 @@ describe("privacidade: nenhum parâmetro carrega conteúdo clínico, telefone, e
     }
   });
 
-  it("os parâmetros de interesse em saúde são exatamente os quatro documentados", () => {
+  it("os parâmetros de interesse em saúde ficam fora da medição", () => {
     const emUso = new Set(EVENTOS.flatMap((e) => ESPECIFICACAO_DE_EVENTOS[e].parametros));
-    for (const p of INTERESSE_EM_SAUDE) expect(emUso.has(p), p).toBe(true);
+    for (const p of INTERESSE_EM_SAUDE) expect(emUso.has(p), p).toBe(false);
     // Os demais parâmetros não podem ser de conteúdo livre: são rótulos fixos,
     // identificadores opacos ou nomes de página/seção.
     const livres = [...emUso].filter(

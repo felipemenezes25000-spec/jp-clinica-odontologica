@@ -4,10 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 /**
  * O botão de WhatsApp das landings pagas.
  *
- * Só veste o sistema; o link (`href`) já nasce de `useContatoWhatsApp`, que
- * carrega o assunto e a referência da campanha, e o rastreio de lead é um
- * ouvinte no documento — o botão não sabe nada disso, e é por isso que cada
- * clique conta uma vez só.
+ * O componente recebe o link neutro da recepção. O rastreio é feito pelo ouvinte global.
  *
  * `principal` usa o nome antigo `button-primary`: o E2E procura
  * `main a.button-primary[href*="wa.me"]` para achar o CTA do topo. Todos os

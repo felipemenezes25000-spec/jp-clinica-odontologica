@@ -4,7 +4,7 @@ import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 
 import { Logo } from "@/components/site/Logo";
 import { CLINICA, NAV } from "@/lib/jp";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { tituloDaRota } from "@/lib/analytics/rotas";
 import { NOME_TOQUE_NO_MENU_ANTES } from "@/lib/analytics/scripts";
 import { Movimento } from "@/components/site/sistema/movimento";
@@ -137,7 +137,7 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
   const assunto = tituloDaRota(location.pathname) ?? undefined;
   const conversaoDireta =
     enxuto && (assunto === "Clareamento dental" || assunto === "Implantes dentários");
-  const wa = useContatoWhatsApp(conversaoDireta ? "informacoes" : "agendar", assunto);
+  const wa = contatoWhatsApp(conversaoDireta ? "informacoes" : "agendar");
   const rotuloContato = conversaoDireta ? "Ver valores e horários" : "Agendar avaliação";
 
   const fechar = () => setAberto(false);

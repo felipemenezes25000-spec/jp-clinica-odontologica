@@ -17,13 +17,14 @@
  * responsável técnica, avaliações, perguntas, dúvidas de saúde bucal e outros
  * caminhos (só orgânica) e o fecho em verde.
  */
-import { ArrowLeft } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingCTA } from "@/components/site/FloatingCTA";
 import { SkipLink } from "@/components/site/SkipLink";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { TRATAMENTOS } from "@/lib/jp";
 import {
   Avaliacoes,
@@ -60,21 +61,18 @@ export function PaginaDeTratamento({
   slug,
   modo = "organico",
   termo,
+  complemento,
 }: {
   slug: string;
   modo?: ModoDaPagina;
   /** Como a rota de anúncio chama o procedimento ("Aparelho e ortodontia"); vira o H1. */
   termo?: string;
+  complemento?: ReactNode;
 }) {
   const index = TRATAMENTOS.findIndex((item) => item.slug === slug);
   const tratamento = TRATAMENTOS[index];
 
-  /*
-   * O HOOK VEM ANTES DO `return` DE PÁGINA INEXISTENTE, e não por estilo: a
-   * regra dos hooks proíbe chamada condicional, e um `useContatoWhatsApp` depois
-   * do early return quebraria a ordem entre um render e o seguinte.
-   */
-  const wa = useContatoWhatsApp("agendar", tratamento?.titulo);
+  const wa = contatoWhatsApp("agendar");
   const anuncio = modo === "anuncio";
 
   if (!tratamento) {
@@ -111,6 +109,17 @@ export function PaginaDeTratamento({
           termo={termo}
         />
         <Entenda tratamento={tratamento} foto={fotos.entenda} />
+        {!anuncio && tratamento.slug === "ortodontia" && (
+          <div className="quadro pb-[var(--ritmo-3)]">
+            <a
+              href="/tratamentos/alinhadores-transparentes"
+              className="botao botao-chao max-w-full text-center whitespace-normal"
+            >
+              Como funciona o tratamento com alinhadores Invisalign{" "}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        )}
         <ParaQuem tratamento={tratamento} foto={fotos.paraQuem} />
         <Etapas tratamento={tratamento} wa={wa} />
         <ResponsavelTecnica />
@@ -119,7 +128,12 @@ export function PaginaDeTratamento({
         {/* Na orgânica as dúvidas relacionadas e os outros caminhos vêm antes do
             fecho: o verde profundo é o último bloco da página, logo acima do
             rodapé. No anúncio nenhum dos dois existe (sem caminhos de fuga). */}
-        {!anuncio && <BlocosOrganicos slug={tratamento.slug} />}
+        {!anuncio && (
+          <>
+            {complemento}
+            <BlocosOrganicos slug={tratamento.slug} />
+          </>
+        )}
         <ChamadaFinal wa={wa} />
       </main>
 
@@ -127,7 +141,7 @@ export function PaginaDeTratamento({
       {/* O CTA que acompanha a rolagem fala do MESMO tratamento que a página.
           Sem isto, a barra flutuante da página de implante abria o WhatsApp com
           a mensagem genérica do site — e é ela que a pessoa usa depois de ler. */}
-      <FloatingCTA assunto={tratamento.titulo} />
+      <FloatingCTA />
     </div>
   );
 }

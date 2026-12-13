@@ -1,9 +1,13 @@
+import { headDoGuia } from "@/lib/conteudo/cabecalho-guia";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { PaginaDeGuia } from "@/components/site/conteudo/Guia";
 import { PaginaDeArtigo } from "@/components/site/conteudo/PaginaDeArtigo";
 import { useArtigo } from "@/lib/conteudo/carregar-artigo";
 import { INDICE_DE_ARTIGOS } from "@/lib/conteudo/indice";
+import { carregarGuia, obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { CLINICA, SITE_URL } from "@/lib/jp";
 import { jsonLdSeguro } from "@/lib/jsonLd";
 import { descricaoEntre, metaImagemSocial, tituloDeArtigo } from "@/lib/seo";
@@ -23,13 +27,17 @@ import { descricaoEntre, metaImagemSocial, tituloDeArtigo } from "@/lib/seo";
  */
 export const Route = createFileRoute("/conteudo/$slug")({
   loader: async ({ params }) => {
-    if (!INDICE_DE_ARTIGOS.some((a) => a.slug === params.slug)) throw notFound();
+    const caminho = "/conteudo/" + params.slug;
+    if (!INDICE_DE_ARTIGOS.some((a) => a.slug === params.slug)) return carregarGuia(caminho);
     const [{ carregarArtigo }, { dadosDoArtigo }, { resumoDoArtigo }] = await Promise.all([
       import("@/lib/conteudo/carregar-artigo"),
       import("@/lib/conteudo/dados-do-artigo"),
       import("@/lib/conteudo/resumo"),
     ]);
-    const a = await carregarArtigo(params.slug);
+    const [a, conteudo] = await Promise.all([
+      carregarArtigo(params.slug),
+      obterConteudo({ data: caminho }),
+    ]);
     if (a === null) throw notFound();
     const url = `${SITE_URL}/conteudo/${a.slug}`;
     const descricao = descricaoEntre([
@@ -37,8 +45,10 @@ export const Route = createFileRoute("/conteudo/$slug")({
       `Revisado por ${a.revisor}.`,
       "Não substitui consulta.",
     ]);
-    // Só o que o head precisa: o texto do artigo não vai duplicado no loaderData.
+    // O corpo original do artigo continua no seu próprio pacote.
     return {
+      guia: false as const,
+      conteudo,
       slug: a.slug,
       url,
       titulo: tituloDeArtigo(a.pergunta),
@@ -50,6 +60,7 @@ export const Route = createFileRoute("/conteudo/$slug")({
   },
   head: ({ loaderData }) => {
     if (loaderData === undefined) return {};
+    if (loaderData.guia) return headDoGuia(loaderData.caminho, loaderData.conteudo);
     const { url, titulo, descricao, publicadoEm, revisadoEm, jsonLd } = loaderData;
     return {
       meta: [
@@ -79,16 +90,19 @@ export const Route = createFileRoute("/conteudo/$slug")({
 });
 
 function Artigo() {
-  // Tipo explícito pelo mesmo motivo de carreiras/index: a inferência pela árvore de rotas pode virar `any`.
-  const { slug }: { slug: string } = Route.useLoaderData();
+  const dados = Route.useLoaderData();
+  if (dados.guia) return <PaginaDeGuia caminho={dados.caminho} conteudo={dados.conteudo} />;
   return (
     <Suspense fallback={null}>
-      <TextoDoArtigo slug={slug} />
+      <TextoDoArtigo
+        slug={dados.slug}
+        complemento={<ComplementoDaPagina conteudo={dados.conteudo} />}
+      />
     </Suspense>
   );
 }
 
-function TextoDoArtigo({ slug }: { slug: string }) {
+function TextoDoArtigo({ slug, complemento }: { slug: string; complemento: ReactNode }) {
   const artigo = useArtigo(slug);
-  return artigo ? <PaginaDeArtigo artigo={artigo} /> : null;
+  return artigo ? <PaginaDeArtigo artigo={artigo} complemento={complemento} /> : null;
 }

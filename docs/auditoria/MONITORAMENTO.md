@@ -19,18 +19,22 @@ O workflow `Monitor de produção` roda todo dia às 07:17 (Brasília) e por `wo
 **O que confere** (`scripts/verificar-producao.mjs`, lógica pura e testada em `src/lib/monitor-producao/`):
 
 - Todas as URLs do `sitemap.xml` publicado (home, tratamentos, `/conteudo` e cada artigo) respondem 200, com canonical igual à própria URL do sitemap e JSON-LD parseável do tipo esperado (`Dentist` na home, `MedicalWebPage` em tratamentos e artigos).
-- O sitemap tem a home, `/conteudo`, ao menos um artigo e um tratamento, sem URL repetida nem domínio misturado.
+- O sitemap XML tem a home, `/conteudo`, ao menos um artigo e um tratamento, sem URL repetida nem domínio misturado. O arquivo `sitemap.txt` deve ter exatamente as mesmas URLs, uma por linha.
 - Slug inexistente devolve 404 de verdade em `/conteudo/…`, `/tratamentos/…` e na raiz (sem soft-404).
-- `robots.txt` tem `Sitemap:` e nenhum `Disallow: /` global; `llms.txt` lista todo tratamento e artigo do sitemap.
+- `robots.txt` indica o sitemap XML e permite rastrear as páginas públicas. Os arquivos `llms.txt` e `llms-full.txt` listam todas as URLs canônicas desse sitemap. O texto integral recebe `X-Robots-Tag: noindex` para preservar a indexação das páginas originais.
 - Cabeçalhos da home e de um artigo: `nosniff`, HSTS, `X-Frame-Options`, CSP em modo relatório com `report-uri /api/csp-relatorio` e nenhum `Set-Cookie`.
 - `http://` redireciona para `https://`.
 - Em seguida rodam `auditar-seo.mjs` (rastreia o sitemap, os links internos e o 404 de slug inexistente) e `medir-bundle.mjs --limites` (orçamento).
 
+Os dois sitemaps seguem os formatos aceitos pelo Google. O XML registra a data da mudança significativa e o TXT traz uma URL absoluta por linha. A seleção usa as URLs canônicas do catálogo. [Guia de sitemaps do Google](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+O Google usa o conteúdo acessível das páginas para seus recursos de IA. Os arquivos `llms*.txt` disponibilizam esse conteúdo aos agentes que optam por consultá-los. A diretiva `noindex` do arquivo integral pode ser lida porque ele permanece rastreável. [Guia de IA do Google](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [guia de robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro).
+
 **Como alerta.** Falha em qualquer passo abre uma issue com o título fixo `Monitor de produção: o site apresentou falhas` e o rótulo `monitor-producao`. Se já houver uma aberta, o corpo é atualizado e entra um comentário; a issue nunca duplica. Quando o job volta a passar, a issue é fechada com comentário. O corpo só leva caminhos públicos e mensagens técnicas (nada de dado pessoal ou de saúde).
 
-**Limite de requisições.** Pedidos sequenciais com pausa de 150 ms, até 3 tentativas por pedido em erro de rede ou 5xx e teto de 60 URLs do sitemap. Se o sitemap passar do teto, o monitor reprova de propósito: suba `maxUrls` em `src/lib/monitor-producao/executar.ts`.
+**Limite de requisições.** Pedidos sequenciais com pausa de 150 ms, até 3 tentativas por pedido em erro de rede ou 5xx e teto de 150 URLs do sitemap. Se o sitemap passar do teto, o monitor reprova de propósito: suba `maxUrls` em `src/lib/monitor-producao/executar.ts`.
 
-**Artigo novo não exige editar o monitor.** A lista vem do sitemap, e `src/lib/monitor-producao/monitor.test.ts` (contrato) prova que o monitor aprova exatamente o que `public/sitemap.xml`, `ARTIGOS`, `TRATAMENTOS` e `gerarLlmsTxt()` publicam, e reprova quando um deles diverge.
+**Artigo novo não exige editar o monitor.** A lista vem do sitemap, e `src/lib/monitor-producao/monitor.test.ts` (contrato) prova que o monitor aprova exatamente o que os sitemaps XML e TXT, os catálogos de páginas públicas e os dois arquivos para agentes publicam, e reprova quando um deles diverge.
 
 **Provar o alerta.** `workflow_dispatch` com `site = http://127.0.0.1:1` deve abrir a issue; uma nova execução com o campo vazio (produção) deve fechá-la. Ainda não foi executado no GitHub (o workflow só roda depois do merge).
 

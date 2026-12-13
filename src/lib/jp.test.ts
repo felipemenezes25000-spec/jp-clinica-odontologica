@@ -19,6 +19,7 @@ import {
   EQUIPE,
   FAQ,
   PAGAMENTO,
+  TRATAMENTOS,
   ehDentista,
   listaPorExtenso,
 } from "@/lib/jp";
@@ -28,6 +29,15 @@ describe("equipe", () => {
     const outros = EQUIPE.filter((m) => m.conselho === "CREFITO");
     expect(outros.length).toBeGreaterThan(0);
     for (const m of outros) expect(ehDentista(m)).toBe(false);
+  });
+
+  it("identifica Amanda pelo CRO e inclui a oferta de Invisalign na ortodontia", () => {
+    const amanda = EQUIPE.find((p) => p.registro === "CROSP 169.185");
+    expect(amanda).toMatchObject({ nome: "Amanda", papel: "Atua em ortodontia e clínica geral" });
+    expect(amanda?.foto).toBeTruthy();
+    const ortodontia = TRATAMENTOS.find((t) => t.slug === "ortodontia");
+    expect(ortodontia?.manifesto).toContain("alinhadores transparentes Invisalign");
+    expect(ortodontia?.manifesto).toContain("Dra. Amanda");
   });
 
   it("o registro de cada um bate com o conselho dele", () => {
@@ -121,7 +131,6 @@ describe("atendimento adaptado", () => {
       expect(publicado).not.toContain(pendente.item.toLowerCase());
     }
     expect(publicado).not.toContain("cadeira de rodas");
-    expect(publicado).not.toContain("invisalign");
   });
 
   it("tem ícone conhecido em cada pilar", () => {

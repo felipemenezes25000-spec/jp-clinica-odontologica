@@ -7,6 +7,9 @@ import { RESUMOS } from "@/components/site/tratamento/resumos";
 import { RELACIONADOS } from "@/components/site/tratamento/midia";
 
 import { ARTIGOS } from "./conteudo/artigos";
+import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "./conteudo/destinos-complementares";
+import { gerarSitemaps, LANDINGS_DE_ANUNCIO } from "./descoberta-publica";
+import { bibliotecaPublicada } from "./biblioteca-descoberta";
 import { artigosDoTratamento } from "./conteudo/relacionados";
 import { impressaoDigital } from "./conteudo/versao";
 import {
@@ -62,16 +65,69 @@ const lastmodDe = (loc: string): string | undefined => {
 };
 
 describe("public/sitemap.xml", () => {
+  it("os dois arquivos servidos refletem o catálogo publicado, linha por linha", () => {
+    const texto = readFileSync(join(process.cwd(), "public/sitemap.txt"), "utf8");
+    const gerados = gerarSitemaps();
+    expect(xml.replaceAll("\r\n", "\n")).toBe(gerados.xml);
+    expect(texto.replaceAll("\r\n", "\n")).toBe(gerados.texto);
+    expect(texto.trimEnd().split(/\r?\n/u)).toEqual(locs);
+  });
+
+  it("retirar todos os artigos publicados remove também o índice editorial dos sitemaps", () => {
+    const semArtigos = gerarSitemaps([], []);
+    expect(semArtigos.xml).not.toContain(`${SITE_URL}/conteudo`);
+    expect(semArtigos.texto).not.toContain(`${SITE_URL}/conteudo`);
+  });
+
+  it("um guia promovido atualiza o índice mesmo quando não há artigos anteriores", () => {
+    const guia = {
+      caminho: "/conteudo/guia-exemplo",
+      titulo: "Guia de exemplo",
+      revisadoEm: "2026-12-12",
+      resumo: "Guia de teste",
+    };
+    const { xml, texto } = gerarSitemaps([], [guia]);
+    expect(texto.split("\n")).toContain(SITE_URL + guia.caminho);
+    const revisaoIndice = [guia.revisadoEm, bibliotecaPublicada["/conteudo"]?.revisadoEm ?? ""]
+      .sort()
+      .at(-1);
+    expect(xml).toContain(`<loc>${SITE_URL}/conteudo</loc><lastmod>${revisaoIndice}</lastmod>`);
+  });
+
   it("só usa o domínio canônico, sem repetir URL", () => {
     for (const l of locs) expect(l.startsWith(SITE_URL)).toBe(true);
     expect(new Set(locs).size).toBe(locs.length);
   });
 
+  it("recusa rascunho, área interna e anúncio mesmo se cadastrados como complemento por engano", () => {
+    for (const caminho of [
+      "/docs/content-review/item",
+      "/rh",
+      "/crc/clientes",
+      "/api/contato",
+      "/trabalhe-conosco",
+      "/ortodontia",
+    ]) {
+      const destino = {
+        caminho,
+        titulo: "Exemplo",
+        revisadoEm: "2026-12-12",
+        resumo: "Teste de escopo",
+      };
+      expect(() => gerarSitemaps([], [destino])).toThrow("fora do catálogo público");
+    }
+  });
+
   it("tem exatamente a home, as páginas fixas e cada tratamento", () => {
     const esperado = [
       ...FIXAS,
+      ...DESTINOS_COMPLEMENTARES_PUBLICADOS.map((d) => d.caminho),
       ...TRATAMENTOS.map((t) => `/tratamentos/${t.slug}`),
-      ...(ARTIGOS.length > 0 ? ["/conteudo", ...ARTIGOS.map((a) => `/conteudo/${a.slug}`)] : []),
+      ...(ARTIGOS.length > 0 ||
+      DESTINOS_COMPLEMENTARES_PUBLICADOS.some((d) => d.caminho.startsWith("/conteudo/"))
+        ? ["/conteudo"]
+        : []),
+      ...ARTIGOS.map((a) => `/conteudo/${a.slug}`),
     ].sort();
     expect([...caminhos].sort()).toEqual(esperado);
   });
@@ -83,19 +139,30 @@ describe("public/sitemap.xml", () => {
       .filter((f) => f.endsWith(".tsx") && !f.startsWith("__") && f !== "index.tsx")
       .map((f) => `/${f.replace(/\.tsx$/u, "")}`);
     for (const r of rotas) {
-      if (FIXAS.includes(r)) continue;
+      if (FIXAS.includes(r) || DESTINOS_COMPLEMENTARES_PUBLICADOS.some((d) => d.caminho === r))
+        continue;
       expect(caminhos, `${r} é landing/interna e não deveria estar no sitemap`).not.toContain(r);
     }
   });
 });
 
 describe("lastmod do sitemap (SEOL-07, SEO-09)", () => {
-  it("cada artigo tem lastmod igual ao revisadoEm da aprovação", () => {
-    for (const a of ARTIGOS) expect(lastmodDe(`${SITE_URL}/conteudo/${a.slug}`)).toBe(a.revisadoEm);
+  it("o lastmod considera a revisão mais recente do artigo ou de suas perguntas visíveis", () => {
+    for (const a of ARTIGOS) {
+      const caminho = `/conteudo/${a.slug}`;
+      const datas = [a.revisadoEm, bibliotecaPublicada[caminho]?.revisadoEm ?? ""];
+      expect(lastmodDe(SITE_URL + caminho)).toBe(datas.sort().at(-1));
+    }
   });
 
-  it("/conteudo tem a maior data de revisão entre os artigos", () => {
-    const maior = ARTIGOS.map((a) => a.revisadoEm)
+  it("/conteudo considera as revisões de artigos, guias e material publicado no índice", () => {
+    const maior = [
+      ...ARTIGOS.map((a) => a.revisadoEm),
+      ...DESTINOS_COMPLEMENTARES_PUBLICADOS.filter((d) => d.caminho.startsWith("/conteudo/")).map(
+        (d) => d.revisadoEm,
+      ),
+      bibliotecaPublicada["/conteudo"]?.revisadoEm ?? "",
+    ]
       .sort()
       .at(-1);
     expect(lastmodDe(`${SITE_URL}/conteudo`)).toBe(maior);
@@ -252,14 +319,19 @@ const FONTES: Record<string, () => string> = {
 
 describe("lastmod das páginas fixas: trava por assinatura (sitemap-datas.ts)", () => {
   it("toda URL do sitemap fora dos artigos e de /carreiras tem data e fonte registradas", () => {
-    const fixas = caminhos.filter((c) => c !== "/carreiras" && !c.startsWith("/conteudo"));
+    const complementares = new Set(DESTINOS_COMPLEMENTARES_PUBLICADOS.map((d) => d.caminho));
+    const fixas = caminhos.filter(
+      (c) => c !== "/carreiras" && !c.startsWith("/conteudo") && !complementares.has(c),
+    );
     expect(Object.keys(DATAS_DO_SITEMAP).sort()).toEqual([...fixas].sort());
     expect(Object.keys(FONTES).sort()).toEqual([...fixas].sort());
   });
 
-  it("o lastmod do XML é o do registro", () => {
+  it("o lastmod do XML considera a página fixa e o material publicado nela", () => {
     for (const [c, { lastmod }] of Object.entries(DATAS_DO_SITEMAP))
-      expect(lastmodDe(`${SITE_URL}${c === "/" ? "/" : c}`), c).toBe(lastmod);
+      expect(lastmodDe(SITE_URL + c), c).toBe(
+        [lastmod, bibliotecaPublicada[c]?.revisadoEm ?? ""].sort().at(-1),
+      );
   });
 
   it("conteúdo mudou ⇒ data e assinatura mudam juntas", () => {
@@ -268,27 +340,16 @@ describe("lastmod das páginas fixas: trava por assinatura (sitemap-datas.ts)", 
       .filter(([c, a]) => DATAS_DO_SITEMAP[c]?.assinatura !== a);
     expect(
       novas,
-      "O conteúdo destas páginas mudou. Ponha a data de hoje no lastmod (sitemap-datas.ts e " +
-        "public/sitemap.xml) e a assinatura nova:\n" +
+      "O conteúdo destas páginas mudou. Atualize lastmod e assinatura em sitemap-datas.ts " +
+        "e execute npm run descoberta:gerar. Assinatura nova:\n" +
         novas.map(([c, a]) => `  "${c}": assinatura "${a}"`).join("\n"),
     ).toEqual([]);
   });
 });
 
 describe("canonical das landings pagas (SEO-08)", () => {
-  const LANDINGS = [
-    "implante-dentario",
-    "clareamento-dental",
-    "limpeza-dental",
-    "ortodontia",
-    "odontopediatria",
-    "protese-dentaria",
-    "restauracao-dentaria",
-    "harmonizacao-facial",
-  ];
-
   it("cada landing aponta o canonical para o tratamento orgânico, que está no sitemap", () => {
-    for (const rota of LANDINGS) {
+    for (const rota of LANDINGS_DE_ANUNCIO) {
       const fonte = readFileSync(join(process.cwd(), `src/routes/${rota}.tsx`), "utf8");
       const slug = /const SLUG = "([a-z-]+)"/u.exec(fonte)?.[1];
       expect(slug, rota).toBeDefined();
@@ -299,6 +360,7 @@ describe("canonical das landings pagas (SEO-08)", () => {
       );
       expect(fonte, rota).toContain('links: [{ rel: "canonical", href: CANONICO }]');
       expect(locs, rota).toContain(`${SITE_URL}/tratamentos/${slug ?? ""}`);
+      expect(locs, rota).not.toContain(`${SITE_URL}/${rota}`);
     }
   });
 });

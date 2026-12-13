@@ -2,7 +2,7 @@ import { ArrowUpRight, ClipboardList, MessageCircle, Phone, Stethoscope } from "
 import type { ReactNode } from "react";
 
 import { CLINICA } from "@/lib/jp";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import "./como-funciona.css";
 
 /**
@@ -31,7 +31,7 @@ const PASSOS: { titulo: string; texto: string; icone: ReactNode }[] = [
 ];
 
 export function ComoFunciona() {
-  const wa = useContatoWhatsApp("agendar");
+  const wa = contatoWhatsApp("agendar");
 
   return (
     <section

@@ -20,7 +20,7 @@ import {
 } from "@/components/site/lp/Secoes";
 import { Topo } from "@/components/site/lp/Topo";
 import { SkipLink } from "@/components/site/SkipLink";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { fotoDoTratamento } from "@/components/site/tratamento/fotos-dos-tratamentos";
 import { DEPOIMENTOS_NO_SITE, PUBLICAR_DEPOIMENTOS, TRATAMENTOS } from "@/lib/jp";
 
@@ -33,8 +33,6 @@ import { DEPOIMENTOS_NO_SITE, PUBLICAR_DEPOIMENTOS, TRATAMENTOS } from "@/lib/jp
  * o CFO e a clínica não fazem: o texto fala de avaliação, sensibilidade e
  * acompanhamento, nunca de resultado, preço ou desconto.
  */
-
-const ASSUNTO = "Clareamento dental";
 
 const BENEFICIOS = [
   {
@@ -109,7 +107,7 @@ export function PaginaClareamentoAds({
 }: {
   organico?: { trilha: React.ReactNode; extras: React.ReactNode; rodape: React.ReactNode };
 } = {}) {
-  const wa = useContatoWhatsApp("informacoes", ASSUNTO);
+  const wa = contatoWhatsApp("informacoes");
 
   if (PUBLICAR_DEPOIMENTOS && !DEPOIMENTO_PRINCIPAL) {
     throw new Error("Depoimento esperado não encontrado em DEPOIMENTOS.");
@@ -243,7 +241,6 @@ export function PaginaClareamentoAds({
       )}
 
       <FloatingCTA
-        assunto={ASSUNTO}
         intencao="informacoes"
         titulo="Pensando em clareamento?"
         subtitulo="Veja valores, horários e como funciona a avaliação antes de decidir."

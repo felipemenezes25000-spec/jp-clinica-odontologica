@@ -53,6 +53,18 @@ export default defineConfig({
   server: {
     port: 8080,
     host: true,
+    fs: {
+      deny: [
+        ".env",
+        ".env.*",
+        "*.{crt,pem,key,p12,pfx,cer,der}",
+        ".npmrc",
+        ".yarnrc.yml",
+        "**/.git/**",
+        "**/docs/content-review/**",
+        "**/docs/seo-aeo-geo/**",
+      ],
+    },
   },
 
   // SÓ o ambiente de servidor vira um pedaço único.

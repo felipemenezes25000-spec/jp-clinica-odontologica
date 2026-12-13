@@ -6,14 +6,13 @@ import {
   assinarAlturas,
   publicarAltura,
 } from "@/components/site/sistema/alturas-fixas";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import type { Intencao } from "@/lib/contato";
 import { CLINICA } from "@/lib/jp";
 
 const CHAVE_DISPENSA = "jp:cta-dispensado";
 
 type FloatingCTAProps = {
-  assunto?: string;
   intencao?: Intencao;
   titulo?: string;
   subtitulo?: string;
@@ -24,7 +23,7 @@ type FloatingCTAProps = {
 /**
  * O CTA que acompanha a rolagem.
  *
- * `assunto` mantém a conversa ligada ao tratamento lido. As opções de texto e
+ * As opções de texto e
  * intenção permitem que uma landing paga reduza a fricção sem mudar o CTA do
  * restante do site. `mostrarNoMobileDesdeInicio` existe para páginas de
  * aquisição; contatos com intenção `informacoes` também ganham essa exposição
@@ -49,7 +48,6 @@ type FloatingCTAProps = {
  * as landing pages continuam passando o texto da sua oferta.
  */
 export function FloatingCTA({
-  assunto,
   intencao = "agendar",
   titulo = "Fale com a recepção",
   subtitulo = CLINICA.horario,
@@ -200,7 +198,7 @@ export function FloatingCTA({
   const barraFixa = mostrarNoMobileDesdeInicio || focoWhatsApp;
   const visivelMobile =
     (barraFixa || (showBar && !cedendoNoCelular)) && !dispensado && !rodapeVisivel;
-  const wa = useContatoWhatsApp(intencao, assunto);
+  const wa = contatoWhatsApp(intencao);
   const barraRef = useRef<HTMLElement>(null);
   const pilulaRef = useRef<HTMLElement>(null);
 

@@ -55,7 +55,6 @@ const texto: Rascunho = {
       fonte: "ADA",
     },
   ],
-  tratamentoRelacionado: "limpeza-profilaxia",
 };
 
 export default texto;

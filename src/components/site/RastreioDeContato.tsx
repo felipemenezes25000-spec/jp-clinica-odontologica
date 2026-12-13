@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "@tanstack/react-router";
 
-import { registrarEntrada } from "@/lib/analytics/atribuicao";
 import { decidirEventoDeClique, rastrear } from "@/lib/analytics/eventos";
 import {
   ATRIBUTO_RASTREIO_PROPRIO,
@@ -35,16 +34,13 @@ import { rotaInterna, tratamentoDaRota } from "@/lib/analytics/rotas";
 export function RastreioDeContato() {
   const location = useLocation();
 
-  /*
-   * A ATRIBUIÇÃO É REGISTRADA ANTES DE QUALQUER EVENTO, e a ordem importa.
-   *
-   * `registrarEntrada` guarda a campanha da primeira entrada da sessão. Se um
-   * `generate_lead` disparasse antes disso — pessoa que clica no CTA do hero em
-   * dois segundos —, ele iria sem `utm_campaign` e sem `gclid`, e a conversão
-   * mais rápida do funil seria justamente a que chega órfã no relatório.
-   */
   useEffect(() => {
-    registrarEntrada(window.location.href);
+    // Limpa atribuições de abas abertas antes da mudança de privacidade.
+    try {
+      window.sessionStorage.removeItem("jp:atribuicao");
+    } catch {
+      // O fluxo de contato funciona mesmo sem acesso ao armazenamento.
+    }
   }, []);
 
   /*

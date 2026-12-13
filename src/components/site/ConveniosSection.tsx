@@ -7,7 +7,7 @@ import {
   TAMANHO_DA_LOGO,
   logoDoConvenio,
 } from "@/components/site/convenios-do-site";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { Contador } from "@/components/site/ui/Contador";
 import { FaixaRolante } from "@/components/site/ui/FaixaRolante";
 import "./home/convenios.css";
@@ -61,7 +61,7 @@ function CartaoConvenio({ nome, slug }: { nome: string; slug: string }) {
  * está escrita no rodapé da seção, para quem lê sem a animação.
  */
 export function ConveniosSection() {
-  const wa = useContatoWhatsApp("duvida", "convênios");
+  const wa = contatoWhatsApp("duvida");
 
   return (
     <section id="convenios" className="convenios-secao" aria-labelledby="convenios-titulo">

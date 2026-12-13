@@ -26,7 +26,6 @@ export const INDICE_DE_ARTIGOS: readonly ResumoDeArtigo[] = [
     pergunta: "Quando é preciso fazer tratamento de canal?",
     resumo:
       "O tratamento de canal (endodontia) é indicado quando a polpa — o tecido com nervos e vasos dentro do dente — está inflamada de forma irreversível…",
-    tratamentoRelacionado: "restauracoes",
   },
   {
     slug: "gengiva-sangrando",
@@ -144,7 +143,6 @@ export const INDICE_DE_ARTIGOS: readonly ResumoDeArtigo[] = [
     slug: "retracao-gengival-tem-tratamento",
     pergunta: "Retração gengival tem tratamento?",
     resumo: "Tem, mas o tratamento depende da causa e do quanto a gengiva recuou.",
-    tratamentoRelacionado: "limpeza-profilaxia",
   },
 ];
 

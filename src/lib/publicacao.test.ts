@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { ARTIGOS, artigoPorSlug, artigosPublicaveis } from "./conteudo/artigos";
 import { dadosDoTratamento } from "./dadosEstruturados";
 import { jsonLdSeguro } from "./jsonLd";
+import { gerarSitemaps } from "./descoberta-publica";
 import { SITE_URL, TRATAMENTOS } from "./jp";
 import { gerarLlmsFullTxt, gerarLlmsTxt } from "./llms";
 
@@ -46,11 +47,15 @@ describe("rascunho não aprovado", () => {
     }
   });
 
-  it("não aparece no JSON-LD de tratamento nem no sitemap estático", () => {
+  it("não aparece no JSON-LD de tratamento nem nos dois formatos de sitemap", () => {
     for (const t of TRATAMENTOS) {
       expect(jsonLdSeguro(dadosDoTratamento(t))).not.toContain(SLUG_FALSO);
     }
-    const sitemap = readFileSync(join(process.cwd(), "public/sitemap.xml"), "utf8");
-    expect(sitemap).not.toContain(`${SITE_URL}/conteudo/${SLUG_FALSO}`);
+    for (const [extensao, gerado] of Object.entries(gerarSitemaps(publicados))) {
+      const arquivo = extensao === "xml" ? "sitemap.xml" : "sitemap.txt";
+      const publicado = readFileSync(join(process.cwd(), "public", arquivo), "utf8");
+      expect(publicado.replaceAll("\r\n", "\n")).toBe(gerado);
+      expect(gerado).not.toContain(`${SITE_URL}/conteudo/${SLUG_FALSO}`);
+    }
   });
 });

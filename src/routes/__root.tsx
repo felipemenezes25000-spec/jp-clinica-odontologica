@@ -17,7 +17,7 @@ import { RastreioDeContato } from "@/components/site/RastreioDeContato";
 import { AvisoDeCookies } from "@/components/site/AvisoDeCookies";
 import {
   SCRIPT_CONSENTIMENTO,
-  iframeNoscriptDoGTM,
+  protegerMedicao,
   scriptDoGTM,
   scriptDoPixel,
   SCRIPT_CLIQUES_ANTES,
@@ -224,8 +224,8 @@ export const Route = createRootRoute({
     scripts: [
       { children: SCRIPT_CONSENTIMENTO },
       { children: SCRIPT_CLIQUES_ANTES },
-      ...(scriptDoGTM() !== null ? [{ children: scriptDoGTM() as string }] : []),
-      ...(scriptDoPixel() !== null ? [{ children: scriptDoPixel() as string }] : []),
+      ...protegerMedicao(scriptDoGTM()),
+      ...protegerMedicao(scriptDoPixel()),
     ],
   }),
 
@@ -236,28 +236,12 @@ export const Route = createRootRoute({
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  const noscriptGTM = iframeNoscriptDoGTM();
-
   return (
     <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
       <body>
-        {/* O `<noscript>` do GTM existe por completude do container e registra
-            só a visita: nenhum CTA deste site funciona sem JavaScript, então
-            não há evento a medir por aqui. Sai inteiro quando não há ID. */}
-        {noscriptGTM !== null && (
-          <noscript>
-            <iframe
-              src={noscriptGTM}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-              title="Google Tag Manager"
-            />
-          </noscript>
-        )}
         {children}
         <Scripts />
       </body>

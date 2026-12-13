@@ -9,7 +9,7 @@ import {
   notaBR,
 } from "@/lib/jp";
 import { CONVENIOS_SITE } from "@/components/site/convenios-do-site";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
 import {
   DIAS_DO_EXPEDIENTE_CURTO,
@@ -42,7 +42,7 @@ const DEPOIMENTO =
   DEPOIMENTOS_NO_SITE.find((d) => d.autor === "Valéria C.") ?? DEPOIMENTOS_NO_SITE[0];
 
 export function TopoHome() {
-  const wa = useContatoWhatsApp("agendar");
+  const wa = contatoWhatsApp("agendar");
   const situacao = useSituacao();
 
   return (

@@ -77,6 +77,9 @@ jobs:
       - name: Nenhum segredo nem modulo de servidor no bundle
         run: node scripts/conferir-bundle.mjs
 
+      - name: Conferir privacidade dos rascunhos
+        run: node scripts/conferir-privacidade-editorial.mjs
+
       # ----------------------------------------------------------------------
       # O FUNIL DE TRAFEGO PAGO, NO NAVEGADOR
       # ----------------------------------------------------------------------

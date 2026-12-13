@@ -1,7 +1,7 @@
 import { ArrowUpRight, MessageCircle, Plus } from "lucide-react";
 
 import { CLINICA, FAQ_SITE } from "@/lib/jp";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { AvataresEquipe } from "@/components/site/ui/AvataresEquipe";
 import "./home/faq.css";
 
@@ -20,7 +20,7 @@ import "./home/faq.css";
  * respostas sem esperar a hidratação.
  */
 export function FaqSection() {
-  const wa = useContatoWhatsApp("duvida");
+  const wa = contatoWhatsApp("duvida");
 
   return (
     <section id="faq" aria-labelledby="faq-titulo" className="secao secao-clara text-tinta">

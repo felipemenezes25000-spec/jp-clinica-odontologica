@@ -1,4 +1,5 @@
 import fachada from "@/assets/fachada-2026-previa.jpg";
+import type { DestinoComplementarPublicado } from "@/lib/conteudo/destinos-complementares";
 import {
   CLINICA,
   DESAMBIGUACAO,
@@ -378,10 +379,16 @@ export const NOME_DO_HUB = "Tratamentos";
 
 /**
  * O índice /tratamentos: CollectionPage com a lista dos tratamentos que têm
- * página própria, na mesma ordem da grade da home.
+ * página própria, na mesma ordem das listas visíveis.
  */
-export function dadosDoHubDeTratamentos() {
+export function dadosDoHubDeTratamentos(
+  guias: readonly Pick<DestinoComplementarPublicado, "caminho" | "titulo">[] = [],
+) {
   const url = `${SITE_URL}/tratamentos`;
+  const paginas = [
+    ...TRATAMENTOS.map((t) => ({ titulo: t.titulo, caminho: `/tratamentos/${t.slug}` })),
+    ...guias,
+  ];
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -401,12 +408,12 @@ export function dadosDoHubDeTratamentos() {
     },
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: TRATAMENTOS.length,
-      itemListElement: TRATAMENTOS.map((t, i) => ({
+      numberOfItems: paginas.length,
+      itemListElement: paginas.map((pagina, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        name: t.titulo,
-        url: `${SITE_URL}/tratamentos/${t.slug}`,
+        name: pagina.titulo,
+        url: `${SITE_URL}${pagina.caminho}`,
       })),
     },
   };
@@ -522,7 +529,9 @@ export const DADOS_ESTRUTURADOS = jsonLdSeguro([
 export const dadosEstruturadosDoTratamento = (t: Tratamento) => jsonLdSeguro(dadosDoTratamento(t));
 
 /** O mesmo, para o índice /tratamentos. */
-export const dadosEstruturadosDoHubDeTratamentos = () => jsonLdSeguro(dadosDoHubDeTratamentos());
+export const dadosEstruturadosDoHubDeTratamentos = (
+  guias: readonly Pick<DestinoComplementarPublicado, "caminho" | "titulo">[] = [],
+) => jsonLdSeguro(dadosDoHubDeTratamentos(guias));
 
 /** O mesmo, para /sobre. */
 export const dadosEstruturadosDoSobre = () => jsonLdSeguro(dadosDoSobre());

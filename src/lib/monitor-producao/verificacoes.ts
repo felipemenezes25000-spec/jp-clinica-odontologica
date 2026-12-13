@@ -11,6 +11,13 @@
  * velha no dia em que sair o 6º artigo.
  */
 
+import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "../conteudo/destinos-complementares.ts";
+import { INDICE_DE_ARTIGOS } from "../conteudo/indice.ts";
+import { blocosJsonLd } from "./pagina.ts";
+
+const guias = new Set(DESTINOS_COMPLEMENTARES_PUBLICADOS.map((destino) => destino.caminho));
+const artigos = new Set(INDICE_DE_ARTIGOS.map((artigo) => `/conteudo/${artigo.slug}`));
+
 export type Cabecalhos = { get(nome: string): string | null };
 
 /** Título fixo da issue: é a chave de deduplicação (uma issue aberta por vez). */
@@ -65,6 +72,20 @@ export function conferirRobots(txt: string): string[] {
   return problemas;
 }
 
+/** O TXT aceita uma URL absoluta por linha e precisa conter a mesma lista pública do XML. */
+export function conferirSitemapTexto(texto: string, locs: readonly string[]): string[] {
+  const linhas = texto.replace(/\r?\n$/u, "").split(/\r?\n/u);
+  const urls = new Set(linhas);
+  if (
+    linhas.length !== locs.length ||
+    urls.size !== locs.length ||
+    locs.some((url) => !urls.has(url))
+  ) {
+    return ["sitemap.txt diverge das URLs canônicas do sitemap.xml"];
+  }
+  return [];
+}
+
 /** Escapa texto para uso literal dentro de uma RegExp. */
 const escaparRe = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 
@@ -78,14 +99,14 @@ function citaUrl(txt: string, url: string): boolean {
  * institucionais: /sobre, /como-chegar, /urgencia-odontologica...) precisam
  * estar listadas no llms.txt. A home aceita com ou sem a barra final.
  */
-export function conferirLlms(txt: string, locs: readonly string[]): string[] {
+export function conferirLlms(txt: string, locs: readonly string[], rotulo = "llms.txt"): string[] {
   const problemas: string[] = [];
-  if (txt.trim() === "") return ["llms.txt vazio"];
+  if (txt.trim() === "") return [`${rotulo} vazio`];
   for (const l of locs) {
     const c = caminhoDe(l);
     if (c === "") continue;
     const achou = citaUrl(txt, l) || (c === "/" && citaUrl(txt, l.replace(/\/+$/u, "")));
-    if (!achou) problemas.push(`llms.txt não lista ${c}`);
+    if (!achou) problemas.push(`${rotulo} não lista ${c}`);
   }
   return problemas;
 }
@@ -266,40 +287,96 @@ export function conferirCanonical(html: string, esperada: string, rotulo: string
   return [];
 }
 
-/** `@type` de um bloco JSON-LD: topo, lista e @graph. */
-function tiposDe(no: unknown, acc: Set<string>): void {
-  if (Array.isArray(no)) {
-    for (const n of no) tiposDe(n, acc);
-    return;
-  }
-  if (no === null || typeof no !== "object") return;
-  const o = no as Record<string, unknown>;
-  const t = o["@type"];
-  if (typeof t === "string") acc.add(t);
-  else if (Array.isArray(t)) for (const x of t) if (typeof x === "string") acc.add(x);
-  if ("@graph" in o) tiposDe(o["@graph"], acc);
+type NoJsonLd = Record<string, unknown>;
+const objeto = (valor: unknown): valor is NoJsonLd =>
+  valor !== null && typeof valor === "object" && !Array.isArray(valor);
+const texto = (valor: unknown): boolean => typeof valor === "string" && valor.trim() !== "";
+const temTipo = (no: unknown, tipo: string): boolean =>
+  objeto(no) &&
+  (no["@type"] === tipo || (Array.isArray(no["@type"]) && no["@type"].includes(tipo)));
+
+function contextoSchemaOrg(contexto: unknown): boolean {
+  if (Array.isArray(contexto)) return contexto.some(contextoSchemaOrg);
+  const vocabulario = objeto(contexto) ? contexto["@vocab"] : contexto;
+  return typeof vocabulario === "string" && /^https?:\/\/schema\.org\/?$/u.test(vocabulario);
 }
 
-/**
- * Todo bloco application/ld+json precisa ser JSON; se `algumDeles` vier, a
- * página precisa declarar pelo menos um desses tipos.
- */
+// Apenas nós de documento, inclusive membros de @graph. Um @type aninhado em
+// publisher ou hasPart não substitui o @type da página canônica.
+function nosDoDocumento(valor: unknown, contexto?: unknown): { no: NoJsonLd; contexto: unknown }[] {
+  if (Array.isArray(valor)) return valor.flatMap((item: unknown) => nosDoDocumento(item, contexto));
+  if (!objeto(valor)) return [];
+  const local = Object.hasOwn(valor, "@context") ? valor["@context"] : contexto;
+  return [{ no: valor, contexto: local }, ...nosDoDocumento(valor["@graph"], local)];
+}
+
+function faqRespondida(valor: unknown): boolean {
+  if (!objeto(valor) || !temTipo(valor, "FAQPage")) return false;
+  const perguntas = valor["mainEntity"];
+  return (
+    Array.isArray(perguntas) &&
+    perguntas.length > 0 &&
+    perguntas.every(
+      (p: unknown) =>
+        objeto(p) &&
+        temTipo(p, "Question") &&
+        texto(p["name"]) &&
+        objeto(p["acceptedAnswer"]) &&
+        temTipo(p["acceptedAnswer"], "Answer") &&
+        texto(p["acceptedAnswer"]["text"]),
+    )
+  );
+}
+
 export function conferirJsonLd(
   html: string,
   rotulo: string,
   algumDeles: readonly string[] = [],
+  canonical?: string,
 ): string[] {
-  const problemas: string[] = [];
-  const tipos = new Set<string>();
-  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gu)) {
-    try {
-      tiposDe(JSON.parse(m[1] ?? ""), tipos);
-    } catch {
-      problemas.push(`${rotulo}: JSON-LD inválido`);
+  const { blocos, invalidos } = blocosJsonLd(html);
+  const problemas = Array.from({ length: invalidos }, () => `${rotulo}: JSON-LD inválido`);
+  const nos = nosDoDocumento(blocos);
+  if (algumDeles.length && !nos.some(({ no }) => algumDeles.some((t) => temTipo(no, t)))) {
+    problemas.push(`${rotulo}: JSON-LD sem ${algumDeles.join(" ou ")}`);
+  }
+  const guia = guias.has(rotulo);
+  const artigo = artigos.has(rotulo);
+  const tratamento = /^\/tratamentos\/[^/]+$/u.test(rotulo);
+  if (!canonical || !(guia || artigo || tratamento)) return problemas;
+
+  const pagina = nos.find(
+    ({ no }) => no["url"] === canonical && algumDeles.some((tipo) => temTipo(no, tipo)),
+  );
+  if (!pagina) return [...problemas, `${rotulo}: JSON-LD sem nó da página canônica`];
+  if (!contextoSchemaOrg(pagina.contexto))
+    problemas.push(`${rotulo}: JSON-LD da página sem contexto schema.org`);
+  const no = pagina.no;
+  if (guia || artigo) {
+    if (
+      !temTipo(no["reviewedBy"], "Person") ||
+      !texto(no["lastReviewed"]) ||
+      !Array.isArray(no["citation"]) ||
+      !no["citation"].length
+    ) {
+      problemas.push(`${rotulo}: JSON-LD sem revisor, data de revisão ou fontes`);
     }
   }
-  if (algumDeles.length > 0 && !algumDeles.some((t) => tipos.has(t)))
-    problemas.push(`${rotulo}: JSON-LD sem ${algumDeles.join(" ou ")}`);
+  if (guia && !faqRespondida(no["hasPart"]))
+    problemas.push(`${rotulo}: guia sem FAQPage com perguntas e respostas em hasPart`);
+  if (
+    artigo &&
+    (!texto(no["datePublished"]) || !texto(no["dateModified"]) || !objeto(no["author"]))
+  ) {
+    problemas.push(`${rotulo}: artigo sem autoria ou datas editoriais`);
+  }
+  if (
+    tratamento &&
+    !guia &&
+    (!temTipo(no["about"], "MedicalProcedure") || !faqRespondida(no["mainEntity"]))
+  ) {
+    problemas.push(`${rotulo}: tratamento sem MedicalProcedure ou FAQPage em mainEntity`);
+  }
   return problemas;
 }
 
@@ -313,7 +390,12 @@ export function conferirJsonLd(
  */
 export function tiposEsperados(caminho: string): readonly string[] | undefined {
   if (caminho === "/") return ["Dentist", "MedicalClinic"];
-  if (/^\/conteudo\/[^/]+$/u.test(caminho)) return ["MedicalWebPage", "Article", "BlogPosting"];
+  if (guias.has(caminho)) {
+    return caminho.startsWith("/conteudo/") || caminho.startsWith("/tratamentos/")
+      ? ["MedicalWebPage"]
+      : ["WebPage"];
+  }
+  if (artigos.has(caminho)) return ["MedicalWebPage"];
   if (/^\/tratamentos\/[^/]+$/u.test(caminho)) return ["MedicalWebPage"];
   if (caminho === "/tratamentos" || caminho === "/conteudo") return ["CollectionPage"];
   if (caminho === "/sobre") return ["AboutPage"];

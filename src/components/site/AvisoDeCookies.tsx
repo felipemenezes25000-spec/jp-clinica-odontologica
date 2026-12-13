@@ -5,6 +5,7 @@ import { alturaDaEntrada, publicarAltura } from "@/components/site/sistema/altur
 import {
   definirConsentimento,
   lerConsentimento,
+  limparConsentimento,
   reaplicarConsentimento,
 } from "@/lib/analytics/consentimento";
 import { rotaInterna } from "@/lib/analytics/rotas";
@@ -200,11 +201,7 @@ export function BotaoRevisarConsentimento({ className }: { className?: string })
         // negado antes de qualquer tag disparar. Meia dúzia de linhas de estado
         // compartilhado resolveriam a tela e deixariam o Google achando que o
         // consentimento antigo continua valendo.
-        try {
-          localStorage.removeItem("jp:consentimento");
-        } catch {
-          /* modo privado: nada a limpar */
-        }
+        limparConsentimento();
         window.location.reload();
       }}
       className={className ?? "alvo-toque text-pequeno link font-semibold"}

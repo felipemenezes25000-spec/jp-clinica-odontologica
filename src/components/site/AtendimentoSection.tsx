@@ -4,7 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import fachada from "@/assets/fachada-2026.webp";
 import { ATENDIMENTO, CUIDADOS_COMPLEMENTARES } from "@/lib/jp";
 import type { PilarDeCuidado } from "@/lib/jp";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
 import "./home/atendimento.css";
 
@@ -63,7 +63,7 @@ function Pilar({ pilar }: { pilar: PilarDeCuidado }) {
 }
 
 export function AtendimentoSection() {
-  const wa = useContatoWhatsApp("duvida", "atendimento adaptado");
+  const wa = contatoWhatsApp("duvida");
 
   return (
     <section id="atendimento" className="atendimento secao" aria-labelledby="atendimento-titulo">

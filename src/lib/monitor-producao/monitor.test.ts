@@ -4,9 +4,14 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { ARTIGOS } from "../conteudo/artigos";
+import { bibliotecaPublicada } from "../biblioteca-descoberta";
+import { headDoGuia } from "../conteudo/cabecalho-guia";
+import { dadosDoArtigo } from "../conteudo/dados-do-artigo";
+import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "../conteudo/destinos-complementares";
+import { dadosDoTratamento } from "../dadosEstruturados";
 import { CACHE_DE_PAGINA_PUBLICA, comCacheDePaginaPublica } from "../../server";
 import { SITE_URL, TRATAMENTOS } from "../jp";
-import { gerarLlmsTxt } from "../llms";
+import { gerarLlmsFullTxt, gerarLlmsTxt } from "../llms";
 import { verificarProducao } from "./executar";
 import {
   caminhoDe,
@@ -19,6 +24,7 @@ import {
   conferirLlms,
   conferirRobots,
   conferirSitemap,
+  conferirSitemapTexto,
   conferirUrlsPrivadas,
   conferirXRobots,
   ehRotaCacheavel,
@@ -46,6 +52,7 @@ describe("conferirSitemap", () => {
     const faltando = [
       ...ARTIGOS.map((a) => `/conteudo/${a.slug}`),
       ...TRATAMENTOS.map((t) => `/tratamentos/${t.slug}`),
+      ...DESTINOS_COMPLEMENTARES_PUBLICADOS.map((d) => d.caminho),
     ].filter((c) => !caminhos.has(c));
     expect(faltando).toEqual([]);
   });
@@ -75,6 +82,23 @@ describe("conferirRobots", () => {
     expect(
       conferirRobots("User-agent: *\nDisallow: /rh\nSitemap: https://x.test/sitemap.xml"),
     ).toEqual([]);
+  });
+});
+
+describe("conferirSitemapTexto", () => {
+  const { locs } = conferirSitemap(sitemapReal);
+  it("aceita as URLs canônicas em qualquer ordem, com LF ou CRLF", () => {
+    expect(conferirSitemapTexto([...locs].reverse().join("\r\n") + "\r\n", locs)).toEqual([]);
+  });
+  it("reprova linhas extras, ausentes, duplicadas, privadas e conteúdo que não seja URL", () => {
+    for (const errado of [
+      locs.slice(1),
+      [...locs, locs[0]],
+      [`${SITE_URL}/rh`, ...locs.slice(1)],
+      ["# Título", ...locs],
+    ]) {
+      expect(conferirSitemapTexto(errado.join("\n"), locs)).toHaveLength(1);
+    }
   });
 });
 
@@ -150,7 +174,11 @@ describe("canonical e JSON-LD", () => {
   });
   it("define o tipo esperado por rota", () => {
     expect(tiposEsperados("/")).toContain("Dentist");
-    expect(tiposEsperados("/conteudo/x")).toContain("MedicalWebPage");
+    expect(tiposEsperados("/conteudo/x")).toBeUndefined();
+    expect(tiposEsperados("/conteudo/tratamento-de-canal")).toEqual(["MedicalWebPage"]);
+    expect(tiposEsperados("/conteudo/alcance-da-escovacao")).toEqual(["MedicalWebPage"]);
+    expect(tiposEsperados("/tratamentos/periodontia")).toEqual(["MedicalWebPage"]);
+    expect(tiposEsperados("/primeira-consulta")).toEqual(["WebPage"]);
     expect(tiposEsperados("/conteudo")).toEqual(["CollectionPage"]);
     expect(tiposEsperados("/tratamentos")).toEqual(["CollectionPage"]);
     expect(tiposEsperados("/como-chegar")).toEqual(["WebPage"]);
@@ -298,6 +326,32 @@ type DefeitosDoSite = {
   alias?: { status: number; noindex: boolean };
 };
 
+const schemasPublicados = new Map<string, string>([
+  ...ARTIGOS.map((a) => [`/conteudo/${a.slug}`, JSON.stringify(dadosDoArtigo(a))] as const),
+  ...TRATAMENTOS.map(
+    (t) => [`/tratamentos/${t.slug}`, JSON.stringify(dadosDoTratamento(t))] as const,
+  ),
+  ...DESTINOS_COMPLEMENTARES_PUBLICADOS.map(
+    ({ caminho }) =>
+      [caminho, headDoGuia(caminho, bibliotecaPublicada[caminho]!).scripts[0]!.children] as const,
+  ),
+]);
+
+it.each([
+  ["/conteudo/alcance-da-escovacao", "@context", "contexto schema.org"],
+  ["/tratamentos/periodontia", "hasPart", "guia sem FAQPage"],
+  ["/primeira-consulta", "reviewedBy", "sem revisor"],
+  ["/conteudo/tratamento-de-canal", "datePublished", "artigo sem autoria ou datas"],
+  ["/tratamentos/ortodontia", "about", "tratamento sem MedicalProcedure"],
+])("reprova o perfil de %s quando falta %s", (caminho, campo, mensagem) => {
+  const schema = JSON.parse(schemasPublicados.get(caminho)!) as Record<string, unknown>;
+  delete schema[campo];
+  const html = `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+  expect(conferirJsonLd(html, caminho, tiposEsperados(caminho), SITE_URL + caminho)).toEqual([
+    expect.stringContaining(mensagem),
+  ]);
+});
+
 function siteFalso(opcoes: DefeitosDoSite = {}) {
   const sitemapXml =
     opcoes.rotaNova === undefined
@@ -335,6 +389,7 @@ function siteFalso(opcoes: DefeitosDoSite = {}) {
         ? resposta("ok", { status: 200 })
         : resposta(null, { status: 308, headers: { location: `${SITE_URL}/` } });
     if (caminho === "/sitemap.xml") return resposta(sitemapXml, { status: 200 });
+    if (caminho === "/sitemap.txt") return resposta(locs.join("\n") + "\n", { status: 200 });
     if (caminho === "/robots.txt") return resposta(robotsReal, { status: 200 });
     if (caminho === "/llms.txt")
       return resposta(opcoes.llms ?? gerarLlmsTxt(), {
@@ -342,7 +397,7 @@ function siteFalso(opcoes: DefeitosDoSite = {}) {
         headers: { "cache-control": "public, max-age=3600" },
       });
     if (caminho === "/llms-full.txt")
-      return resposta(gerarLlmsTxt(), {
+      return resposta(gerarLlmsFullTxt(), {
         status: 200,
         headers: opcoes.llmsFullSemNoindex === true ? {} : { "x-robots-tag": "noindex" },
       });
@@ -360,12 +415,13 @@ function siteFalso(opcoes: DefeitosDoSite = {}) {
     if (loc === undefined || caminho === `/conteudo/${opcoes.semArtigoNoHtml ?? "\0"}`)
       return resposta("nada", { status: 404 });
     const tipo = tiposEsperados(caminho)?.[0];
+    const schema =
+      schemasPublicados.get(caminho) ?? (tipo ? JSON.stringify({ "@type": tipo }) : null);
     const solto =
-      opcoes.jsonLdSolto === true ? `,"isPartOf":{"@id":"${SITE_URL}/#nao-definido"}` : "";
-    const ld =
-      tipo === undefined
-        ? ""
-        : `<script type="application/ld+json">{"@type":"${tipo}"${solto}}</script>`;
+      opcoes.jsonLdSolto === true
+        ? `<script type="application/ld+json">{"isPartOf":{"@id":"${SITE_URL}/#nao-definido"}}</script>`
+        : "";
+    const ld = (schema ? `<script type="application/ld+json">${schema}</script>` : "") + solto;
     return resposta(`<html><head><link rel="canonical" href="${loc}">${ld}</head></html>`, {
       status: 200,
       headers: {
@@ -392,9 +448,9 @@ describe("verificarProducao (contrato com o que o repositório publica)", () => 
     const r = await verificarProducao({ base: SITE_URL, buscar: s.buscar, ...rapido });
     expect(r.problemas).toEqual([]);
     expect(r.build).toBe("3783ed0f521c");
-    // uma requisição por URL do sitemap + sitemap + 3 slugs 404 + robots + llms + llms-full
+    // uma requisição por URL + sitemap XML e TXT + 3 slugs 404 + robots + llms + llms-full
     // + http→https + apex (http: 3 saltos; https: 2 saltos)
-    expect(r.verificadas).toBe(s.locs.length + 1 + 3 + 3 + 1 + 5);
+    expect(r.verificadas).toBe(s.locs.length + 2 + 3 + 3 + 1 + 5);
     // cobre todo artigo e todo tratamento publicados em código
     for (const a of ARTIGOS) expect(s.chamadas).toContain(`${SITE_URL}/conteudo/${a.slug}`);
     for (const t of TRATAMENTOS) expect(s.chamadas).toContain(`${SITE_URL}/tratamentos/${t.slug}`);

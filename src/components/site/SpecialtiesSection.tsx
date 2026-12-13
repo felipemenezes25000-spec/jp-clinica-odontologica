@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { CUIDADOS_COMPLEMENTARES, TRATAMENTOS } from "@/lib/jp";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
 import { FOTO_DO_TRATAMENTO } from "@/components/site/tratamento/fotos-dos-tratamentos";
 import { RESUMOS } from "@/components/site/tratamento/resumos";
@@ -49,7 +49,7 @@ function CartaoTratamento({ slug, titulo }: { slug: string; titulo: string }) {
 }
 
 export function SpecialtiesSection() {
-  const waOrientacao = useContatoWhatsApp("orientacao");
+  const waOrientacao = contatoWhatsApp("orientacao");
 
   return (
     <section id="tratamentos" className="trat-secao secao secao-clara">

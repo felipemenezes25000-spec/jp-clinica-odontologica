@@ -7,7 +7,7 @@ import {
   avaliacoesConferidasEm,
   notaBR,
 } from "@/lib/jp";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { CarrosselAvaliacoes } from "@/components/site/ui/CarrosselAvaliacoes";
 import { Contador } from "@/components/site/ui/Contador";
 import { Estrelas } from "@/components/site/ui/Estrelas";
@@ -29,7 +29,7 @@ import "./home/avaliacoes.css";
  * avaliação sem data envelhece calado.
  */
 export function ReviewsSection() {
-  const wa = useContatoWhatsApp("agendar");
+  const wa = contatoWhatsApp("agendar");
 
   return (
     <section

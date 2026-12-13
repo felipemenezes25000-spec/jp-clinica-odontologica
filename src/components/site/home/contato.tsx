@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/site/ContactForm";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
 import { useSituacao } from "@/components/site/sistema/horario";
 import { Estrelas } from "@/components/site/ui/Estrelas";
@@ -20,7 +20,7 @@ import "./contato.css";
  * ficam dentro de `#fale`: o clique em wa.me/tel conta com esse id como origem.
  */
 export function Contato() {
-  const wa = useContatoWhatsApp("agendar");
+  const wa = contatoWhatsApp("agendar");
   const situacao = useSituacao();
   const [mapaAtivo, setMapaAtivo] = useState(false);
 

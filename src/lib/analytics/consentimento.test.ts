@@ -15,7 +15,12 @@ const ehArguments = (m: unknown): m is IArguments =>
 
 function sinais(v: "granted" | "denied") {
   // ad_personalization nunca é concedido (site de saúde; ver consentimento.ts).
-  return { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: "denied" };
+  return {
+    analytics_storage: v,
+    ad_storage: v,
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  };
 }
 
 describe("consentimento → Google", () => {

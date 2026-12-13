@@ -1,3 +1,5 @@
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
@@ -6,7 +8,7 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
 import { Trilha } from "@/components/site/conteudo/Trilha";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { dadosEstruturadosDoSobre } from "@/lib/dadosEstruturados";
 import {
   CLINICA,
@@ -40,6 +42,7 @@ const URL = `${SITE_URL}/sobre`;
 const EQUIPE_EM_ORDEM = [...EQUIPE.filter(ehDentista), ...EQUIPE.filter((p) => !ehDentista(p))];
 
 export const Route = createFileRoute("/sobre")({
+  loader: () => obterConteudo({ data: "/sobre" }),
   head: () => ({
     meta: [
       { title: TITULO },
@@ -65,7 +68,7 @@ export const Route = createFileRoute("/sobre")({
 });
 
 function Sobre() {
-  const wa = useContatoWhatsApp("orientacao");
+  const wa = contatoWhatsApp("orientacao");
 
   return (
     <div className="site min-h-dvh">
@@ -183,6 +186,7 @@ function Sobre() {
             </a>
           </div>
         </section>
+        <ComplementoDaPagina conteudo={Route.useLoaderData()} />
       </main>
       <Footer />
     </div>

@@ -1,5 +1,10 @@
 # O portão de release da `main`
 
+> Em 12/12/2026 a API do GitHub ainda exigia os nomes originais de Quality e Integração.
+> O job da integração voltou a reportar `schema do zero, tenant, concorrência e recovery`.
+> O mesmo job continua executando os testes de navegador. A configuração da branch permaneceu intacta.
+> O teste local também garante a existência do CRC Smoke, adicional aos dois checks obrigatórios no GitHub.
+
 > Estado medido em **13/09/2026**, a partir da API do GitHub e dos check-runs do
 > commit `1362da1`. Não é opinião: os comandos que produziram cada número estão
 > ao lado de cada afirmação, e podem ser repetidos.
@@ -103,7 +108,7 @@ gh api -X PATCH repos/felipemenezes25000-spec/jp-clinica-odontologica/branches/m
   -f strict=true \
   -f 'checks[][context]=lint, typecheck, tests and build' \
   -f 'checks[][context]=typecheck, tests and build' \
-  -f 'checks[][context]=schema do zero, tenant, concorrência, recovery e navegador'
+  -f 'checks[][context]=schema do zero, tenant, concorrência e recovery'
 ```
 
 ### Passo 2 — fazer a regra valer também para o administrador

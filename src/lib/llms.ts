@@ -17,6 +17,8 @@ import {
   URGENCIA,
 } from "@/lib/jp";
 import { ARTIGOS, type Artigo } from "@/lib/conteudo/artigos";
+import { paginasCanonicas, paginasDeNavegacao } from "@/lib/descoberta-publica";
+import { bibliotecaPublicada } from "@/lib/biblioteca-descoberta";
 
 /**
  * /llms.txt — um resumo em Markdown dos FATOS que o site já publica.
@@ -30,7 +32,7 @@ import { ARTIGOS, type Artigo } from "@/lib/conteudo/artigos";
  * (o número muda toda semana e a fonte é a ficha do Google).
  */
 /**
- * As áreas atendidas sem página de tratamento que já têm uma resposta
+ * As áreas atendidas que já têm uma resposta
  * publicada. Só vale se o artigo estiver em `ARTIGOS` (aprovado): rascunho não
  * vira link. O mapa mora aqui, e não em jp.ts, para não mexer no tipo de
  * CUIDADOS_COMPLEMENTARES, que o CRC e o JSON-LD também leem.
@@ -46,6 +48,17 @@ export function linhaDaArea(area: string, artigos: readonly Artigo[] = ARTIGOS):
   const mapa = ARTIGO_DA_AREA.find((m) => area.startsWith(m.prefixo));
   const artigo = mapa ? artigos.find((a) => a.slug === mapa.slug) : undefined;
   return artigo ? `${area} — resposta: ${SITE_URL}/conteudo/${artigo.slug}` : area;
+}
+
+function navegacaoPublica(artigos: readonly Artigo[]): string[] {
+  return [
+    "## Páginas",
+    ...paginasDeNavegacao(artigos).map(
+      ({ caminho, titulo }) => `- ${titulo}: ${SITE_URL}${caminho}`,
+    ),
+    `- Sitemap: ${SITE_URL}/sitemap.xml`,
+    `- Lista de URLs em texto: ${SITE_URL}/sitemap.txt`,
+  ];
 }
 
 export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
@@ -88,9 +101,9 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   l.push("");
   l.push("## Tratamentos com página própria");
   for (const t of TRATAMENTOS)
-    l.push(`- [${t.titulo}](${SITE_URL}/tratamentos/${t.slug}): ${t.desc}`);
+    l.push(`- [${t.titulo}](${SITE_URL}/tratamentos/${t.slug}): ${t.desc} ${t.manifesto}`);
   l.push("");
-  l.push("## Outras áreas atendidas (sem página de tratamento)");
+  l.push("## Outras áreas e públicos atendidos");
   for (const c of CUIDADOS_COMPLEMENTARES) l.push(`- ${linhaDaArea(c, artigos)}`);
   l.push("");
   l.push("## Equipe");
@@ -116,17 +129,8 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
     l.push(f.a);
     l.push("");
   }
-  l.push("## Páginas");
-  l.push(`- Início: ${SITE_URL}/`);
-  l.push(`- Tratamentos (índice): ${SITE_URL}/tratamentos`);
-  l.push(`- Política de privacidade: ${SITE_URL}/politica-de-privacidade`);
-  l.push(`- Como chegar: ${SITE_URL}/como-chegar`);
-  l.push(`- Urgência odontológica (horário e contato): ${SITE_URL}/urgencia-odontologica`);
-  l.push(`- Sobre a clínica (história, equipe, responsável técnica): ${SITE_URL}/sobre`);
-  if (artigos.length > 0) l.push(`- Dúvidas de saúde bucal (índice): ${SITE_URL}/conteudo`);
-  l.push(`- Vagas: ${SITE_URL}/carreiras`);
-  l.push(`- Sitemap: ${SITE_URL}/sitemap.xml`);
-  l.push(`- Texto integral dos artigos e dos tratamentos: ${SITE_URL}/llms-full.txt`);
+  l.push(...navegacaoPublica(artigos));
+  l.push(`- Textos, perguntas e fontes das páginas públicas: ${SITE_URL}/llms-full.txt`);
   l.push("");
   l.push(
     "_Informação institucional. Não substitui avaliação clínica individual. Fonte: o próprio site da clínica._",
@@ -151,12 +155,13 @@ export function gerarLlmsFullTxt(artigos: readonly Artigo[] = ARTIGOS): string {
     `Mesmo conteúdo das páginas de ${SITE_URL}, reunido em um arquivo. Resumo e contatos em ${SITE_URL}/llms.txt. Endereço: ${CLINICA.endereco}. Telefone: ${CLINICA.telefone}. Horário: ${CLINICA.horario}.`,
   );
   l.push("");
+  l.push(...navegacaoPublica(artigos), "");
   l.push("## Tratamentos");
   for (const t of TRATAMENTOS) {
     l.push(`### ${t.titulo}`);
     l.push(`URL: ${SITE_URL}/tratamentos/${t.slug}`);
     l.push("");
-    l.push(t.desc);
+    l.push(t.desc, "", t.manifesto);
     l.push("");
     for (const f of t.faq) {
       l.push(`**${f.q}**`);
@@ -192,6 +197,25 @@ export function gerarLlmsFullTxt(artigos: readonly Artigo[] = ARTIGOS): string {
         for (const r of a.referencias) l.push(`- ${r.titulo} (${r.fonte}): ${r.url}`);
         l.push("");
       }
+    }
+  }
+  for (const { caminho, titulo } of paginasCanonicas(artigos)) {
+    const pagina = bibliotecaPublicada[caminho];
+    if (!pagina || (!pagina.textos.length && !pagina.perguntas.length)) continue;
+    l.push(
+      `## ${titulo}`,
+      `URL: ${SITE_URL}${caminho}`,
+      `Revisão do conteúdo: ${pagina.revisadoEm}.`,
+      "",
+    );
+    for (const texto of pagina.textos) {
+      l.push(`### ${texto.titulo}`, texto.introducao, "");
+      for (const secao of texto.secoes) l.push(`#### ${secao.titulo}`, secao.texto, "");
+      if (texto.fontes.length) l.push("Fontes:", ...texto.fontes.map((url) => `- ${url}`), "");
+    }
+    for (const faq of pagina.perguntas) {
+      l.push(`### ${faq.pergunta}`, faq.resposta, "");
+      if (faq.fontes.length) l.push("Fontes:", ...faq.fontes.map((url) => `- ${url}`), "");
     }
   }
   l.push(

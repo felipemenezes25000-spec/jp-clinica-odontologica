@@ -1,19 +1,12 @@
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 
-import { CONVENIOS_SITE, TRATAMENTOS, whatsappLink } from "@/lib/jp";
-import { useReferenciaDeCampanha } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { rastrearEnvioDeFormulario } from "@/lib/analytics/formulario";
 import "@/components/site/home/contato.css";
 
 /** Mensagem de erro visível por campo; ausente = campo ok. */
 type ErrosDoFormulario = { nome?: string | undefined; telefone?: string | undefined };
-
-const PERIODOS = ["Manhã", "Tarde", "Qualquer horário"];
-const TRATAMENTO_INDEFINIDO = "Ainda não sei";
-const CONVENIO_INDEFINIDO = "Não sei";
-const OPCOES_TRATAMENTO = [...TRATAMENTOS.map((t) => t.titulo), TRATAMENTO_INDEFINIDO];
-const OPCOES_CONVENIO = [...CONVENIOS_SITE.map((c) => c.nome), "Particular", CONVENIO_INDEFINIDO];
 
 /**
  * Registra o lead no CRC antes de abrir o WhatsApp.
@@ -33,29 +26,13 @@ const OPCOES_CONVENIO = [...CONVENIOS_SITE.map((c) => c.nome), "Particular", CON
  * vez de um 200 "recebido" que ninguém recebeu — e um soluço do banco não
  * deve custar o lead. 4xx (dado inválido, limite de taxa) não se repete.
  */
-function registrarLead(dados: {
-  nome: string;
-  telefone: string;
-  assunto: string;
-  contato: string;
-  periodo: string;
-  convenio: string;
-  obs: string;
-}): void {
+function registrarLead(nome: string, telefone: string): void {
   try {
     const corpo = JSON.stringify({
-      nome: dados.nome,
-      telefone: dados.telefone,
-      mensagem: [
-        `Assunto: ${dados.assunto}`,
-        `Prefere contato por: ${dados.contato}`,
-        `Melhor período: ${dados.periodo}`,
-        `Convênio: ${dados.convenio}`,
-        dados.obs.trim().length > 0 ? `Mensagem: ${dados.obs.trim()}` : "",
-      ]
-        .filter((l) => l.length > 0)
-        .join(" · "),
-      url: typeof window === "undefined" ? "" : window.location.href,
+      nome,
+      telefone,
+      mensagem: "Contato pelo formulário do site.",
+      url: window.location.pathname,
       empresa: "",
     });
     const enviar = () =>
@@ -78,58 +55,9 @@ function registrarLead(dados: {
   }
 }
 
-/** Um grupo de escolhas: botões de rádio vestidos de etiqueta, com teclado nativo. */
-function Escolhas({
-  legenda,
-  nome,
-  opcoes,
-  valor,
-  aoMudar,
-}: {
-  legenda: string;
-  nome: string;
-  opcoes: string[];
-  valor: string;
-  aoMudar: (v: string) => void;
-}) {
-  return (
-    <fieldset className="form-grupo">
-      <legend className="text-corpo">{legenda}</legend>
-      <div className="form-opcoes">
-        {opcoes.map((opcao) => (
-          <label key={opcao} className="form-opcao">
-            <input
-              type="radio"
-              name={nome}
-              value={opcao}
-              checked={valor === opcao}
-              onChange={() => aoMudar(opcao)}
-            />
-            <span className="text-pequeno">{opcao}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
-/**
- * O FORMULÁRIO DE CONTATO da home, num cartão branco grande.
- *
- * Título e frase em cima, nome e telefone, as escolhas em etiquetas, a PRÉVIA mostra, ao vivo, a mesma mensagem que o botão vai
- * abrir no WhatsApp — é só texto na tela, não envia dado a lugar nenhum.
- *
- * Nome e telefone seguem obrigatórios: o lead do CRC exige nome e um contato, e
- * o fluxo de tráfego pago depende disso (E2E `trafego-pago`). O restante vira
- * texto da mensagem.
- */
 export function ContactForm() {
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
-  const [tratamento, setTratamento] = useState(TRATAMENTO_INDEFINIDO);
-  const [periodo, setPeriodo] = useState("Qualquer horário");
-  const [convenio, setConvenio] = useState(CONVENIO_INDEFINIDO);
-  const [obs, setObs] = useState("");
   const nomeRef = useRef<HTMLInputElement>(null);
   const telefoneRef = useRef<HTMLInputElement>(null);
   const [erros, setErros] = useState<ErrosDoFormulario>({});
@@ -155,24 +83,7 @@ export function ContactForm() {
    */
   const ultimoEnvio = useRef(0);
 
-  /* A campanha entra na mensagem do formulário pelo mesmo motivo que entra na
-     dos CTAs: sem CRC operacional, é a única ponte entre o anúncio pago e a
-     conversa que a recepção atende. `null` quando a visita é orgânica. */
-  const referencia = useReferenciaDeCampanha();
-
-  const mensagem = useMemo(() => {
-    const linhas = [
-      `Olá! Meu nome é ${nome.trim() || "[nome]"}. Vim pelo site da JP Clínica Integrada Odontológica.`,
-      tratamento === TRATAMENTO_INDEFINIDO
-        ? "Gostaria de agendar uma avaliação; ainda não sei qual tratamento preciso."
-        : `Gostaria de falar sobre: ${tratamento}.`,
-      `Melhor período para mim: ${periodo}.`,
-      `Convênio: ${convenio}.`,
-    ];
-    if (obs.trim()) linhas.push(`Mensagem: ${obs.trim()}`);
-    const corpo = linhas.join("\n");
-    return referencia === null ? corpo : `${corpo}\n\nRef.: ${referencia}`;
-  }, [nome, tratamento, periodo, convenio, obs, referencia]);
+  const linkDeContato = contatoWhatsApp("agendar");
 
   /**
    * O CRC NÃO É CONDIÇÃO PARA O PACIENTE FALAR COM A CLÍNICA.
@@ -207,17 +118,8 @@ export function ContactForm() {
     // A conversão só conta aqui, depois de validar (o form tem
     // `data-rastreio-proprio`, então o ouvinte global não conta a tentativa).
     rastrearEnvioDeFormulario(event.currentTarget);
-    registrarLead({
-      nome: nome.trim(),
-      telefone: telefone.trim(),
-      assunto: tratamento === TRATAMENTO_INDEFINIDO ? "Avaliação geral" : tratamento,
-      // O formulário sempre abre o WhatsApp; o campo continua no registro do lead.
-      contato: "WhatsApp",
-      periodo,
-      convenio,
-      obs,
-    });
-    window.open(whatsappLink(mensagem), "_blank", "noopener,noreferrer");
+    registrarLead(nome.trim(), telefone.trim());
+    window.open(linkDeContato, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -231,11 +133,11 @@ export function ContactForm() {
       <header className="form-cab">
         <p className="sobretitulo">Fale com a gente</p>
         <h2 id="fale-titulo" className="text-titulo form-titulo">
-          Monte sua mensagem
+          Fale com a recepção
         </h2>
         <p className="text-corpo form-frase">
-          Escolha o que você procura e abra o WhatsApp com a mensagem pronta. A recepção responde no
-          horário de atendimento.
+          Informe seu nome e telefone para a recepção retornar seu contato. Ao continuar, você
+          também poderá conversar pelo WhatsApp.
         </p>
       </header>
 
@@ -294,52 +196,6 @@ export function ContactForm() {
             )}
           </label>
         </div>
-
-        <Escolhas
-          legenda="O que você procura?"
-          nome="subject"
-          opcoes={OPCOES_TRATAMENTO}
-          valor={tratamento}
-          aoMudar={setTratamento}
-        />
-        <Escolhas
-          legenda="Melhor período"
-          nome="preferred-period"
-          opcoes={PERIODOS}
-          valor={periodo}
-          aoMudar={setPeriodo}
-        />
-        <Escolhas
-          legenda="Convênio"
-          nome="insurance"
-          opcoes={OPCOES_CONVENIO}
-          valor={convenio}
-          aoMudar={setConvenio}
-        />
-
-        <label className="form-campo">
-          <span className="text-corpo">Quer contar mais alguma coisa? (opcional)</span>
-          <textarea
-            name="message"
-            rows={2}
-            maxLength={700}
-            value={obs}
-            onChange={(e) => setObs(e.target.value)}
-            aria-describedby="dica-mensagem"
-            placeholder="Uma dúvida, uma queixa, um horário que ajude."
-            className="form-input"
-          />
-          <span id="dica-mensagem" className="text-pequeno form-dica">
-            Não precisa contar detalhes de saúde aqui: a avaliação é o lugar para isso.
-          </span>
-        </label>
-      </div>
-
-      <div className="form-previa">
-        <p className="text-corpo form-previa-rotulo">Prévia do que vai ser enviado</p>
-        <p className="form-bolha text-pequeno" data-testid="previa-mensagem">
-          {mensagem}
-        </p>
       </div>
 
       <div className="form-rodape">
@@ -356,7 +212,7 @@ export function ContactForm() {
         <noscript>
           <a
             className="button-primary botao-grande"
-            href={whatsappLink("Olá! Vim pelo site da JP Clínica Integrada Odontológica.")}
+            href={linkDeContato}
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -364,10 +220,7 @@ export function ContactForm() {
           </a>
         </noscript>
         <p className="text-pequeno form-aviso">
-          Ao enviar, seus dados serão usados para responder ao contato, organizar sua avaliação e,
-          quando houver parâmetros de campanha no endereço acessado, registrar a origem da
-          solicitação. Evite inserir informações de saúde desnecessárias no campo de mensagem. Veja
-          os detalhes na{" "}
+          A clínica usa seu nome e telefone para responder à solicitação. Consulte a{" "}
           <a href="/politica-de-privacidade" className="link">
             Política de Privacidade
           </a>

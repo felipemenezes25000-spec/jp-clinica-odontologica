@@ -140,7 +140,7 @@ O CRC **não é pré-requisito** para iniciar mídia paga.
 
 A conversão comercial primária é `generate_lead`. O site também possui eventos auxiliares como `contact_click`, `phone_click`, `treatment_view`, `form_start`, `form_submit`, `map_click`, `review_click`, `career_view` e `career_apply`.
 
-A atribuição captura UTMs e identificadores de clique suportados, mantém contexto por sessão e acrescenta uma referência curta à mensagem do WhatsApp sem expor o `gclid` bruto.
+No candidato em revisão, o formulário envia nome e telefone à recepção pelo endpoint interno. O link do WhatsApp leva uma mensagem genérica. O site remove o registro legado de campanha desta sessão. O evento de contato pode informar o canal e um identificador aleatório do evento.
 
 GTM e Meta Pixel são opcionais por ambiente:
 
@@ -159,7 +159,7 @@ Detalhes: [`docs/ANUNCIAR.md`](docs/ANUNCIAR.md).
 
 O site inicializa Consent Mode v2 com os sinais de armazenamento/publicidade negados e permite atualização após a escolha do visitante. Recusar medição não bloqueia o WhatsApp.
 
-No modo avançado, ferramentas compatíveis podem emitir sinais sem cookies para modelagem agregada mesmo com armazenamento negado; isso não equivale a consentimento para cookies, personalização ou remarketing.
+O carregamento de GTM e Pixel exige aceite em uma página institucional elegível. Os sinais `ad_user_data` e `ad_personalization` ficam negados. A configuração real do contêiner e os períodos de comparação precisam ser verificados na conta antes de promover essa versão.
 
 ## Portal de RH
 

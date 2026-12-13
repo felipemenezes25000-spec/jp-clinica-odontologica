@@ -119,3 +119,7 @@ apresentacao
 /.tanstack
 /playwright-report
 /test-results
+
+# Pesquisa interna e rascunhos de saúde aguardando revisão humana.
+/docs/content-review
+/docs/seo-aeo-geo

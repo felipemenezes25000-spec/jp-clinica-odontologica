@@ -1,3 +1,5 @@
+import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
+import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 
@@ -7,7 +9,7 @@ import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
 import { LINK_DA_ROTA } from "@/components/site/comoChegar/dados";
 import { Trilha } from "@/components/site/conteudo/Trilha";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 // Alias de propósito: o índice leve (sem o corpo dos artigos) entra com o nome ARTIGOS, para o
 // corpo do arquivo seguir igual (a assinatura do sitemap lê o corpo e o lastmod não pode mudar).
 import { INDICE_DE_ARTIGOS as ARTIGOS } from "@/lib/conteudo/indice";
@@ -43,6 +45,7 @@ const SLUGS_RELACIONADOS = [
 const RELACIONADOS = ARTIGOS.filter((a) => SLUGS_RELACIONADOS.includes(a.slug));
 
 export const Route = createFileRoute("/urgencia-odontologica")({
+  loader: () => obterConteudo({ data: "/urgencia-odontologica" }),
   head: () => ({
     meta: [
       { title: TITULO },
@@ -68,7 +71,7 @@ export const Route = createFileRoute("/urgencia-odontologica")({
 });
 
 function Urgencia() {
-  const wa = useContatoWhatsApp("urgencia");
+  const wa = contatoWhatsApp("urgencia");
 
   return (
     <div className="site min-h-dvh">
@@ -218,6 +221,7 @@ function Urgencia() {
           {RESPONSAVEL_TECNICA.registro}, em 04/12/2026. Não substitui a avaliação de um
           cirurgião-dentista.
         </p>
+        <ComplementoDaPagina conteudo={Route.useLoaderData()} />
       </main>
       <Footer />
     </div>

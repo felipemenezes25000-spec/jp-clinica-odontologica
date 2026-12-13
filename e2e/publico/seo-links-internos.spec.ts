@@ -29,10 +29,15 @@ test.describe("malha de links internos", () => {
   test("toda página do sitemap linka outras páginas canônicas e nada está quebrado", async ({
     request,
   }) => {
-    const xml = await (await request.get("/sitemap.xml")).text();
-    const paginas = pegar(xml, /<loc>([^<]+)<\/loc>/gu).map((u) => normalizar(new URL(u).pathname));
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.status()).toBe(200);
+    const urls = pegar(await sitemap.text(), /<loc>([^<]+)<\/loc>/gu);
+    const paginas = urls.map((u) => normalizar(new URL(u).pathname));
     expect(paginas.length).toBeGreaterThan(10);
     const canonicas = new Set(paginas);
+    expect(canonicas.size).toBe(paginas.length);
+    const origemCanonica = new URL(urls[0]!).origin;
+    const linksPorPagina = new Map<string, Set<string>>();
 
     const status = new Map<string, number>();
     const quebrados: string[] = [];
@@ -54,7 +59,17 @@ test.describe("malha de links internos", () => {
         if ((status.get(alvo) ?? 0) >= 400) quebrados.push(`${alvo} (linkado de ${pagina})`);
       }
 
-      const paraCanonicas = [...internos].filter((h) => h !== pagina && canonicas.has(h));
+      // A malha de navegação só conta âncoras no HTML inicial, inclusive URLs absolutas do domínio.
+      const navegaveis = new Set<string>();
+      for (const href of pegar(html, /<a\b[^>]*?\shref="([^"]+)"/gu)) {
+        const url = new URL(href, origemCanonica + pagina);
+        if (url.origin === origemCanonica && canonicas.has(normalizar(url.pathname))) {
+          navegaveis.add(normalizar(url.pathname));
+        }
+      }
+      navegaveis.delete(pagina);
+      linksPorPagina.set(pagina, navegaveis);
+      const paraCanonicas = [...navegaveis];
       expect(
         paraCanonicas.length,
         `${pagina} só linka ${paraCanonicas.join(", ")}`,
@@ -74,6 +89,16 @@ test.describe("malha de links internos", () => {
       }
     }
     expect(quebrados).toEqual([]);
+    const alcancaveis = new Set<string>();
+    const visitar = (pagina: string) => {
+      if (alcancaveis.has(pagina)) return;
+      alcancaveis.add(pagina);
+      for (const destino of linksPorPagina.get(pagina) ?? []) visitar(destino);
+    };
+    visitar("/");
+    expect([...alcancaveis].sort(), "rotas acessíveis a partir da home por links HTML").toEqual(
+      [...canonicas].sort(),
+    );
   });
 
   test("as páginas com artigo relacionado linkam o artigo, e as sem artigo não têm o bloco", async ({

@@ -29,13 +29,11 @@ describe("relações reais entre tratamento e artigo", () => {
       "mau-halito-gengiva",
       "boca-seca-carie",
       "gestante-no-dentista",
-      "retracao-gengival-tem-tratamento",
     ]);
     expect(artigosDoTratamento("proteses-dentarias").map((a) => a.slug)).toEqual([
       "dentadura-ou-protocolo",
     ]);
     expect(artigosDoTratamento("restauracoes").map((a) => a.slug)).toEqual([
-      "tratamento-de-canal",
       "dor-de-dente-a-noite",
       "dente-sensivel-ao-gelado",
     ]);
@@ -63,6 +61,8 @@ describe("relações reais entre tratamento e artigo", () => {
     expect(tratamentoDoArtigo("gengiva-sangrando")?.slug).toBe("limpeza-profilaxia");
     expect(tratamentoDoArtigo("siso-precisa-extrair")).toBeUndefined();
     expect(tratamentoDoArtigo("dor-na-mandibula-dtm")).toBeUndefined();
+    expect(tratamentoDoArtigo("tratamento-de-canal")).toBeUndefined();
+    expect(tratamentoDoArtigo("retracao-gengival-tem-tratamento")).toBeUndefined();
     expect(tratamentoDoArtigo("nao-existe")).toBeUndefined();
   });
 

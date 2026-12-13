@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtendimentoAcessivelRouteImport } from './routes/atendimento-acessivel'
 import { Route as ClareamentoDentalRouteImport } from './routes/clareamento-dental'
 import { Route as ComoChegarRouteImport } from './routes/como-chegar'
 import { Route as CrcRouteImport } from './routes/crc'
@@ -23,6 +24,7 @@ import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as OdontopediatriaRouteImport } from './routes/odontopediatria'
 import { Route as OrtodontiaRouteImport } from './routes/ortodontia'
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
+import { Route as PrimeiraConsultaRouteImport } from './routes/primeira-consulta'
 import { Route as ProteseDentariaRouteImport } from './routes/protese-dentaria'
 import { Route as RestauracaoDentariaRouteImport } from './routes/restauracao-dentaria'
 import { Route as RhRouteImport } from './routes/rh'
@@ -53,6 +55,11 @@ import { Route as ApiRhCurriculoIdRouteImport } from './routes/api/rh/curriculo/
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtendimentoAcessivelRoute = AtendimentoAcessivelRouteImport.update({
+  id: '/atendimento-acessivel',
+  path: '/atendimento-acessivel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClareamentoDentalRoute = ClareamentoDentalRouteImport.update({
@@ -118,6 +125,11 @@ const OrtodontiaRoute = OrtodontiaRouteImport.update({
 const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
   id: '/politica-de-privacidade',
   path: '/politica-de-privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrimeiraConsultaRoute = PrimeiraConsultaRouteImport.update({
+  id: '/primeira-consulta',
+  path: '/primeira-consulta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProteseDentariaRoute = ProteseDentariaRouteImport.update({
@@ -253,6 +265,7 @@ const ApiRhCurriculoIdRoute = ApiRhCurriculoIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atendimento-acessivel': typeof AtendimentoAcessivelRoute
   '/clareamento-dental': typeof ClareamentoDentalRoute
   '/como-chegar': typeof ComoChegarRoute
   '/crc': typeof CrcRouteWithChildren
@@ -266,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/odontopediatria': typeof OdontopediatriaRoute
   '/ortodontia': typeof OrtodontiaRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/primeira-consulta': typeof PrimeiraConsultaRoute
   '/protese-dentaria': typeof ProteseDentariaRoute
   '/restauracao-dentaria': typeof RestauracaoDentariaRoute
   '/rh': typeof RhRoute
@@ -295,6 +309,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atendimento-acessivel': typeof AtendimentoAcessivelRoute
   '/clareamento-dental': typeof ClareamentoDentalRoute
   '/como-chegar': typeof ComoChegarRoute
   '/crc-institucional': typeof CrcInstitucionalRoute
@@ -307,6 +322,7 @@ export interface FileRoutesByTo {
   '/odontopediatria': typeof OdontopediatriaRoute
   '/ortodontia': typeof OrtodontiaRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/primeira-consulta': typeof PrimeiraConsultaRoute
   '/protese-dentaria': typeof ProteseDentariaRoute
   '/restauracao-dentaria': typeof RestauracaoDentariaRoute
   '/rh': typeof RhRoute
@@ -337,6 +353,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/atendimento-acessivel': typeof AtendimentoAcessivelRoute
   '/clareamento-dental': typeof ClareamentoDentalRoute
   '/como-chegar': typeof ComoChegarRoute
   '/crc': typeof CrcRouteWithChildren
@@ -350,6 +367,7 @@ export interface FileRoutesById {
   '/odontopediatria': typeof OdontopediatriaRoute
   '/ortodontia': typeof OrtodontiaRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/primeira-consulta': typeof PrimeiraConsultaRoute
   '/protese-dentaria': typeof ProteseDentariaRoute
   '/restauracao-dentaria': typeof RestauracaoDentariaRoute
   '/rh': typeof RhRoute
@@ -381,6 +399,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/atendimento-acessivel'
     | '/clareamento-dental'
     | '/como-chegar'
     | '/crc'
@@ -394,6 +413,7 @@ export interface FileRouteTypes {
     | '/odontopediatria'
     | '/ortodontia'
     | '/politica-de-privacidade'
+    | '/primeira-consulta'
     | '/protese-dentaria'
     | '/restauracao-dentaria'
     | '/rh'
@@ -423,6 +443,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/atendimento-acessivel'
     | '/clareamento-dental'
     | '/como-chegar'
     | '/crc-institucional'
@@ -435,6 +456,7 @@ export interface FileRouteTypes {
     | '/odontopediatria'
     | '/ortodontia'
     | '/politica-de-privacidade'
+    | '/primeira-consulta'
     | '/protese-dentaria'
     | '/restauracao-dentaria'
     | '/rh'
@@ -464,6 +486,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/atendimento-acessivel'
     | '/clareamento-dental'
     | '/como-chegar'
     | '/crc'
@@ -477,6 +500,7 @@ export interface FileRouteTypes {
     | '/odontopediatria'
     | '/ortodontia'
     | '/politica-de-privacidade'
+    | '/primeira-consulta'
     | '/protese-dentaria'
     | '/restauracao-dentaria'
     | '/rh'
@@ -507,6 +531,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtendimentoAcessivelRoute: typeof AtendimentoAcessivelRoute
   ClareamentoDentalRoute: typeof ClareamentoDentalRoute
   ComoChegarRoute: typeof ComoChegarRoute
   CrcRoute: typeof CrcRouteWithChildren
@@ -520,6 +545,7 @@ export interface RootRouteChildren {
   OdontopediatriaRoute: typeof OdontopediatriaRoute
   OrtodontiaRoute: typeof OrtodontiaRoute
   PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
+  PrimeiraConsultaRoute: typeof PrimeiraConsultaRoute
   ProteseDentariaRoute: typeof ProteseDentariaRoute
   RestauracaoDentariaRoute: typeof RestauracaoDentariaRoute
   RhRoute: typeof RhRoute
@@ -552,6 +578,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atendimento-acessivel': {
+      id: '/atendimento-acessivel'
+      path: '/atendimento-acessivel'
+      fullPath: '/atendimento-acessivel'
+      preLoaderRoute: typeof AtendimentoAcessivelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clareamento-dental': {
@@ -643,6 +676,13 @@ declare module '@tanstack/react-router' {
       path: '/politica-de-privacidade'
       fullPath: '/politica-de-privacidade'
       preLoaderRoute: typeof PoliticaDePrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/primeira-consulta': {
+      id: '/primeira-consulta'
+      path: '/primeira-consulta'
+      fullPath: '/primeira-consulta'
+      preLoaderRoute: typeof PrimeiraConsultaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/protese-dentaria': {
@@ -856,6 +896,7 @@ const ApiCrcWhatsappRouteWithChildren = ApiCrcWhatsappRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtendimentoAcessivelRoute: AtendimentoAcessivelRoute,
   ClareamentoDentalRoute: ClareamentoDentalRoute,
   ComoChegarRoute: ComoChegarRoute,
   CrcRoute: CrcRouteWithChildren,
@@ -869,6 +910,7 @@ const rootRouteChildren: RootRouteChildren = {
   OdontopediatriaRoute: OdontopediatriaRoute,
   OrtodontiaRoute: OrtodontiaRoute,
   PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
+  PrimeiraConsultaRoute: PrimeiraConsultaRoute,
   ProteseDentariaRoute: ProteseDentariaRoute,
   RestauracaoDentariaRoute: RestauracaoDentariaRoute,
   RhRoute: RhRoute,

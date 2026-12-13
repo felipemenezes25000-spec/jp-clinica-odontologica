@@ -1,4 +1,3 @@
-import { useLocation } from "@tanstack/react-router";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -11,9 +10,8 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { CLINICA, HISTORIA, NAV_RODAPE, RESPONSAVEL_TECNICA } from "@/lib/jp";
-import { useContatoWhatsApp } from "@/components/site/useContatoWhatsApp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { BotaoRevisarConsentimento } from "@/components/site/AvisoDeCookies";
-import { tituloDaRota } from "@/lib/analytics/rotas";
 
 /*
  * As colunas de links saem de NAV_RODAPE pelos destinos, não pela posição: se
@@ -41,18 +39,7 @@ function subir() {
  * pareciam repetição. As landings e as outras páginas ficam com o convite.
  */
 export function Footer({ chamada = true }: { chamada?: boolean }) {
-  /*
-   * Um link só para os dois CTAs do rodapé — eram duas chamadas idênticas, e
-   * duas chamadas idênticas são duas chances de uma delas ficar para trás.
-   *
-   * E ele fala do tratamento da página, como o do topo. O rodapé é o fim da
-   * leitura: quem chega até aqui numa LP de implante leu a página inteira, e é
-   * o contato mais qualificado que ela produz. Era justamente esse que abria o
-   * WhatsApp dizendo "Vim pelo site da JP" — sem dizer de quê.
-   */
-  const location = useLocation();
-  const assunto = tituloDaRota(location.pathname) ?? undefined;
-  const waAgendar = useContatoWhatsApp("agendar", assunto);
+  const waAgendar = contatoWhatsApp("agendar");
 
   const jaNaColuna = new Set<string>(COLUNAS_DE_LINKS.flatMap((c) => c.destinos));
   const itensDe = (destinos: readonly string[]) =>

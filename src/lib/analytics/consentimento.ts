@@ -50,14 +50,14 @@ export function lerConsentimento(): EstadoConsentimento {
  * negado, mesmo com o aceite: o site é de saúde, e o interesse por um
  * tratamento não pode virar público de remarketing nem anúncio personalizado
  * (LGPD, dado sensível; política de anúncios do Google para saúde). A medição
- * de conversão (ad_storage, ad_user_data) e a análise seguem o aceite.
+ * de conversão e a análise seguem o aceite. O uso de dados pessoais para publicidade continua negado.
  */
 function sinais(concedido: boolean): Record<string, "granted" | "denied"> {
   const v = concedido ? "granted" : "denied";
   return {
     analytics_storage: v,
     ad_storage: v,
-    ad_user_data: v,
+    ad_user_data: "denied",
     ad_personalization: "denied",
   };
 }
@@ -115,6 +115,9 @@ export function definirConsentimento(estado: Exclude<EstadoConsentimento, "pende
     /* sem poder guardar, a escolha vale só para esta página */
   }
   publicar(estado);
+  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+    window.dispatchEvent(new Event("jp:preferencias"));
+  }
 }
 
 /**
@@ -139,4 +142,5 @@ export function limparConsentimento(): void {
   } catch {
     /* idem */
   }
+  publicar("recusado");
 }
