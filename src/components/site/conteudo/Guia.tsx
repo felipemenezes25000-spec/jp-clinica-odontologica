@@ -10,6 +10,7 @@ import { alinhadores, dadosDoGuia } from "@/lib/conteudo/cabecalho-guia";
 import { Trilha } from "./Trilha";
 import { MidiaDeAlinhadores } from "./MidiaDeAlinhadores";
 import { VideoEducativoDoGuia } from "./VideoEducativoDoGuia";
+import { GuiasDoTratamento } from "@/components/site/tratamento/GuiasDoTratamento";
 import { Revisao, Secoes, Fontes, Perguntas } from "./ComplementoDaPagina";
 
 export function PaginaDeGuia({
@@ -88,6 +89,12 @@ export function PaginaDeGuia({
             <h2 className="text-frase mb-4">Perguntas frequentes</h2>
             <Perguntas perguntas={conteudo.perguntas} link={conteudo.linkContextual} />
           </section>
+          {conteudo.guiasDoTratamento && (
+            <GuiasDoTratamento
+              titulo={conteudo.guiasDoTratamento.titulo}
+              guias={conteudo.guiasDoTratamento.destinos}
+            />
+          )}
           {!!conteudo.linksDeLeitura?.length && (
             <nav aria-labelledby="leituras-relacionadas" className="mt-10">
               <h2 id="leituras-relacionadas" className="text-frase">

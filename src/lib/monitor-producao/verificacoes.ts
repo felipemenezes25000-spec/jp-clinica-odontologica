@@ -11,11 +11,11 @@
  * velha no dia em que sair o 6º artigo.
  */
 
-import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "../conteudo/destinos-complementares.ts";
+import { DESTINOS_PUBLICADOS } from "../conteudo/destinos-publicados.ts";
 import { INDICE_DE_ARTIGOS } from "../conteudo/indice.ts";
 import { blocosJsonLd } from "./pagina.ts";
 
-const guias = new Set(DESTINOS_COMPLEMENTARES_PUBLICADOS.map((destino) => destino.caminho));
+const guias = new Set(DESTINOS_PUBLICADOS.map((destino) => destino.caminho));
 const artigos = new Set(INDICE_DE_ARTIGOS.map((artigo) => `/conteudo/${artigo.slug}`));
 
 export type Cabecalhos = { get(nome: string): string | null };

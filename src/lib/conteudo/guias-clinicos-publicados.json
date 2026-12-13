@@ -1,0 +1,1361 @@
+[
+  {
+    "caminho": "/conteudo/avaliacao-para-limpeza-dental-na-freguesia-do-o",
+    "titulo": "Avaliação para limpeza dental na Freguesia do Ó",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/placa-e-calculo-na-limpeza-dentaria",
+    "titulo": "Placa, tártaro e resíduos na avaliação",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/o-que-acontece-na-profilaxia-dentaria",
+    "titulo": "O que acontece na profilaxia dental",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/conforto-e-historico-na-limpeza-dental",
+    "titulo": "Conforto e histórico antes da limpeza",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/depois-da-limpeza-dental-o-que-observar",
+    "titulo": "O que observar depois da limpeza",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/manutencao-entre-limpezas-dentarias",
+    "titulo": "Como manter a higiene entre limpezas",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/limpeza-dental-em-areas-de-acesso-dificil",
+    "titulo": "Higiene dental em pontos de difícil acesso",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/fluor-e-prevencao-na-consulta-de-limpeza",
+    "titulo": "Flúor e prevenção na consulta de limpeza",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/habitos-e-mancha-na-avaliacao-de-limpeza",
+    "titulo": "Hábitos e pigmentação na consulta",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/orcamento-e-retorno-da-profilaxia",
+    "titulo": "Orçamento e retorno da profilaxia",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/limpeza-profilaxia",
+      "titulo": "Limpeza e profilaxia"
+    }
+  },
+  {
+    "caminho": "/conteudo/avaliacao-do-dente-para-restaurar",
+    "titulo": "O que o dentista avalia antes de restaurar",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/carie-inicial-e-restauracao-dental",
+    "titulo": "Cárie inicial e decisão de restaurar",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/opcoes-de-materiais-para-restaurar",
+    "titulo": "Como comparar materiais de restauração",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/preservacao-da-estrutura-em-restauracoes",
+    "titulo": "Como preservar estrutura ao restaurar",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/restauracoes-dos-dentes-da-frente",
+    "titulo": "Planejamento de restaurações na frente",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/reconstrucao-de-molares-e-pre-molares",
+    "titulo": "Decisões para restaurar dentes do fundo",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/organizar-a-sessao-de-restauracao",
+    "titulo": "Como se preparar para restaurar um dente",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/retorno-apos-restauracao-dental",
+    "titulo": "Como aproveitar o retorno da restauração",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/manutencao-de-restauracoes-no-dia-a-dia",
+    "titulo": "Cuidados para acompanhar dentes restaurados",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/falhas-de-restauracao-e-contato-com-a-clinica",
+    "titulo": "Quando pedir revisão de uma restauração",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/o-que-conferir-no-plano-de-restauracao",
+    "titulo": "Perguntas para comparar planos de restauração",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/restauracoes",
+      "titulo": "Restaurações dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/primeira-avaliacao-para-proteses-dentarias",
+    "titulo": "Avaliação para prótese dentária",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/proteses-para-perdas-em-locais-diferentes",
+    "titulo": "Planejar a reposição conforme os dentes que faltam",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/ponte-fixa-e-dentes-de-apoio",
+    "titulo": "Como entender uma ponte dentária",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/proteses-parciais-encaixe-e-manuseio",
+    "titulo": "Encaixe e rotina da prótese parcial",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/provas-e-ajustes-da-protese-dentaria",
+    "titulo": "Etapas de confecção e provas da prótese",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/comer-e-falar-com-protese-removivel",
+    "titulo": "Adaptação para falar e comer com a prótese",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/higienizacao-e-armazenamento-da-protese",
+    "titulo": "Cuidados de limpeza e guarda da prótese",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/adesivos-e-estabilidade-de-proteses",
+    "titulo": "Uso de adesivo e avaliação da estabilidade",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/consertos-e-reembasamento-de-protese",
+    "titulo": "Como avaliar conserto e reembasamento",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/planejar-orcamento-e-retornos-de-protese",
+    "titulo": "Orçamento e continuidade do cuidado protético",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/proteses-dentarias",
+      "titulo": "Próteses dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/primeira-avaliacao-ortodontica-na-freguesia-do-o",
+    "titulo": "Como se preparar para uma avaliação ortodôntica",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/momento-de-iniciar-aparelho-em-cada-idade",
+    "titulo": "O momento de iniciar o tratamento ortodôntico",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/mordida-encaixe-e-documentacao-ortodontica",
+    "titulo": "Mordida, encaixe e documentação ortodôntica",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/escolher-aparelho-fixo-e-outros-dispositivos",
+    "titulo": "Como comparar tipos de aparelho ortodôntico",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/ativacoes-elasticos-e-controle-do-aparelho",
+    "titulo": "Ativações, elásticos e retornos do aparelho",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/higiene-ortodontica-por-regiao-da-boca",
+    "titulo": "Higiene do aparelho fixo por região da boca",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/alimentacao-e-adaptacao-ao-aparelho-fixo",
+    "titulo": "Alimentação e adaptação ao aparelho fixo",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/pecas-ortodonticas-soltas-e-sinais-de-atencao",
+    "titulo": "Peças ortodônticas soltas e sinais de atenção",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/contencao-ortodontica-na-rotina",
+    "titulo": "Contenção ortodôntica na rotina",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/orcamento-e-continuacao-do-tratamento-ortodontico",
+    "titulo": "Orçamento e continuidade do tratamento ortodôntico",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/ortodontia",
+      "titulo": "Ortodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/preparar-a-primeira-visita-de-odontopediatria",
+    "titulo": "Como preparar a primeira visita de odontopediatria",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/fluor-e-rotina-de-escovacao-na-infancia",
+    "titulo": "Flúor e rotina de escovação na infância",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/alimentacao-infantil-e-risco-de-carie",
+    "titulo": "Alimentação infantil e risco de cárie",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/erupcao-infantil-sintomas-e-observacao",
+    "titulo": "Nascimento dos dentes e sinais para observar",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/troca-de-dentes-e-espaco-na-infancia",
+    "titulo": "Troca dos dentes de leite e manutenção dos espaços",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/prevencao-infantil-com-selantes-e-verniz",
+    "titulo": "Prevenção infantil com selantes e verniz fluoretado",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/decisoes-sobre-carie-e-tratamento-infancia",
+    "titulo": "Decisões sobre cárie e tratamento na infância",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/pancadas-na-boca-em-casa-e-na-escola",
+    "titulo": "Pancadas na boca na escola e em casa",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/ansiedade-infantil-e-comunicacao-na-consulta",
+    "titulo": "Ansiedade infantil e comunicação na consulta odontológica",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/conversa-sobre-sedacao-consciente-infantil",
+    "titulo": "Como conversar sobre sedação consciente na infância",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontopediatria",
+      "titulo": "Odontopediatria"
+    }
+  },
+  {
+    "caminho": "/conteudo/conversa-inicial-sobre-harmonizacao-orofacial",
+    "titulo": "Como conversar sobre harmonização orofacial",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/historico-de-saude-antes-de-procedimentos-faciais",
+    "titulo": "Histórico de saúde antes de procedimentos faciais",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/verificacao-de-profissional-e-local-para-harmonizacao",
+    "titulo": "Como verificar o profissional e o local do atendimento",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/comparar-toxina-preenchedores-e-indicacoes",
+    "titulo": "Diferenças entre produtos usados em estética facial",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/como-conferir-produto-e-rastreabilidade-facial",
+    "titulo": "Rastreabilidade de produtos de estética facial",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/orientacoes-e-retorno-apos-estetica-facial",
+    "titulo": "Planejar orientações e retorno em estética facial",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/sinais-de-urgencia-apos-preenchedor-facial",
+    "titulo": "Sinais que pedem urgência após preenchimento",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/toxina-botulinica-alertas-e-prioridades",
+    "titulo": "Toxina botulínica e sinais de alerta",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/retorno-e-observacao-apos-harmonizacao",
+    "titulo": "Como relatar alterações no retorno de estética facial",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/decisao-informada-e-orcamento-de-estetica-facial",
+    "titulo": "Consentimento e orçamento em estética facial",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/harmonizacao-orofacial",
+      "titulo": "Harmonização orofacial"
+    }
+  },
+  {
+    "caminho": "/conteudo/avaliacao-gengival-na-freguesia-do-o",
+    "titulo": "Avaliação da gengiva na Freguesia do Ó",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/como-entender-o-exame-periodontal",
+    "titulo": "Como entender o exame periodontal",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/mudancas-na-gengiva-que-merecem-avaliacao",
+    "titulo": "Mudanças na gengiva que merecem avaliação",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/fatores-de-risco-para-periodontite",
+    "titulo": "Fatores de risco para periodontite",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/periodontia-diabetes-gestacao-e-medicamentos",
+    "titulo": "Periodontia e condições de saúde",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/higiene-em-casa-durante-o-tratamento-periodontal",
+    "titulo": "Higiene durante o tratamento periodontal",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/etapas-da-raspagem-periodontal",
+    "titulo": "Raspagem gengival e tratamento inicial",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/reavaliacao-e-opcoes-no-tratamento-periodontal",
+    "titulo": "Reavaliação e opções na periodontia",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/gengiva-ao-redor-de-implantes-na-periodontia",
+    "titulo": "Gengiva ao redor de um implante",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/manutencao-apos-tratamento-periodontal",
+    "titulo": "Manutenção após tratamento periodontal",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/periodontia",
+      "titulo": "Periodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/avaliacao-de-canal-na-freguesia-do-o",
+    "titulo": "Avaliação de canal na Freguesia do Ó",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/sintomas-que-levam-a-avaliar-a-polpa",
+    "titulo": "Sintomas que levam à avaliação da polpa dentária",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/testes-e-exames-para-investigar-canal",
+    "titulo": "Exames e testes antes de indicar um canal",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/trincas-e-preservacao-do-dente",
+    "titulo": "Dente com trinca e preservação da estrutura",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/como-e-planejado-o-tratamento-de-canal",
+    "titulo": "Plano de canal e etapas da consulta",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/provisoria-e-restauracao-depois-do-canal",
+    "titulo": "Provisório, restauração e coroa depois do canal",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/retorno-e-recuperacao-apos-canal",
+    "titulo": "Evolução e retorno depois do canal",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/quando-reavaliar-para-retratamento-de-canal",
+    "titulo": "Quando discutir retratamento de canal",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/preservar-ou-extrair-em-endodontia",
+    "titulo": "Preservar ou remover um dente em avaliação endodôntica",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/como-comparar-orcamentos-de-canal",
+    "titulo": "Como comparar orçamentos de tratamento de canal",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/endodontia",
+      "titulo": "Endodontia"
+    }
+  },
+  {
+    "caminho": "/conteudo/preparacao-para-avaliacao-clinica-geral",
+    "titulo": "Como se preparar para a avaliação geral",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/como-definir-prioridades-na-avaliacao-odontologica",
+    "titulo": "Como definir prioridades da avaliação",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/quando-exames-complementam-a-clinica-geral",
+    "titulo": "Quando o exame de imagem complementa a avaliação",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/como-descrever-dor-e-sensibilidade-na-consulta",
+    "titulo": "Como descrever dor e sensibilidade dental",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/avaliacao-de-manchas-e-desgastes-nos-dentes",
+    "titulo": "Avaliação de manchas e desgaste dental",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/avaliacao-de-alteracoes-na-boca-e-nos-labios",
+    "titulo": "Alterações na boca e nos lábios",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/historico-medico-na-clinica-geral",
+    "titulo": "Histórico médico para o dentista",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/continuidade-entre-clinica-geral-e-especialidades",
+    "titulo": "Clínica geral e continuidade do cuidado",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/o-que-comparar-em-planos-de-tratamento-odontologico",
+    "titulo": "Como comparar planos odontológicos",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/acompanhamento-da-saude-bucal-na-clinica-geral",
+    "titulo": "Quando voltar à clínica geral",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/clinica-geral",
+      "titulo": "Clínica geral"
+    }
+  },
+  {
+    "caminho": "/conteudo/avaliacao-de-facetas-sem-pressa",
+    "titulo": "Como organizar a avaliação para facetas",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/alternativas-para-forma-e-posicao-do-sorriso",
+    "titulo": "Alternativas para a queixa estética do dente",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/resina-e-ceramica-na-escolha-de-facetas",
+    "titulo": "Características de facetas em resina e cerâmica",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/preservacao-do-esmalte-no-planejamento-de-facetas",
+    "titulo": "Esmalte e limites do preparo para facetas",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/cor-contorno-e-prova-do-sorriso",
+    "titulo": "Conversas sobre cor, forma e prova estética",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/saude-bucal-antes-de-fazer-facetas",
+    "titulo": "Como preparar a saúde bucal antes das facetas",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/etapas-entre-avaliacao-e-fixacao-de-faceta",
+    "titulo": "Etapas da consulta até a colocação da faceta",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/cuidado-e-higiene-apos-colocar-facetas",
+    "titulo": "Cuidados diários e revisão das facetas",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/faceta-lascada-desadaptada-ou-solta",
+    "titulo": "Como relatar quando uma faceta muda ou se solta",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/orcamento-e-decisoes-antes-de-fazer-facetas",
+    "titulo": "Questões para comparar propostas de facetas",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/facetas",
+      "titulo": "Facetas dentárias"
+    }
+  },
+  {
+    "caminho": "/conteudo/avaliacao-odontologica-de-quem-pratica-esporte",
+    "titulo": "Avaliação odontológica de quem pratica esporte",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/protecao-da-boca-por-tipo-de-esporte",
+    "titulo": "Proteção da boca em diferentes modalidades",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/encaixe-e-escolha-do-protetor-bucal-esportivo",
+    "titulo": "Como escolher e avaliar o encaixe do protetor bucal esportivo",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/protecao-bucal-esportiva-com-aparelho-ou-protese",
+    "titulo": "Protetor esportivo com aparelho, contenção ou prótese",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/cuidar-e-substituir-protetor-bucal-esportivo",
+    "titulo": "Como cuidar e quando substituir o protetor esportivo",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/quando-interromper-o-treino-apos-trauma-na-boca",
+    "titulo": "Quando interromper a prática após uma pancada na boca",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/retorno-ao-esporte-depois-de-trauma-odontologico",
+    "titulo": "Retorno ao esporte depois de trauma odontológico",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/bebidas-esportivas-acidez-e-saude-bucal",
+    "titulo": "Bebidas esportivas, açúcar e acidez",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/boca-seca-e-sinais-bucais-na-rotina-de-treino",
+    "titulo": "Boca seca e sinais bucais na rotina de treino",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/plano-de-protecao-dentaria-para-clubes-e-escolas",
+    "titulo": "Plano de saúde bucal para clubes, equipes e escolas",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/odontologia-do-esporte",
+      "titulo": "Odontologia do esporte"
+    }
+  },
+  {
+    "caminho": "/conteudo/avaliacao-de-dtm-na-freguesia-do-o",
+    "titulo": "Avaliação de dor na mandíbula na Freguesia do Ó",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/articulacao-musculos-e-exame-da-mandibula",
+    "titulo": "Como a mandíbula e os músculos são examinados",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/ruido-travamento-e-limites-da-mandibula",
+    "titulo": "Estalos, travamentos e mudança na abertura da boca",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/apertamento-acordado-e-rotina",
+    "titulo": "Apertamento acordado e pausas durante a rotina",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/bruxismo-do-sono-e-investigacao",
+    "titulo": "Bruxismo do sono e sinais ao acordar",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/alimentacao-e-habitos-com-dor-na-mandibula",
+    "titulo": "Alimentação e rotina quando a mandíbula incomoda",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/placas-e-protecao-para-bruxismo-e-dtm",
+    "titulo": "Placas, proteção dos dentes e reavaliação",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/abordagem-conservadora-da-dtm",
+    "titulo": "Cuidados reversíveis e decisões sobre DTM",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/dor-na-mandibula-e-outras-causas",
+    "titulo": "Dor na mandíbula e sintomas que pedem outra avaliação",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/acompanhamento-do-tratamento-de-dtm",
+    "titulo": "Acompanhamento de dor, movimento e função mandibular",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/dtm",
+      "titulo": "DTM e bruxismo"
+    }
+  },
+  {
+    "caminho": "/conteudo/avaliacao-odontologica-da-pessoa-idosa",
+    "titulo": "Avaliação odontológica da pessoa idosa",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/cuidado-bucal-da-pessoa-idosa-em-casa",
+    "titulo": "Cuidado bucal da pessoa idosa em casa",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/saude-bucal-da-pessoa-idosa-com-alzheimer",
+    "titulo": "Cuidado bucal com Alzheimer ou demência",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/uso-de-protese-removivel-na-pessoa-idosa",
+    "titulo": "Prótese removível na rotina da pessoa idosa",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/boca-seca-na-rotina-da-pessoa-idosa",
+    "titulo": "Boca seca na rotina da pessoa idosa",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/mastigacao-e-degluticao-na-pessoa-idosa",
+    "titulo": "Mastigação e deglutição na pessoa idosa",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/cuidado-com-dentes-e-raizes-na-terceira-idade",
+    "titulo": "Dentes naturais e raízes no envelhecimento",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/medicamentos-e-historico-na-odontologia-da-pessoa-idosa",
+    "titulo": "Saúde e medicamentos da pessoa idosa",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/sinais-na-boca-e-na-protese-da-pessoa-idosa",
+    "titulo": "Sinais bucais para acompanhar na velhice",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/acompanhamento-odontologico-e-autonomia-da-pessoa-idosa",
+    "titulo": "Acompanhamento e autonomia no retorno",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/tratamentos/atendimento-a-idosos",
+      "titulo": "Atendimento a idosos"
+    }
+  },
+  {
+    "caminho": "/conteudo/preparo-de-consulta-odontologica-acessivel",
+    "titulo": "Como preparar uma consulta odontológica acessível",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/autonomia-e-consentimento-em-odontologia-acessivel",
+    "titulo": "Autonomia e consentimento no atendimento acessível",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/comunicacao-na-consulta-para-pessoa-surda-ou-com-perda-auditiva",
+    "titulo": "Comunicação odontológica para pessoas surdas ou com perda auditiva",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/conforto-e-orientacao-odontologica-para-pessoas-com-baixa-visao",
+    "titulo": "Consulta odontológica para pessoas cegas ou com baixa visão",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/consulta-odontologica-com-adaptacoes-sensoriais",
+    "titulo": "Adaptações sensoriais na consulta odontológica",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/mobilidade-e-posicionamento-no-dentista",
+    "titulo": "Mobilidade e posicionamento durante o atendimento odontológico",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/higiene-bucal-com-apoio-e-adaptacoes",
+    "titulo": "Higiene bucal com apoios e adaptações em casa",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/linguagem-simples-e-comunicacao-alternativa-no-dentista",
+    "titulo": "Linguagem simples e comunicação alternativa no dentista",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/historico-de-saude-e-articulacao-odontologica-acessivel",
+    "titulo": "Histórico de saúde e articulação entre equipes",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/continuidade-e-encaminhamento-odontologico-acessivel",
+    "titulo": "Continuidade e encaminhamento odontológico acessível",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/atendimento-acessivel",
+      "titulo": "Atendimento acessível"
+    }
+  },
+  {
+    "caminho": "/conteudo/como-buscar-urgencia-dentaria-na-freguesia-do-o",
+    "titulo": "Como buscar urgência odontológica na Freguesia do Ó",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  },
+  {
+    "caminho": "/conteudo/quando-dor-de-dente-pede-atendimento-prioritario",
+    "titulo": "Quando a dor de dente precisa de avaliação prioritária",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  },
+  {
+    "caminho": "/conteudo/inchaco-febre-e-sinais-de-emergencia-dentaria",
+    "titulo": "Inchaço, febre e sinais de emergência odontológica",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  },
+  {
+    "caminho": "/conteudo/pancada-na-boca-e-avaliacao-de-trauma",
+    "titulo": "Pancada na boca e avaliação de trauma dentário",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  },
+  {
+    "caminho": "/conteudo/dente-que-saiu-ou-quebrou-em-acidente",
+    "titulo": "Dente que saiu ou quebrou em um acidente",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  },
+  {
+    "caminho": "/conteudo/sangramento-na-boca-quando-procurar-ajuda",
+    "titulo": "Sangramento na boca e retorno urgente",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  },
+  {
+    "caminho": "/conteudo/aparelho-coroa-e-protese-em-urgencia",
+    "titulo": "Aparelho, coroa ou prótese solta em urgência",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  },
+  {
+    "caminho": "/conteudo/sinais-e-prioridades-na-urgencia-infantil",
+    "titulo": "Urgência infantil na boca e sinais de prioridade",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  },
+  {
+    "caminho": "/conteudo/historico-de-saude-na-urgencia-odontologica",
+    "titulo": "Histórico de saúde e medicamentos na urgência odontológica",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  },
+  {
+    "caminho": "/conteudo/depois-do-atendimento-odontologico-de-urgencia",
+    "titulo": "Depois da urgência odontológica, como planejar a continuidade",
+    "revisadoEm": "2026-12-13",
+    "tema": {
+      "caminho": "/urgencia-odontologica",
+      "titulo": "Urgência odontológica"
+    }
+  }
+]

@@ -7,7 +7,7 @@ import { ARTIGOS } from "../conteudo/artigos";
 import { bibliotecaPublicada } from "../biblioteca-descoberta";
 import { headDoGuia } from "../conteudo/cabecalho-guia";
 import { dadosDoArtigo } from "../conteudo/dados-do-artigo";
-import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "../conteudo/destinos-complementares";
+import { DESTINOS_PUBLICADOS } from "../conteudo/destinos-publicados";
 import { dadosDoTratamento } from "../dadosEstruturados";
 import { CACHE_DE_PAGINA_PUBLICA, comCacheDePaginaPublica } from "../../server";
 import { SITE_URL, TRATAMENTOS } from "../jp";
@@ -52,7 +52,7 @@ describe("conferirSitemap", () => {
     const faltando = [
       ...ARTIGOS.map((a) => `/conteudo/${a.slug}`),
       ...TRATAMENTOS.map((t) => `/tratamentos/${t.slug}`),
-      ...DESTINOS_COMPLEMENTARES_PUBLICADOS.map((d) => d.caminho),
+      ...DESTINOS_PUBLICADOS.map((d) => d.caminho),
     ].filter((c) => !caminhos.has(c));
     expect(faltando).toEqual([]);
   });
@@ -332,7 +332,7 @@ const schemasPublicados = new Map<string, string>([
   ...TRATAMENTOS.map(
     (t) => [`/tratamentos/${t.slug}`, JSON.stringify(dadosDoTratamento(t))] as const,
   ),
-  ...DESTINOS_COMPLEMENTARES_PUBLICADOS.map(
+  ...DESTINOS_PUBLICADOS.map(
     ({ caminho }) =>
       [caminho, headDoGuia(caminho, bibliotecaPublicada[caminho]!).scripts[0]!.children] as const,
   ),
