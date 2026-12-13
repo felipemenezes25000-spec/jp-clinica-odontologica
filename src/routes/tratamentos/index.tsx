@@ -122,10 +122,22 @@ function IndiceDeTratamentos() {
         <Trilha itens={[{ nome: "Início", href: "/" }, { nome: NOME_DO_HUB }]} className="mb-4" />
         <h1 className="text-titulo max-w-[40rem]">Tratamentos odontológicos na Freguesia do Ó</h1>
         <p className="text-corpo mt-[var(--ritmo-2)] max-w-[52ch] text-tinta-suave">
-          Explore {totalDePaginas} páginas sobre os tratamentos da {CLINICA.nome}, na{" "}
-          {CLINICA.local.bairro}, região da Freguesia do Ó. Veja como funciona cada opção e o que
-          conversar com o dentista durante a avaliação.
+          Conheça os tratamentos da {CLINICA.nome}, na {CLINICA.local.bairro}, região da Freguesia
+          do Ó. Veja como funciona cada opção e o que conversar com o dentista durante a avaliação.
         </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="botao botao-acento w-full sm:w-auto"
+          >
+            Falar no WhatsApp <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a href="#lista-de-tratamentos" className="botao botao-chao w-full sm:w-auto">
+            Ver tratamentos
+          </a>
+        </div>
 
         <section className="mt-6" aria-labelledby="hub-guia-de-decisao">
           <h2 id="hub-guia-de-decisao" className="text-frase">
@@ -149,7 +161,11 @@ function IndiceDeTratamentos() {
           </div>
         </section>
 
-        <ul className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
+        <ul
+          id="lista-de-tratamentos"
+          className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2"
+          tabIndex={-1}
+        >
           {TRATAMENTOS.map((t) => (
             <li key={t.slug} className="cartao p-5">
               <h2 className="text-frase">
@@ -198,7 +214,12 @@ function IndiceDeTratamentos() {
             {CLINICA.endereco} · {CLINICA.horario}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="botao botao-acento">
+            <a
+              href={contatoWhatsApp("duvida")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="botao botao-acento"
+            >
               Tirar dúvidas no WhatsApp <ArrowUpRight aria-hidden="true" />
             </a>
             <a href="/como-chegar" className="botao botao-chao">

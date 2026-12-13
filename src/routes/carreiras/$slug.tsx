@@ -6,6 +6,7 @@ import {
   ChevronDown,
   Clock3,
   MapPin,
+  MessageCircle,
   ShieldCheck,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -18,10 +19,10 @@ import { LinhaDeVaga } from "@/components/site/carreiras/LinhaDeVaga";
 import { capaDaArea, segundaCapaDaArea } from "@/components/site/carreiras/capas";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
 import { organizacaoContratante } from "@/lib/dadosEstruturados";
-import { CLINICA, SITE_URL } from "@/lib/jp";
+import { CLINICA, SITE_URL, whatsappLink } from "@/lib/jp";
 import { jsonLdSeguro } from "@/lib/jsonLd";
 import { obterVagaPublica } from "@/lib/rh/api-portal";
-import { formatarData } from "@/lib/rh/formatar";
+import { formatarData, linkWhatsAppRh } from "@/lib/rh/formatar";
 import { MODELOS_TRABALHO, VINCULOS, resumirDisponibilidade } from "@/lib/rh/opcoes";
 import type { ConfiguracoesRh, Vaga } from "@/lib/rh/tipos";
 import { faixaSalarial, rotuloArea } from "@/lib/rh/vagas";
@@ -433,6 +434,9 @@ function PaginaVaga() {
   // encodeURIComponent por precaução: o slug hoje só tem [a-z0-9-], mas o link é
   // montado com um valor vindo do disco e blindar não custa nada.
   const linkCandidatura = `/trabalhe-conosco?vaga=${encodeURIComponent(vaga.slug)}`;
+  const mensagemDaVaga = "Olá! Vi uma vaga no site da JP e gostaria de saber mais.";
+  const whatsApp =
+    linkWhatsAppRh(config.whatsappRh, mensagemDaVaga) || whatsappLink(mensagemDaVaga);
 
   const tituloLongo = vaga.titulo.length > 30;
   const segunda = segundaCapaDaArea(vaga.area);
@@ -523,6 +527,15 @@ function PaginaVaga() {
                 <a href="/carreiras" className="botao botao-chao botao-grande">
                   <ArrowLeft aria-hidden="true" />
                   Ver todas as vagas
+                </a>
+                <a
+                  href={whatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="botao botao-chao botao-grande"
+                >
+                  <MessageCircle aria-hidden="true" />
+                  Dúvidas no WhatsApp
                 </a>
               </div>
               {publicadoEm.length > 0 && (
@@ -691,12 +704,21 @@ function PaginaVaga() {
                   </>
                 )}
 
-                {(config.emailRh.trim().length > 0 || config.whatsappRh.trim().length > 0) && (
+                <p className="vg-duvida">
+                  <a
+                    href={whatsApp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link inline-flex min-h-11 items-center"
+                  >
+                    Perguntar sobre a vaga no WhatsApp
+                  </a>
+                </p>
+                {config.emailRh.trim().length > 0 && (
                   <p className="vg-duvida">
-                    Dúvidas sobre a vaga?{" "}
-                    {config.whatsappRh.trim().length > 0
-                      ? `Fale com o RH: ${config.whatsappRh}`
-                      : `Escreva para ${config.emailRh}`}
+                    <a href={`mailto:${config.emailRh.trim()}`} className="link">
+                      Escrever para {config.emailRh.trim()}
+                    </a>
                   </p>
                 )}
               </aside>

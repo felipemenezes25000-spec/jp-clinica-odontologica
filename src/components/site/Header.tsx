@@ -7,9 +7,8 @@ import { CLINICA, NAV } from "@/lib/jp";
 import { contatoWhatsApp } from "@/lib/contato";
 import { tituloDaRota } from "@/lib/analytics/rotas";
 import { NOME_TOQUE_NO_MENU_ANTES } from "@/lib/analytics/scripts";
-import { Movimento } from "@/components/site/sistema/movimento";
 import { MarcaCoroa } from "@/components/site/sistema/Coroa";
-import { pausarRolagem } from "@/components/site/sistema/ambiente";
+import { pausarRolagem, useMovimento } from "@/components/site/sistema/ambiente";
 import { useSituacao } from "@/components/site/sistema/horario";
 
 /**
@@ -25,18 +24,17 @@ import { useSituacao } from "@/components/site/sistema/horario";
  * a home no logotipo e troca o menu móvel por um CTA de WhatsApp. O E2E do
  * funil confere as duas coisas — e confere que o telefone continua no topo.
  *
- * O <Movimento /> mora aqui porque todas as páginas públicas usam este
- * cabeçalho: é o motor de entradas, linhas e rolagem (ver sistema/movimento).
+ * O motor de entradas e rolagem é compartilhado pelas páginas com cabeçalho.
  */
 export function Header({ enxuto = false }: { enxuto?: boolean }) {
   const location = useLocation();
   const [aberto, setAberto] = useState(false);
   const [escondido, setEscondido] = useState(false);
   const [rolou, setRolou] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
   const botaoRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const situacao = useSituacao();
+  useMovimento();
 
   useEffect(() => {
     let ultimo = window.scrollY;
@@ -141,6 +139,10 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
   const rotuloContato = conversaoDireta ? "Ver valores e horários" : "Agendar avaliação";
 
   const fechar = () => setAberto(false);
+  const fecharERestaurarFoco = () => {
+    fechar();
+    botaoRef.current?.focus();
+  };
 
   const itemAtivo = (href: string) => {
     if (href === "/carreiras") {
@@ -150,6 +152,8 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
     }
     if (href === "/tratamentos")
       return location.pathname === "/tratamentos" || location.pathname.startsWith("/tratamentos/");
+    if (href === "/conteudo")
+      return location.pathname === "/conteudo" || location.pathname.startsWith("/conteudo/");
     if (location.pathname !== "/" || !href.startsWith("/#")) return false;
     return location.hash === href.slice(1);
   };
@@ -157,13 +161,11 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
   return (
     <>
       <header
-        ref={headerRef}
         data-escondido={escondido && !aberto ? "" : undefined}
         data-rolou={rolou ? "" : undefined}
         className="cabecalho sticky top-0 z-[100] w-full"
       >
-        <Movimento />
-        <div className="quadro flex h-[var(--altura-cabecalho)] items-center justify-between gap-4 xl:gap-8">
+        <div className="quadro flex h-[var(--altura-cabecalho)] items-center justify-between gap-2 sm:gap-4 xl:gap-8">
           <a
             href={conversaoDireta ? "#conteudo" : "/#inicio"}
             className="cabecalho-marca flex shrink-0 items-center"
@@ -214,7 +216,7 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
               assim o menu centralizado não desliza quando o texto chega. */}
             {!conversaoDireta && (
               <span
-                className="cabecalho-situacao hidden min-[105rem]:inline-flex"
+                className="cabecalho-situacao hidden min-[112rem]:inline-flex"
                 aria-live="polite"
               >
                 {situacao !== null && (
@@ -240,21 +242,19 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
               target="_blank"
               rel="noopener noreferrer"
               data-ima
-              className={`botao botao-acento cabecalho-acao ${conversaoDireta ? "" : "hidden md:inline-flex"}`}
-              data-icone-celular={conversaoDireta ? "" : undefined}
+              aria-label={`${rotuloContato} no WhatsApp`}
+              className="botao botao-acento cabecalho-acao"
+              data-icone-celular={conversaoDireta ? "sm" : "md"}
             >
-              {/* Na landing paga do celular a barra fixa e o botão do topo já
-                dizem "WhatsApp" por extenso; aqui fica só o ícone, par do
-                telefone, para a primeira tela não ter três botões iguais. */}
-              {conversaoDireta && (
-                <>
-                  <MessageCircle className="sm:hidden" aria-hidden="true" />
-                  <span className="sr-only sm:hidden">WhatsApp</span>
-                </>
-              )}
-              <span className={conversaoDireta ? "hidden sm:inline" : ""}>{rotuloContato}</span>
+              <MessageCircle
+                className={conversaoDireta ? "sm:hidden" : "md:hidden"}
+                aria-hidden="true"
+              />
+              <span className={conversaoDireta ? "hidden sm:inline" : "hidden md:inline"}>
+                {rotuloContato}
+              </span>
               <ArrowUpRight
-                className={conversaoDireta ? "hidden sm:block" : ""}
+                className={conversaoDireta ? "hidden sm:block" : "hidden md:block"}
                 aria-hidden="true"
               />
             </a>
@@ -287,6 +287,8 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
           ref={menuRef}
           id="menu-mobile"
           data-aberto={aberto ? "" : undefined}
+          inert={!aberto}
+          aria-hidden={!aberto}
           data-lenis-prevent
           className="cabecalho-painel xl:hidden"
         >
@@ -317,7 +319,7 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
             <div className="mt-auto grid gap-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:grid-cols-2">
               <a
                 href={CLINICA.telefoneHref}
-                onClick={fechar}
+                onClick={fecharERestaurarFoco}
                 tabIndex={aberto ? undefined : -1}
                 className="botao botao-chao w-full"
               >
@@ -328,11 +330,11 @@ export function Header({ enxuto = false }: { enxuto?: boolean }) {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={fechar}
+                onClick={fecharERestaurarFoco}
                 tabIndex={aberto ? undefined : -1}
                 className="botao botao-acento w-full"
               >
-                {rotuloContato}
+                Falar no WhatsApp
                 <ArrowUpRight aria-hidden="true" />
               </a>
               <p className="text-pequeno text-tinta-suave sm:col-span-2">

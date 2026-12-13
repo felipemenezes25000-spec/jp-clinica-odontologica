@@ -69,7 +69,7 @@ export function Footer({ chamada = true }: { chamada?: boolean }) {
                 className="botao botao-acento"
               >
                 <MessageCircle aria-hidden="true" />
-                Agendar avaliação
+                Agendar pelo WhatsApp
                 <ArrowUpRight aria-hidden="true" />
               </a>
               <a href={CLINICA.telefoneHref} className="botao botao-claro">

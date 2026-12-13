@@ -42,7 +42,7 @@ import { Estrelas } from "@/components/site/ui/Estrelas";
 import { AVALIACOES, CLINICA, HISTORIA, MISSAO, SITE_URL, notaBR, whatsappLink } from "@/lib/jp";
 import { FECHO_LOCAL, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
 import { listarVagasPublicas, type RespostaPortal } from "@/lib/rh/api-portal";
-import { apenasDigitos } from "@/lib/rh/formatar";
+import { linkWhatsAppRh } from "@/lib/rh/formatar";
 import { AREAS, TURNOS, VINCULOS } from "@/lib/rh/opcoes";
 import type { AreaVaga, Vinculo } from "@/lib/rh/tipos";
 import { ordenarVagas } from "@/lib/rh/vagas";
@@ -125,24 +125,6 @@ function normalizar(v: string): string {
     .replace(/\p{Mn}/gu, "")
     .toLowerCase()
     .trim();
-}
-
-/**
- * Monta o wa.me a partir do número que a clínica digitou nas configurações.
- *
- * Não usamos `whatsappLink` aqui quando existe número de RH: aquele helper
- * aponta sempre para o WhatsApp geral da clínica, e mandar a pessoa para um
- * número diferente do que está escrito na tela é o tipo de detalhe que faz
- * candidato achar que caiu em página errada. Devolve "" quando o número não
- * tem dígitos suficientes — aí a tela cai no contato geral.
- */
-function linkWhatsAppRh(numero: string, mensagem: string): string {
-  const digitos = apenasDigitos(numero);
-  if (digitos.length < 10) return "";
-  // 10 ou 11 dígitos é número nacional (DDD + linha); acima disso já veio com
-  // o código do país junto.
-  const comPais = digitos.length <= 11 ? `55${digitos}` : digitos;
-  return `https://wa.me/${comPais}?text=${encodeURIComponent(mensagem)}`;
 }
 
 function PaginaCarreiras() {
@@ -262,6 +244,15 @@ function PaginaCarreiras() {
                     Banco de talentos
                   </a>
                 ) : null}
+                <a
+                  href={linkRh || whatsappLink(MENSAGEM_WHATSAPP)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="botao botao-chao botao-grande"
+                >
+                  <MessageCircle aria-hidden="true" />
+                  Dúvidas no WhatsApp
+                </a>
               </div>
 
               <dl className="car-fatos" data-chega style={{ "--d": "480ms" } as CSSProperties}>

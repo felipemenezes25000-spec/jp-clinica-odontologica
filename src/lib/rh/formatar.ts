@@ -90,6 +90,14 @@ export function apenasDigitos(v: string): string {
   return v.replace(/\D+/g, "");
 }
 
+/** Mantém o número de RH da vaga e aceita o formato nacional ou internacional. */
+export function linkWhatsAppRh(numero: string, mensagem: string): string {
+  const digitos = apenasDigitos(numero);
+  if (digitos.length < 10) return "";
+  const comPais = digitos.length <= 11 ? `55${digitos}` : digitos;
+  return `https://wa.me/${comPais}?text=${encodeURIComponent(mensagem)}`;
+}
+
 export function mascararCpf(v: string): string {
   const d = apenasDigitos(v).slice(0, 11);
   if (d.length <= 3) return d;

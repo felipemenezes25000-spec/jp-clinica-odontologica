@@ -58,7 +58,9 @@ export function PaginaDeArtigo({
         />
 
         <article className="mt-[var(--ritmo-2)] max-w-[46rem]">
-          <h1 className="text-titulo">{artigo.pergunta}</h1>
+          <h1 className="text-[clamp(1.875rem,1.125rem+3.8vw,4.75rem)] leading-none [overflow-wrap:anywhere]">
+            {artigo.pergunta}
+          </h1>
           <p className="text-pequeno mt-[var(--ritmo-1)] text-tinta-suave">
             Revisado por {artigo.revisor}
             {revisor ? `, ${revisor.registro}` : ""} · revisão em {dataBR(artigo.revisadoEm)}
@@ -67,6 +69,13 @@ export function PaginaDeArtigo({
           <p className="cartao text-corpo mt-[var(--ritmo-2)] p-5 font-medium">
             {artigo.respostaDireta}
           </p>
+          <a
+            href={contatoWhatsApp("duvida")}
+            className="botao botao-acento mt-5 whitespace-normal text-center"
+            rel="noreferrer"
+          >
+            Falar pelo WhatsApp
+          </a>
 
           {artigo.secoes.map((s) => (
             <section key={s.titulo} className="mt-[var(--ritmo-3)]">
@@ -97,14 +106,22 @@ export function PaginaDeArtigo({
               </a>
             </p>
             <div className="mt-[var(--ritmo-1)] flex flex-wrap gap-3">
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="botao botao-acento">
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="botao botao-acento whitespace-normal text-center"
+              >
                 Agendar avaliação pelo WhatsApp
               </a>
               <a href={CLINICA.telefoneHref} className="botao botao-chao">
                 Ligar: {CLINICA.telefone}
               </a>
               {tratamento && (
-                <a href={`/tratamentos/${tratamento.slug}`} className="botao botao-chao">
+                <a
+                  href={`/tratamentos/${tratamento.slug}`}
+                  className="botao botao-chao whitespace-normal text-center"
+                >
                   {tratamento.titulo} na JP
                 </a>
               )}

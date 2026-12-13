@@ -1,5 +1,34 @@
 import { expect, test } from "@playwright/test";
 
+test("menu desktop não invade a marca nem a área de contato do cabeçalho", async ({
+  isMobile,
+  page,
+}) => {
+  test.skip(isMobile, "A navegação completa é específica do desktop.");
+  for (const width of [1280, 1680, 1792]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/conteudo");
+    const menu = page.getByRole("navigation", { name: "Navegação principal" });
+    const primeiro = await menu.getByRole("link", { name: "A Clínica" }).boundingBox();
+    const ultimo = await menu.getByRole("link", { name: "Carreiras" }).boundingBox();
+    const marca = await page
+      .getByRole("banner")
+      .getByRole("link", { name: /— início$/u })
+      .boundingBox();
+    const telefone = await page
+      .getByRole("link", { name: /^Ligar para a clínica:/u })
+      .boundingBox();
+    if (!primeiro || !ultimo || !marca || !telefone) throw new Error("Cabeçalho incompleto");
+    expect(primeiro.x, `${width}px: o menu começa depois da marca`).toBeGreaterThanOrEqual(
+      marca.x + marca.width,
+    );
+    expect(
+      ultimo.x + ultimo.width,
+      `${width}px: o menu termina antes do contato`,
+    ).toBeLessThanOrEqual(telefone.x);
+  }
+});
+
 /**
  * Regressão de 04/12/2026: no celular o botão do menu virava "X", mas o painel
  * não aparecia. Ele existia no DOM, visível para o CSS e com os links "lá", só
@@ -12,6 +41,27 @@ import { expect, test } from "@playwright/test";
  */
 test.describe("menu móvel abre de verdade", () => {
   test.skip(({ isMobile }) => !isMobile, "O painel só existe abaixo de 1280 px.");
+
+  test("WhatsApp e navegação permanecem disponíveis em uma tela de 320 px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/conteudo");
+    const cabecalho = page.getByRole("banner");
+    const whatsapp = cabecalho.getByRole("link", { name: "Agendar avaliação no WhatsApp" });
+    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/[1-9]\d+\?/u);
+    await expect(whatsapp).toBeInViewport({ ratio: 1 });
+    await whatsapp.click({ trial: true });
+
+    await cabecalho.getByRole("button", { name: "Abrir menu" }).click();
+    const navegacao = page.getByRole("navigation", { name: "Navegação móvel" });
+    await expect(navegacao.getByRole("link", { name: "Guias" })).toHaveAttribute(
+      "href",
+      "/conteudo",
+    );
+    await expect(navegacao.getByRole("link", { name: "Falar no WhatsApp" })).toHaveAttribute(
+      "href",
+      (await whatsapp.getAttribute("href")) ?? "",
+    );
+  });
 
   for (const rota of ["/", "/tratamentos/ortodontia", "/conteudo", "/ortodontia"]) {
     test(`${rota}: o painel cobre a tela e os contatos ficam ao alcance`, async ({ page }) => {

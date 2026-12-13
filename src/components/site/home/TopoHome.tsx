@@ -75,7 +75,7 @@ export function TopoHome() {
               className="button-primary botao-grande"
               data-ima
             >
-              Agendar avaliação
+              Agendar pelo WhatsApp
               <ArrowUpRight aria-hidden="true" />
             </a>
             <a href={CLINICA.telefoneHref} className="botao botao-chao botao-grande">

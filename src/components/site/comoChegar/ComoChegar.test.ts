@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { contatoWhatsApp } from "@/lib/contato";
 import { CLINICA, COMO_CHEGAR, TRATAMENTOS } from "@/lib/jp";
 
 import { ComoChegar } from "./ComoChegar";
@@ -27,8 +28,15 @@ describe("/como-chegar — conteúdo visível", () => {
     for (const v of [CLINICA.endereco, CLINICA.horario, CLINICA.telefoneFixo, CLINICA.whatsapp]) {
       expect(texto).toContain(v);
     }
+    expect(html).toContain(`href="${CLINICA.telefoneHref}"`);
     expect(html).toContain(`href="${CLINICA.telefoneFixoHref}"`);
-    expect(html).toContain(`href="${CLINICA.whatsappHref}"`);
+    const linksWhatsApp = [...html.matchAll(/<a [^>]*href="([^"]+)"/gu)]
+      .map(([, href]) => href)
+      .filter((href) => href?.startsWith(CLINICA.whatsappHref));
+    const orientacao = contatoWhatsApp("orientacao");
+    expect(linksWhatsApp).toEqual([orientacao, orientacao]);
+    expect(texto).toContain("Pedir orientação no WhatsApp");
+    expect(texto).toContain("Falar com a JP no WhatsApp");
   });
 
   it("lista todas as referências de COMO_CHEGAR", () => {

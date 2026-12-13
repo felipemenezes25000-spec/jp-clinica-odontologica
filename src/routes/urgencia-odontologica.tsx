@@ -238,6 +238,15 @@ function Urgencia() {
           cirurgião-dentista.
         </p>
         <ComplementoDaPagina conteudo={conteudo} />
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="botao botao-acento mt-[var(--ritmo-3)] max-w-full !whitespace-normal text-center"
+        >
+          <MessageCircle aria-hidden="true" />
+          Consultar horário no WhatsApp
+        </a>
       </main>
       <Footer />
     </div>

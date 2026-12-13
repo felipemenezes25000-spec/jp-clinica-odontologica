@@ -2,6 +2,7 @@ import { Bus, Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-rea
 import { useState } from "react";
 
 import fachada from "@/assets/fachada-2026.webp";
+import { contatoWhatsApp } from "@/lib/contato";
 import { CLINICA, COMO_CHEGAR, HISTORIA, TRATAMENTOS, URGENCIA } from "@/lib/jp";
 
 import {
@@ -26,6 +27,7 @@ import {
  */
 export function ComoChegar() {
   const [mapaAberto, setMapaAberto] = useState(false);
+  const whatsapp = contatoWhatsApp("orientacao");
 
   return (
     <>
@@ -35,6 +37,15 @@ export function ComoChegar() {
       <p className="text-corpo mt-[var(--ritmo-2)] max-w-[52ch] text-tinta-suave">
         {CLINICA.nome} tem um único endereço. {textoDasRegioes()}
       </p>
+      <a
+        href={whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="botao botao-chao mt-4 max-w-full !whitespace-normal text-center"
+      >
+        <MessageCircle aria-hidden="true" />
+        Pedir orientação no WhatsApp
+      </a>
 
       <div className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
         <section className="cartao p-5" aria-labelledby="cc-endereco">
@@ -99,15 +110,9 @@ export function ComoChegar() {
           </h2>
           <ul className="text-corpo mt-2 grid gap-1">
             <li>
-              <MessageCircle aria-hidden="true" className="mr-1 inline size-4" />
               WhatsApp e ligações (principal):{" "}
-              <a
-                href={CLINICA.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link"
-              >
-                {CLINICA.whatsapp}
+              <a href={CLINICA.telefoneHref} className="link">
+                {CLINICA.telefone}
               </a>
             </li>
             <li>
@@ -117,6 +122,15 @@ export function ComoChegar() {
               </a>
             </li>
           </ul>
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="botao botao-acento mt-4 max-w-full !whitespace-normal text-center"
+          >
+            <MessageCircle aria-hidden="true" />
+            Falar com a JP no WhatsApp
+          </a>
         </section>
       </div>
 

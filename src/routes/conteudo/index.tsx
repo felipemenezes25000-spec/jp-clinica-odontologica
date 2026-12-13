@@ -10,7 +10,7 @@ import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { INDICE_DE_ARTIGOS, resumoDoIndice } from "@/lib/conteudo/indice";
 import { tratamentoDoArtigo } from "@/lib/conteudo/relacionados";
 import { NOME_DO_INDICE } from "@/lib/conteudo/resumo";
-import { RESPONSAVEL_TECNICA, SITE_URL } from "@/lib/jp";
+import { CLINICA, RESPONSAVEL_TECNICA, SITE_URL } from "@/lib/jp";
 import { jsonLdSeguro } from "@/lib/jsonLd";
 import { metaImagemSocial } from "@/lib/seo";
 
@@ -59,11 +59,25 @@ function Indice() {
       <SkipLink />
       <Header />
       <main id="conteudo" className="quadro py-[clamp(2rem,1rem+4vw,5rem)]">
-        <h1 className="text-titulo max-w-[40rem]">{NOME_DO_INDICE}</h1>
+        <h1 className="text-[clamp(1.875rem,1.125rem+3.8vw,4.75rem)] leading-none max-w-[40rem]">
+          {NOME_DO_INDICE}
+        </h1>
         <p className="text-corpo mt-[var(--ritmo-2)] max-w-[46ch] text-tinta-suave">
           Respostas curtas e diretas, revisadas por {RESPONSAVEL_TECNICA.nome} (
           {RESPONSAVEL_TECNICA.registro}). Não substituem a avaliação no consultório.
         </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a
+            href={CLINICA.whatsappHref}
+            className="botao botao-acento whitespace-normal text-center"
+            rel="noreferrer"
+          >
+            Falar pelo WhatsApp
+          </a>
+          <a href="#artigos" className="link inline-flex min-h-11 items-center">
+            Ir para perguntas frequentes
+          </a>
+        </div>
         {!!conteudo?.temasDosGuias?.length && (
           <nav aria-label="Acervos por tratamento" className="cartao mt-7 p-5">
             <h2 className="text-frase">Guias por tratamento</h2>
@@ -81,11 +95,6 @@ function Indice() {
         {GRUPOS_DE_GUIAS.length > 0 && (
           <nav aria-label="Escolha um tema" className="mt-[var(--ritmo-2)]">
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-corpo">
-              <li>
-                <a className="link" href="#artigos">
-                  Perguntas frequentes
-                </a>
-              </li>
               {GRUPOS_DE_GUIAS.map((grupo) => (
                 <li key={grupo.id}>
                   <a className="link" href={`#guias-${grupo.id}`}>
@@ -152,6 +161,15 @@ function Indice() {
           </section>
         )}
         <ComplementoDaPagina conteudo={conteudo} />
+        <div className="mt-[var(--ritmo-3)]">
+          <a
+            href={CLINICA.whatsappHref}
+            className="botao botao-acento whitespace-normal text-center"
+            rel="noreferrer"
+          >
+            Agendar avaliação pelo WhatsApp
+          </a>
+        </div>
       </main>
       <Footer />
     </div>

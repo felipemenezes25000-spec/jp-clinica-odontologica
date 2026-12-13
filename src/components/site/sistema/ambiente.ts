@@ -1,12 +1,24 @@
 /**
- * Perguntas de ambiente e a pausa da rolagem suave, compartilhadas pelo motor
- * de movimento (movimento.tsx), pelo cabeçalho e pelas peças de interface.
- * Separado de movimento.tsx para o Fast Refresh: um arquivo de componente só
- * pode exportar componente.
- *
- * (Até 06/11/2026 isto se chamava gsap.ts e também carregava o GSAP. O motor
- * deixou de precisar dele: ver movimento.tsx.)
+ * Ambiente e rolagem compartilhados pelo cabeçalho e pelo motor de movimento.
  */
+import { useEffect } from "react";
+
+export function useMovimento() {
+  useEffect(() => {
+    let ativo = true;
+    let parar: (() => void) | undefined;
+    // Links, menu e conteúdo não dependem do carregamento dos efeitos visuais.
+    void import("./motor-de-movimento")
+      .then(({ iniciarMovimento }) => {
+        if (ativo) parar = iniciarMovimento();
+      })
+      .catch(() => {});
+    return () => {
+      ativo = false;
+      parar?.();
+    };
+  }, []);
+}
 
 /* ------------------------------------------------------------------ */
 /* Pausa da rolagem suave                                                */
@@ -17,7 +29,7 @@ type Rolagem = { stop: () => void; start: () => void };
 let rolagem: Rolagem | null = null;
 let pausas = 0;
 
-/** O motor (movimento.tsx) registra a Lenis aqui ao montar e limpa ao desmontar. */
+/** O motor registra a Lenis ao montar e limpa ao desmontar. */
 export function registrarRolagem(r: Rolagem | null): void {
   rolagem = r;
   if (r && pausas > 0) r.stop();

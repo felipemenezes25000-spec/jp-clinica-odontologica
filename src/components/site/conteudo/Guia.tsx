@@ -29,9 +29,28 @@ export function PaginaDeGuia({
       <main id="conteudo" className="quadro py-[clamp(2rem,1rem+4vw,5rem)]">
         <Trilha itens={trilha} />
         <article className="mt-7 max-w-[50rem]">
-          <h1 className="text-titulo [overflow-wrap:anywhere]">{titulo}</h1>
+          <h1 className="text-[clamp(1.875rem,1.125rem+3.8vw,4.75rem)] leading-none [overflow-wrap:anywhere]">
+            {titulo}
+          </h1>
           <p className="mt-6 max-w-[64ch] text-corpo">{texto.introducao}</p>
           <Revisao data={conteudo.revisadoEm} />
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a
+              href={contatoWhatsApp("duvida")}
+              className="botao botao-acento whitespace-normal text-center"
+              rel="noreferrer"
+            >
+              Falar pelo WhatsApp
+            </a>
+            <a href="#duvidas" className="link inline-flex min-h-11 items-center">
+              Ir para perguntas frequentes
+            </a>
+            {conteudo.video && (
+              <a href="#video-do-guia" className="link inline-flex min-h-11 items-center">
+                Ver vídeo do guia
+              </a>
+            )}
+          </div>
           {caminho === alinhadores && (
             <aside className="cartao mt-7 flex flex-wrap items-center gap-5 p-5">
               <img
@@ -89,6 +108,19 @@ export function PaginaDeGuia({
             <h2 className="text-frase mb-4">Perguntas frequentes</h2>
             <Perguntas perguntas={conteudo.perguntas} link={conteudo.linkContextual} />
           </section>
+          <div className="mt-6">
+            <p className="text-pequeno text-tinta-suave">
+              Estas orientações são gerais. A avaliação individual permite esclarecer o que se
+              aplica ao seu caso.
+            </p>
+            <a
+              href={contatoWhatsApp("agendar")}
+              className="botao botao-acento mt-4 whitespace-normal text-center"
+              rel="noreferrer"
+            >
+              Agendar avaliação pelo WhatsApp
+            </a>
+          </div>
           {conteudo.guiasDoTratamento && (
             <GuiasDoTratamento
               titulo={conteudo.guiasDoTratamento.titulo}
@@ -113,14 +145,7 @@ export function PaginaDeGuia({
               </ul>
             </nav>
           )}
-          <p className="my-6 text-pequeno text-tinta-suave">
-            Estas orientações são gerais. A avaliação individual permite esclarecer o que se aplica
-            ao seu caso.
-          </p>
-          <div className="flex flex-wrap items-center gap-5">
-            <a href={contatoWhatsApp("duvida")} className="botao botao-acento" rel="noreferrer">
-              Falar com a recepção
-            </a>
+          <div className="mt-6 flex flex-wrap items-center gap-5">
             <a href="/como-chegar" className="link">
               Como chegar à JP
             </a>

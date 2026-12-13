@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 import { ponteiroFino, querMenosMovimento, registrarRolagem } from "./ambiente";
 
 /**
@@ -259,38 +257,34 @@ async function montarRolagem(): Promise<() => void> {
 }
 
 /**
- * Monte UMA vez por página. Não desenha nada.
+ * Ativa os efeitos no navegador e devolve a limpeza para a troca de página.
  */
-export function Movimento() {
-  useEffect(() => {
-    const raiz = document.documentElement;
-    const comEfeitos = !querMenosMovimento() && "IntersectionObserver" in window;
-    // Leituras primeiro; só depois as escritas (ver `lerAlvosDosEfeitos`).
-    const alvos = comEfeitos ? lerAlvosDosEfeitos() : null;
-    raiz.dataset["movimento"] = "pronto";
-    const io = prepararEntradas();
+export function iniciarMovimento(): () => void {
+  const raiz = document.documentElement;
+  const comEfeitos = !querMenosMovimento() && "IntersectionObserver" in window;
+  // Leituras primeiro; só depois as escritas (ver `lerAlvosDosEfeitos`).
+  const alvos = comEfeitos ? lerAlvosDosEfeitos() : null;
+  raiz.dataset["movimento"] = "pronto";
+  const io = prepararEntradas();
 
-    let vivo = true;
-    const desmontar: Array<() => void> = [];
+  let vivo = true;
+  const desmontar: Array<() => void> = [];
 
-    if (alvos !== null) {
-      desmontar.push(montarEfeitos(alvos));
-      // A Lenis é um enfeite: se o import dela falhar, a rolagem nativa segue.
-      void montarRolagem()
-        .then((parar) => {
-          if (vivo) desmontar.push(parar);
-          else parar();
-        })
-        .catch(() => {});
-    }
+  if (alvos !== null) {
+    desmontar.push(montarEfeitos(alvos));
+    // Se o import da Lenis falhar, a rolagem nativa segue.
+    void montarRolagem()
+      .then((parar) => {
+        if (vivo) desmontar.push(parar);
+        else parar();
+      })
+      .catch(() => {});
+  }
 
-    return () => {
-      vivo = false;
-      io?.disconnect();
-      desmontar.forEach((f) => f());
-      delete raiz.dataset["movimento"];
-    };
-  }, []);
-
-  return null;
+  return () => {
+    vivo = false;
+    io?.disconnect();
+    desmontar.forEach((f) => f());
+    delete raiz.dataset["movimento"];
+  };
 }

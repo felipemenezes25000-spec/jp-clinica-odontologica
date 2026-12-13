@@ -25,7 +25,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* `--i` (posição na cascata de entrada) SEM herança. Ele só é lido no próprio
- * elemento que o define: [data-item] (movimento.tsx e Secoes.tsx), o <li> do
+ * elemento que o define: [data-item] (motor-de-movimento.ts e Secoes.tsx), o <li> do
  * menu móvel e .linhas-topo (que cai no 0). Herdado, cada `--i` gravado pelo
  * motor de movimento invalidava todo o conteúdo do item: no trace mobile de
  * 04/12/2026 era um recálculo forçado de 178 ms em 1.146 elementos. Sem
@@ -2442,7 +2442,7 @@ textarea.rh-campo {
   }
 }
 
-/* Ímã (data-ima, ver sistema/movimento.tsx): o motor escreve o `translate`
+/* Ímã (data-ima, ver sistema/motor-de-movimento.ts): o motor escreve o `translate`
    seguindo o cursor; a volta tem um leve passo além, como mola. As outras
    transições repetem as do botão, porque esta regra substitui a lista. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
 
 import { TreatmentVideo } from "@/components/site/TreatmentVideo";
 import { MolduraCoroa } from "@/components/site/sistema/Coroa";
@@ -66,16 +66,7 @@ export function Topo({
     <section id="inicio" className="tt-topo fundo-brilho" aria-labelledby="tt-titulo">
       <div className="quadro tt-topo-grade">
         <div className="tt-texto">
-          {/* Na orgânica a primeira coisa é a volta para a lista — quem chegou
-              pela busca pode estar comparando procedimentos. Na paga ela não
-              existe: seria a primeira saída de uma página que a clínica pagou
-              para a pessoa abrir. */}
-          {!anuncio && <TrilhaDoTratamento slug={tratamento.slug} className="mb-2" />}
-          {!anuncio && (
-            <a href="/tratamentos" className="tt-voltar link">
-              <ArrowLeft aria-hidden="true" /> Todos os tratamentos
-            </a>
-          )}
+          {!anuncio && <TrilhaDoTratamento slug={tratamento.slug} className="mb-4" />}
 
           <a href="#depoimentos" className="selo tt-selo">
             <span className="tt-selo-estrelas">
@@ -113,7 +104,7 @@ export function Topo({
             >
               {anuncio
                 ? `Agendar avaliação de ${tratamento.short.toLowerCase()}`
-                : "Agendar avaliação"}
+                : "Agendar pelo WhatsApp"}
               <ArrowUpRight aria-hidden="true" />
             </a>
             <a href={CLINICA.telefoneHref} className="botao botao-chao botao-grande">

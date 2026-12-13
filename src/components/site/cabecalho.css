@@ -24,7 +24,7 @@
     border-bottom-color: var(--borda);
     box-shadow: 0 8px 30px -18px rgb(3 47 1 / 0.25);
   }
-  .cabecalho[data-escondido] {
+  .cabecalho[data-escondido]:not(:has(:focus-visible)) {
     transform: translateY(-100%);
   }
 
@@ -106,8 +106,18 @@
   }
 
   @media (width < 40rem) {
-    .cabecalho-acao[data-icone-celular] {
+    .cabecalho-acao[data-icone-celular="sm"] {
       width: 2.75rem;
+      min-height: 2.75rem;
+      padding-inline: 0;
+      justify-content: center;
+    }
+  }
+
+  @media (width < 48rem) {
+    .cabecalho-acao[data-icone-celular="md"] {
+      width: 2.75rem;
+      min-height: 2.75rem;
       padding-inline: 0;
       justify-content: center;
     }

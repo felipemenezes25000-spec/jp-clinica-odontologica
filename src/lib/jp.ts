@@ -667,13 +667,13 @@ export const NAV = [
   /* Desde 04/12/2026 leva ao índice /tratamentos (página indexável com os oito
      tratamentos), e não mais à âncora da home. */
   { label: "Tratamentos", href: "/tratamentos" },
+  { label: "Guias", href: "/conteudo" },
   { label: "Equipe", href: "/#equipe" },
   { label: "Avaliações", href: "/#depoimentos" },
   { label: "Contato", href: "/#fale" },
   /* Carreiras voltou ao topo a pedido da clínica, em 11/09/2026. É a única
      entrada do menu que não é âncora da home: o portal de vagas é página
-     própria, com URL indexável. Seis itens ainda cabem folgados na barra --
-     medido: a faixa do menu ocupa 377px dos 865px disponíveis em 1440. */
+     própria, com URL indexável. */
   { label: "Carreiras", href: "/carreiras" },
 ];
 

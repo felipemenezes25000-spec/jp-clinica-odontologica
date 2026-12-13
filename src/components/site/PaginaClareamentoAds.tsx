@@ -129,7 +129,7 @@ export function PaginaClareamentoAds({
           id="hero-clareamento"
           linhas={["Clareamento dental", "na Freguesia do Ó"]}
           frase="Descubra valores, horários e como funciona a avaliação antes de decidir. A conversa começa direto com a recepção da JP."
-          rotulo="Valores e horários do clareamento"
+          rotulo={organico ? "Consultar valores no WhatsApp" : "Valores e horários do clareamento"}
           href={wa}
           foto={{
             src: consultorio1Img,

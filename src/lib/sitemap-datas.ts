@@ -15,20 +15,20 @@
  * lastmod fixo neste arquivo mentiria no dia em que uma vaga fosse publicada.
  */
 export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assinatura: string }>> = {
-  "/": { lastmod: "2026-12-12", assinatura: "183e60eef59d04" },
-  "/tratamentos": { lastmod: "2026-12-13", assinatura: "1da3c56c596dea" },
-  "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-12", assinatura: "0bab90f6943acf" },
-  "/tratamentos/clareamento-dental": { lastmod: "2026-12-12", assinatura: "0647db9549986e" },
-  "/tratamentos/restauracoes": { lastmod: "2026-12-13", assinatura: "02963c218bef16" },
-  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-12", assinatura: "1a87c3f807e30c" },
-  "/tratamentos/proteses-dentarias": { lastmod: "2026-12-12", assinatura: "0e659c46a1c155" },
-  "/tratamentos/ortodontia": { lastmod: "2026-12-12", assinatura: "156f5078f6c1fd" },
-  "/tratamentos/odontopediatria": { lastmod: "2026-12-12", assinatura: "0b433f07ebbd21" },
-  "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-12", assinatura: "07ead4657dc248" },
-  "/sobre": { lastmod: "2026-12-12", assinatura: "05e252d1fa527b" },
-  "/como-chegar": { lastmod: "2026-12-12", assinatura: "11b521a317e629" },
-  "/urgencia-odontologica": { lastmod: "2026-12-12", assinatura: "01123d7dcb9432" },
-  "/politica-de-privacidade": { lastmod: "2026-12-12", assinatura: "1b2b3aff8656ae" },
+  "/": { lastmod: "2026-12-13", assinatura: "093424dc6b5ba5" },
+  "/tratamentos": { lastmod: "2026-12-13", assinatura: "124ef9f8c8b48b" },
+  "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-13", assinatura: "0b42608c1dca1c" },
+  "/tratamentos/clareamento-dental": { lastmod: "2026-12-13", assinatura: "17f4bd6b492e36" },
+  "/tratamentos/restauracoes": { lastmod: "2026-12-13", assinatura: "0ae0fb33ee0913" },
+  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-13", assinatura: "05cc589d7a04fc" },
+  "/tratamentos/proteses-dentarias": { lastmod: "2026-12-13", assinatura: "0c3a6687e0536a" },
+  "/tratamentos/ortodontia": { lastmod: "2026-12-13", assinatura: "0b9ffcbfa371d5" },
+  "/tratamentos/odontopediatria": { lastmod: "2026-12-13", assinatura: "0cc32ff30c74de" },
+  "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-13", assinatura: "1e25e668c9e57f" },
+  "/sobre": { lastmod: "2026-12-13", assinatura: "0bed45d8e86363" },
+  "/como-chegar": { lastmod: "2026-12-13", assinatura: "1913c78d72e958" },
+  "/urgencia-odontologica": { lastmod: "2026-12-13", assinatura: "162a4252de5ade" },
+  "/politica-de-privacidade": { lastmod: "2026-12-13", assinatura: "12d3a3a7a06fc1" },
 };
 
 /** Data de inclusão das mídias, separada da data da revisão clínica do guia. */
