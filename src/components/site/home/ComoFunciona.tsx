@@ -78,7 +78,7 @@ export function ComoFunciona() {
             data-ima
             data-item
           >
-            Agendar avaliação
+            Agendar pelo WhatsApp
             <ArrowUpRight aria-hidden="true" />
           </a>
           <a href={CLINICA.telefoneHref} className="botao botao-chao botao-grande" data-item>

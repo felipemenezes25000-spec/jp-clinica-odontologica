@@ -48,14 +48,19 @@ export function TreatmentVideo({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [tocando, setTocando] = useState(false);
-  const [podeAnimar, setPodeAnimar] = useState(false);
+  const [podeAnimar, setPodeAnimar] = useState<boolean | null>(null);
+  // O vídeo já pode ser usado no HTML inicial e enquanto o botão hidrata.
+  const controlesNativos = podeAnimar === null;
   // A escolha de quem apertou "Pausar" vale até apertar "Reproduzir": sair da
   // tela e voltar não pode religar o vídeo (WCAG 2.2.2 — pausar é um direito).
   const pausadoPeloUsuario = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const aplicar = () => setPodeAnimar(!mq.matches);
+    const aplicar = () => {
+      setPodeAnimar(!mq.matches);
+      setTocando(ref.current?.paused === false);
+    };
     aplicar();
     mq.addEventListener("change", aplicar);
     return () => mq.removeEventListener("change", aplicar);
@@ -121,6 +126,7 @@ export function TreatmentVideo({
           muted
           loop
           playsInline
+          controls={controlesNativos}
           preload="none"
           aria-label={descricao}
           onPlay={() => setTocando(true)}
@@ -130,19 +136,21 @@ export function TreatmentVideo({
         {/* WCAG 2.2.2: conteúdo em movimento automático por mais de 5s precisa
             de um jeito de pausar. Em repouso o botão é a chamada para
             reproduzir; tocando, encolhe para o canto e vira Pausar. */}
-        <button
-          key={tocando ? "pausar" : "reproduzir"}
-          ref={botaoRef}
-          type="button"
-          className="animacao-botao"
-          data-estado={tocando ? "tocando" : "parado"}
-          onClick={tocando ? pausarManual : tocarManual}
-          aria-label={
-            tocando ? `Pausar animação: ${descricao}` : `Reproduzir animação: ${descricao}`
-          }
-        >
-          {tocando ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-        </button>
+        {!controlesNativos && (
+          <button
+            key={tocando ? "pausar" : "reproduzir"}
+            ref={botaoRef}
+            type="button"
+            className="animacao-botao"
+            data-estado={tocando ? "tocando" : "parado"}
+            onClick={tocando ? pausarManual : tocarManual}
+            aria-label={
+              tocando ? `Pausar animação: ${descricao}` : `Reproduzir animação: ${descricao}`
+            }
+          >
+            {tocando ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+          </button>
+        )}
       </MolduraCoroa>
 
       {legenda && (

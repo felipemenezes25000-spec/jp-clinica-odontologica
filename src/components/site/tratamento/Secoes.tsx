@@ -176,7 +176,15 @@ export function ParaQuem({ tratamento, foto }: { tratamento: Tratamento; foto: F
  * semântica, não só visual. Embaixo, a primeira repetição do CTA: quem leu o
  * caminho inteiro está no melhor momento para chamar.
  */
-export function Etapas({ tratamento, wa }: { tratamento: Tratamento; wa: string }) {
+export function Etapas({
+  tratamento,
+  wa,
+  anuncio,
+}: {
+  tratamento: Tratamento;
+  wa: string;
+  anuncio: boolean;
+}) {
   const titulo =
     tratamento.etapas.length === 4
       ? `${tratamento.short}, em quatro passos`
@@ -213,7 +221,9 @@ export function Etapas({ tratamento, wa }: { tratamento: Tratamento; wa: string 
           <div data-item>
             <p className="text-frase">Quer conversar sobre o seu caso?</p>
             <p className="text-corpo">
-              Fale com a recepção pelo WhatsApp e combine a sua avaliação.
+              {anuncio
+                ? "Fale com a recepção pelo WhatsApp e combine a sua avaliação."
+                : "A recepção pode explicar como funciona a consulta e o que levar."}
             </p>
           </div>
           <a
@@ -225,7 +235,7 @@ export function Etapas({ tratamento, wa }: { tratamento: Tratamento; wa: string 
             data-ima
             style={passo(1)}
           >
-            Agendar avaliação
+            {anuncio ? "Agendar avaliação" : "Tirar dúvidas no WhatsApp"}
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
@@ -408,7 +418,7 @@ export function Perguntas({ tratamento }: { tratamento: Tratamento }) {
 
 /**
  * O CROSS-SELL SÓ EXISTE NA ORGÂNICA.
- * Numa LP paga, "Outros caminhos de cuidado" e o botão "Ver todos" são duas
+ * Numa LP paga, "Outros caminhos de cuidado" e o botão "Todos os tratamentos" são
  * saídas grandes, no fim da página, para quem acabou de ler sobre o
  * procedimento que a clínica pagou para mostrar. Quem chegou por busca
  * orgânica pode estar comparando e ganha com a lista.
@@ -422,7 +432,7 @@ export function OutrosCaminhos({ outros }: { outros: readonly Tratamento[] }) {
             Outros caminhos de cuidado.
           </h2>
           <a href="/tratamentos" className="botao botao-chao" data-item style={passo(1)}>
-            Ver todos <ArrowUpRight aria-hidden="true" />
+            Todos os tratamentos <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
         <div className="tt-caminhos" data-entra>
@@ -452,7 +462,7 @@ export function OutrosCaminhos({ outros }: { outros: readonly Tratamento[] }) {
  * endereço que a pessoa vai procurar. O botão principal repete o CTA; o
  * telefone fica ao lado para quem prefere ligar.
  */
-export function ChamadaFinal({ wa }: { wa: string }) {
+export function ChamadaFinal({ wa, rotulo }: { wa: string; rotulo: string }) {
   return (
     <section id="fale-com-a-equipe" className="secao-curta" aria-labelledby="tt-chamada">
       <div className="quadro">
@@ -475,7 +485,7 @@ export function ChamadaFinal({ wa }: { wa: string }) {
                 className="button-primary botao-grande"
                 data-ima
               >
-                Agendar avaliação
+                {rotulo}
                 <ArrowUpRight aria-hidden="true" />
               </a>
               <a href={CLINICA.telefoneHref} className="botao botao-claro botao-grande">

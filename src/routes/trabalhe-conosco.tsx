@@ -17,7 +17,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, CircleAlert, RotateCcw, Send, ShieldCheck } from "lucide-react";
+import { Check, CircleAlert, MessageCircle, RotateCcw, Send, ShieldCheck } from "lucide-react";
 
 import consultorioImg from "@/assets/consultorio-2.webp";
 
@@ -34,10 +34,10 @@ import { TelaDeSucesso } from "@/components/site/carreiras/TelaDeSucesso";
 import { rastrearEnvioDeFormulario } from "@/lib/analytics/formulario";
 import { MarcaCoroa, MolduraCoroa } from "@/components/site/sistema/Coroa";
 import { Movimento } from "@/components/site/sistema/movimento";
-import { CLINICA } from "@/lib/jp";
+import { CLINICA, whatsappLink } from "@/lib/jp";
 import { enviarCandidatura, listarVagasPublicas } from "@/lib/rh/api";
 import type { RespostaPortal } from "@/lib/rh/api";
-import { apenasDigitos, mascararTelefone } from "@/lib/rh/formatar";
+import { apenasDigitos, linkWhatsAppRh, mascararTelefone } from "@/lib/rh/formatar";
 import { AREAS, FAIXAS_EXPERIENCIA, PRAZOS_INICIO, VINCULOS } from "@/lib/rh/opcoes";
 import { LIMITES, MESES_RETENCAO_LGPD, candidaturaVazia } from "@/lib/rh/tipos";
 import type {
@@ -56,6 +56,7 @@ import type { ContextoPortal, ErrosPasso } from "@/lib/rh/validar";
 const TITULO = "Trabalhe conosco — JP Clínica Integrada Odontológica";
 const DESCRICAO =
   "Envie sua candidatura para a JP Clínica Integrada Odontológica, na Vila Bruna, região da Freguesia do Ó, em São Paulo.";
+const MENSAGEM_CANDIDATURA = "Olá! Estou me candidatando pelo site da JP e tenho uma dúvida.";
 
 /** Chave única do rascunho. Trocá-la invalida os rascunhos já salvos. */
 const CHAVE_RASCUNHO = "jp-rh-rascunho";
@@ -355,6 +356,8 @@ function PaginaCandidatura() {
   // chegam como `any`. Sem dizer o tipo aqui, a tela inteira perderia a
   // checagem — e `vaga.titulo` num campo que não existe passaria batido.
   const { vagas, config }: RespostaPortal = Route.useLoaderData();
+  const whatsApp =
+    linkWhatsAppRh(config.whatsappRh, MENSAGEM_CANDIDATURA) || whatsappLink(MENSAGEM_CANDIDATURA);
   const { vaga: slugDaUrl = "" }: { vaga?: string } = Route.useSearch();
 
   const [dados, setDados] = useState<Candidatura>(estadoInicial);
@@ -730,6 +733,15 @@ function PaginaCandidatura() {
                 São três partes rápidas. O que você preenche fica guardado neste navegador por 12
                 horas, então dá para parar e voltar depois.
               </p>
+              <a
+                href={whatsApp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="botao botao-chao mt-[var(--ritmo-2)]"
+              >
+                <MessageCircle aria-hidden="true" />
+                Dúvidas no WhatsApp
+              </a>
 
               <div className="cartao cand-lateral-nota">
                 <span className="pastilha" aria-hidden="true">
@@ -866,6 +878,16 @@ function PaginaCandidatura() {
                     <Send aria-hidden="true" />
                   </button>
                 </div>
+                <p className="text-pequeno mt-3 text-right">
+                  <a
+                    href={whatsApp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link inline-flex min-h-11 items-center"
+                  >
+                    Pedir ajuda no WhatsApp
+                  </a>
+                </p>
 
                 {/* Anúncio discreto do estado do envio para quem não vê o botão. */}
                 <p className="sr-only" role="status">

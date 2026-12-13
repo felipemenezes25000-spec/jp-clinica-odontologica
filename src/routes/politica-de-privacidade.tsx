@@ -147,6 +147,17 @@ function PoliticaDePrivacidade() {
               <p data-item className="selo mt-[var(--ritmo-2)]">
                 Última atualização: {ATUALIZADA_EM}
               </p>
+              <div data-item className="mt-[var(--ritmo-2)]">
+                <a
+                  href={CLINICA.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="botao botao-chao max-w-full !whitespace-normal text-center"
+                >
+                  <MessageCircle aria-hidden="true" />
+                  Dúvidas de LGPD no WhatsApp
+                </a>
+              </div>
             </div>
 
             <section data-item aria-labelledby="resumo-titulo" className="cartao politica-resumo">

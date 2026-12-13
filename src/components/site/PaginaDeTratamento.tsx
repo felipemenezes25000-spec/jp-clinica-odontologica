@@ -121,7 +121,11 @@ export function PaginaDeTratamento({
           </div>
         )}
         <ParaQuem tratamento={tratamento} foto={fotos.paraQuem} />
-        <Etapas tratamento={tratamento} wa={wa} />
+        <Etapas
+          tratamento={tratamento}
+          wa={anuncio ? wa : contatoWhatsApp("duvida")}
+          anuncio={anuncio}
+        />
         <ResponsavelTecnica />
         <Avaliacoes />
         <Perguntas tratamento={tratamento} />
@@ -134,7 +138,7 @@ export function PaginaDeTratamento({
             <BlocosOrganicos slug={tratamento.slug} />
           </>
         )}
-        <ChamadaFinal wa={wa} />
+        <ChamadaFinal wa={wa} rotulo={anuncio ? "Agendar avaliação" : "Agendar pelo WhatsApp"} />
       </main>
 
       <Footer />

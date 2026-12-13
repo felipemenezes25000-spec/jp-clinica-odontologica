@@ -83,6 +83,14 @@ function Sobre() {
         <p className="text-corpo mt-[var(--ritmo-2)] max-w-[60ch]">
           <strong>{DESAMBIGUACAO}</strong>
         </p>
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="botao botao-acento mt-4 max-w-full !whitespace-normal text-center"
+        >
+          Falar com a JP no WhatsApp <ArrowUpRight aria-hidden="true" />
+        </a>
 
         <section className="mt-[var(--ritmo-3)]" aria-labelledby="sobre-historia">
           <h2 id="sobre-historia" className="text-frase">
@@ -175,8 +183,13 @@ function Sobre() {
             </div>
           </dl>
           <div className="mt-4 flex flex-wrap gap-3">
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="botao botao-acento">
-              Falar no WhatsApp <ArrowUpRight aria-hidden="true" />
+            <a
+              href={contatoWhatsApp("agendar")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="botao botao-acento"
+            >
+              Agendar pelo WhatsApp <ArrowUpRight aria-hidden="true" />
             </a>
             <a href="/tratamentos" className="botao botao-chao">
               Tratamentos

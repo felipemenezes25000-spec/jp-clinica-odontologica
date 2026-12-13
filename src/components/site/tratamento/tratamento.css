@@ -36,20 +36,6 @@
     }
   }
 
-  .tt-voltar {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    margin-bottom: var(--ritmo-1);
-    color: var(--tinta-suave);
-    font-size: var(--text-pequeno);
-  }
-  .tt-voltar svg {
-    width: 1.05em;
-    height: 1.05em;
-  }
-
   .tt-selo {
     display: flex;
     width: fit-content;

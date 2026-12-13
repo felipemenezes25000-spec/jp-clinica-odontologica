@@ -13,6 +13,27 @@ import { expect, test } from "@playwright/test";
 test.describe("menu móvel abre de verdade", () => {
   test.skip(({ isMobile }) => !isMobile, "O painel só existe abaixo de 1280 px.");
 
+  test("WhatsApp e navegação permanecem disponíveis em uma tela de 320 px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/conteudo");
+    const cabecalho = page.getByRole("banner");
+    const whatsapp = cabecalho.getByRole("link", { name: "Agendar avaliação no WhatsApp" });
+    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/[1-9]\d+\?/u);
+    await expect(whatsapp).toBeInViewport({ ratio: 1 });
+    await whatsapp.click({ trial: true });
+
+    await cabecalho.getByRole("button", { name: "Abrir menu" }).click();
+    const navegacao = page.getByRole("navigation", { name: "Navegação móvel" });
+    await expect(navegacao.getByRole("link", { name: "Guias" })).toHaveAttribute(
+      "href",
+      "/conteudo",
+    );
+    await expect(navegacao.getByRole("link", { name: "Falar no WhatsApp" })).toHaveAttribute(
+      "href",
+      (await whatsapp.getAttribute("href")) ?? "",
+    );
+  });
+
   for (const rota of ["/", "/tratamentos/ortodontia", "/conteudo", "/ortodontia"]) {
     test(`${rota}: o painel cobre a tela e os contatos ficam ao alcance`, async ({ page }) => {
       await page.goto(rota);

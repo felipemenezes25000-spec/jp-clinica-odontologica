@@ -194,7 +194,7 @@ export function Contato() {
               className="botao botao-acento botao-grande"
             >
               <MessageCircle aria-hidden="true" />
-              Agendar avaliação
+              Agendar pelo WhatsApp
               <ArrowUpRight aria-hidden="true" />
             </a>
             <a href={CLINICA.telefoneHref} className="botao botao-claro botao-grande">

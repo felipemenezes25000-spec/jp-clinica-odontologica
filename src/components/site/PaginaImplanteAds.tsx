@@ -130,7 +130,7 @@ export function PaginaImplanteAds({
           id="hero-implantes"
           linhas={["Implantes dentários", "na Freguesia do Ó"]}
           frase="O plano começa na avaliação. Converse com a recepção da JP para entender os exames, as etapas, os valores e os horários antes de decidir."
-          rotulo="Valores e horários de implante"
+          rotulo={organico ? "Consultar valores no WhatsApp" : "Valores e horários de implante"}
           href={wa}
           foto={{
             src: consultorioImplantes1Img,

@@ -17,6 +17,7 @@
   /* ---- A chamada final ----------------------------------------------------- */
   .rodape-topo {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--ritmo-3);
     padding-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
     border-bottom: 1px solid rgb(255 255 255 / 0.12);
@@ -38,6 +39,9 @@
   @media (max-width: 639.98px) {
     .rodape-acoes > * {
       width: 100%;
+      min-width: 0;
+      white-space: normal;
+      text-align: center;
     }
   }
   @media (min-width: 1024px) {

@@ -64,14 +64,17 @@ function Item({
   children: ReactNode;
 }) {
   return (
-    <details className="faq-item" id={id}>
+    <details className="faq-item">
       <summary>
         {titulo}
         <span className="faq-sinal" aria-hidden="true">
           +
         </span>
       </summary>
-      <div className="px-5 pb-5 text-corpo">{children}</div>
+      {/* A âncora dentro dos detalhes revela a resposta até sem JavaScript. */}
+      <div id={id} className="scroll-mt-24 px-5 pb-5 text-corpo">
+        {children}
+      </div>
     </details>
   );
 }
