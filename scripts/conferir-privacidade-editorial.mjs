@@ -9,7 +9,12 @@ const pastasPrivadas = ["docs/content-review", "docs/seo-aeo-geo"];
 const marcadores =
   /docs[/\\](?:content-review|seo-aeo-geo)|faq-250-respostas\.csv|content-review-queue\.csv|JP-FAQ-\d{3}\b|JP-INV-(?:P|Q)\d|fila-por-versao\.csv|mapeamento-intencoes-e-termos\.csv/iu;
 // O acervo completo é dado de servidor. As páginas enviam apenas seus próprios itens.
-const paginas = ["biblioteca.json", "alinhadores-publicados.json"].flatMap((nome) =>
+const paginas = [
+  "biblioteca.json",
+  "alinhadores-publicados.json",
+  "guias-de-tratamentos-conteudo.json",
+  "guias-clinicos-conteudo.json",
+].flatMap((nome) =>
   Object.values(JSON.parse(readFileSync(join(raiz, "src/lib/conteudo", nome), "utf8"))),
 );
 const amostras = paginas.map((pagina) => pagina.perguntas[0].resposta.slice(0, 75));

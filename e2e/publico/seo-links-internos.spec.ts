@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { linksContextuais } from "../../src/lib/conteudo/links-contextuais";
 
 /**
@@ -137,7 +139,7 @@ test.describe("malha de links internos", () => {
     }
   });
 
-  test("as páginas com artigo relacionado linkam o artigo, e as sem artigo não têm o bloco", async ({
+  test("artigos relacionados e guias clínicos aparecem nas páginas previstas", async ({
     request,
   }) => {
     const limpeza = await (await request.get("/tratamentos/limpeza-profilaxia")).text();
@@ -146,7 +148,16 @@ test.describe("malha de links internos", () => {
 
     const ortodontia = await (await request.get("/tratamentos/ortodontia")).text();
     expect(ortodontia).not.toContain("Dúvidas de saúde bucal sobre");
-    expect(ortodontia).not.toMatch(/href="\/conteudo\/[a-z-]+"/u);
+    const guiasPublicados = JSON.parse(
+      readFileSync(join(process.cwd(), "src/lib/conteudo/guias-clinicos-publicados.json"), "utf8"),
+    ) as { caminho: string; tema: { caminho: string } }[];
+    const guiasDeOrtodontia = guiasPublicados
+      .filter(({ tema }) => tema.caminho === "/tratamentos/ortodontia")
+      .map(({ caminho }) => caminho);
+    expect(guiasDeOrtodontia.length).toBeGreaterThan(0);
+    expect([...new Set(pegar(ortodontia, /href="(\/conteudo\/[a-z0-9-]+)"/gu))].sort()).toEqual(
+      guiasDeOrtodontia.sort(),
+    );
 
     // O artigo leva ao tratamento relacionado e ao índice; /conteudo traz um link por card.
     const artigo = await (await request.get("/conteudo/gengiva-sangrando")).text();
