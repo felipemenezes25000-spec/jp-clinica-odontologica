@@ -248,17 +248,29 @@ export function scriptDoPixel(): string | null {
   ].join("");
 }
 
+// A mesma lista decide o que entra no HTML e o que pode executar no navegador.
+const ROTAS_COM_MEDICAO = ["/", "/sobre", "/como-chegar"];
+
+export function scriptsDeMedicao(pathname: string | undefined): { children: string }[] {
+  if (!pathname || !ROTAS_COM_MEDICAO.includes(pathname)) return [];
+  return [...protegerMedicao(scriptDoGTM(), "Gtm"), ...protegerMedicao(scriptDoPixel(), "Pixel")];
+}
+
 /**
  * Tags externas só iniciam em uma página institucional limpa e após aceite.
  * O evento cobre o primeiro aceite na própria página. A escolha já gravada
  * cobre visitas seguintes e o carregamento falha fechado sem armazenamento.
  */
-export function protegerMedicao(script: string | null): { children: string }[] {
+export function protegerMedicao(
+  script: string | null,
+  tag: "Gtm" | "Pixel",
+): { children: string }[] {
   if (script === null) return [];
   const children = [
-    "(function(){var iniciado=false;",
+    // O head pode ser reinserido ao voltar de uma página clínica via SPA.
+    `(function(){if(window.__jpGuarda${tag})return;window.__jpGuarda${tag}=1;var iniciado=false;`,
     "function permitido(){var u=window.location;",
-    "if(!['/','/sobre','/como-chegar'].includes(u.pathname)||u.search||u.hash)return false;",
+    `if(!${JSON.stringify(ROTAS_COM_MEDICAO)}.includes(u.pathname)||u.search||u.hash)return false;`,
     "try{if(localStorage.getItem('jp:consentimento')!=='aceito')return false;",
     "if(document.referrer){var r=new URL(document.referrer);if(r.pathname!=='/'||r.search)return false;}return true;}catch(e){return false;}}",
     "function iniciar(){if(iniciado||!permitido())return;iniciado=true;",

@@ -17,9 +17,7 @@ import { RastreioDeContato } from "@/components/site/RastreioDeContato";
 import { AvisoDeCookies } from "@/components/site/AvisoDeCookies";
 import {
   SCRIPT_CONSENTIMENTO,
-  protegerMedicao,
-  scriptDoGTM,
-  scriptDoPixel,
+  scriptsDeMedicao,
   SCRIPT_CLIQUES_ANTES,
 } from "@/lib/analytics/scripts";
 
@@ -148,7 +146,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 }
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -216,16 +214,13 @@ export const Route = createRootRoute({
      * só respeita o padrão que já estava no `dataLayer` quando o container
      * subiu; inverter estes dois itens é medir primeiro e perguntar depois.
      *
-     * Os dois containers saem da lista quando não há ID configurado — e é assim
-     * que este site roda hoje. `.filter(Boolean)` não é economia de linha: é o
-     * que garante que, sem GTM e sem Pixel, NADA é pedido à rede e nada muda no
-     * tempo de carregamento.
+     * Só a última rota corresponde à página aberta. A raiz "/" também está
+     * presente nos tratamentos, onde os containers ficam fora do HTML.
      */
     scripts: [
       { children: SCRIPT_CONSENTIMENTO },
       { children: SCRIPT_CLIQUES_ANTES },
-      ...protegerMedicao(scriptDoGTM()),
-      ...protegerMedicao(scriptDoPixel()),
+      ...scriptsDeMedicao(matches.at(-1)?.pathname),
     ],
   }),
 
