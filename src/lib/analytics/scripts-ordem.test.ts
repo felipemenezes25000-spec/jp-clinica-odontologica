@@ -13,33 +13,49 @@ afterEach(() => {
   vi.resetModules();
 });
 
-async function scriptsDoHead(): Promise<string[]> {
+async function scriptsDoHead(pathname = "/"): Promise<string[]> {
   vi.resetModules();
   const { Route } = await import("@/routes/__root");
-  const head = (
-    Route.options.head as (() => { scripts?: { children?: string }[] }) | undefined
-  )?.();
+  type Contexto = { matches: { pathname: string }[] };
+  const montar = Route.options.head as (ctx: Contexto) => { scripts?: { children?: string }[] };
+  const head = montar({ matches: [{ pathname: "/" }, { pathname }] });
   return (head?.scripts ?? []).map((s) => s.children ?? "");
 }
 
 describe("ordem dos scripts de medição no head", () => {
-  it("consentimento < cliques antes < GTM < Pixel", async () => {
-    vi.stubEnv("VITE_GTM_ID", "GTM-ABC1234");
-    vi.stubEnv("VITE_META_PIXEL_ID", "1234567890123");
-    const s = await scriptsDoHead();
-    const indice = (trecho: string) => s.findIndex((x) => x.includes(trecho));
+  it.each(["/tratamentos", "/tratamentos/ortodontia", "/crc", "/sobre/equipe"])(
+    "omite os dois containers no HTML de %s mesmo com IDs configurados",
+    async (pathname) => {
+      vi.stubEnv("VITE_GTM_ID", "GTM-ABC1234");
+      vi.stubEnv("VITE_META_PIXEL_ID", "1234567890123");
+      const scripts = await scriptsDoHead(pathname);
+      expect(scripts).toHaveLength(2);
+      expect(scripts[0]).toContain("'consent','default'");
+      expect(scripts[1]).toContain("__jpPararCliquesAntes");
+      expect(scripts.join("")).not.toMatch(/googletagmanager|facebook/u);
+    },
+  );
 
-    const consent = indice("'consent','default'");
-    const cliques = indice("__jpPararCliquesAntes");
-    const gtm = indice("googletagmanager.com/gtm.js");
-    const pixel = indice("fbevents.js");
+  it.each(["/", "/sobre", "/como-chegar"])(
+    "consentimento < cliques antes < GTM < Pixel em %s",
+    async (pathname) => {
+      vi.stubEnv("VITE_GTM_ID", "GTM-ABC1234");
+      vi.stubEnv("VITE_META_PIXEL_ID", "1234567890123");
+      const s = await scriptsDoHead(pathname);
+      const indice = (trecho: string) => s.findIndex((x) => x.includes(trecho));
 
-    expect(consent).toBe(0);
-    for (const i of [consent, cliques, gtm, pixel]) expect(i).toBeGreaterThanOrEqual(0);
-    expect(consent).toBeLessThan(cliques);
-    expect(cliques).toBeLessThan(gtm);
-    expect(gtm).toBeLessThan(pixel);
-  });
+      const consent = indice("'consent','default'");
+      const cliques = indice("__jpPararCliquesAntes");
+      const gtm = indice("googletagmanager.com/gtm.js");
+      const pixel = indice("fbevents.js");
+
+      expect(consent).toBe(0);
+      for (const i of [consent, cliques, gtm, pixel]) expect(i).toBeGreaterThanOrEqual(0);
+      expect(consent).toBeLessThan(cliques);
+      expect(cliques).toBeLessThan(gtm);
+      expect(gtm).toBeLessThan(pixel);
+    },
+  );
 
   it("sem IDs só ficam os dois scripts inertes, e nada vai à rede", async () => {
     vi.stubEnv("VITE_GTM_ID", "");
