@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { FloatingCTA } from "@/components/site/FloatingCTA";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -20,7 +22,13 @@ const dataBR = (iso: string) => iso.split("-").reverse().join("/");
 const ONDE_FICA = `A ${CLINICA.nome} fica na ${CLINICA.local.logradouro} — ${CLINICA.local.bairro}, região da ${HISTORIA.regiaoAtual}, em ${CLINICA.local.cidade}. Atendemos ${CLINICA.horario.toLowerCase()}.`;
 
 /** Página de um artigo clínico aprovado. Todo o texto vem do HTML do servidor. */
-export function PaginaDeArtigo({ artigo }: { artigo: Artigo }) {
+export function PaginaDeArtigo({
+  artigo,
+  complemento,
+}: {
+  artigo: Artigo;
+  complemento?: ReactNode;
+}) {
   const tratamento = tratamentoDoArtigo(artigo.slug);
   const leiaTambem = outrosArtigos(artigo.slug, 3);
   // Mensagem NEUTRA de propósito: não cita o tema de saúde do artigo. Quem lê
@@ -137,6 +145,7 @@ export function PaginaDeArtigo({ artigo }: { artigo: Artigo }) {
             em {dataBR(artigo.publicadoEm)}.
           </p>
         </article>
+        {complemento}
       </main>
       <Footer />
       {/* O CTA que acompanha a rolagem: no celular, a barra fixa com telefone e
