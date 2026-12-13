@@ -17,7 +17,8 @@ import {
   URGENCIA,
 } from "@/lib/jp";
 import { ARTIGOS, type Artigo } from "@/lib/conteudo/artigos";
-import { paginasDeNavegacao } from "@/lib/descoberta-publica";
+import { paginasCanonicas, paginasDeNavegacao } from "@/lib/descoberta-publica";
+import { bibliotecaPublicada } from "@/lib/biblioteca-descoberta";
 
 /**
  * /llms.txt — um resumo em Markdown dos FATOS que o site já publica.
@@ -129,7 +130,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
     l.push("");
   }
   l.push(...navegacaoPublica(artigos));
-  l.push(`- Texto integral dos artigos e dos tratamentos: ${SITE_URL}/llms-full.txt`);
+  l.push(`- Textos, perguntas e fontes das páginas públicas: ${SITE_URL}/llms-full.txt`);
   l.push("");
   l.push(
     "_Informação institucional. Não substitui avaliação clínica individual. Fonte: o próprio site da clínica._",
@@ -196,6 +197,25 @@ export function gerarLlmsFullTxt(artigos: readonly Artigo[] = ARTIGOS): string {
         for (const r of a.referencias) l.push(`- ${r.titulo} (${r.fonte}): ${r.url}`);
         l.push("");
       }
+    }
+  }
+  for (const { caminho, titulo } of paginasCanonicas(artigos)) {
+    const pagina = bibliotecaPublicada[caminho];
+    if (!pagina || (!pagina.textos.length && !pagina.perguntas.length)) continue;
+    l.push(
+      `## ${titulo}`,
+      `URL: ${SITE_URL}${caminho}`,
+      `Revisão do conteúdo: ${pagina.revisadoEm}.`,
+      "",
+    );
+    for (const texto of pagina.textos) {
+      l.push(`### ${texto.titulo}`, texto.introducao, "");
+      for (const secao of texto.secoes) l.push(`#### ${secao.titulo}`, secao.texto, "");
+      if (texto.fontes.length) l.push("Fontes:", ...texto.fontes.map((url) => `- ${url}`), "");
+    }
+    for (const faq of pagina.perguntas) {
+      l.push(`### ${faq.pergunta}`, faq.resposta, "");
+      if (faq.fontes.length) l.push("Fontes:", ...faq.fontes.map((url) => `- ${url}`), "");
     }
   }
   l.push(

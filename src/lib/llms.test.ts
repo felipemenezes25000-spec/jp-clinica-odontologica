@@ -6,6 +6,8 @@ import { describe, expect, it } from "vitest";
 import { ARTIGOS } from "./conteudo/artigos";
 import { AVALIACOES, CLINICA, EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS } from "./jp";
 import { gerarLlmsFullTxt, gerarLlmsTxt } from "./llms";
+import { bibliotecaPublicada } from "./biblioteca-descoberta";
+import { paginasCanonicas } from "./descoberta-publica";
 
 const txt = gerarLlmsTxt();
 
@@ -120,6 +122,22 @@ describe("/llms-full.txt", () => {
 
   it("não publica preço", () => {
     expect(completo).not.toMatch(/R\$\s?\d/u);
+  });
+
+  it("reproduz as perguntas, os textos e as fontes da biblioteca vinculados às páginas públicas", () => {
+    const caminhos = new Set(paginasCanonicas().map((p) => p.caminho));
+    for (const [caminho, pagina] of Object.entries(bibliotecaPublicada)) {
+      expect(caminhos, caminho).toContain(caminho);
+      for (const faq of pagina.perguntas) {
+        expect(completo.includes(`### ${faq.pergunta}\n${faq.resposta}`), faq.pergunta).toBe(true);
+        for (const fonte of faq.fontes) expect(completo.includes(fonte), fonte).toBe(true);
+      }
+      for (const texto of pagina.textos) {
+        expect(completo.includes(texto.introducao), texto.titulo).toBe(true);
+        for (const secao of texto.secoes)
+          expect(completo.includes(secao.texto), secao.titulo).toBe(true);
+      }
+    }
   });
 });
 

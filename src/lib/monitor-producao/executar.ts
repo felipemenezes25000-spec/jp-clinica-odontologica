@@ -5,7 +5,7 @@
  *
  * LIMITE DE REQUISIÇÕES: sequencial, com pausa entre pedidos e teto de URLs.
  * Se o sitemap crescer além do teto o monitor REPROVA em vez de pular URLs em
- * silêncio. O limite padrão cobre os 100 destinos do catálogo autorizado.
+ * silêncio. O limite padrão cobre os 100 destinos atuais e mais 50 futuras publicações.
  * Também confere os dois sitemaps, 3 slugs 404, robots, llms.txt,
  * llms-full.txt, http→https e (só em https com www) o apex.
  */
@@ -69,7 +69,7 @@ export async function verificarProducao(op: OpcoesDoMonitor): Promise<ResultadoD
   const buscar: Buscar = op.buscar ?? ((u, i) => fetch(u, i));
   const esperar = op.esperar ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms)));
   const pausaMs = op.pausaMs ?? 150;
-  const maxUrls = op.maxUrls ?? 100;
+  const maxUrls = op.maxUrls ?? 150;
   const tentativas = op.tentativas ?? 3;
   const sufixo = op.sufixo ?? Math.random().toString(36).slice(2, 8);
   const https = base.startsWith("https://");
