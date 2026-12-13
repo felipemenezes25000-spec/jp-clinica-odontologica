@@ -101,7 +101,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
   l.push("");
   l.push("## Tratamentos com página própria");
   for (const t of TRATAMENTOS)
-    l.push(`- [${t.titulo}](${SITE_URL}/tratamentos/${t.slug}): ${t.desc}`);
+    l.push(`- [${t.titulo}](${SITE_URL}/tratamentos/${t.slug}): ${t.desc} ${t.manifesto}`);
   l.push("");
   l.push("## Outras áreas e públicos atendidos");
   for (const c of CUIDADOS_COMPLEMENTARES) l.push(`- ${linhaDaArea(c, artigos)}`);
@@ -161,7 +161,7 @@ export function gerarLlmsFullTxt(artigos: readonly Artigo[] = ARTIGOS): string {
     l.push(`### ${t.titulo}`);
     l.push(`URL: ${SITE_URL}/tratamentos/${t.slug}`);
     l.push("");
-    l.push(t.desc);
+    l.push(t.desc, "", t.manifesto);
     l.push("");
     for (const f of t.faq) {
       l.push(`**${f.q}**`);

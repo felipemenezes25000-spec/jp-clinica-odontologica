@@ -28,6 +28,14 @@ describe("/llms.txt", () => {
     for (const t of TRATAMENTOS) expect(txt).toContain(`${SITE_URL}/tratamentos/${t.slug}`);
   });
 
+  it("inclui a apresentação de cada tratamento publicada na página, inclusive a oferta da ortodontia", () => {
+    const completo = gerarLlmsFullTxt();
+    for (const tratamento of TRATAMENTOS) {
+      expect(txt.includes(tratamento.manifesto), tratamento.slug).toBe(true);
+      expect(completo.includes(tratamento.manifesto), tratamento.slug).toBe(true);
+    }
+  });
+
   it("lista a equipe atual e a responsável técnica", () => {
     expect(txt).toContain(RESPONSAVEL_TECNICA.registro);
     for (const p of EQUIPE) expect(txt).toContain(p.nome);

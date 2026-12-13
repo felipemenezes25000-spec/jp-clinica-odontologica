@@ -7,7 +7,7 @@ const vite = await createServer({
   configFile: false,
   root: raiz,
   resolve: { alias: { "@": join(raiz, "src") } },
-  server: { middlewareMode: true, hmr: false, watch: null },
+  server: { middlewareMode: true, ws: false, hmr: false, watch: null },
   appType: "custom",
   logLevel: "error",
 });
