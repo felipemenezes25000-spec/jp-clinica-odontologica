@@ -2,6 +2,7 @@ import {
   DESTINOS_COMPLEMENTARES_PUBLICADOS,
   type DestinoComplementarPublicado,
 } from "./destinos-complementares";
+import { CAPITULOS_DE_ALINHADORES } from "./indice-de-alinhadores";
 
 const TEMAS = [
   {
@@ -74,6 +75,11 @@ const TEMAS = [
       "higiene-de-aparelho-fixo",
       "transferencia-tratamento-ortodontico",
     ],
+  },
+  {
+    id: "alinhadores",
+    titulo: "Alinhadores transparentes e Invisalign",
+    slugs: CAPITULOS_DE_ALINHADORES.map(({ caminho }) => caminho.slice("/conteudo/".length)),
   },
   {
     id: "restauracoes",

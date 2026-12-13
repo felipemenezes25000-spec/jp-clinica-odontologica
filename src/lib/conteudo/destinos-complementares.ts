@@ -1,3 +1,8 @@
+import {
+  CAPITULOS_DE_ALINHADORES,
+  REVISAO_DO_LOTE_DE_ALINHADORES,
+} from "./indice-de-alinhadores.ts";
+
 export type DestinoComplementarPublicado = {
   caminho: string;
   titulo: string;
@@ -331,4 +336,8 @@ export const DESTINOS_COMPLEMENTARES_PUBLICADOS: readonly DestinoComplementarPub
     titulo: "Como encontrar atendimento odontológico pelo SUS em São Paulo?",
     revisadoEm: "2026-12-12",
   },
+  ...CAPITULOS_DE_ALINHADORES.map((capitulo) => ({
+    ...capitulo,
+    revisadoEm: REVISAO_DO_LOTE_DE_ALINHADORES,
+  })),
 ];

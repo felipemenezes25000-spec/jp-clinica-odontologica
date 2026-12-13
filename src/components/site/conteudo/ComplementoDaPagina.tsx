@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import type { ConteudoComLinkContextual, LinkContextual } from "@/lib/conteudo/links-contextuais";
+import { LinkNoTrecho } from "./LinkNoTrecho";
 import type { ConteudoPublicado } from "@/lib/biblioteca-descoberta";
 import { RESPONSAVEL_TECNICA as rt, SITE_URL } from "@/lib/jp";
 import "../home/faq.css";
@@ -36,7 +38,7 @@ export function Fontes({ links }: { links: readonly string[] }) {
           return (
             <li key={link} className="[overflow-wrap:anywhere]">
               <a
-                href={local ? url.pathname : link}
+                href={local ? url.pathname + url.search + url.hash : link}
                 className="link"
                 rel={local ? undefined : "noreferrer"}
               >
@@ -51,9 +53,17 @@ export function Fontes({ links }: { links: readonly string[] }) {
   );
 }
 
-function Item({ titulo, children }: { titulo: string; children: ReactNode }) {
+function Item({
+  id,
+  titulo,
+  children,
+}: {
+  id?: string | undefined;
+  titulo: string;
+  children: ReactNode;
+}) {
   return (
-    <details className="faq-item">
+    <details className="faq-item" id={id}>
       <summary>
         {titulo}
         <span className="faq-sinal" aria-hidden="true">
@@ -64,7 +74,15 @@ function Item({ titulo, children }: { titulo: string; children: ReactNode }) {
     </details>
   );
 }
-export function Secoes({ texto, interna = false }: { texto: Texto; interna?: boolean }) {
+export function Secoes({
+  texto,
+  interna = false,
+  link,
+}: {
+  texto: Texto;
+  interna?: boolean;
+  link?: LinkContextual | undefined;
+}) {
   const Titulo = interna ? "h3" : "h2";
   return (
     <>
@@ -84,6 +102,7 @@ export function Secoes({ texto, interna = false }: { texto: Texto; interna?: boo
                 </>
               )}
             </p>
+            <LinkNoTrecho titulo={s.titulo} link={link} />
           </section>
         );
       })}
@@ -91,12 +110,19 @@ export function Secoes({ texto, interna = false }: { texto: Texto; interna?: boo
   );
 }
 
-export function Perguntas({ perguntas }: { perguntas: ConteudoPublicado["perguntas"] }) {
+export function Perguntas({
+  perguntas,
+  link,
+}: {
+  perguntas: ConteudoPublicado["perguntas"];
+  link?: LinkContextual | undefined;
+}) {
   return (
     <div className="grid gap-3">
       {perguntas.map((p) => (
-        <Item key={p.pergunta} titulo={p.pergunta}>
+        <Item key={p.pergunta} id={p.id} titulo={p.pergunta}>
           <p className="whitespace-pre-line text-tinta-suave">{p.resposta}</p>
+          <LinkNoTrecho titulo={p.pergunta} link={link} />
           <Fontes links={p.fontes} />
         </Item>
       ))}
@@ -104,13 +130,14 @@ export function Perguntas({ perguntas }: { perguntas: ConteudoPublicado["pergunt
   );
 }
 
-function Textos({ textos }: { textos: readonly Texto[] }) {
+function Textos({ textos, link }: { textos: readonly Texto[]; link?: LinkContextual | undefined }) {
   return (
     <div className="grid gap-3">
       {textos.map((t) => (
         <Item key={t.titulo} titulo={t.titulo}>
           <p>{t.introducao}</p>
-          <Secoes texto={t} interna />
+          <Secoes texto={t} interna link={link} />
+          <LinkNoTrecho titulo={t.titulo} link={link} />
           <Fontes links={t.fontes} />
         </Item>
       ))}
@@ -122,13 +149,14 @@ export function ComplementoDaPagina({
   conteudo,
   inicio = false,
 }: {
-  conteudo: ConteudoPublicado | null;
+  conteudo: ConteudoComLinkContextual | null;
   inicio?: boolean;
 }) {
   if (!conteudo) return null;
   const { textos, perguntas } = conteudo;
   return (
     <section
+      id="orientacoes-e-duvidas"
       aria-label="Orientações e dúvidas"
       className="mx-auto my-12 w-[min(100%-2rem,48rem)] text-tinta"
     >
@@ -169,8 +197,8 @@ export function ComplementoDaPagina({
           </>
         ) : (
           <>
-            <Textos textos={textos} />
-            <Perguntas perguntas={perguntas} />
+            <Textos textos={textos} link={conteudo.linkContextual} />
+            <Perguntas perguntas={perguntas} link={conteudo.linkContextual} />
           </>
         )}
       </div>

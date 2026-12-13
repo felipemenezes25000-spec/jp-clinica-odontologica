@@ -178,8 +178,11 @@ describe("descrições", () => {
   });
 
   it("a urgência está na FAQ e no llms.txt, com o horário de URGENCIA", () => {
-    const faq = FAQ_SITE.find((f) => f.q === "Vocês atendem urgência?");
-    expect(faq?.a).toContain(URGENCIA.horario.toLowerCase());
+    const faq = FAQ_SITE.find((f) => f.q === "Em que horário a JP atende urgência odontológica?");
+    const horarioNoTexto = faq?.a
+      .replace(/\bdas (?=\d)/gu, "")
+      .replace(/\b(\d{1,2})h\b/gu, (_, hora: string) => `${hora.padStart(2, "0")}:00`);
+    expect(horarioNoTexto).toContain(URGENCIA.horario.toLowerCase());
     expect(faq?.a).toContain(CLINICA.telefoneFixo);
     expect(gerarLlmsTxt()).toContain(`${SITE_URL}/urgencia-odontologica`);
   });

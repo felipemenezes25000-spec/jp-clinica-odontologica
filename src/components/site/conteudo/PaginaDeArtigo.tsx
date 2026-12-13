@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import type { LinkContextual } from "@/lib/conteudo/links-contextuais";
+import { LinkNoTrecho } from "./LinkNoTrecho";
 
 import { FloatingCTA } from "@/components/site/FloatingCTA";
 import { Footer } from "@/components/site/Footer";
@@ -25,9 +27,11 @@ const ONDE_FICA = `A ${CLINICA.nome} fica na ${CLINICA.local.logradouro} — ${C
 export function PaginaDeArtigo({
   artigo,
   complemento,
+  linkContextual,
 }: {
   artigo: Artigo;
   complemento?: ReactNode;
+  linkContextual?: LinkContextual | undefined;
 }) {
   const tratamento = tratamentoDoArtigo(artigo.slug);
   const leiaTambem = outrosArtigos(artigo.slug, 3);
@@ -68,6 +72,7 @@ export function PaginaDeArtigo({
             <section key={s.titulo} className="mt-[var(--ritmo-3)]">
               <h2 className="text-frase">{s.titulo}</h2>
               <p className="text-corpo mt-[var(--ritmo-1)]">{s.texto}</p>
+              <LinkNoTrecho titulo={s.titulo} link={linkContextual} />
             </section>
           ))}
 

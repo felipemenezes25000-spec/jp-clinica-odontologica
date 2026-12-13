@@ -35,7 +35,7 @@ Botão **Ler avaliações**. Nada é editado aqui, então comece por isto enquan
 
 Saia com três coisas anotadas:
 
-- **Os textos reais.** Os depoimentos publicados no site vieram de um agregador terceiro (DentMap), que capturou só parte das avaliações. Está registrado em [`src/lib/jp.ts:238`](../src/lib/jp.ts): *"vale conferir na ficha do Google e, se possível, ampliar a seleção. Não acrescente depoimento que não exista lá."* Agora dá para conferir na fonte.
+- **Os textos reais.** Os depoimentos publicados no site vieram de um agregador terceiro (DentMap), que capturou só parte das avaliações. Está registrado em [`src/lib/jp.ts:238`](../src/lib/jp.ts): _"vale conferir na ficha do Google e, se possível, ampliar a seleção. Não acrescente depoimento que não exista lá."_ Agora dá para conferir na fonte.
 - **As avaliações sem resposta.** Provavelmente a maioria das 192. Ver §5.
 - **Qualquer avaliação suspeita** — sem texto, de perfil sem histórico, de concorrente. Ver §8.
 
@@ -65,17 +65,17 @@ Em 17/08/2027 este número vira 25, junto com `HISTORIA.anos`. Anote nos dois lu
 
 ### 1.3 Cadastrar os serviços — 40 min
 
-**Editar serviços.** Hoje não há nenhum, e é o campo que mais alimenta a busca por procedimento ("implante dentário perto de mim"). Comece pelos oito de `TRATAMENTOS`, com a descrição que o site já publica — reaproveitar garante que as duas superfícies digam a mesma coisa:
+**Editar serviços.** Revise os itens existentes usando o catálogo da clínica e as descrições já publicadas no site. A tabela reúne os oito serviços do catálogo original.
 
-| Serviço | Descrição para colar |
-| --- | --- |
-| Implantes dentários | Reabilitação de dentes ausentes com planejamento individual e acompanhamento profissional em cada etapa. |
-| Próteses dentárias | Soluções protéticas fixas ou removíveis planejadas para apoiar mastigação, conforto e harmonia do sorriso. |
-| Aparelhos e ortodontia | Alinhamento dos dentes e acompanhamento da mordida por meio de planejamento ortodôntico individualizado. |
-| Odontopediatria | Cuidado odontológico para crianças com linguagem simples, acolhimento e construção gradual de confiança. |
-| Clareamento dental | Protocolos de clareamento indicados após avaliação, respeitando as características e a sensibilidade de cada paciente. |
-| Restaurações | Recuperação de dentes comprometidos por cárie ou perda de estrutura, buscando função, forma e integração estética. |
-| Limpeza e profilaxia | Remoção de placa e tártaro, com orientação de higiene e acompanhamento preventivo individualizado. |
+| Serviço                | Descrição para colar                                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Implantes dentários    | Reabilitação de dentes ausentes com planejamento individual e acompanhamento profissional em cada etapa.               |
+| Próteses dentárias     | Soluções protéticas fixas ou removíveis planejadas para apoiar mastigação, conforto e harmonia do sorriso.             |
+| Aparelhos e ortodontia | Alinhamento dos dentes e acompanhamento da mordida por meio de planejamento ortodôntico individualizado.               |
+| Odontopediatria        | Cuidado odontológico para crianças com linguagem simples, acolhimento e construção gradual de confiança.               |
+| Clareamento dental     | Protocolos de clareamento indicados após avaliação, respeitando as características e a sensibilidade de cada paciente. |
+| Restaurações           | Recuperação de dentes comprometidos por cárie ou perda de estrutura, buscando função, forma e integração estética.     |
+| Limpeza e profilaxia   | Remoção de placa e tártaro, com orientação de higiene e acompanhamento preventivo individualizado.                     |
 | Harmonização orofacial | Botox, preenchimento e skinbooster quando indicados, sempre mediante avaliação profissional e planejamento individual. |
 
 E não pare nos oito. A clínica informou em 15/09/2026 que atende outras nove áreas, agora em `CUIDADOS_COMPLEMENTARES` (`src/lib/jp.ts`) e publicadas na home como lista:
@@ -84,7 +84,7 @@ E não pare nos oito. A clínica informou em 15/09/2026 que atende outras nove �
 
 Cadastre cada uma como serviço, sem descrição inventada — o nome já responde a busca, e descrição de procedimento clínico que a clínica não revisou é o tipo de texto que não se escreve por conta própria. As três últimas são as de maior retorno: quase nenhuma clínica da região cadastra atendimento a idosos ou a pacientes com necessidades especiais, e quem procura por elas procura por elas.
 
-**Não escreva "Invisalign".** A clínica citou o nome sem ter certeza do credenciamento. Sem contrato, é alinhadores transparentes — o registro está em `A_CONFIRMAR`, no mesmo arquivo.
+Em 12/12/2026, a gestão confirmou a oferta e o credenciamento individual de Amanda, CROSP 169.185, no sistema Invisalign. A ficha já contém os serviços Alinhadores ortodônticos e Invisalign. Mantenha uma entrada por serviço e descreva a oferta conforme o site.
 
 Nenhum serviço recebe preço. Preço na ficha é preço como chamariz, que o §19 do `ANUNCIAR.md` já veta.
 
@@ -94,14 +94,14 @@ Este é o item de maior impacto visual. A foto que a ficha exibe hoje é captura
 
 O repositório tem 40+ fotos reais em `src/assets/` que nunca chegaram ao Google:
 
-| Categoria na ficha | Arquivos |
-| --- | --- |
-| Exterior | `fachada-2026-completa.webp` — placa nova, com o WhatsApp certo. **Nunca** `fachada.webp` nem `fachada-letreiro.webp`: mostram a placa antiga, com o número clonado (§1.5) |
-| Recepção e espera | `recepcao.webp`, `recepcao-completa.webp`, `sala-espera-ortodontia-completa.webp`, `cantinho-cafe.webp` |
-| Consultórios | `consultorio-1.webp`, `consultorio-2.webp`, `consultorio-cadeira-lilas.webp`, `consultorio-janela.webp`, `consultorio-implantes-1.webp`, `consultorio-implantes-2.webp`, `consultorio-bancada.webp`, `consultorio-wide.webp` |
-| Estrutura | `esterilizacao.webp`, `equipamento.webp`, `escritorio.webp` |
-| Equipe | `juliana-pelisser.webp`, `jeferson-barbosa.webp`, `ana-beatriz.webp`, `hugo-leonardo.webp`, `leonardo-aversa.webp`, `daniela-morello-braga.webp` |
-| Logo | `docs/marca/logo-jp.png` |
+| Categoria na ficha | Arquivos                                                                                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Exterior           | `fachada-2026-completa.webp` — placa nova, com o WhatsApp certo. **Nunca** `fachada.webp` nem `fachada-letreiro.webp`: mostram a placa antiga, com o número clonado (§1.5)                                                   |
+| Recepção e espera  | `recepcao.webp`, `recepcao-completa.webp`, `sala-espera-ortodontia-completa.webp`, `cantinho-cafe.webp`                                                                                                                      |
+| Consultórios       | `consultorio-1.webp`, `consultorio-2.webp`, `consultorio-cadeira-lilas.webp`, `consultorio-janela.webp`, `consultorio-implantes-1.webp`, `consultorio-implantes-2.webp`, `consultorio-bancada.webp`, `consultorio-wide.webp` |
+| Estrutura          | `esterilizacao.webp`, `equipamento.webp`, `escritorio.webp`                                                                                                                                                                  |
+| Equipe             | `juliana-pelisser.webp`, `jeferson-barbosa.webp`, `ana-beatriz.webp`, `hugo-leonardo.webp`, `leonardo-aversa.webp`, `daniela-morello-braga.webp`                                                                             |
+| Logo               | `docs/marca/logo-jp.png`                                                                                                                                                                                                     |
 
 `esterilizacao.webp` merece destaque: sala de esterilização é o que um paciente novo procura e quase nenhuma clínica mostra.
 
@@ -113,9 +113,9 @@ O Google converte de webp sem problema, mas se o painel recusar algum arquivo, e
 
 A placa antiga mostrava **9 7169-4647**, um número que foi clonado e desativado. O oficial é o do site, **(11) 97616-5117** (`CLINICA.whatsapp` em [`src/lib/jp.ts`](../src/lib/jp.ts)). A clínica trocou a placa, e a foto de 21/09/2026 já mostra o número certo:
 
-| Foto | WhatsApp na placa | Pode publicar? |
-| --- | --- | --- |
-| `fachada-2026-completa.webp` (21/09/2026) | **(11) 97616-5117** | sim, inteira |
+| Foto                                                   | WhatsApp na placa         | Pode publicar?         |
+| ------------------------------------------------------ | ------------------------- | ---------------------- |
+| `fachada-2026-completa.webp` (21/09/2026)              | **(11) 97616-5117**       | sim, inteira           |
 | `fachada.webp`, `fachada-letreiro.webp` (placa antiga) | **9 7169-4647** — clonado | **não**, nem recortada |
 
 As fotos antigas continuam no repositório porque o kit de Instagram gera derivados a partir de `fachada.webp` (`social/instagram/source/scripts/preparar-fotos.py`), mas saíram do site: a galeria usa a foto nova, e a prévia de link das páginas de tratamento (`og:image`) passou a ser `fachada-2026-previa.jpg`, um recorte horizontal dela.
@@ -141,7 +141,7 @@ Antes de mudar, **abra o formulário de endereço e veja o que está no campo Ba
 
 Endereço divergente entre site e ficha é dos sinais que mais pesam em ranqueamento local, mas isso só vale para divergência de verdade. Confirme qual dos dois casos é o seu antes de tocar no campo.
 
-**A categoria.** A ficha exibe "Clínica odontológica", que é a categoria principal correta. O que falta são as secundárias, e elas pesam para busca por procedimento. Candidatas, dado o que o site oferece: *Dentista*, *Implantodontista*, *Ortodontista*, *Odontopediatra*, *Protesista dentário*. Acrescente **uma por semana**, não todas de uma vez.
+**A categoria.** A ficha exibe "Clínica odontológica", que é a categoria principal correta. O que falta são as secundárias, e elas pesam para busca por procedimento. Candidatas, dado o que o site oferece: _Dentista_, _Implantodontista_, _Ortodontista_, _Odontopediatra_, _Protesista dentário_. Acrescente **uma por semana**, não todas de uma vez.
 
 ---
 
@@ -149,15 +149,15 @@ Endereço divergente entre site e ficha é dos sinais que mais pesam em ranqueam
 
 Tarefas de repositório, com arquivo. Nenhuma depende do painel para ser feita; quase todas dependem de dados que só a leitura da ficha fornece.
 
-| # | Arquivo | O quê |
-| --- | --- | --- |
-| C1 | [`src/lib/jp.ts:54`](../src/lib/jp.ts) | Atualizar `AVALIACOES.nota`, `.total` e `.conferidoEm` com o que a ficha mostrar hoje. O site inteiro acompanha, inclusive a fatia da quinta estrela. |
-| C2 | [`src/lib/jp.ts:238`](../src/lib/jp.ts) | Ampliar `DEPOIMENTOS` com avaliações lidas direto da ficha, substituindo as de segunda mão do agregador. |
-| C3 | [`src/lib/analytics/eventos.ts:213`](../src/lib/analytics/eventos.ts) | Criar o link "avaliar no Google" que falta. Ver abaixo. |
-| ~~C4~~ | [`src/lib/dadosEstruturados.ts`](../src/lib/dadosEstruturados.ts) | **Parcialmente feito em 15/09/2026.** Entraram `paymentAccepted`, `amenityFeature` (acessibilidade) e `areaServed` com as três regiões; `availableService` passou de 8 para 17. Continuam de fora `priceRange` (que é preço, e o §19 veta) e `isAcceptingNewPatients`. Falta o link do Maps em `sameAs`. |
-| ~~C5~~ | [`src/routes/index.tsx`](../src/routes/index.tsx) | **Feito em 15/09/2026.** Bloco "Pontos de referência" abaixo do mapa, lendo `COMO_CHEGAR` — a mesma fonte alimenta a resposta "Onde fica a clínica, e como eu chego?" da FAQ, que vai para o `FAQPage`. Estacionamento continua de fora: a clínica não foi perguntada. |
-| C6 | [`social/instagram/source/scripts/renderizar.mjs:60`](../social/instagram/source/scripts/renderizar.mjs) | Formato `google` no `VIEWPORT`, para as peças de Post. Ver §6. |
-| ~~C7~~ | [`src/lib/jp.ts:80`](../src/lib/jp.ts) | **Resolvido sem código em 15/09/2026.** A clínica confirmou que o site está certo e a placa errada: o número antigo foi clonado e desativado. Nada a mudar aqui. **A placa foi trocada** — foto de 21/09/2026; ver §1.5. |
+| #      | Arquivo                                                                                                  | O quê                                                                                                                                                                                                                                                                                                    |
+| ------ | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1     | [`src/lib/jp.ts:54`](../src/lib/jp.ts)                                                                   | Atualizar `AVALIACOES.nota`, `.total` e `.conferidoEm` com o que a ficha mostrar hoje. O site inteiro acompanha, inclusive a fatia da quinta estrela.                                                                                                                                                    |
+| C2     | [`src/lib/jp.ts:238`](../src/lib/jp.ts)                                                                  | Ampliar `DEPOIMENTOS` com avaliações lidas direto da ficha, substituindo as de segunda mão do agregador.                                                                                                                                                                                                 |
+| C3     | [`src/lib/analytics/eventos.ts:213`](../src/lib/analytics/eventos.ts)                                    | Criar o link "avaliar no Google" que falta. Ver abaixo.                                                                                                                                                                                                                                                  |
+| ~~C4~~ | [`src/lib/dadosEstruturados.ts`](../src/lib/dadosEstruturados.ts)                                        | **Parcialmente feito em 15/09/2026.** Entraram `paymentAccepted`, `amenityFeature` (acessibilidade) e `areaServed` com as três regiões; `availableService` passou de 8 para 17. Continuam de fora `priceRange` (que é preço, e o §19 veta) e `isAcceptingNewPatients`. Falta o link do Maps em `sameAs`. |
+| ~~C5~~ | [`src/routes/index.tsx`](../src/routes/index.tsx)                                                        | **Feito em 15/09/2026.** Bloco "Pontos de referência" abaixo do mapa, lendo `COMO_CHEGAR` — a mesma fonte alimenta a resposta "Onde fica a clínica, e como eu chego?" da FAQ, que vai para o `FAQPage`. Estacionamento continua de fora: a clínica não foi perguntada.                                   |
+| C6     | [`social/instagram/source/scripts/renderizar.mjs:60`](../social/instagram/source/scripts/renderizar.mjs) | Formato `google` no `VIEWPORT`, para as peças de Post. Ver §6.                                                                                                                                                                                                                                           |
+| ~~C7~~ | [`src/lib/jp.ts:80`](../src/lib/jp.ts)                                                                   | **Resolvido sem código em 15/09/2026.** A clínica confirmou que o site está certo e a placa errada: o número antigo foi clonado e desativado. Nada a mudar aqui. **A placa foi trocada** — foto de 21/09/2026; ver §1.5.                                                                                 |
 
 **Sobre C3, que é a mais curiosa.** O classificador de eventos já trata cliques em avaliação:
 
@@ -198,10 +198,10 @@ Nada aqui deve ir ao ar antes de alguém da JP confirmar:
 O detalhe que muda tudo: **4,6 já é um número arredondado**. A média real está em algum ponto entre 4,55 e 4,65, e onde exatamente ela cai altera a resposta por um fator de nove:
 
 | Se a média real for | Avaliações 5★ novas até exibir 4,7 |
-| --- | --- |
-| 4,55 (pior caso) | **55** |
-| 4,60 (caso médio) | **28** |
-| 4,64 (melhor caso) | **6** |
+| ------------------- | ---------------------------------- |
+| 4,55 (pior caso)    | **55**                             |
+| 4,60 (caso médio)   | **28**                             |
+| 4,64 (melhor caso)  | **6**                              |
 
 Planeje com **28** e saiba que pode ser 55. Em qualquer cenário a conclusão é a mesma: **volume novo é o único caminho**. Não há como apagar avaliação antiga ruim; há como diluí-la. Vinte e oito avaliações em três meses é pouco mais de duas por semana — perfeitamente viável para uma clínica com a agenda cheia, e impossível se ninguém pedir.
 
@@ -263,6 +263,7 @@ Três saídas, em ordem de esforço:
    ```
 
    Acrescentar `google: { width: 1200, height: 900 }` é uma linha. O trabalho real é a variante paisagem dos templates, porque o CSS do kit foi desenhado para retrato.
+
 3. **Foto real sem arte.** Post do Google aceita, e frequentemente rende mais, com foto da clínica e duas linhas de texto do que com peça gráfica. As fotos de `src/assets` já estão lá.
 
 **Cadência.** Uma vez por semana, com CTA nativo. Não há motivo para mais: Post do Google não tem feed nem alcance orgânico próprio — ele aparece para quem já está olhando a ficha. Publicar três vezes por semana não triplica nada e só consome a equipe.
@@ -326,7 +327,7 @@ O número que importa continua sendo `generate_lead`, e agora ele vai vir carimb
 - **Não usar o botão "Anunciar" do painel.** Ele cria uma Campanha Inteligente, que não permite a ação de conversão própria que o §9 do `ANUNCIAR.md` exige — `generate_lead` como única primária — nem controle de negativas. O caminho certo é campanha de Search na própria conta do Google Ads, com as negativas do §9 e o raio de 4–6 km do §10, e depois vincular a ficha à conta para habilitar os recursos de local.
 - **Não pôr palavra-chave no nome da ficha.**
 - **Não oferecer desconto, brinde ou sorteio em troca de avaliação.** Viola a política do Google e esbarra no CFO.
-- **Não filtrar quem recebe o pedido de avaliação** por nota esperada. Chama-se *review gating*, é violação explícita, e o pedido tem que ir para todo mundo.
+- **Não filtrar quem recebe o pedido de avaliação** por nota esperada. Chama-se _review gating_, é violação explícita, e o pedido tem que ir para todo mundo.
 - **Não subir `capa-recepcao-*.webp`** (§1.4).
 - **Não subir `fachada.webp` nem `fachada-letreiro.webp`**: mostram a placa antiga, com o número clonado. A fachada certa é `fachada-2026-completa.webp` (§1.5).
 - **Não publicar antes/depois** na ficha.
@@ -338,24 +339,24 @@ O número que importa continua sendo `generate_lead`, e agora ele vai vir carimb
 
 ## 10. Impacto e esforço
 
-| # | Tarefa | Onde | Impacto | Esforço |
-| --- | --- | --- | --- | --- |
-| 1.4 | Fotos reais da clínica | painel | alto | 1 h |
-| 1.3 | Cadastrar os oito serviços | painel | alto | 40 min |
-| 4 | Pedir avaliação a cada paciente | painel + C3 | alto | contínuo |
-| 5 | Responder as 192 avaliações | painel | alto | 1 dia |
-| 7 | UTM no site e no agendamento | painel | alto | 10 min |
-| C3 | Link "avaliar no Google" | código | alto | 1 h |
-| 1.2 | Corrigir "25 anos" para 24 | painel | médio | 5 min |
-| 1.6 | Feriados e horários especiais | painel | médio | 20 min |
-| 1.7 | Categorias secundárias | painel | médio | 5 min/semana |
-| 8 | Segundo administrador | painel | médio | 10 min |
-| 9 | Search própria, não "Anunciar" | Google Ads | médio | 1 dia |
-| C1 | Sincronizar `AVALIACOES` | código | médio | minutos |
-| C2 | Depoimentos reais da ficha | código | médio | 1 h |
-| C5 | Bloco "como chegar" | código | médio | 2 h |
-| ~~1.5~~ | ~~Decidir o WhatsApp da placa~~ — resolvido: placa trocada em 21/09/2026 | clínica | — | — |
-| 1.1 | Ler as 192 avaliações | painel | insumo | 30 min |
-| 1.7 | Conferir o campo Bairro | painel | baixo | 5 min |
-| C4 | Propriedades novas no JSON-LD | código | baixo | 30 min |
-| 6 | Posts em 1200×900 | código + painel | baixo | 1 dia |
+| #       | Tarefa                                                                   | Onde            | Impacto | Esforço      |
+| ------- | ------------------------------------------------------------------------ | --------------- | ------- | ------------ |
+| 1.4     | Fotos reais da clínica                                                   | painel          | alto    | 1 h          |
+| 1.3     | Cadastrar os oito serviços                                               | painel          | alto    | 40 min       |
+| 4       | Pedir avaliação a cada paciente                                          | painel + C3     | alto    | contínuo     |
+| 5       | Responder as 192 avaliações                                              | painel          | alto    | 1 dia        |
+| 7       | UTM no site e no agendamento                                             | painel          | alto    | 10 min       |
+| C3      | Link "avaliar no Google"                                                 | código          | alto    | 1 h          |
+| 1.2     | Corrigir "25 anos" para 24                                               | painel          | médio   | 5 min        |
+| 1.6     | Feriados e horários especiais                                            | painel          | médio   | 20 min       |
+| 1.7     | Categorias secundárias                                                   | painel          | médio   | 5 min/semana |
+| 8       | Segundo administrador                                                    | painel          | médio   | 10 min       |
+| 9       | Search própria, não "Anunciar"                                           | Google Ads      | médio   | 1 dia        |
+| C1      | Sincronizar `AVALIACOES`                                                 | código          | médio   | minutos      |
+| C2      | Depoimentos reais da ficha                                               | código          | médio   | 1 h          |
+| C5      | Bloco "como chegar"                                                      | código          | médio   | 2 h          |
+| ~~1.5~~ | ~~Decidir o WhatsApp da placa~~ — resolvido: placa trocada em 21/09/2026 | clínica         | —       | —            |
+| 1.1     | Ler as 192 avaliações                                                    | painel          | insumo  | 30 min       |
+| 1.7     | Conferir o campo Bairro                                                  | painel          | baixo   | 5 min        |
+| C4      | Propriedades novas no JSON-LD                                            | código          | baixo   | 30 min       |
+| 6       | Posts em 1200×900                                                        | código + painel | baixo   | 1 dia        |

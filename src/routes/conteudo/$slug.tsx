@@ -5,6 +5,7 @@ import { Suspense, type ReactNode } from "react";
 import { ComplementoDaPagina } from "@/components/site/conteudo/ComplementoDaPagina";
 import { PaginaDeGuia } from "@/components/site/conteudo/Guia";
 import { PaginaDeArtigo } from "@/components/site/conteudo/PaginaDeArtigo";
+import type { LinkContextual } from "@/lib/conteudo/links-contextuais";
 import { useArtigo } from "@/lib/conteudo/carregar-artigo";
 import { INDICE_DE_ARTIGOS } from "@/lib/conteudo/indice";
 import { carregarGuia, obterConteudo } from "@/lib/conteudo/obter-conteudo";
@@ -96,13 +97,24 @@ function Artigo() {
     <Suspense fallback={null}>
       <TextoDoArtigo
         slug={dados.slug}
+        linkContextual={dados.conteudo?.linkContextual}
         complemento={<ComplementoDaPagina conteudo={dados.conteudo} />}
       />
     </Suspense>
   );
 }
 
-function TextoDoArtigo({ slug, complemento }: { slug: string; complemento: ReactNode }) {
+function TextoDoArtigo({
+  slug,
+  complemento,
+  linkContextual,
+}: {
+  slug: string;
+  complemento: ReactNode;
+  linkContextual?: LinkContextual | undefined;
+}) {
   const artigo = useArtigo(slug);
-  return artigo ? <PaginaDeArtigo artigo={artigo} complemento={complemento} /> : null;
+  return artigo ? (
+    <PaginaDeArtigo artigo={artigo} complemento={complemento} linkContextual={linkContextual} />
+  ) : null;
 }

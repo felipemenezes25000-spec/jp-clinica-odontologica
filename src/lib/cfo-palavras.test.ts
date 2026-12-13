@@ -16,6 +16,10 @@ import { CUIDADOS_COMPLEMENTARES, FAQ_SITE, TRATAMENTOS } from "./jp";
 const RISCO =
   /\b(o|a) melhor\b|\bmelhores\b|\bo mais\b|garantid|\bgarantia\b|sem dor|indolor|perfeit|gratuit|grátis|especializad|\bespecialista/iu;
 
+// Nesta oração, “especializado” descreve o encaminhamento no SUS a um CEO.
+const encaminhamentoAoCEO =
+  "Se o seu caso precisar de cuidado especializado, ela pode encaminhar você a um Centro de Especialidades Odontológicas.";
+
 const textos = [
   ...TRATAMENTOS.flatMap((t) => [
     t.titulo,
@@ -25,7 +29,12 @@ const textos = [
     ...t.faq.flatMap((f) => [f.q, f.a]),
   ]),
   ...Object.values(RESUMOS),
-  ...FAQ_SITE.flatMap((f) => [f.q, f.a]),
+  ...FAQ_SITE.flatMap((f) => [
+    f.q,
+    f.q === "Onde consigo atendimento odontológico pelo SUS em São Paulo?"
+      ? f.a.replace(encaminhamentoAoCEO, "")
+      : f.a,
+  ]),
   ...CUIDADOS_COMPLEMENTARES,
   URGENCIA_TEXTO.titulo,
   URGENCIA_TEXTO.respostaDireta,

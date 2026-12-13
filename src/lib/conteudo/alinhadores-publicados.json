@@ -1,0 +1,1506 @@
+{
+  "/tratamentos/alinhadores-transparentes": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "invisalign-duvida-1",
+        "pergunta": "Na simulação, os dentes da frente parecem retos. O que posso perguntar sobre a mordida?",
+        "resposta": "Peça ao dentista que mostre como os dentes de cima e de baixo devem se encontrar na proposta e quais movimentos têm essa finalidade. A aparência de frente mostra apenas parte do planejamento. Nas revisões, o profissional observa também os contatos entre os dentes ao fechar a boca.",
+        "fontes": [
+          "https://www.invisalign.com.br/como-funciona",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "invisalign-duvida-2",
+        "pergunta": "O pequeno apoio de resina se soltou, mas a placa continua encaixando. O que informo?",
+        "resposta": "Avise o dentista que acompanha o tratamento. Informe em que dente percebeu a mudança, qual placa está usando e se surgiu espaço entre ela e o dente. Mesmo quando o restante parece encaixado, confirme com a equipe o que fazer antes da próxima troca. O apoio pode participar de um movimento específico.",
+        "fontes": [
+          "https://bos.org.uk/wp-content/uploads/2022/02/Clear-Aligner-Fact-Sheet-FINAL.pdf"
+        ]
+      },
+      {
+        "id": "invisalign-duvida-3",
+        "pergunta": "Trabalho falando em público. O que faço se minha pronúncia mudar com a placa?",
+        "resposta": "Algumas pessoas percebem mudança temporária na fala ao começar a usar alinhadores. Conte ao dentista desde quando acontece e se a placa se desloca ao falar. Se a dificuldade persistir ou estiver impedindo o uso conforme combinado, peça que ele confira o encaixe antes de passar a retirá-la durante o trabalho.",
+        "fontes": [
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "invisalign-duvida-4",
+        "pergunta": "Tiro a placa por poucos minutos várias vezes ao dia. Como saber quanto tempo realmente usei?",
+        "resposta": "Por alguns dias, anote a hora em que retirou e em que recolocou cada placa. Some os intervalos fora da boca e compare o uso real com o horário orientado pelo dentista. Você pode usar um registro no celular ou em papel. Levar esse registro ao retorno ajuda a discutir mudanças que caibam na sua rotina.",
+        "fontes": [
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://www.invisalign.com.br/app"
+        ]
+      },
+      {
+        "id": "invisalign-duvida-5",
+        "pergunta": "Posso continuar usando o alinhador para tomar café sem açúcar?",
+        "resposta": "Retire o alinhador também para o café sem açúcar. A bebida pode manchar o material, e líquidos podem ficar retidos entre a placa e os dentes. Guarde a placa no estojo enquanto toma o café e faça a higiene antes de recolocá-la. Com o alinhador em uso, prefira água pura.",
+        "fontes": [
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "invisalign-duvida-6",
+        "pergunta": "Uma restauração foi refeita entre duas trocas de placa. Preciso avisar quem acompanha a ortodontia?",
+        "resposta": "Sim. Informe qual dente foi restaurado e quando. Se a placa passou a assentar de outro jeito ou a pressionar o local, descreva a mudança e consulte a equipe antes de iniciar a próxima etapa. O dentista pode examinar o novo contorno do dente e o encaixe do alinhador.",
+        "fontes": [
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "invisalign-duvida-7",
+        "pergunta": "Mandei fotos pelo aplicativo. Ainda preciso ir ao retorno que já está marcado?",
+        "resposta": "Mantenha o retorno, salvo orientação da equipe que acompanha você. As fotos podem complementar a comunicação entre visitas. O exame presencial permite conferir o encaixe das placas, a mordida e a saúde da boca. Se recebeu uma mensagem no aplicativo e ficou em dúvida sobre a data, confirme diretamente com a equipe.",
+        "fontes": [
+          "https://www.invisalign.com.br/app",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "invisalign-duvida-8",
+        "pergunta": "A última placa chegou ao fim antes da entrega da contenção. Devo guardá-la?",
+        "resposta": "Guarde a placa identificada e fale com o dentista antes de interromper ou reduzir o uso. Pergunte se deve continuar com essa placa, por quanto tempo e quando será conferido o encaixe da contenção definitiva. O fim da sequência de alinhadores, por si só, não define o início do uso apenas à noite.",
+        "fontes": [
+          "https://bos.org.uk/patients/retainers/",
+          "https://aaoinfo.org/whats-trending/what-to-expect-after-braces-removal/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Invisalign no dia a dia: do primeiro alinhador à contenção",
+        "introducao": "Invisalign® é um sistema de alinhadores transparentes removíveis. Cada placa tem um formato um pouco diferente da anterior para movimentar os dentes por etapas. A avaliação inicial considera também como os dentes de cima e de baixo se encontram quando você fecha a boca.",
+        "secoes": [
+          {
+            "titulo": "O que a simulação mostra",
+            "texto": "Na consulta, o dentista examina os dentes, a gengiva e a mordida. Fotografias, modelos digitais e radiografias, quando indicadas, ajudam a planejar quais dentes precisam se mover e em que ordem. Peça para ver qual problema a proposta procura resolver. A imagem na tela representa o movimento planejado. A resposta dos dentes é avaliada ao longo das consultas."
+          },
+          {
+            "titulo": "A primeira placa e as próximas trocas",
+            "texto": "Na entrega, confira com o dentista como colocar e retirar a placa, onde ela precisa encostar e qual é a data prevista para a troca. Alguns movimentos exigem pequenos apoios de resina colados aos dentes, chamados attachments. Antes de sair, tire dúvidas sobre o encaixe e anote em que situações deve falar com a equipe antes de abrir o próximo par."
+          },
+          {
+            "titulo": "Refeições, limpeza e tempo de uso",
+            "texto": "Retire as placas para comer, tomar café e beber outras bebidas além de água pura. Coloque-as no estojo durante a refeição. Faça a higiene dos dentes antes de recolocá-las e siga as instruções recebidas para limpar as próprias placas. A referência usual do fabricante é de 20 a 22 horas de uso por dia. O dentista define o tempo e o ritmo de troca adequados ao seu tratamento."
+          },
+          {
+            "titulo": "O que observar entre consultas",
+            "texto": "Leve ao retorno a placa em uso e conte o que aconteceu desde a última visita. Por exemplo, um espaço que passou a aparecer entre o dente e a borda da placa, dificuldade para encaixá-la ou uma mudança na mordida. Se surgir dor nova ou piora, ou se um apoio de resina se soltar, procure orientação antes da próxima troca. Esses detalhes ajudam o dentista a decidir se a sequência precisa ser ajustada."
+          },
+          {
+            "titulo": "Quando começa a contenção",
+            "texto": "Ao terminar a etapa de movimentação, o dentista verifica o encaixe da mordida e orienta como manter a posição alcançada. A contenção pode ser removível ou fixa. Combine o que fazer entre a última placa e a entrega da contenção, o horário de uso e a próxima revisão. Se uma contenção removível deixar de assentar, entre em contato antes de tentar forçá-la."
+          },
+          {
+            "titulo": "Atendimento na JP Clínica",
+            "texto": "A JP Clínica oferece tratamento com alinhadores Invisalign. A cirurgiã-dentista Amanda, CROSP 169.185, atende nessa área. A indicação para cada pessoa, as alternativas e as condições do acompanhamento são discutidas na avaliação."
+          }
+        ],
+        "fontes": [
+          "https://www.invisalign.com.br/como-funciona",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://bos.org.uk/wp-content/uploads/2022/02/Clear-Aligner-Fact-Sheet-FINAL.pdf",
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://bos.org.uk/patients/retainers/",
+          "https://aaoinfo.org/whats-trending/what-to-expect-after-braces-removal/",
+          "https://www.invisalign.com.br/app"
+        ]
+      }
+    ]
+  },
+  "/conteudo/como-funcionam-os-alinhadores": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Todo alinhador transparente é Invisalign?",
+        "resposta": "Invisalign é uma marca de alinhadores transparentes. Há outros sistemas que também usam uma sequência de placas removíveis feitas para cada pessoa. Ao receber uma proposta, confira o nome do sistema e peça ao dentista para explicar por que o indicou para os movimentos de que você precisa.",
+        "fontes": [
+          "https://www.invisalign.com.br/como-funciona",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Quando alguém chama o alinhador de invisível, dá para vê-lo de perto?",
+        "resposta": "Dá, especialmente de perto. O material transparente deixa a cor dos dentes aparecer, mas a borda da placa e eventuais apoios colados sobre os dentes podem ficar visíveis. Se a aparência pesa na sua escolha, peça para ver um modelo ao vivo sob uma luz parecida com a do seu trabalho.",
+        "fontes": [
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Como uma placa sem fios consegue fazer um dente sair do lugar?",
+        "resposta": "Ao encaixar, a placa faz pressão nos pontos definidos para aquela etapa. Os tecidos que sustentam a raiz respondem à força, e o osso ao redor se reorganiza aos poucos. É essa resposta do organismo que permite deslocar o dente gradualmente.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://aaoinfo.org/whats-trending/how-do-braces-work/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Por que as placas de uma mesma caixa parecem iguais se cada uma tem uma função?",
+        "resposta": "A diferença de forma entre etapas costuma ser pequena e pode passar despercebida a olho nu. Cada placa corresponde a uma posição planejada para aquele momento da sequência. Por isso, identificá-la pela embalagem e pelas instruções recebidas é mais seguro que tentar colocá-las em ordem pelo aspecto.",
+        "fontes": [
+          "https://www.invisalign.com.br/como-funciona",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "O alinhador é uma capa para cada dente ou uma peça que cobre a fileira inteira?",
+        "resposta": "Em geral, há uma peça contínua para a arcada de cima e outra para a de baixo, conforme o plano. Cada peça acompanha o contorno de vários dentes de uma só vez. Mesmo cobrindo a fileira, ela pode conduzir alguns movimentos e usar outros dentes como apoio na mesma etapa.",
+        "fontes": [
+          "https://bos.org.uk/clear-aligners/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Duas pessoas que têm o mesmo incisivo torto poderiam usar o mesmo molde de alinhador?",
+        "resposta": "Cada pessoa precisa da placa feita para sua própria boca. Mesmo quando um incisivo parece inclinado do mesmo jeito, os dentes vizinhos, o espaço disponível e o encaixe da mordida são diferentes. Uma placa emprestada não reproduz o plano definido para você e pode exercer força onde ela não foi indicada.",
+        "fontes": [
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://www.invisalign.com.br/como-funciona"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "A raiz também muda de posição quando o alinhador movimenta um dente?",
+        "resposta": "Pode mudar, conforme o movimento planejado. Inclinar a parte visível do dente é diferente de deslocar o dente inteiro mantendo a raiz alinhada com ela. O profissional avalia qual deslocamento é necessário e se a placa oferece controle suficiente para realizá-lo.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/how-do-braces-work/",
+          "https://pubmed.ncbi.nlm.nih.gov/39313216/",
+          "https://digital.library.adelaide.edu.au/items/808dfe18-90b0-4ae2-95fe-8c339cae3e1c"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "A placa que corrige a posição dos dentes também muda a cor ou o formato deles?",
+        "resposta": "O alinhador movimenta os dentes. Quando um dente girado volta a mostrar a face da frente, ele pode parecer mais largo, mesmo com o mesmo formato. Clarear o esmalte ou mudar o contorno de um dente envolve outra avaliação e outro tipo de intervenção.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://www.invisalign.com.br/como-funciona"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Se falta um dente, o alinhador consegue colocar um dente novo naquele espaço?",
+        "resposta": "O alinhador movimenta os dentes que estão presentes. Conforme o caso, a ortodontia pode aproximar dentes para fechar o espaço ou distribuí-lo melhor para uma futura reposição. Para decidir entre essas opções, o profissional considera a mordida, os dentes vizinhos e a necessidade de uma prótese.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/teeth-spacing-causes-treatment-options/",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "É o fabricante ou o dentista que decide para onde cada dente vai?",
+        "resposta": "O dentista examina a boca e define os objetivos e a sequência de movimentos. O fabricante produz as placas de acordo com o planejamento, e o profissional acompanha como os dentes respondem. Se a mordida mudar de uma forma que você não esperava, é com quem conduz o tratamento que deve conversar.",
+        "fontes": [
+          "https://www.invisalign.com.br/como-funciona",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "O que são alinhadores transparentes e como eles movem os dentes",
+        "introducao": "Um alinhador é uma placa fina feita para encaixar nos dentes de uma pessoa. Sua forma permite aplicar forças em pontos escolhidos pelo dentista. Entender essa diferença ajuda a reconhecer o que uma placa ortodôntica pode fazer.",
+        "secoes": [],
+        "fontes": [
+          "https://www.invisalign.com.br/como-funciona",
+          "https://bos.org.uk/clear-aligners/",
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://aaoinfo.org/whats-trending/how-do-braces-work/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://pubmed.ncbi.nlm.nih.gov/39313216/",
+          "https://digital.library.adelaide.edu.au/items/808dfe18-90b0-4ae2-95fe-8c339cae3e1c",
+          "https://aaoinfo.org/whats-trending/teeth-spacing-causes-treatment-options/",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/comparar-alinhadores-e-aparelhos": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Na proposta está escrito aparelho estético. Como saber se é alinhador ou aparelho fixo?",
+        "resposta": "Pergunte se haverá peças coladas aos dentes e um fio ligando uma à outra. Se houver, a proposta descreve um aparelho fixo, que pode usar peças claras ou da cor dos dentes. O alinhador removível é uma placa transparente que o paciente retira para comer e higienizar a boca.",
+        "fontes": [
+          "https://bos.org.uk/conventional/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Qual é a diferença entre aparelho lingual e alinhador transparente quando sorrio?",
+        "resposta": "O aparelho lingual fica colado na face interna dos dentes, voltada para a língua. O alinhador cobre também a face externa, embora seu material transparente o torne discreto. Quem considera as duas opções deve avaliar tanto o aspecto de frente quanto o espaço que cada aparelho ocupa dentro da boca.",
+        "fontes": [
+          "https://bos.org.uk/conventional/",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Se eu escolher bráquetes de cerâmica em vez dos metálicos, o fio deixa de ser necessário?",
+        "resposta": "O fio continua fazendo parte do aparelho fixo. Os bráquetes são as pequenas peças coladas aos dentes que recebem o fio, e a cerâmica muda principalmente sua aparência. Peça para ver o conjunto montado, porque o fio pode continuar perceptível mesmo com bráquetes claros.",
+        "fontes": [
+          "https://bos.org.uk/conventional/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Se a limpeza com fio dental já é difícil para mim, o que vale comparar antes de escolher o aparelho?",
+        "resposta": "O fixo deixa um arco e pequenas peças no caminho da escova e do fio dental, o que exige aprender a limpar ao redor deles. Com o alinhador, você retira a placa para alcançar os dentes e também precisa limpar a própria placa. Durante a consulta, peça uma demonstração e veja qual rotina você consegue manter na prática.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://www.nhs.uk/tests-and-treatments/braces/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Aparelho autoligado é outra palavra para alinhador removível?",
+        "resposta": "Aparelho autoligado é um tipo de aparelho fixo. Cada bráquete usa um pequeno mecanismo para segurar o fio, em lugar de depender de uma amarração ou borrachinha em cada peça. O alinhador removível envolve os dentes com uma placa que você mesmo tira conforme a orientação recebida.",
+        "fontes": [
+          "https://bos.org.uk/conventional/",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Por que o dentista cogitaria usar aparelho fixo por uma fase e alinhadores em outra?",
+        "resposta": "Alguns movimentos pedem mais controle do que a placa sozinha consegue oferecer. Um exemplo é controlar a posição das raízes ao fechar um espaço grande. Se uma combinação for proposta, peça que o profissional explique o objetivo de cada fase e o que precisa acontecer antes de mudar de aparelho.",
+        "fontes": [
+          "https://bos.org.uk/clear-aligners/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Posso escolher entre aparelho fixo e alinhador só pela promessa de terminar mais depressa?",
+        "resposta": "O prazo depende do problema a corrigir, da resposta dos dentes e de como você consegue seguir o tratamento. Uma proposta limitada aos dentes da frente pode parecer mais rápida porque tem objetivos diferentes de uma correção completa da mordida. Peça que os profissionais comparem o mesmo objetivo antes de comparar os prazos.",
+        "fontes": [
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Recebi um orçamento sem a marca do alinhador. O que peço para comparar com uma proposta Invisalign?",
+        "resposta": "Peça o nome do sistema e de seu fabricante, os movimentos previstos e a identificação de quem vai acompanhar o tratamento. Para conferir dados de regularização no Brasil quando aplicáveis ao produto, a Anvisa oferece consulta por nome e fabricante. O preço de uma caixa e o custo de um tratamento acompanhado podem incluir serviços diferentes.",
+        "fontes": [
+          "https://www.gov.br/anvisa/pt-br/assuntos/produtosparasaude/lista-de-dispositivos-medicos-regularizados",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://www.invisalign.com.br/como-funciona"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Tenho dificuldade de manter objetos removíveis na boca. Isso pesa na escolha entre fixo e alinhador?",
+        "resposta": "Pesa, porque a placa só aplica a força planejada enquanto está nos dentes. O aparelho fixo permanece em posição, embora também exija higiene cuidadosa e comparecimento às consultas. Conte ao dentista o que aconteceu com aparelhos removíveis que você já usou, para avaliar qual alternativa cabe melhor na sua rotina.",
+        "fontes": [
+          "https://bos.org.uk/clear-aligners/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://bos.org.uk/conventional/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "O dentista explicou duas opções de aparelho. Posso discutir a possibilidade de acompanhar sem iniciar agora?",
+        "resposta": "Sim. Peça que ele explique o que tende a acontecer se você esperar e quais sinais justificariam rever a decisão. Um pequeno incômodo estético e uma mordida que machuca a gengiva levantam questões diferentes. Se a opção for acompanhar, combine quando a boca deverá ser reavaliada.",
+        "fontes": [
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://aaoinfo.org/resources/common-orthodontic-problems/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Alinhador, aparelho fixo, cerâmico ou lingual",
+        "introducao": "Aparelhos que parecem semelhantes podem funcionar de formas diferentes. Para comparar duas propostas, observe onde o aparelho fica, quem pode retirá-lo e como ele ajudaria a resolver o problema identificado na sua mordida.",
+        "secoes": [],
+        "fontes": [
+          "https://bos.org.uk/conventional/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+          "https://bos.org.uk/clear-aligners/",
+          "https://www.nhs.uk/tests-and-treatments/braces/",
+          "https://www.gov.br/anvisa/pt-br/assuntos/produtosparasaude/lista-de-dispositivos-medicos-regularizados",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://www.invisalign.com.br/como-funciona",
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://aaoinfo.org/resources/common-orthodontic-problems/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/mordida-e-limites-dos-alinhadores": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Dentes de cima projetados para a frente e dentes de cima cobrindo os de baixo descrevem a mesma mordida?",
+        "resposta": "São duas medidas diferentes. A distância horizontal entre os incisivos superiores e inferiores é chamada de sobressaliência. A quantidade que os superiores recobrem os inferiores na vertical é a sobremordida. No plano com alinhadores, vale perguntar qual dessas relações precisa mudar, pois uma pessoa pode apresentar as duas alterações ao mesmo tempo.",
+        "fontes": [
+          "https://aaoinfo.org/resources/glossary-of-orthodontic-terms/",
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://www.invisalign.com.br/tratamentos"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Ter um incisivo de baixo à frente do dente de cima significa que a mandíbula inteira está projetada?",
+        "resposta": "Um contato invertido pode acontecer porque um único dente nasceu ou se inclinou em determinada posição. Quando os ossos da face também participam do problema, o raciocínio sobre o tratamento muda. O profissional examina quantos dentes estão envolvidos e como as arcadas se encontram para decidir se o movimento com alinhadores seria suficiente.",
+        "fontes": [
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf",
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://www.invisalign.com.br/tratamentos"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O que é uma mordida cruzada nos dentes do fundo, mesmo quando os dentes da frente parecem alinhados?",
+        "resposta": "Na mordida cruzada posterior, um ou mais dentes superiores do fundo fecham por dentro dos inferiores. Ela pode envolver apenas um lado e decorrer da posição dos dentes ou da largura das arcadas. Para avaliar alinhadores ou outra abordagem, o dentista observa também se a mandíbula precisa desviar para encontrar uma posição de fechamento.",
+        "fontes": [
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf",
+          "https://aaoinfo.org/resources/glossary-of-orthodontic-terms/",
+          "https://www.invisalign.com.br/tratamentos"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Se os incisivos inferiores encostam no céu da boca, qual é o objetivo de tratar uma mordida profunda?",
+        "resposta": "Um dos objetivos pode ser aliviar o contato que traumatiza a gengiva ou o céu da boca. O profissional examina onde os dentes tocam, se o tecido está machucado e quanta sobreposição existe. Essas informações orientam a escolha do movimento e ajudam a decidir se alinhadores ou outro aparelho oferecem controle suficiente.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://aaoinfo.org/resources/glossary-of-orthodontic-terms/",
+          "https://www.invisalign.com.br/tratamentos"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Por que uma mordida aberta pode dificultar cortar um sanduíche com os dentes da frente?",
+        "resposta": "Na mordida aberta anterior, pode ficar um espaço entre os dentes da frente mesmo quando os dentes do fundo encostam. O alimento pode escapar desse espaço em vez de ser cortado pelos incisivos. O profissional investiga como essa abertura se formou e se a posição dentária, o crescimento ou algum hábito precisa entrar no planejamento.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf",
+          "https://www.invisalign.com.br/tratamentos"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Quando falta espaço para alinhar os dentes, a placa simplesmente alarga a arcada?",
+        "resposta": "A falta de espaço pode ter soluções diferentes. Em alguns casos é possível aproveitar espaço com pequenos movimentos dentro dos limites do osso, enquanto outras situações exigem estratégias diferentes, inclusive discutir extrações. Peça ao dentista que explique de onde virá o espaço necessário no seu caso e se a gengiva e o osso permitem o movimento proposto.",
+        "fontes": [
+          "https://bos.org.uk/statements/bos-statement-claims-about-orthodontics/",
+          "https://bos.org.uk/clear-aligners/",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Tenho uma fresta entre os incisivos. Sempre faz sentido fechá-la inteiramente com alinhadores?",
+        "resposta": "Depende da origem da fresta e do seu objetivo. Se os dentes são pequenos em relação ao espaço disponível, o profissional pode discutir fechar o espaço ou redistribuí-lo para restaurar o formato de alguns dentes. Um espaço que surgiu recentemente ou aumentou também merece investigação antes de iniciar a movimentação.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/teeth-spacing-causes-treatment-options/",
+          "https://www.invisalign.com.br/tratamentos",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Por que girar um canino que nasceu virado pode ser mais difícil do que inclinar um incisivo?",
+        "resposta": "Na rotação, o dente precisa girar ao redor do próprio eixo. A placa precisa transmitir uma força diferente daquela usada para inclinar a parte visível do dente. Estudos clínicos observaram que algumas rotações, inclusive de caninos, podem responder com menos previsibilidade. O grau da rotação e o espaço livre influenciam a escolha do aparelho.",
+        "fontes": [
+          "https://pubmed.ncbi.nlm.nih.gov/35399128/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Um canino permanente que ficou preso no osso pode ser puxado só pelo alinhador que cobre os outros dentes?",
+        "resposta": "A placa encaixada sobre os dentes visíveis não alcança diretamente um canino que continua coberto por osso ou gengiva. O profissional precisa localizar o dente, verificar o espaço e avaliar as raízes vizinhas. Em certos casos pode ser necessário expor o canino e usar recursos ortodônticos específicos para guiá-lo.",
+        "fontes": [
+          "https://www.bos.org.uk/wp-content/uploads/2022/03/British-Orthodontic-Society-ImpactedCanninesJune2019.pdf",
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Meus dentes de baixo estão encavalados. Dá para tratar apenas a arcada inferior?",
+        "resposta": "Pode ser possível em situações selecionadas, desde que o movimento preserve um bom encaixe com os dentes superiores. Trazer os incisivos inferiores para a frente, por exemplo, altera o espaço entre eles e os de cima. Peça que o dentista mostre quais contatos continuariam adequados se o tratamento se limitar à arcada inferior.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+          "https://aaoinfo.org/resources/glossary-of-orthodontic-terms/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Quais problemas de mordida podem ser avaliados para alinhadores?",
+        "introducao": "Sobreposição, falta de espaço e contatos que acontecem de um lado só podem exigir movimentos bem diferentes. Os nomes abaixo ajudam a conversar sobre o que você percebe ao morder. A escolha do aparelho depende do exame dos dentes e da relação entre os ossos da face.",
+        "secoes": [],
+        "fontes": [
+          "https://aaoinfo.org/resources/glossary-of-orthodontic-terms/",
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://www.invisalign.com.br/tratamentos",
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf",
+          "https://bos.org.uk/statements/bos-statement-claims-about-orthodontics/",
+          "https://bos.org.uk/clear-aligners/",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+          "https://aaoinfo.org/whats-trending/teeth-spacing-causes-treatment-options/",
+          "https://pubmed.ncbi.nlm.nih.gov/35399128/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://www.bos.org.uk/wp-content/uploads/2022/03/British-Orthodontic-Society-ImpactedCanninesJune2019.pdf"
+        ]
+      }
+    ]
+  },
+  "/conteudo/alinhadores-nas-fases-da-vida": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Levar uma criança de sete anos à avaliação ortodôntica significa que ela já deve usar alinhadores?",
+        "resposta": "A avaliação nessa idade serve para observar o espaço para os dentes permanentes, a sequência de nascimento e a mordida. Muitas crianças precisam apenas de acompanhamento naquele momento. Quando há motivo para intervir cedo, o dentista explica qual alteração pretende tratar e por que a fase de crescimento faz diferença.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf",
+          "https://www.invisalign.com.br/invisalign-first"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Minha filha ainda tem dentes de leite. Uma placa pode ser planejada enquanto a dentição está mudando?",
+        "resposta": "Pode, em alguns casos. Na dentição mista, dentes de leite e permanentes dividem a arcada, e o planejamento considera quais ainda vão nascer ou cair. Há sistemas voltados a essa fase, como Invisalign First, mas a presença de dentes de leite, por si só, não determina necessidade nem indicação.",
+        "fontes": [
+          "https://www.invisalign.com.br/invisalign-first",
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O que significa propor uma primeira fase de ortodontia e depois aguardar a troca dos dentes?",
+        "resposta": "Uma primeira fase procura resolver um problema que se beneficia de intervenção durante o crescimento, como uma alteração de espaço ou de mordida em determinados casos. Depois, pode haver um período de observação enquanto os dentes permanentes nascem. A necessidade de nova fase é reavaliada, e o objetivo inicial deve estar claro para a família.",
+        "fontes": [
+          "https://www.invisalign.com.br/invisalign-first",
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf",
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Meu filho largou a chupeta há pouco tempo e a mordida da frente continua aberta. Como isso entra na decisão sobre alinhadores?",
+        "resposta": "O dentista considera há quanto tempo o hábito cessou, quais dentes estão nascendo e como a mordida está evoluindo. A persistência de uma abertura logo após a mudança de hábito não define, sozinha, necessidade de alinhadores. Vale discutir se é melhor observar a evolução, investigar outros fatores ou intervir durante o crescimento.",
+        "fontes": [
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf",
+          "https://aaoinfo.org/resources/common-orthodontic-problems/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Se meu adolescente quer alinhadores e eu prefiro aparelho fixo, como participar da decisão sem escolher só por ele?",
+        "resposta": "Peça que ele explique o que valoriza e que o profissional mostre as alternativas que realmente atendem ao caso. A escolha deve considerar se o adolescente compreende o uso removível, consegue cuidar do aparelho e se sente à vontade para avisar quando tiver dificuldades. A família pode combinar que tipo de apoio será útil, preservando espaço para que ele tire suas próprias dúvidas.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Uma cárie em tratamento pode mudar o momento de começar os alinhadores do adolescente?",
+        "resposta": "Pode. A equipe precisa avaliar a cárie e combinar a ordem entre o cuidado restaurador e a ortodontia. Se será necessário mudar o contorno de um dente com uma restauração, essa informação também importa para o encaixe da placa. Peça uma orientação conjunta antes de iniciar a fase de movimentos.",
+        "fontes": [
+          "https://bos.org.uk/professionals-members/information-for-dentists/making-an-orthodontic-referral/when-should-i-avoid-making-an-orthodontic-referral/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Na idade adulta, ainda posso planejar movimentos que dependeriam do crescimento dos maxilares?",
+        "resposta": "Os dentes de um adulto podem ser movimentados, desde que haja condições de saúde para isso. Já o crescimento natural dos maxilares, que pode ajudar em certas abordagens na infância e na adolescência, geralmente já terminou. Se a diferença entre os ossos for importante, pergunte quanto se pode obter movendo os dentes e quando outra abordagem precisaria ser discutida.",
+        "fontes": [
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+          "https://aaoinfo.org/whats-trending/am-i-too-old-for-orthodontic-treatment/",
+          "https://www.nhs.uk/tests-and-treatments/braces/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Tenho mais de 70 anos. O que pesa na indicação de alinhadores além da idade?",
+        "resposta": "Importam a saúde das gengivas, o osso que sustenta os dentes, os trabalhos odontológicos existentes e o que você pretende melhorar. Por exemplo, facilitar o acesso para a higiene pode ser uma prioridade mais importante que mudar a aparência do sorriso. Leve esses objetivos à consulta para que o profissional avalie os benefícios e limites no seu caso.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/am-i-too-old-for-orthodontic-treatment/",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+          "https://bos.org.uk/wp-content/uploads/2024/12/RISKS-OF-ORTHODONTIC-TREATMENT-GUIDANCE-ON-INFORMING-PATIENTS-2024.pdf"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Um adulto com um implante já integrado ao osso consegue mover esse implante junto com os dentes naturais?",
+        "resposta": "O implante integrado fica ancorado diretamente ao osso e não acompanha os movimentos ortodônticos dos dentes naturais. Ele serve como uma referência fixa ao planejar a posição dos dentes vizinhos e o contato com a coroa do implante. Informe antes do tratamento quais dentes têm implante e onde houve reposição protética.",
+        "fontes": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8515716/",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Tenho pouca força nas mãos. Como avaliar se vou conseguir usar um alinhador removível com autonomia?",
+        "resposta": "Peça uma demonstração com oportunidade de praticar os movimentos de colocar e retirar uma placa, respeitando o que é confortável para você. Explique também quais tarefas de higiene já consegue realizar sozinho e em quais prefere apoio. O profissional pode discutir adaptações ou outra opção de aparelho levando em conta suas mãos, sua rotina e a sua preferência.",
+        "fontes": [
+          "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-pessoa-com-deficiencia/publicacoes/guia-de-atencao-a-saude-bucal-da-pessoa-com-deficiencia.pdf/view",
+          "https://bos.org.uk/clear-aligners/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Alinhadores na infância, na adolescência e na vida adulta",
+        "introducao": "A idade ajuda a situar a avaliação, mas não conta sozinha como estão os dentes, o osso que os sustenta ou o crescimento dos maxilares. A escolha também precisa caber na vida de quem vai usar o aparelho, inclusive quando há necessidade de apoio.",
+        "secoes": [],
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/family-orthodontic-health-guide/",
+          "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition26.pdf",
+          "https://www.invisalign.com.br/invisalign-first",
+          "https://aaoinfo.org/resources/common-orthodontic-problems/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://bos.org.uk/clear-aligners/",
+          "https://bos.org.uk/professionals-members/information-for-dentists/making-an-orthodontic-referral/when-should-i-avoid-making-an-orthodontic-referral/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://bos.org.uk/patients/treatments/orthodontics-for-adults/everything-you-need-to-know-before-having-your-teeth-straightened/",
+          "https://aaoinfo.org/whats-trending/am-i-too-old-for-orthodontic-treatment/",
+          "https://www.nhs.uk/tests-and-treatments/braces/",
+          "https://bos.org.uk/wp-content/uploads/2024/12/RISKS-OF-ORTHODONTIC-TREATMENT-GUIDANCE-ON-INFORMING-PATIENTS-2024.pdf",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8515716/",
+          "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-pessoa-com-deficiencia/publicacoes/guia-de-atencao-a-saude-bucal-da-pessoa-com-deficiencia.pdf/view"
+        ]
+      }
+    ]
+  },
+  "/conteudo/avaliacao-e-planejamento-digital": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Para que servem as fotografias se já fiz um escaneamento para os alinhadores?",
+        "resposta": "O escaneamento permite montar um modelo tridimensional das arcadas. As fotografias registram outros aspectos, como a aparência do sorriso no rosto e a posição visível dos dentes em diferentes ângulos. Peça para ver quais registros serão comparados durante os retornos.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/first-orthodontic-appointment/",
+          "https://www.invisalign.com.br/como-funciona"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "O escaneamento dos dentes mostra as raízes como uma radiografia?",
+        "resposta": "O scanner registra a superfície dos dentes e gera um modelo de sua forma. Já uma radiografia pode mostrar raízes, osso e a posição de dentes sob a gengiva. Se um exame complementar for solicitado, pergunte qual dúvida ele deve esclarecer no seu caso.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/first-orthodontic-appointment/",
+          "https://www.invisalign.com.br/como-funciona"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Um dente da frente sofreu uma pancada há anos. Isso entra na avaliação para Invisalign?",
+        "resposta": "Sim. Conte qual foi o dente, quando ocorreu a pancada e se houve atendimento, mesmo que hoje você não sinta dor. Esse histórico ajuda o dentista a decidir o que examinar antes de planejar a movimentação. Se tiver radiografias ou relatórios antigos, leve-os à consulta.",
+        "fontes": [
+          "https://www.nhs.uk/tests-and-treatments/braces/",
+          "https://aaoinfo.org/whats-trending/first-orthodontic-appointment/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Tenho tratamento odontológico marcado antes de começar Invisalign. Quando devo fazer o escaneamento?",
+        "resposta": "Avise o dentista antes de marcar o registro que será usado para fabricar as placas. Um procedimento que muda o contorno de um dente, como uma coroa, pode alterar o encaixe do alinhador. As duas equipes podem combinar a sequência e decidir quando a forma dos dentes estará pronta para ser registrada.",
+        "fontes": [
+          "https://aaoinfo.org/treatments/aligners/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Se o consultório fizer uma moldagem com massa, meu plano de Invisalign ainda pode ser digital?",
+        "resposta": "Sim. A Invisalign descreve também a possibilidade de digitalizar um molde físico para produzir o modelo usado no planejamento. Pergunte ao profissional qual método ele adota e se o registro obtido está adequado para prosseguir.",
+        "fontes": [
+          "https://www.invisalign.com.br/como-funciona",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Quem decide se a primeira versão do plano ClinCheck está pronta para fabricar as placas?",
+        "resposta": "Essa decisão cabe ao dentista que conduz o caso. O ClinCheck permite revisar e modificar o planejamento, por exemplo, a distribuição dos apoios ou a sequência de movimentos. Antes de aprovar a proposta de tratamento, peça uma explicação sobre o que foi escolhido para você.",
+        "fontes": [
+          "https://www.invisalign.com.br/doutor/align-digital-platform/clincheck",
+          "https://pubmed.ncbi.nlm.nih.gov/37200476/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Quero fechar um espaço específico. Como explicar essa prioridade na avaliação de alinhadores?",
+        "resposta": "Mostre qual espaço incomoda e explique o que você gostaria de mudar ao sorrir ou mastigar. O dentista poderá comparar esse objetivo com o exame de todos os dentes e explicar quais movimentos fariam parte do plano. Peça que ele indique também o que pode permanecer como está.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/first-orthodontic-appointment/",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Por que pedem que eu feche os dentes durante a avaliação para alinhadores?",
+        "resposta": "O dentista precisa observar como os dentes de cima e de baixo se encontram quando você morde. Se percebe contato mais forte de um lado ou tem dificuldade para cortar alimentos, descreva em qual situação isso acontece. Essas observações complementam o exame e ajudam a definir objetivos que façam sentido no dia a dia.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/first-orthodontic-appointment/",
+          "https://aaoinfo.org/treatments/aligners/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Uma fotografia que tirei em casa permite encomendar um jogo de alinhadores sob medida?",
+        "resposta": "Uma fotografia pode ajudar a mostrar o motivo da sua dúvida. A indicação de alinhadores requer exame clínico, e a fabricação utiliza um registro preciso da forma dos dentes. Na avaliação, peça ao dentista para explicar quais informações ainda faltam para produzir o seu jogo de placas.",
+        "fontes": [
+          "https://bos.org.uk/clear-aligners/",
+          "https://aaoinfo.org/treatments/aligners/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Posso rever uma proposta de planejamento digital antes de decidir pelo tratamento?",
+        "resposta": "Sim. Use a consulta para entender quais objetivos foram definidos, quais alternativas existem e quais etapas exigiriam sua participação. Se um detalhe da apresentação ficou confuso, peça ao dentista que mostre novamente a região no modelo. A decisão de começar pode ser tomada depois de esclarecer suas dúvidas.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/first-orthodontic-appointment/",
+          "https://www.invisalign.com.br/doutor/align-digital-platform/clincheck"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Antes das placas, o que o dentista precisa conhecer?",
+        "introducao": "Um escaneamento registra a forma dos dentes. A consulta acrescenta informações que a imagem não traz, como aquilo que incomoda você, sua saúde bucal e o que muda quando você mastiga.",
+        "secoes": [],
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/first-orthodontic-appointment/",
+          "https://www.invisalign.com.br/como-funciona",
+          "https://www.nhs.uk/tests-and-treatments/braces/",
+          "https://aaoinfo.org/treatments/aligners/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://bos.org.uk/clear-aligners/",
+          "https://www.invisalign.com.br/doutor/align-digital-platform/clincheck",
+          "https://pubmed.ncbi.nlm.nih.gov/37200476/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/confeccao-e-acessorios": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Por que a primeira placa do Invisalign pode não ficar pronta no dia em que faço o escaneamento?",
+        "resposta": "O registro da boca é uma das etapas. O dentista precisa revisar o plano, e a série personalizada segue para fabricação antes de ser entregue. Na primeira consulta, combine como a equipe avisará quando você puder experimentar as placas e conferir o encaixe.",
+        "fontes": [
+          "https://aaoinfo.org/treatments/aligners/",
+          "https://www.invisalign.com.br/como-funciona"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Que demonstração vale pedir quando recebo meu primeiro alinhador?",
+        "resposta": "Peça para colocar e tirar cada placa na frente do dentista, para que ele veja como você a manuseia. Mostre onde encontra dificuldade, principalmente se houver apoios que prendem a placa com mais firmeza. Saia da consulta sabendo identificar o jogo correto e o que fazer se o encaixe parecer diferente em casa.",
+        "fontes": [
+          "https://downloads.ctfassets.net/vh25xg5i1h5l/v7iIHFdEXABUl9cCG2bXi/8b7f7027d2201a44b5bc4cd66e783c33/Invisalign_Use_and_Care_Instructions_CA.pdf",
+          "https://www.invisalign.com.br/como-funciona"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Por que só alguns dentes recebem os pequenos relevos chamados attachments?",
+        "resposta": "O dentista escolhe os pontos de apoio conforme os movimentos planejados. Um relevo de resina dá à placa uma superfície em que ela pode se apoiar para direcionar força a um dente específico. Duas pessoas com alinhadores parecidos podem precisar de quantidades e posições diferentes desses apoios.",
+        "fontes": [
+          "https://www.invisalign.com/resources/living-with-invisalign/invisalign-attachments",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "O molde usado para colar os attachments fica preso aos meus dentes?",
+        "resposta": "Não. Na instalação, uma guia temporária posiciona a resina nos locais definidos pelo dentista. Depois que a resina endurece, o profissional retira a guia e verifica como a placa de uso se encaixa sobre os apoios. O que permanece nos dentes são os pequenos relevos.",
+        "fontes": [
+          "https://www.invisalign.com/resources/living-with-invisalign/invisalign-attachments",
+          "https://aaoinfo.org/treatments/aligners/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Os attachments continuam aparentes quando tiro a placa para uma foto?",
+        "resposta": "Sim, eles permanecem colados aos dentes enquanto fazem parte do seu tratamento. São feitos de material de cor semelhante à do dente, mas um apoio em um dente da frente pode aparecer de perto. Se isso é importante para você, peça ao dentista que mostre onde prevê colocá-los antes da instalação.",
+        "fontes": [
+          "https://www.invisalign.com/resources/living-with-invisalign/invisalign-attachments",
+          "https://bos.org.uk/wp-content/uploads/2024/01/Aligners-version-2024.pdf"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Como saber em quais pontos prender os elásticos que acompanham minhas placas?",
+        "resposta": "Peça ao dentista que indique o ponto inicial e o final de cada elástico e observe você repetir a colocação. A direção é escolhida para produzir um movimento específico e pode variar de um lado para o outro. Se esquecer a posição, confirme com a equipe antes de tentar outra combinação.",
+        "fontes": [
+          "https://aaoinfo.org/treatments/orthodontic-elastics/",
+          "https://www.invisalign.com/resources/treatable-cases/invisalign-for-complex-cases"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "O pacote de elásticos acabou. Posso escolher uma borrachinha do mesmo tamanho?",
+        "resposta": "Peça à equipe a reposição correspondente à sua prescrição. Além do tamanho, importam a força e a configuração escolhidas para a movimentação. Evite trocar por um elástico doméstico ou usar dois juntos para compensar uma pausa.",
+        "fontes": [
+          "https://aaoinfo.org/treatments/orthodontic-elastics/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "O que devo esclarecer antes de autorizar a redução de esmalte entre dois dentes?",
+        "resposta": "Peça para ver em quais pontos o dentista pretende criar espaço, quanto considera necessário e quais alternativas avaliou. A redução interproximal consiste em remover uma pequena porção de esmalte nas superfícies de contato. Como essa remoção é definitiva, você pode pedir que o profissional explique o benefício esperado e os riscos antes de decidir.",
+        "fontes": [
+          "https://bos.org.uk/statements/bos-statement-interproximal-reduction/",
+          "https://www.invisalign.com/resources/treatable-cases/invisalign-for-complex-cases"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Por que o dentista faz um acabamento depois da redução interproximal?",
+        "resposta": "O acabamento deixa mais lisa a superfície que foi ajustada entre os dentes. Superfícies irregulares podem favorecer o acúmulo de placa bacteriana nessa região. Na consulta, peça orientação sobre como limpar o espaço durante a movimentação dos dentes.",
+        "fontes": [
+          "https://www.bos.org.uk/wp-content/uploads/2022/03/British-Orthodontic-Society-InterproximalReductionMarch2019.pdf",
+          "https://bos.org.uk/statements/bos-statement-interproximal-reduction/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Um dos pontos que passou por redução ficou sensível ao frio. O que vale observar?",
+        "resposta": "Algumas pessoas sentem sensibilidade passageira depois da redução de esmalte. Preste atenção em qual dente é, no que desencadeia o incômodo e em quanto tempo ele passa. Se a sensibilidade persistir, aumentar ou dificultar a alimentação, relate isso ao dentista para que avalie a região.",
+        "fontes": [
+          "https://www.bos.org.uk/wp-content/uploads/2022/03/British-Orthodontic-Society-InterproximalReductionMarch2019.pdf"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Como são feitas as placas e para que servem os acessórios?",
+        "introducao": "As placas são fabricadas para uma sequência de movimentos de uma pessoa. Dependendo do planejamento, a entrega pode incluir pequenos apoios de resina, elásticos ou uma conversa sobre como obter espaço entre dentes.",
+        "secoes": [],
+        "fontes": [
+          "https://aaoinfo.org/treatments/aligners/",
+          "https://www.invisalign.com.br/como-funciona",
+          "https://downloads.ctfassets.net/vh25xg5i1h5l/v7iIHFdEXABUl9cCG2bXi/8b7f7027d2201a44b5bc4cd66e783c33/Invisalign_Use_and_Care_Instructions_CA.pdf",
+          "https://www.invisalign.com/resources/living-with-invisalign/invisalign-attachments",
+          "https://bos.org.uk/clear-aligners/",
+          "https://bos.org.uk/wp-content/uploads/2024/01/Aligners-version-2024.pdf",
+          "https://aaoinfo.org/treatments/orthodontic-elastics/",
+          "https://www.invisalign.com/resources/treatable-cases/invisalign-for-complex-cases",
+          "https://bos.org.uk/statements/bos-statement-interproximal-reduction/",
+          "https://www.bos.org.uk/wp-content/uploads/2022/03/British-Orthodontic-Society-InterproximalReductionMarch2019.pdf"
+        ]
+      }
+    ]
+  },
+  "/conteudo/trocas-acompanhamento-e-refinamentos": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "O que significam a letra e o número gravados na minha placa Invisalign?",
+        "resposta": "Nas instruções da Invisalign, U identifica a placa de cima e L, a de baixo. O número da etapa ajuda a reconhecer a posição daquele alinhador na série. Se duas embalagens se misturarem, confira as gravações e confirme qualquer dúvida com a equipe antes de colocar o par.",
+        "fontes": [
+          "https://downloads.ctfassets.net/vh25xg5i1h5l/v7iIHFdEXABUl9cCG2bXi/8b7f7027d2201a44b5bc4cd66e783c33/Invisalign_Use_and_Care_Instructions_CA.pdf"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Se os alinhadores de duas etapas parecem iguais, faz diferença inverter a ordem?",
+        "resposta": "Faz. Cada placa tem uma forma pensada para uma etapa e as diferenças podem ser pequenas demais para você perceber olhando. Compare a identificação com o cronograma que recebeu e mantenha os conjuntos separados para evitar inversões.",
+        "fontes": [
+          "https://downloads.ctfassets.net/vh25xg5i1h5l/v7iIHFdEXABUl9cCG2bXi/8b7f7027d2201a44b5bc4cd66e783c33/Invisalign_Use_and_Care_Instructions_CA.pdf",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Uma placa parou de apertar antes da data combinada. Posso antecipar a troca?",
+        "resposta": "A sensação de pressão, sozinha, não determina quando trocar. A data considera o movimento planejado e a orientação do dentista, e o desconforto pode diminuir durante a adaptação. Siga o intervalo combinado e informe a equipe se a placa parecer solta ou deixar de se ajustar.",
+        "fontes": [
+          "https://www.invisalign.com.br/como-funciona",
+          "https://aaoinfo.org/treatments/aligners/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Posso concentrar o uso dos alinhadores apenas no período em que durmo?",
+        "resposta": "Na fase em que os dentes estão sendo movimentados, usar as placas só para dormir costuma ficar aquém do tempo indicado. Para Invisalign, o fabricante informa um uso habitual de 20 a 22 horas por dia, conforme a prescrição. Se o seu horário de trabalho impede esse uso, converse sobre a rotina antes de mudar por conta própria.",
+        "fontes": [
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://bos.org.uk/clear-aligners/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Fiquei doente e quase não usei os alinhadores por alguns dias. O calendário continua valendo?",
+        "resposta": "A equipe precisa considerar essa interrupção antes de orientar a próxima troca. Informe qual conjunto estava usando, em quais dias houve a pausa e como a placa se ajusta agora. Com esses dados, o dentista poderá orientar a sequência sem que você precise adivinhar se deve avançar ou repetir uma etapa.",
+        "fontes": [
+          "https://downloads.ctfassets.net/vh25xg5i1h5l/v7iIHFdEXABUl9cCG2bXi/8b7f7027d2201a44b5bc4cd66e783c33/Invisalign_Use_and_Care_Instructions_CA.pdf",
+          "https://www.invisalign.com.br/como-funciona"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Percebi uma folga entre a borda de um dente e o alinhador. Como descrevo isso no retorno?",
+        "resposta": "Indique em qual dente você vê o espaço, se ele aparece desde o início daquela placa e se mudou ao longo dos dias. Uma folga persistente pode merecer conferência do encaixe e do movimento daquele dente. Avise a equipe antes da troca seguinte se a placa continuar sem assentar como lhe foi demonstrado.",
+        "fontes": [
+          "https://bos.org.uk/wp-content/uploads/2022/02/Clear-Aligner-Fact-Sheet-FINAL.pdf",
+          "https://aaoinfo.org/treatments/aligners/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Além de entregar novas placas, o que o dentista acompanha durante o tratamento?",
+        "resposta": "Ele observa como os dentes estão se movimentando, como você fecha a boca e como está a saúde dos dentes e das gengivas. Pode conferir também o encaixe da placa e conversar sobre dificuldades para seguir o plano. Leve o conjunto que está usando para mostrar, por exemplo, um ponto que começou a levantar ao falar.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/life-during-treatment/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "O número de placas que recebi agora corresponde ao tratamento inteiro?",
+        "resposta": "Confirme com a equipe se a entrega corresponde a parte da sequência ou a toda a série planejada nesse momento. O número de alinhadores depende dos movimentos escolhidos, e uma nova avaliação pode levar a placas adicionais. Anote até qual etapa você tem em mãos e quando deve retornar para orientação.",
+        "fontes": [
+          "https://aaoinfo.org/treatments/aligners/",
+          "https://pubmed.ncbi.nlm.nih.gov/35868952/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Por que pode ser necessário um novo escaneamento para um refinamento?",
+        "resposta": "Um refinamento pode começar com um registro atualizado da posição que os dentes realmente alcançaram. A partir dele, o dentista planeja ajustes específicos e, se indicado, uma série adicional de placas. Peça para ver qual detalhe precisa mudar, como a posição de um dente ou o contato entre as arcadas.",
+        "fontes": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8887409/",
+          "https://pubmed.ncbi.nlm.nih.gov/35868952/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Receber um refinamento significa que vou repetir todos os movimentos da primeira série?",
+        "resposta": "Um refinamento é planejado para os ajustes identificados na reavaliação. Em vez de supor que o tratamento recomeçou, peça ao dentista que compare o que já foi alcançado com o objetivo da nova sequência. Confirme as datas de acompanhamento e como será decidido o fim dessa etapa.",
+        "fontes": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8887409/",
+          "https://pubmed.ncbi.nlm.nih.gov/35868952/"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Como acompanhar as trocas e entender um refinamento",
+        "introducao": "O número gravado na placa identifica uma etapa. Quem acompanha o tratamento verifica se os dentes chegaram à posição esperada para aquela fase e combina com você a data da próxima troca.",
+        "secoes": [],
+        "fontes": [
+          "https://downloads.ctfassets.net/vh25xg5i1h5l/v7iIHFdEXABUl9cCG2bXi/8b7f7027d2201a44b5bc4cd66e783c33/Invisalign_Use_and_Care_Instructions_CA.pdf",
+          "https://bos.org.uk/clear-aligners/",
+          "https://www.invisalign.com.br/como-funciona",
+          "https://aaoinfo.org/treatments/aligners/",
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://bos.org.uk/wp-content/uploads/2022/02/Clear-Aligner-Fact-Sheet-FINAL.pdf",
+          "https://aaoinfo.org/whats-trending/life-during-treatment/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://pubmed.ncbi.nlm.nih.gov/35868952/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8887409/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/conclusao-e-contencao": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Terminei a sequência prevista. Como o dentista decide se a fase de movimentação pode acabar?",
+        "resposta": "Ele compara a posição alcançada pelos dentes com os objetivos definidos no planejamento e examina como as arcadas se encontram. A última embalagem mostra onde termina aquela série, mas a decisão de encerrar depende da avaliação. Se você ainda percebe um contato incômodo ao morder, mostre exatamente onde ele ocorre.",
+        "fontes": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8887409/",
+          "https://www.invisalign.com/resources/living-with-invisalign/invisalign-attachments",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Quem tira os attachments quando acaba a etapa de Invisalign?",
+        "resposta": "O dentista remove os apoios de resina na etapa indicada e verifica as superfícies onde estavam colados. Pode também fazer um novo registro para confeccionar a contenção. Deixe a remoção para a consulta, mesmo que a placa já tenha saído de uso e ainda exista um relevo perceptível.",
+        "fontes": [
+          "https://www.invisalign.com/resources/living-with-invisalign/invisalign-attachments",
+          "https://www.invisalign.com.br/doutor/why-invisalign/vivera"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Como é feito o molde de uma contenção Vivera após o tratamento?",
+        "resposta": "O fabricante descreve três possibilidades para personalizar a contenção, conforme a decisão do dentista. Ela pode partir de um escaneamento, de uma moldagem física ou da etapa final do planejamento digital. Pergunte qual registro será usado no seu caso e em que momento a equipe verificará o encaixe da peça entregue.",
+        "fontes": [
+          "https://www.invisalign.com.br/doutor/why-invisalign/vivera",
+          "https://www.invisalign.com.br/como-funciona"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Uma contenção fixa atrás dos dentes pode ser usada junto com uma removível?",
+        "resposta": "Pode. Para algumas pessoas, o dentista recomenda combinar dois tipos de contenção, e a peça removível precisa se ajustar à presença do fio. Peça uma demonstração de colocação e confirme em quais horários usar a peça removível mesmo com o fio instalado.",
+        "fontes": [
+          "https://bos.org.uk/patients/retainers/",
+          "https://www.invisalign.com.br/doutor/why-invisalign/vivera"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Duas pessoas que terminaram Invisalign podem ter horários diferentes para usar a contenção?",
+        "resposta": "Sim. Algumas começam com uso mais prolongado e passam para o período noturno, enquanto outras recebem orientação noturna desde o início. A escolha depende do caso e do tipo de contenção. Registre o seu horário e pergunte em qual revisão ele será reavaliado.",
+        "fontes": [
+          "https://bos.org.uk/patients/treatments/faqs/",
+          "https://bos.org.uk/patients/retainers/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "O que o dentista quer dizer quando fala em recidiva após o alinhamento?",
+        "resposta": "Recidiva é a tendência de os dentes se moverem novamente em direção à posição que tinham antes. Também podem ocorrer mudanças na posição dos dentes com o passar dos anos. A contenção ajuda a reduzir essas mudanças, e alterações percebidas durante o uso merecem avaliação.",
+        "fontes": [
+          "https://bos.org.uk/patients/retainers/",
+          "https://www.nhsinform.scot/tests-and-treatments/non-surgical-procedures/orthodontics"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Uma contenção Vivera também serve como placa para tratar o bruxismo?",
+        "resposta": "A Invisalign informa que a contenção Vivera não é indicada para tratar bruxismo. Se você já usa uma placa para esse fim, leve-a à consulta em que a contenção será planejada. O dentista pode orientar como atender às duas necessidades e qual dispositivo usar em cada momento.",
+        "fontes": [
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://bos.org.uk/patients/retainers/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Se eu precisar de outra contenção Vivera, o modelo guardado ainda serve?",
+        "resposta": "A Align informa que o registro digital pode facilitar um novo pedido. Antes da reposição, conte ao dentista se percebeu mudança no encaixe, movimentação dentária ou alguma alteração no formato de um dente. Cabe a ele avaliar se o registro arquivado ainda representa sua boca ou se precisa de um novo.",
+        "fontes": [
+          "https://www.invisalign.com.br/doutor/why-invisalign/vivera",
+          "https://bos.org.uk/patients/retainers/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "O que devo combinar sobre as revisões da contenção antes de receber alta da fase ativa?",
+        "resposta": "Pergunte quem ficará responsável por verificar o encaixe e a integridade da contenção, quando fazer o primeiro retorno e como pedir orientação se surgir um problema. No caso de fio colado, é importante saber quem acompanhará também a higiene e a fixação ao longo do tempo. Anotar esses contatos evita ter de reconstruir o histórico quando precisar de um reparo.",
+        "fontes": [
+          "https://www.nuh.nhs.uk/orthodontics-retainers",
+          "https://bos.org.uk/patients/retainers/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "A contenção transparente começou a apresentar desgaste. Preciso esperar que ela se rompa para pedir uma revisão?",
+        "resposta": "Você pode solicitar a revisão enquanto a peça ainda está inteira. Explique onde vê o desgaste, se o encaixe mudou e há quanto tempo usa a contenção. Leve-a à consulta para o dentista decidir se continua adequada ou se é o momento de organizar a reposição.",
+        "fontes": [
+          "https://www.nuh.nhs.uk/orthodontics-retainers",
+          "https://bos.org.uk/patients/retainers/",
+          "https://www.england.nhs.uk/commissioning/wp-content/uploads/sites/12/2015/09/guid-comms-orthodontics.pdf#page=50"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "O que acontece quando termina a fase dos alinhadores?",
+        "introducao": "A última consulta da fase ativa é o momento de conferir os resultados e definir a contenção. O tipo de contenção, a rotina de uso e a forma de pedir ajustes precisam ficar claros antes de você sair.",
+        "secoes": [],
+        "fontes": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8887409/",
+          "https://www.invisalign.com/resources/living-with-invisalign/invisalign-attachments",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://www.invisalign.com.br/doutor/why-invisalign/vivera",
+          "https://www.invisalign.com.br/como-funciona",
+          "https://bos.org.uk/patients/retainers/",
+          "https://bos.org.uk/patients/treatments/faqs/",
+          "https://www.nhsinform.scot/tests-and-treatments/non-surgical-procedures/orthodontics",
+          "https://www.invisalign.com.br/perguntas-frequentes",
+          "https://www.nuh.nhs.uk/orthodontics-retainers",
+          "https://www.england.nhs.uk/commissioning/wp-content/uploads/sites/12/2015/09/guid-comms-orthodontics.pdf#page=50"
+        ]
+      }
+    ]
+  },
+  "/conteudo/alimentacao-e-bebidas-com-alinhadores": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Quais alimentos posso mastigar depois de tirar os alinhadores?",
+        "resposta": "Em geral, você pode manter sua alimentação habitual quando retira as placas. Se recebeu uma orientação para proteger um dente restaurado ou outro aparelho que fica na boca, ela continua valendo durante a refeição. Se morder uma maçã inteira incomodar, por exemplo, experimente cortá-la em pedaços e conte ao dentista se a dificuldade persistir.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "A água que tomo no inverno pode estar quente quando estou com o Invisalign?",
+        "resposta": "Com o alinhador na boca, escolha água pura fresca ou em temperatura ambiente. Mesmo sem açúcar ou corante, a água quente pode deformar a placa. Espere a água esfriar ou retire os alinhadores e guarde-os antes de beber.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Tomei um gole de café por distração e a placa ficou amarelada. Como limpar?",
+        "resposta": "Retire a placa, enxágue a boca e faça a limpeza habitual do alinhador com água em temperatura ambiente e escova macia. Se a cor ficar diferente, mostre a peça ao dentista, especialmente se o café estava quente e o encaixe mudou. Evite tentar tirar a mancha com água sanitária, água fervente ou produtos de limpeza doméstica.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Posso levar bebida esportiva para tomar aos poucos no treino com as placas?",
+        "resposta": "Para se hidratar com as placas na boca, leve água pura. Isotônicos podem conter açúcar e ácidos, e tomar pequenos goles repetidamente prolonga o contato dessas substâncias com os dentes. Se a bebida faz parte do seu plano de treino, organize com a equipe a pausa para retirar as placas, beber e fazer a higiene.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/",
+          "https://www.mouthhealthy.org/nutrition/sugary-drinks"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Depois de tomar suco de laranja, devo escovar imediatamente para recolocar o alinhador?",
+        "resposta": "Enxágue a boca com água assim que terminar o suco. A acidez deixa o esmalte temporariamente mais vulnerável à escovação, e a orientação da Associação Americana de Odontologia é aguardar cerca de uma hora após alimentos ácidos. Se tomar suco faz parte da sua rotina, combine com o dentista como organizar essa pausa e a higiene antes de recolocar a placa.",
+        "fontes": [
+          "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth/",
+          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Posso mascar chiclete sem açúcar para refrescar a boca enquanto uso o alinhador?",
+        "resposta": "Tire o alinhador antes de mascar chiclete, inclusive o sem açúcar. A goma pode grudar na placa e dificultar a limpeza quando você a retirar. Se o objetivo é tirar restos do lanche, prefira escovar os dentes e limpar os espaços entre eles antes de recolocar a placa.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "A glicose caiu fora de casa e estou de alinhador. Devo esperar até conseguir fazer a higiene?",
+        "resposta": "Cuide da hipoglicemia imediatamente, seguindo o plano que recebeu da equipe de diabetes. Se estiver consciente e conseguindo engolir, não adie a correção para procurar o estojo ou uma pia. Depois de se recuperar, limpe a boca e as placas. Se a pessoa não consegue engolir ou perdeu a consciência, não ofereça nada pela boca e acione o SAMU pelo 192.",
+        "fontes": [
+          "https://diabetes.org.br/hipoglicemia-como-tratar-e-evitar/",
+          "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Minha alimentação foi dividida em várias pequenas refeições por orientação profissional. Como conciliar isso com os alinhadores?",
+        "resposta": "Mantenha as refeições indicadas e leve os horários ao dentista. Juntos, vocês podem organizar a retirada e a higiene nas pausas que já fazem parte do seu dia e avaliar se o uso previsto é viável. Evite deixar de fazer um lanche necessário ou mudar sua alimentação para cumprir um número de horas por conta própria.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Acabei de trocar a placa e está desconfortável mastigar no almoço. Que comida costuma ser mais fácil?",
+        "resposta": "Depois de retirar os alinhadores, escolha provisoriamente alimentos que exijam menos força, como ovos mexidos, macarrão macio ou legumes cozidos. Observe se a sensibilidade ao morder diminui nos dias seguintes. Dor forte, concentrada em um dente ou que atrapalha cada refeição merece contato com o dentista.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
+          "https://aaoinfo.org/whats-trending/what-to-expect-during-orthodontic-treatment/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "No restaurante esqueci a escova. Qual cuidado posso fazer até chegar a uma pia com meu material?",
+        "resposta": "Quando a escova estiver indisponível, enxágue bem a boca com água potável e passe água corrente nos alinhadores. Confira se ficou comida presa antes de recolocá-los. Faça a higiene completa dos dentes e das placas assim que tiver acesso à escova e ao fio dental.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Refeições, café e outras bebidas durante o uso dos alinhadores",
+        "introducao": "Água, café, um lanche na rua e uma refeição completa pedem cuidados diferentes. Veja como proteger os dentes e o material da placa sem deixar de comer quando precisa.",
+        "secoes": [],
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners",
+          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/",
+          "https://www.mouthhealthy.org/nutrition/sugary-drinks",
+          "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://diabetes.org.br/hipoglicemia-como-tratar-e-evitar/",
+          "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://aaoinfo.org/whats-trending/what-to-expect-during-orthodontic-treatment/"
+        ]
+      }
+    ]
+  },
+  "/conteudo/higiene-e-estojo-dos-alinhadores": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "A parte externa parece limpa. Como alcançar a face interna do alinhador?",
+        "resposta": "Retire a placa para limpar o lado que encosta nos dentes. Passe uma escova macia nos sulcos, com água em temperatura ambiente, e enxágue até remover os resíduos. Observe a transparência contra a luz para localizar áreas que a escova pode ter deixado para trás.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Posso deixar meu alinhador de molho no mesmo enxaguante que uso na boca?",
+        "resposta": "Verifique com o dentista qual produto é compatível com o seu modelo antes de fazer qualquer imersão. Um enxaguante indicado para os dentes pode alterar a aparência do alinhador, e alguns modelos com blocos têm restrições adicionais de limpeza. Leve a embalagem ou uma foto do rótulo à consulta para confirmar o uso.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "O fundo do estojo ficou com resíduos. Posso colocá-lo na lava-louças?",
+        "resposta": "Lave o estojo Invisalign à mão com água e sabão, prestando atenção aos cantos onde ficam resíduos. Enxágue e deixe secar antes de guardar as placas limpas. O fabricante orienta evitar a lava-louças.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Há um pequeno relevo de resina no meu dente. Como limpar ao redor dele?",
+        "resposta": "Retire o alinhador para enxergar o contorno do relevo e a margem da gengiva. Use a escova macia com movimentos delicados nessa região e mantenha a limpeza entre os dentes. Se alimentos sempre ficarem presos no mesmo ponto, peça ao dentista que mostre a técnica ali, com a sua própria escova.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/swollen-bleeding-gums-with-braces/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Posso colocar a placa de volta se ainda sentir um fiapo de carne entre dois dentes?",
+        "resposta": "Limpe esse espaço antes de recolocar a placa. O fio dental ou o recurso de limpeza que o dentista indicou ajuda a tirar o resíduo que a escova deixou. Se o mesmo ponto prende comida com frequência ou dói quando você passa o fio, mostre-o na consulta.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://aaoinfo.org/whats-trending/swollen-bleeding-gums-with-braces/"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Meus alinhadores têm saliências e o estojo novo só fecha se eu apertar. Posso usar esse estojo?",
+        "resposta": "Escolha um estojo em que as duas placas entrem sem pressão. Alguns modelos Invisalign com saliências laterais ou blocos de mordida precisam de um estojo com mais espaço. Leve o estojo e o alinhador à equipe e peça que confirme o tamanho antes de usá-lo no transporte.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Levei o estojo no carro e ele ficou horas no painel ao sol. Como verificar a placa?",
+        "resposta": "Compare o formato da placa com o que você costuma ver antes de colocá-la. O calor pode deformar o material, mesmo dentro do estojo. Se ficou torta, está dolorosa ou já não assenta como antes, guarde-a e peça orientação ao dentista, sem tentar devolver o formato com água quente.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Em casa há criança pequena e cachorro. Onde guardar os pares usados?",
+        "resposta": "Separe os pares que o dentista pediu para conservar, limpos e identificados pela etapa. Guarde-os em recipiente ou embalagem limpa, dentro de um armário fora do alcance de crianças e animais. Leve o par identificado se a equipe precisar examinar uma etapa anterior.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Consigo tirar o alinhador e escovar toda a boca. Ainda preciso fazer consultas para limpeza dos dentes?",
+        "resposta": "Mantenha as consultas preventivas com o dentista durante o tratamento. A equipe que acompanha a saúde bucal pode remover depósitos endurecidos e investigar cáries ou inflamação em áreas difíceis de alcançar. Pergunte, no retorno ortodôntico, quem vai fazer essa avaliação e em que intervalo ela é indicada para você.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/what-to-expect-during-orthodontic-treatment/",
+          "https://aaoinfo.org/whats-trending/swollen-bleeding-gums-with-braces/"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Tiro as placas no almoço e já joguei uma no lixo com o guardanapo. Onde pôr o estojo para evitar isso?",
+        "resposta": "Escolha um local fixo na bolsa ou na mochila para o estojo e tire-o antes de abrir a refeição. Coloque nele as duas placas assim que as retirar e feche a tampa, em vez de deixá-las na bandeja. Antes de sair da mesa, confira se o estojo voltou para o mesmo bolso.",
+        "fontes": [
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners",
+          "https://www.clearorthodonticsacademy.ca/site/ccoa-news-updates/2022/04/12/traveling-invisalign-aligners"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Como limpar os alinhadores e cuidar do estojo",
+        "introducao": "A superfície que encosta nos dentes também precisa de limpeza. A seguir, veja como cuidar das placas, reconhecer cada par e escolher onde guardá-lo em casa ou no caminho para o trabalho.",
+        "secoes": [],
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners",
+          "https://aaoinfo.org/whats-trending/swollen-bleeding-gums-with-braces/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
+          "https://aaoinfo.org/whats-trending/what-to-expect-during-orthodontic-treatment/",
+          "https://www.clearorthodonticsacademy.ca/site/ccoa-news-updates/2022/04/12/traveling-invisalign-aligners"
+        ]
+      }
+    ]
+  },
+  "/conteudo/adaptacao-sono-esporte-e-viagens-com-alinhadores": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Faço plantão à noite e durmo de manhã. Em que parte do dia uso o alinhador para dormir?",
+        "resposta": "O seu período de sono faz parte das horas de uso orientadas, mesmo quando acontece de dia. Organize o cuidado com os dentes antes de deitar e o intervalo para a refeição na hora em que você de fato os faz. Se o rodízio de turnos atrapalhar o uso, leve um exemplo da sua escala ao dentista para ajustar a rotina.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "Eu já usava uma placa para ranger os dentes à noite. Posso encaixá-la por cima do alinhador?",
+        "resposta": "Fale com o dentista antes de combinar os dois aparelhos. A placa para bruxismo tem outra finalidade e seu encaixe pode mudar conforme os dentes se movimentam. Leve a placa antiga e descreva se acorda com a mandíbula dolorida ou se alguém percebe ruídos de ranger os dentes.",
+        "fontes": [
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-grinding",
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Acordei e encontrei o alinhador solto no travesseiro pela segunda vez. O que observar antes de dormir de novo?",
+        "resposta": "Avise o dentista que a placa tem saído enquanto você dorme. Confira qual é a etapa gravada, se a peça parece deformada e se já ficava solta ao colocá-la. Guarde-a se estiver danificada e peça orientação antes de voltar a dormir com uma placa que se desprende.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "A boca parece produzir mais saliva desde que comecei a usar as placas. Isso pode acontecer?",
+        "resposta": "O contato com um aparelho novo pode aumentar a salivação no início, e algumas pessoas percebem a sensação contrária, de boca seca. Observe em que momentos isso acontece e se dificulta falar, dormir ou manter a placa na boca. Se persistir ou incomodar bastante, conte ao dentista quando começou e quais medicamentos usa.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Faço exercícios de dicção com uma fonoaudióloga. Como acompanhar os sons que mudaram com o alinhador?",
+        "resposta": "Conte à fonoaudióloga quando começou a usar as placas e dê exemplos das palavras que ficaram diferentes. Leve esses exemplos também ao dentista, especialmente se a placa se mexe durante o exercício. A adaptação da fala varia, e os dois profissionais podem orientar como manter os exercícios e o horário de uso.",
+        "fontes": [
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Toco trompete por várias horas na semana. Posso tirar o alinhador em todos os ensaios?",
+        "resposta": "Converse sobre os ensaios antes de instituir uma retirada diária. A maneira de apoiar o instrumento nos lábios pode mudar com um aparelho removível, e o tempo fora da boca também entra na organização do tratamento. Diga quanto dura cada ensaio, mostre onde o bocal incomoda e combine o que fazer nos ensaios e nas apresentações.",
+        "fontes": [
+          "https://bos.org.uk/schools/faq-for-schools/",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "No futebol, como faço a passagem do alinhador para o protetor bucal antes de entrar em campo?",
+        "resposta": "Para o jogo ou treino com risco de contato, retire as placas e use o protetor esportivo orientado para você. Guarde os alinhadores no estojo antes do aquecimento com contato. Ao terminar, tire o protetor, faça a higiene e confira se os dentes e as placas estão íntegros antes de retomar o uso.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/",
+          "https://www.mouthhealthy.org/all-topics-a-z/mouthguards/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Vou embarcar e a mala despachada pode chegar depois. Onde levar as placas e o material de higiene?",
+        "resposta": "Mantenha na bagagem de mão o estojo e os pares que o dentista indicou para o período fora. Leve as embalagens identificadas e deixe a escova e o fio dental em um lugar acessível durante o trajeto. Assim você consegue seguir a sequência orientada mesmo se a mala maior atrasar.",
+        "fontes": [
+          "https://www.clearorthodonticsacademy.ca/site/ccoa-news-updates/2022/04/12/traveling-invisalign-aligners",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Minha viagem vai atravessar a data do retorno. O que preciso combinar antes de sair?",
+        "resposta": "Avise a equipe com antecedência e leve as datas de partida e de volta. Pergunte quais pares estarão liberados, quando deve acontecer a revisão e como procurar orientação se houver um problema no destino. Receber várias embalagens de uma vez não autoriza adiantar a sequência para terminar antes da viagem.",
+        "fontes": [
+          "https://www.clearorthodonticsacademy.ca/site/ccoa-news-updates/2022/04/12/traveling-invisalign-aligners",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Vou acampar onde há água de rio, mas nenhuma torneira. Que água usar para a boca e as placas?",
+        "resposta": "Reserve água potável para escovar os dentes, enxaguar a boca e limpar os alinhadores. A transparência de um rio ou de uma nascente não indica que a água esteja própria para consumo. Leve água segura ou confirme antes da viagem como obtê-la no local, em quantidade suficiente para beber e cuidar da higiene.",
+        "fontes": [
+          "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html",
+          "https://www.clearorthodonticsacademy.ca/site/ccoa-news-updates/2022/04/12/traveling-invisalign-aligners"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Alinhadores no sono, no treino e em viagem",
+        "introducao": "O uso das placas precisa caber nos horários em que você dorme, trabalha, pratica esporte ou faz uma viagem. Pequenos preparativos ajudam, e algumas atividades pedem uma decisão em conjunto com quem acompanha o tratamento.",
+        "secoes": [],
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://aaoinfo.org/whats-trending/clear-aligner-therapy/",
+          "https://www.mouthhealthy.org/all-topics-a-z/teeth-grinding",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://bos.org.uk/schools/faq-for-schools/",
+          "https://aaoinfo.org/whats-trending/oral-health-tips-for-athletes/",
+          "https://www.mouthhealthy.org/all-topics-a-z/mouthguards/",
+          "https://www.clearorthodonticsacademy.ca/site/ccoa-news-updates/2022/04/12/traveling-invisalign-aligners",
+          "https://www.invisalign.co.uk/resources/care/7-simple-tips-to-help-you-maintain-your-invisalign-clear-aligners",
+          "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/food-and-water-precautions-for-travelers.html"
+        ]
+      }
+    ]
+  },
+  "/conteudo/desconfortos-e-incidentes-com-alinhadores": {
+    "revisadoEm": "2026-12-12",
+    "perguntas": [
+      {
+        "id": "duvida-1",
+        "pergunta": "Comecei uma nova placa e a dor em um único dente está ficando mais forte. Espero a próxima troca?",
+        "resposta": "Entre em contato com o dentista antes da próxima troca. Um aperto leve que vai diminuindo pode acompanhar uma etapa nova, mas dor localizada que aumenta pede avaliação. Informe qual é o dente, se dói em repouso ou ao morder e em que dia começou a usar a placa.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/what-to-expect-during-orthodontic-treatment/",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/"
+        ]
+      },
+      {
+        "id": "duvida-2",
+        "pergunta": "O alinhador ficou preso nos dentes de trás. É seguro fazer alavanca com uma colher?",
+        "resposta": "Afaste a colher e interrompa as tentativas que exigem muita força. Lave as mãos e siga a técnica de retirada que o dentista demonstrou, sem torcer a placa nem enfiar utensílios sob a borda. Se ela continua presa ou a tentativa machuca, telefone para a equipe e peça ajuda para retirá-la em segurança.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/"
+        ]
+      },
+      {
+        "id": "duvida-3",
+        "pergunta": "Uma borda do alinhador abriu um corte que arde toda vez que coloco a placa. Posso cortar a borda em casa?",
+        "resposta": "Se a borda está afiada e volta a ferir a boca, interrompa o uso dessa peça e fale com a equipe. Indique se a lesão fica no lábio, na bochecha ou na língua e guarde o alinhador para que o dentista veja a borda correspondente. Consulte o profissional antes de cortar ou lixar a peça, porque a alteração pode interferir no encaixe.",
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27"
+        ]
+      },
+      {
+        "id": "duvida-4",
+        "pergunta": "Retirei o alinhador e uma coroa dentária saiu presa dentro dele. O que levo ao dentista?",
+        "resposta": "Guarde a coroa e o alinhador em um recipiente limpo e procure o dentista para avaliar o dente. Se as peças continuarem presas uma à outra, leve-as assim, sem forçar a separação. Evite usar cola doméstica ou recolocar a placa sobre a coroa solta. Avise também quem acompanha a ortodontia para combinar o uso das próximas placas.",
+        "fontes": [
+          "https://primarycareone.nhs.wales/files/dental-posters/lost-crown-pdf/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-5",
+        "pergunta": "Depois de tirar as placas, só um lado encosta quando fecho a boca. Como informar essa mudança?",
+        "resposta": "Descreva de que lado os dentes passaram a tocar primeiro e desde quando percebe isso sem as placas. Alterações no contato podem ocorrer durante o tratamento, mas o dentista precisa avaliar uma mudança persistente ou que dificulte mastigar. Leve o par em uso e informe se há dor ou se aconteceu alguma batida recente.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners"
+        ]
+      },
+      {
+        "id": "duvida-6",
+        "pergunta": "Tirei as placas e vi pus perto de um dente, com dor e febre. Espero o retorno da ortodontia?",
+        "resposta": "Procure atendimento odontológico de urgência hoje. Dor associada a pus ou febre pode indicar infecção que precisa de exame e tratamento. Se ficar difícil respirar ou engolir, procure emergência médica imediatamente e acione o SAMU pelo 192. Informe qual placa estava em uso e quando os sintomas começaram.",
+        "fontes": [
+          "https://www.nhs.uk/conditions/dental-abscess/",
+          "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192"
+        ]
+      },
+      {
+        "id": "duvida-7",
+        "pergunta": "Levei uma cotovelada e um dente mudou de posição. O alinhador deve segurá-lo até amanhã?",
+        "resposta": "Procure urgência odontológica imediatamente para que o dente deslocado seja examinado. Não force o alinhador para tentar recolocar o dente no lugar. Leve a placa se estiver à mão e informe a hora da pancada. Em caso de sangramento intenso que não para ou de trauma importante na face, procure emergência médica.",
+        "fontes": [
+          "https://bvsms.saude.gov.br/bvs/publicacoes/diretriz_aps_manejo_clinico_resumidodig.pdf#page=11",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/"
+        ]
+      },
+      {
+        "id": "duvida-8",
+        "pergunta": "Um pedaço do alinhador sumiu e comecei a tossir e a sentir falta de ar. Ligo para o consultório?",
+        "resposta": "Acione o SAMU pelo 192 imediatamente se estiver com dificuldade para respirar. Diga que um fragmento do aparelho pode ter entrado na via respiratória e siga a orientação do atendente. A prioridade é a avaliação de emergência, mesmo que você ainda consiga falar. Depois do atendimento, informe o dentista e guarde o que restou da peça.",
+        "fontes": [
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192"
+        ]
+      },
+      {
+        "id": "duvida-9",
+        "pergunta": "Depois de colocar a placa, surgiram coceira pelo corpo e inchaço da língua. Como agir?",
+        "resposta": "Inchaço súbito da língua, sobretudo com coceira pelo corpo, voz alterada ou dificuldade para engolir, pode indicar uma reação alérgica grave. Ligue para o SAMU pelo 192 imediatamente e informe quando os sintomas começaram. Após receber atendimento, mostre à equipe odontológica quais placas e produtos de limpeza usou antes de voltar a utilizá-los.",
+        "fontes": [
+          "https://www.nhs.uk/conditions/anaphylaxis/",
+          "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27"
+        ]
+      },
+      {
+        "id": "duvida-10",
+        "pergunta": "Minha mandíbula travou e quase não consigo abrir a boca para tirar o alinhador. O que fazer?",
+        "resposta": "Procure avaliação de urgência hoje se a mandíbula travou ou se a abertura ficou limitada de repente. Evite forçá-la só para retirar a placa. Informe se consegue comer ou beber, quando o travamento começou e se houve uma pancada. Esses detalhes ajudarão o serviço a avaliar a articulação, os músculos e outras possíveis causas.",
+        "fontes": [
+          "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+          "https://www.nidcr.nih.gov/health-info/tmd"
+        ]
+      }
+    ],
+    "textos": [
+      {
+        "titulo": "Desconfortos, acidentes e sinais de urgência durante o uso dos alinhadores",
+        "introducao": "Uma placa que prende no dente, uma pancada na boca e uma reação com falta de ar pedem respostas diferentes. Use estas situações para saber a quem recorrer e o que contar ao profissional.",
+        "secoes": [],
+        "fontes": [
+          "https://aaoinfo.org/whats-trending/what-to-expect-during-orthodontic-treatment/",
+          "https://aaoinfo.org/whats-trending/what-is-an-orthodontic-emergency/",
+          "https://assets.ctfassets.net/y75jnaifzz4q/14dqHasdXXZRDqs1D0ivMo/9c60320fb1aa83c9b27b6e146d563cb2/224246-Rev-B-IFU-Invisalign-Patient-EN-LATAM.pdf#page=27",
+          "https://primarycareone.nhs.wales/files/dental-posters/lost-crown-pdf/",
+          "https://www.fda.gov/medical-devices/dental-devices/clear-dental-aligners",
+          "https://www.nhs.uk/conditions/dental-abscess/",
+          "https://www.gov.br/saude/pt-br/campanhas-da-saude/2025/samu-192",
+          "https://bvsms.saude.gov.br/bvs/publicacoes/diretriz_aps_manejo_clinico_resumidodig.pdf#page=11",
+          "https://www.nhs.uk/conditions/anaphylaxis/",
+          "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+          "https://www.nidcr.nih.gov/health-info/tmd"
+        ]
+      }
+    ]
+  }
+}

@@ -389,7 +389,7 @@ export function conferirJsonLd(
  *   clara, para que quem criar uma página decida o tipo (ou o "sem JSON-LD").
  */
 export function tiposEsperados(caminho: string): readonly string[] | undefined {
-  if (caminho === "/") return ["Dentist", "MedicalClinic"];
+  if (caminho === "/") return ["Dentist", "MedicalClinic", "MedicalBusiness"];
   if (guias.has(caminho)) {
     return caminho.startsWith("/conteudo/") || caminho.startsWith("/tratamentos/")
       ? ["MedicalWebPage"]

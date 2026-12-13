@@ -1,3 +1,5 @@
+import type { LinkContextual } from "@/lib/conteudo/links-contextuais";
+import { LinkNoTrecho } from "../conteudo/LinkNoTrecho";
 import type { ReactNode } from "react";
 import { Check, Clock3, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -164,6 +166,7 @@ export function PorQue({
   apoio,
   layout = "grade",
   fundo = "",
+  link,
 }: {
   id: string;
   sobre: string;
@@ -175,6 +178,7 @@ export function PorQue({
   apoio?: string;
   layout?: "grade" | "lista";
   fundo?: string;
+  link?: LinkContextual | undefined;
 }) {
   const lista = layout === "lista";
   return (
@@ -200,6 +204,7 @@ export function PorQue({
                 <div>
                   <h3 className="lp-cartao-titulo">{item.titulo}</h3>
                   <p className="text-corpo text-tinta-suave">{item.texto}</p>
+                  <LinkNoTrecho titulo={item.titulo} link={link} />
                 </div>
               </li>
             );
@@ -633,6 +638,7 @@ export function Perguntas({
   itens,
   rotulo,
   href,
+  link,
 }: {
   id: string;
   titulo: string;
@@ -640,6 +646,7 @@ export function Perguntas({
   itens: readonly { pergunta: string; resposta: string }[];
   rotulo: string;
   href: string;
+  link?: LinkContextual | undefined;
 }) {
   return (
     <section id={id} className="secao-curta" aria-labelledby={`${id}-titulo`}>
@@ -662,6 +669,7 @@ export function Perguntas({
                 <span className="lp-mais" aria-hidden="true" />
               </summary>
               <p className="text-corpo text-tinta-suave">{item.resposta}</p>
+              <LinkNoTrecho titulo={item.pergunta} link={link} />
             </details>
           ))}
         </div>

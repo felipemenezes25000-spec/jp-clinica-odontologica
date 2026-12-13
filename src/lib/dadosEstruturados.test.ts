@@ -40,6 +40,7 @@ describe("JSON-LD da home", () => {
 
   it("declara um tipo em que availableService é válido", () => {
     expect(porId(`${SITE_URL}/#clinica`)?.["@type"]).toContain("MedicalClinic");
+    expect(porId(`${SITE_URL}/#clinica`)?.["@type"]).toContain("MedicalBusiness");
   });
 
   it("não publica formas de pagamento (item 2.4, CFO)", () => {

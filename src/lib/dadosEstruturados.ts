@@ -56,6 +56,7 @@ const DESAMBIGUACAO_COMPLETA = `${DESAMBIGUACAO} Endereço único: ${CLINICA.end
 
 /** O @id da clínica: o mesmo em todo documento, para o grafo se fundir. */
 export const ID_CLINICA = `${SITE_URL}/#clinica`;
+const TIPOS_CLINICA = ["Dentist", "MedicalClinic", "MedicalBusiness"] as const;
 
 /**
  * O nó mínimo da clínica, para páginas que não são a home.
@@ -68,7 +69,7 @@ export const ID_CLINICA = `${SITE_URL}/#clinica`;
  */
 export function noMinimoDaClinica() {
   return {
-    "@type": ["Dentist", "MedicalClinic"],
+    "@type": [...TIPOS_CLINICA],
     "@id": ID_CLINICA,
     name: CLINICA.nome,
     url: SITE_URL,
@@ -220,7 +221,7 @@ function consultorio() {
     /* `MedicalClinic` junto de `Dentist` porque `availableService` só é
        definido para Hospital, MedicalClinic e Physician (Schema.org V30.1) —
        sob `Dentist` sozinho a propriedade fica fora do vocabulário. */
-    "@type": ["Dentist", "MedicalClinic"],
+    "@type": [...TIPOS_CLINICA],
     "@id": `${SITE_URL}/#clinica`,
     name: CLINICA.nome,
     legalName: CLINICA.razaoSocial,

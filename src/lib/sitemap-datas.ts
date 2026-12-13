@@ -15,18 +15,18 @@
  * lastmod fixo neste arquivo mentiria no dia em que uma vaga fosse publicada.
  */
 export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assinatura: string }>> = {
-  "/": { lastmod: "2026-12-12", assinatura: "02201dd5dad38c" },
-  "/tratamentos": { lastmod: "2026-12-12", assinatura: "044885eacdf24d" },
+  "/": { lastmod: "2026-12-12", assinatura: "183e60eef59d04" },
+  "/tratamentos": { lastmod: "2026-12-12", assinatura: "110fd193e96fd0" },
   "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-12", assinatura: "0bab90f6943acf" },
-  "/tratamentos/clareamento-dental": { lastmod: "2026-12-12", assinatura: "0cfa2065a11173" },
+  "/tratamentos/clareamento-dental": { lastmod: "2026-12-12", assinatura: "0647db9549986e" },
   "/tratamentos/restauracoes": { lastmod: "2026-12-12", assinatura: "02963c218bef16" },
-  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-12", assinatura: "00e46bafd6d233" },
+  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-12", assinatura: "1a87c3f807e30c" },
   "/tratamentos/proteses-dentarias": { lastmod: "2026-12-12", assinatura: "0e659c46a1c155" },
   "/tratamentos/ortodontia": { lastmod: "2026-12-12", assinatura: "156f5078f6c1fd" },
   "/tratamentos/odontopediatria": { lastmod: "2026-12-12", assinatura: "0b433f07ebbd21" },
   "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-12", assinatura: "07ead4657dc248" },
   "/sobre": { lastmod: "2026-12-12", assinatura: "05e252d1fa527b" },
   "/como-chegar": { lastmod: "2026-12-12", assinatura: "11b521a317e629" },
-  "/urgencia-odontologica": { lastmod: "2026-12-12", assinatura: "0b1f93ccac52a4" },
+  "/urgencia-odontologica": { lastmod: "2026-12-12", assinatura: "01123d7dcb9432" },
   "/politica-de-privacidade": { lastmod: "2026-12-12", assinatura: "1b2b3aff8656ae" },
 };

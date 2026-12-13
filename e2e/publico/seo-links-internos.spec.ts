@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { linksContextuais } from "../../src/lib/conteudo/links-contextuais";
 
 /**
  * A MALHA INTERNA, medida no HTML que o robô recebe do servidor (sem JavaScript).
@@ -99,6 +100,41 @@ test.describe("malha de links internos", () => {
     expect([...alcancaveis].sort(), "rotas acessíveis a partir da home por links HTML").toEqual(
       [...canonicas].sort(),
     );
+  });
+
+  test("as ligações contextuais aparecem no trecho editorial correspondente do HTML", async ({
+    page,
+    request,
+  }) => {
+    for (const [origem, link] of Object.entries(linksContextuais)) {
+      if (!link) continue;
+      const resposta = await request.get(origem);
+      expect(resposta.status(), origem).toBe(200);
+      const trechoEncontrado = await page.evaluate(
+        ({ html, link }) => {
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const ancoras = [...doc.querySelectorAll<HTMLAnchorElement>("main a[href]")].filter(
+            (a) => a.getAttribute("href") === link.destino && a.textContent?.trim() === link.ancora,
+          );
+          if (ancoras.length !== 1) return false;
+          const bloco = ancoras[0]?.closest("details, li, section");
+          const titulo = bloco?.querySelector("summary, h2, h3")?.cloneNode(true) as
+            Element | undefined;
+          titulo?.querySelectorAll('[aria-hidden="true"]').forEach((no) => no.remove());
+          return titulo?.textContent?.trim() === link.trecho;
+        },
+        { html: await resposta.text(), link },
+      );
+      expect(trechoEncontrado, origem + " → " + link.destino).toBe(true);
+    }
+    for (const [landing, canonica] of [
+      ["/implante-dentario", "/tratamentos/implantes-dentarios"],
+      ["/clareamento-dental", "/tratamentos/clareamento-dental"],
+    ] as const) {
+      const resposta = await request.get(landing);
+      expect(resposta.status(), landing).toBe(200);
+      expect(await resposta.text(), landing).not.toContain(linksContextuais[canonica]!.ancora);
+    }
   });
 
   test("as páginas com artigo relacionado linkam o artigo, e as sem artigo não têm o bloco", async ({
