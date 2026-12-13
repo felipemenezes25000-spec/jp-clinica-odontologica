@@ -4,7 +4,20 @@
 
 ## Estado vigente (05/12/2026)
 
-> **Atualização de 13/12/2026:** a produção agora responde `X-JP-Build: 5f401058f59a`, que é o site Olympus (`d5c4381`) com o ajuste `5f40105`: 275 URLs no sitemap (273 páginas pré-geradas e 2 dinâmicas). O deploy foi feito fora das sessões registradas aqui, e o `dpl_` não está anotado. Na mesma data, a rodada do Prompt Mestre SEO/AEO/GEO auditou essa produção e deixou 4 correções **no código, sem deploy**: redirects das URLs de odontologia do esporte, 308 da barra final, ordem dos títulos nos índices e nome acessível da nota e do tour. Detalhes em `seo-aeo-geo/README.md`. O texto abaixo descreve o estado de 05/12.
+> **Atualização de 13/12/2026, 18:58: produção vigente `dpl_8SXHFDWvjBCZFcPANs2GqKacEA47`, código `11f9a44` (`X-JP-Build: 11f9a447c799`).** Foi publicado pela CLI da Vercel, a partir de uma worktree destacada igual a `origin/main`, com autorização do Felipe no chat ("de deploy"). Leva o site Olympus (`d5c4381`, `5f40105`) com as 4 correções do Prompt Mestre SEO/AEO/GEO (`cbc1f7b`, assinatura de `/duvidas` em `11f9a44`): redirects das URLs de odontologia do esporte, 308 da barra final, ordem dos títulos nos índices e nome acessível da nota e do tour.
+>
+> **Rollback:** `npx vercel promote dpl_HgjxfdvMrMVzYEMidSuYAudPj33K --yes` (`5f40105`, de 13/12 às 17:42). Esse deploy anterior foi feito fora das sessões registradas aqui.
+>
+> **Verificação:**
+>
+> - CI de `11f9a44`: 4 de 4 verdes. O CI de `cbc1f7b` falhou na trava do `lastmod` de `/duvidas`, corrigida em `11f9a44`.
+> - `verificar-producao --esperar-sha 11f9a44`: 289 URLs, nenhum problema.
+> - `auditar-seo`: 275 de 275 canônicas auditadas. Os únicos alertas foram 5 `og:image` com "fetch failed", no minuto em que a rede da máquina caiu.
+> - `medir-bundle --limites`: dentro do orçamento (JS de 15 KB nas páginas do Olympus, 151 KB na landing de implante).
+> - Conferido com `curl`: os 4 redirects dão 308 e mantêm a query; a barra final redireciona; as URLs sem equivalente dão 404; `llms.txt` e `llms-full.txt` não citam URL removida.
+> - IndexNow: HTTP 200 para as 275 URLs do sitemap (`--tudo`, porque o Olympus regenerou o site inteiro) e para as 13 URLs removidas.
+>
+> **Pendente:** reenviar o sitemap no Search Console. Na última leitura, ainda com 285 páginas, o Google não tinha visto as 275 atuais. Detalhes em `seo-aeo-geo/README.md`. O texto abaixo descreve o estado de 05/12.
 
 **Produção:** `dpl_8aCGeek34KS5tUEQfj31sXWjaUXw`, código `c9b1853` (`X-JP-Build: c9b1853c412a`), publicado em 05/12/2026 09:46 pela CLI da Vercel (build remoto), a partir de árvore limpa igual a `origin/main`, com autorização do dono no chat em 05/12. Publica os 5 artigos aprovados pela RT (19 no total), cada texto num pacote próprio. Commits da `main` depois de `c9b1853` são só de documentação: não mudam o site e não exigem deploy.
 

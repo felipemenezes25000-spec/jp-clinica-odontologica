@@ -11,7 +11,7 @@
   3. **Acessibilidade (WCAG 1.3.1):** `/conteudo`, `/tratamentos` e `/duvidas` pulavam de `h1` para `h3`. O Lighthouse dava 98 em `/conteudo`. Entrou um `h2` só para leitor de tela antes de cada grade, sem mudança visual.
   4. **Acessibilidade (WCAG 2.5.3, nome acessível × texto visível):** o selo da nota na home e o botão do tour tinham rótulo diferente do texto na tela.
 - **Hipóteses do prompt não confirmadas:** a divergência de "8 × 15 tratamentos" na home era de versões diferentes. Hoje a produção é igual ao HEAD (15 tratamentos, mesmo SHA). `robots.txt` existe e responde 200. A nota 4,6 com 215 avaliações tem fonte e data no site. A ficha com 4,5 e quatro avaliações em diretório externo é o item H18.
-- **Publicação:** **não publicado**. Nada foi enviado à Vercel nem ao GitHub. Ver a seção 9.
+- **Publicação:** **no ar** desde 13/12/2026 às 18:58, em `dpl_8SXHFDWvjBCZFcPANs2GqKacEA47` (`11f9a44`), com autorização do Felipe no chat. Ver a seção 9.
 
 ## 2. Cobertura de rotas
 
@@ -73,14 +73,14 @@ Nada novo foi publicado sem fonte. Pendências que já existem no quadro H01–H
 
 ## 7. Backlog externo
 
-| Tarefa                                                                                        | Acesso necessário            | Prioridade |
-| --------------------------------------------------------------------------------------------- | ---------------------------- | ---------- |
-| Fazer `http://jpclinicaodontologica.com.br` ir direto para `https://www…` (hoje são dois 308) | painel de domínios da Vercel | P3         |
-| Search Console: enviar de novo o sitemap (275 URLs) e inspecionar as 4 URLs redirecionadas    | H11, conta `authuser=2`      | P1         |
-| Bing Webmaster com conta da JP, sitemap e IndexNow das URLs alteradas                         | H13                          | P1         |
-| IndexNow das 4 origens redirecionadas e das páginas alteradas, depois do deploy               | `scripts/indexnow.mjs`       | P2         |
-| Monitor AEO/GEO pago (baseline de 40 a 60 perguntas)                                          | H10 (chaves e teto)          | P2         |
-| Diretórios e fichas duplicadas                                                                | H18                          | P2         |
+| Tarefa                                                                                                       | Acesso necessário            | Prioridade |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------- | ---------- |
+| Fazer `http://jpclinicaodontologica.com.br` ir direto para `https://www…` (hoje são dois 308)                | painel de domínios da Vercel | P3         |
+| Search Console: enviar de novo o sitemap (275 URLs) e inspecionar as 4 URLs redirecionadas                   | H11, conta `authuser=2`      | P1         |
+| Bing Webmaster com conta da JP, sitemap e IndexNow das URLs alteradas                                        | H13                          | P1         |
+| ~~IndexNow das origens redirecionadas e das páginas alteradas~~: feito em 13/12, HTTP 200 para 275 + 13 URLs | `scripts/indexnow.mjs`       | feito      |
+| Monitor AEO/GEO pago (baseline de 40 a 60 perguntas)                                                         | H10 (chaves e teto)          | P2         |
+| Diretórios e fichas duplicadas                                                                               | H18                          | P2         |
 
 ## 8. Riscos, decisões e rollback
 
@@ -95,8 +95,16 @@ Nada novo foi publicado sem fonte. Pendências que já existem no quadro H01–H
 ## 9. Status final
 
 - [x] Pronto para revisão
-- [ ] Pronto para homologação: falta o deploy de preview, se a clínica quiser ver antes
-- [ ] Pronto para produção: depende de autorização explícita no chat (a última foi em 05/12 e valeu só para aquela sessão)
-- [ ] Publicado com verificação pós-deploy
+- [x] Pronto para produção: CI de `11f9a44` com 4 de 4 verdes
+- [x] Publicado com verificação pós-deploy: `dpl_8SXHFDWvjBCZFcPANs2GqKacEA47`, autorizado pelo Felipe no chat em 13/12
 
-Depois de autorizado: deploy pela CLI a partir de árvore limpa igual a `origin/main` (`docs/auditoria/RUNBOOK-OPERACAO.md`), smoke com `verificar-producao --esperar-sha`, `auditar-seo`, `curl -I` nas 4 origens redirecionadas e em `/convenios/`, e IndexNow das URLs alteradas.
+O deploy foi feito pela CLI, a partir de uma worktree destacada igual a `origin/main` (`docs/auditoria/RUNBOOK-OPERACAO.md`). Resultado do smoke:
+
+- `verificar-producao --esperar-sha 11f9a44`: 289 URLs, nenhum problema.
+- `auditar-seo`: 275 de 275 canônicas. Os únicos alertas foram 5 `og:image` com "fetch failed" no minuto em que a rede local caiu.
+- `medir-bundle --limites`: dentro do orçamento.
+- `curl` nas 4 origens (308 com query), em `/convenios/` (308) e nas URLs sem equivalente (404).
+- `llms.txt` e `llms-full.txt` sem URL removida.
+- IndexNow: HTTP 200 para 275 + 13 URLs.
+
+Rollback: `npx vercel promote dpl_HgjxfdvMrMVzYEMidSuYAudPj33K --yes` (`5f40105`). Falta reenviar o sitemap no Search Console (H11).
