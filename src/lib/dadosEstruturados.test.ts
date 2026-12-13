@@ -166,13 +166,23 @@ describe("nó mínimo da clínica (SEOL-03)", () => {
 });
 
 describe("índice /tratamentos (item 1.1, 04/12/2026)", () => {
-  it("CollectionPage com um ListItem por tratamento, na ordem de TRATAMENTOS", () => {
-    const hub = dadosDoHubDeTratamentos() as unknown as No;
+  it("lista os tratamentos e seus guias na mesma ordem das páginas visíveis", () => {
+    const guias = [
+      { caminho: "/tratamentos/endodontia", titulo: "Endodontia e tratamento de canal" },
+      { caminho: "/tratamentos/alinhadores-transparentes", titulo: "Alinhadores transparentes" },
+    ];
+    const hub = dadosDoHubDeTratamentos(guias);
     expect(hub["@type"]).toBe("CollectionPage");
-    expect(hub["url"]).toBe(`${SITE_URL}/tratamentos`);
-    const lista = (hub["mainEntity"] as No)["itemListElement"] as No[];
-    expect(lista.map((i) => i["url"])).toEqual(
-      TRATAMENTOS.map((t) => `${SITE_URL}/tratamentos/${t.slug}`),
+    expect(hub.url).toBe(`${SITE_URL}/tratamentos`);
+    const lista = hub.mainEntity.itemListElement;
+    expect(hub.mainEntity.numberOfItems).toBe(TRATAMENTOS.length + guias.length);
+    expect(lista.map((item) => item.url)).toEqual([
+      ...TRATAMENTOS.map((t) => `${SITE_URL}/tratamentos/${t.slug}`),
+      ...guias.map((g) => `${SITE_URL}${g.caminho}`),
+    ]);
+    expect(lista.map((item) => item.position)).toEqual(lista.map((_, i) => i + 1));
+    expect(lista.slice(TRATAMENTOS.length).map((item) => item.name)).toEqual(
+      guias.map((g) => g.titulo),
     );
   });
 

@@ -1,9 +1,11 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
 import ogImage from "@/assets/fachada-2026-previa.jpg";
 import { PaginaClareamentoAds } from "@/components/site/PaginaClareamentoAds";
 import { PaginaImplanteAds } from "@/components/site/PaginaImplanteAds";
 import { PaginaDeTratamento } from "@/components/site/PaginaDeTratamento";
+import { ComplementoDaPagina, PaginaDeGuia, headDoGuia } from "@/components/site/conteudo/Guia";
+import { obterConteudo, carregarGuia } from "@/lib/conteudo/obter-conteudo";
 import { partesOrganicas } from "@/components/site/tratamento/partes-organicas";
 import { CLINICA, SITE_URL, TRATAMENTOS } from "@/lib/jp";
 import {
@@ -24,12 +26,16 @@ const DESCRIPTION_IMPLANTE =
 export const Route = createFileRoute("/tratamentos/$slug")({
   component: TreatmentPage,
 
-  loader: ({ params }) => {
-    if (!TRATAMENTOS.some((t) => t.slug === params.slug)) throw notFound();
-    return null;
+  loader: async ({ params }) => {
+    const caminho = `/tratamentos/${params.slug}`;
+    if (TRATAMENTOS.some((t) => t.slug === params.slug)) {
+      return { guia: false as const, conteudo: await obterConteudo({ data: caminho }) };
+    }
+    return carregarGuia(caminho);
   },
 
-  head: ({ params }) => {
+  head: ({ params, loaderData }) => {
+    if (loaderData?.guia) return headDoGuia(loaderData.caminho, loaderData.conteudo);
     const t = TRATAMENTOS.find((x) => x.slug === params.slug);
     if (!t) return {};
     const title = tituloLocal(t.titulo);
@@ -67,14 +73,19 @@ export const Route = createFileRoute("/tratamentos/$slug")({
 
 function TreatmentPage() {
   const { slug } = Route.useParams();
+  const dados = Route.useLoaderData();
+  if (dados.guia) return <PaginaDeGuia caminho={dados.caminho} conteudo={dados.conteudo} />;
+
+  const complemento = <ComplementoDaPagina conteudo={dados.conteudo} />;
 
   // A URL canônica que o Google indexa serve o corpo premium em modo ORGÂNICO
   // (cabeçalho completo, trilha, outros tratamentos, dúvidas e rodapé). As
   // landings pagas /implante-dentario e /clareamento-dental seguem no padrão
   // "anuncio" e não mudam.
   if (slug === "clareamento-dental")
-    return <PaginaClareamentoAds organico={partesOrganicas(slug)} />;
-  if (slug === "implantes-dentarios") return <PaginaImplanteAds organico={partesOrganicas(slug)} />;
+    return <PaginaClareamentoAds organico={partesOrganicas(slug, complemento)} />;
+  if (slug === "implantes-dentarios")
+    return <PaginaImplanteAds organico={partesOrganicas(slug, complemento)} />;
 
-  return <PaginaDeTratamento slug={slug} />;
+  return <PaginaDeTratamento slug={slug} complemento={complemento} />;
 }

@@ -5,32 +5,30 @@ import ogImage from "@/assets/fachada-2026-previa.jpg";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { SkipLink } from "@/components/site/SkipLink";
+import { ComplementoDaPagina } from "@/components/site/conteudo/Guia";
 import { Trilha } from "@/components/site/conteudo/Trilha";
 import { RESUMOS } from "@/components/site/tratamento/resumos";
+import { DESTINOS_COMPLEMENTARES_PUBLICADOS } from "@/lib/conteudo/destinos-complementares";
+import { obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { contatoWhatsApp } from "@/lib/contato";
 import { NOME_DO_HUB, dadosEstruturadosDoHubDeTratamentos } from "@/lib/dadosEstruturados";
-import { CLINICA, CUIDADOS_COMPLEMENTARES, HISTORIA, SITE_URL, TRATAMENTOS } from "@/lib/jp";
+import { CLINICA, HISTORIA, SITE_URL, TRATAMENTOS } from "@/lib/jp";
 import { DIMENSOES_FACHADA_OG, descricaoLocal, metaImagemSocial, tituloLocal } from "@/lib/seo";
 
-/**
- * O ÍNDICE DE TRATAMENTOS (04/12/2026).
- *
- * Até aqui "Tratamentos" era só uma âncora da home, e as oito páginas de
- * tratamento dependiam de links soltos para o Google achá-las (a linha de base
- * de 04/12 viu só ~4 páginas do site no índice). Esta página é a porta única:
- * está no menu, no rodapé, na trilha de cada tratamento e no sitemap.
- *
- * Nada clínico novo aqui: cada cartão usa o mesmo resumo curto da grade da
- * home (resumos.ts) e leva à página do tratamento, onde está o conteúdo.
- */
+const guiasDeTratamentos = DESTINOS_COMPLEMENTARES_PUBLICADOS.filter((destino) =>
+  destino.caminho.startsWith("/tratamentos/"),
+);
+const totalDePaginas = TRATAMENTOS.length + guiasDeTratamentos.length;
+const caminhoDosAlinhadores = "/tratamentos/alinhadores-transparentes";
 const TITULO = tituloLocal("Tratamentos odontológicos");
 const DESCRICAO = descricaoLocal(
-  `Os ${String(TRATAMENTOS.length)} tratamentos da JP Clínica, com página própria: limpeza, clareamento, restaurações, implantes, próteses, ortodontia e mais.`,
+  `Conheça as ${String(totalDePaginas)} páginas de tratamentos da JP Clínica, incluindo implantes, ortodontia e alinhadores transparentes Invisalign.`,
   `${CLINICA.local.bairro}, ${HISTORIA.regiaoAtual}.`,
 );
 const URL = `${SITE_URL}/tratamentos`;
 
 export const Route = createFileRoute("/tratamentos/")({
+  loader: () => obterConteudo({ data: "/tratamentos" }),
   head: () => ({
     meta: [
       { title: TITULO },
@@ -50,13 +48,19 @@ export const Route = createFileRoute("/tratamentos/")({
       { name: "twitter:description", content: DESCRICAO },
     ],
     links: [{ rel: "canonical", href: URL }],
-    scripts: [{ type: "application/ld+json", children: dadosEstruturadosDoHubDeTratamentos() }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: dadosEstruturadosDoHubDeTratamentos(guiasDeTratamentos),
+      },
+    ],
   }),
   component: IndiceDeTratamentos,
 });
 
 function IndiceDeTratamentos() {
   const wa = contatoWhatsApp("orientacao");
+  const conteudo = Route.useLoaderData();
 
   return (
     <div className="site min-h-dvh">
@@ -66,10 +70,9 @@ function IndiceDeTratamentos() {
         <Trilha itens={[{ nome: "Início", href: "/" }, { nome: NOME_DO_HUB }]} className="mb-4" />
         <h1 className="text-titulo max-w-[40rem]">Tratamentos odontológicos na Freguesia do Ó</h1>
         <p className="text-corpo mt-[var(--ritmo-2)] max-w-[52ch] text-tinta-suave">
-          Os {TRATAMENTOS.length} tratamentos com página própria na {CLINICA.nome}, na{" "}
-          {CLINICA.local.bairro}, região da Freguesia do Ó. Cada página explica para quem costuma
-          ser indicado, como funciona e as dúvidas mais comuns. A indicação de cada caso sai da
-          avaliação com o dentista.
+          Explore {totalDePaginas} páginas sobre os tratamentos da {CLINICA.nome}, na{" "}
+          {CLINICA.local.bairro}, região da Freguesia do Ó. Veja como funciona cada opção e o que
+          conversar com o dentista durante a avaliação.
         </p>
 
         <ul className="mt-[var(--ritmo-3)] grid gap-4 md:grid-cols-2">
@@ -87,12 +90,31 @@ function IndiceDeTratamentos() {
 
         <section className="mt-[var(--ritmo-3)]" aria-labelledby="hub-outras">
           <h2 id="hub-outras" className="text-frase">
-            Também atendemos
+            Outras áreas de atendimento
           </h2>
-          <p className="text-pequeno mt-2 max-w-[60ch] text-tinta-suave">
-            {CUIDADOS_COMPLEMENTARES.join(" · ")}.
+          <ul className="mt-[var(--ritmo-2)] grid gap-4 md:grid-cols-2">
+            {guiasDeTratamentos.map((guia) => (
+              <li key={guia.caminho} className="cartao p-5">
+                <h3 className="text-frase">
+                  <a href={guia.caminho} className="link">
+                    {guia.titulo}
+                  </a>
+                </h3>
+                {guia.caminho === caminhoDosAlinhadores && (
+                  <p className="text-pequeno mt-2 text-tinta-suave">
+                    A JP oferece alinhadores <strong>Invisalign</strong>. Veja o que a dentista
+                    avalia e como funciona o acompanhamento na JP.
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="text-pequeno mt-4 text-tinta-suave">
+            A equipe também atende pacientes com necessidades especiais.
           </p>
         </section>
+
+        <ComplementoDaPagina conteudo={conteudo} />
 
         <section className="cartao mt-[var(--ritmo-3)] p-5" aria-labelledby="hub-onde">
           <h2 id="hub-onde" className="text-frase">
