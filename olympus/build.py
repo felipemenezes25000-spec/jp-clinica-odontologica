@@ -117,6 +117,10 @@ base.pop('@context',None)
 base['@type']=list(dict.fromkeys(base['@type']+['LocalBusiness','Organization']))
 base['logo']=DOMAIN+'/assets/logo-jp.svg'
 base['employee']=[{'@type':'Person','name':t,'jobTitle':s,'identifier':z,'image':DOMAIN+'/assets/'+f+'.webp'} for f,t,s,z in people]
+# Os dois fundadores, como no site anterior. Jeferson é gestor, não dentista: vai sem identifier de conselho.
+_jeferson={'@type':'Person','name':'Jeferson Barbosa','jobTitle':'Gestor e fundador','image':DOMAIN+'/assets/jeferson-barbosa.webp'}
+base['employee'].insert(1,_jeferson)
+base['founder']=[base['employee'][0],_jeferson]
 base['availableService']=[{'@type':'MedicalProcedure','name':v[0],'url':DOMAIN+'/tratamentos/'+k} for k,v in treats.items()]
 urls=[]
 
@@ -578,13 +582,47 @@ def insurers():
  body+=f'''<section class="wrap section priv"><h2>Prefere o <em>particular?</em></h2><p>Converse com a recepção sobre a consulta e as formas de pagamento. O dentista explica as opções de tratamento depois da avaliação.</p>{wa('Falar com a recepção',msg='Quero saber como funciona o atendimento particular.')}</section>'''
  page('/convenios','Convênios odontológicos na Freguesia do Ó | JP Clínica','SulAmérica, Porto Seguro, Bradesco, OdontoPrev, Dental Par, Rede Brazil Dental, Sempre Odonto e Odonto Empresas. Consulte seu plano.',body+band(),img='consultorio-bancada')
 insurers()
+# Fundadores: os dois à frente da clínica, como no site anterior ao Olympus (src/lib/jp.ts em d5c4381^,
+# FUNDADORA e GESTOR). Os textos são da clínica e de cada pessoa; não reescrever sem confirmar com eles.
+# Jeferson não é dentista: o cartão dele traz cargo e formação, nunca registro de conselho.
+FUNDADORES=[
+ {'id':'juliana-pelisser','nome':'Dra. Juliana Pelisser Barbosa','papel':'Fundadora e responsável técnica',
+  'detalhe':'CROSP 75.159 · Odontologia, Faculdade de Odontologia de Araçatuba, UNESP (2001)','foto':('juliana-pelisser-fundadora',420,444),
+  'titulo':'Uma trajetória construída com sonhos, propósito e muitos sorrisos','ligacao':('#equipe','Ver na equipe'),
+  'texto':['Em 2001, a Dra. Juliana Pelisser Barbosa concluía sua formação pela Faculdade de Odontologia de Araçatuba — UNESP, carregando consigo muito mais do que um diploma: carregava sonhos, ideais e o desejo de transformar vidas através da Odontologia.',
+   'Ao longo dessa trajetória, muitos desses sonhos foram se tornando realidade. Entre eles, o sonho de oferecer um atendimento verdadeiramente humanizado, onde cada paciente seja acolhido, ouvido e tratado com carinho, respeito e atenção.',
+   'Para a Dra. Juliana, exercer a Odontologia nunca foi apenas sobre tratamentos, resultados ou questões financeiras. É, acima de tudo, sobre pessoas. É cuidar do bem-estar, devolver a autoestima, proporcionar confiança e, principalmente, fazer com que cada paciente saia da clínica levando consigo não apenas um novo sorriso, mas também a alegria de ser cuidado.',
+   'Hoje, olhar para tudo o que foi construído ao longo desses anos é motivo de orgulho e gratidão. Ver novos projetos acontecendo, novas realizações surgindo e, principalmente, acompanhar tantos novos sorrisos é uma das maiores recompensas dessa caminhada.',
+   'Cada sorriso transformado representa uma história, uma conquista e a confirmação de que vale a pena continuar acreditando nos sonhos.',
+   'A trajetória continua. Os sonhos também. E que venham muitos outros sorrisos!']},
+ {'id':'jeferson-barbosa','nome':'Jeferson Barbosa','papel':'Gestor e fundador',
+  'detalhe':'Comunicação Social, com habilitação em Relações Públicas','foto':('jeferson-barbosa',318,336),
+  'texto':['Sou Jeferson Barbosa, formado em Comunicação Social, com habilitação em Relações Públicas.',
+   'Ao longo da minha trajetória, descobri que comunicar vai muito além de falar ou transmitir uma mensagem. É saber ouvir, compreender pessoas, criar conexões e construir relacionamentos.',
+   'Hoje, atuo como gestor da JP Clínica Integrada Odontológica, onde tenho a oportunidade de unir minha formação em comunicação à gestão de pessoas, processos e atendimento.',
+   'Meu propósito é contribuir para que a clínica seja mais do que um lugar onde as pessoas buscam atendimento odontológico: quero ajudar a construir um ambiente baseado em acolhimento, respeito, confiança e cuidado humanizado.',
+   'Acredito que uma boa gestão começa pelas pessoas. E que, quando existe propósito, comprometimento e humanidade, os resultados acontecem naturalmente.',
+   'Sou Jeferson Barbosa: comunicador, gestor e, acima de tudo, alguém que acredita no poder das pessoas e das conexões.']}]
+def founders_section():
+ def card(p):
+  arq,w,h=p['foto']
+  link=f'<a class="uline" href="{p["ligacao"][0]}">{p["ligacao"][1]}</a>' if p.get('ligacao') else ''
+  titulo=f'<p class="fundador-titulo">{e(p["titulo"])}</p>' if p.get('titulo') else ''
+  primeiro,*resto=p['texto']
+  mais=f'<details><summary>Ler a história completa{ic("plus",20)}</summary>{join(f"<p>{e(t)}</p>" for t in resto)}</details>' if resto else ''
+  return (f'<article class="fundador" id="fundador-{p["id"]}"><img class="fundador-foto" src="/assets/{arq}.webp" alt="Retrato de {e(p["nome"])}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+   f'<div class="fundador-id"><h3>{e(p["nome"])}</h3><p>{e(p["papel"])}</p><small>{e(p["detalhe"])}</small>{link}</div>'
+   f'<div class="fundador-texto">{titulo}<p>{e(primeiro)}</p>{mais}</div></article>')
+ return (f'<section class="wrap section fundadores" id="fundadores"><div>{label("Fundadores")}<h2>Quem está <em>à frente.</em></h2></div>'
+  f'<div class="fundadores-grid">{join(card(p) for p in FUNDADORES)}</div></section>')
 def about():
  body=intro('A clínica','A JP, <em>desde 2002.</em>','A nossa história começou em Pirituba, com o nome Sempre Sorrindo. Hoje recebemos crianças, adultos e idosos na Vila Bruna, na Freguesia do Ó, em São Paulo.',f'<button class="btn solid" data-tour="2">{ic("play")}Fazer o tour</button>')
  body+=f'''<div class="wrap photostrip">{join(f'<button data-tour="{i}" aria-label="Ampliar {t}">{photo(n,t)}</button>' for i in (2,3,4) for n,t in [spaces[i]])}</div>
  <section class="wrap section history" id="historia"><div>{label("Nossa história")}<h2>Uma clínica, <em>muitas gerações.</em></h2></div>
  <div><h3>Agosto de 2002</h3><p>A Sempre Sorrindo abre as portas na Vila Pereira Barreto, em Pirituba. Um ano antes, a Dra. Juliana se formou na Faculdade de Odontologia de Araçatuba, da UNESP.</p><h3>Julho de 2020</h3><p>A clínica passa a se chamar JP Clínica Integrada Odontológica. Os fundadores Juliana Pelisser Barbosa e Jeferson Barbosa seguem à frente da gestão.</p>
  <h3>Janeiro de 2024</h3><p>A equipe se muda para a Rua Rio Verde, 1029, na Vila Bruna. Esta é a única unidade da JP Clínica Integrada Odontológica, uma clínica independente.</p>
- <div class="founders">{photo("jeferson-barbosa","Jeferson Barbosa")}<p>Jeferson Barbosa e <a class="uline" href="/#perfil-juliana-pelisser">Dra. Juliana Pelisser Barbosa</a><br><small>Fundadores e gestores da JP</small></p></div></div></section>'''
+ <p><a class="uline" href="#fundadores">Conheça os fundadores, Dra. Juliana Pelisser Barbosa e Jeferson Barbosa</a></p></div></section>'''
+ body+=founders_section()
  f=C['sobre']['faq']
  page('/sobre','Sobre a JP Clínica Integrada Odontológica | Freguesia do Ó','Conheça a trajetória, os ambientes, a equipe, os registros profissionais e a responsável técnica da JP Clínica em São Paulo.',body+team(roster=True)+ways()+faqsection(f)+band()+tourmodal(),f,img='consultorio-implantes-2')
 about()
@@ -624,5 +662,5 @@ page('/politica-de-privacidade','Política de privacidade | JP Clínica','Como f
 page('/404','Página não encontrada | JP Clínica','Encontre a página inicial, os tratamentos e os guias da JP.',intro('Página não encontrada','Vamos <em>recomeçar?</em>','O endereço que você abriu não está disponível.',f'<div class="actions">{link("/","Voltar ao início","solid")}{link("/conteudo","Buscar nos guias")}</div>')+ways())
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+join(f'<url><loc>{DOMAIN+p}</loc></url>\n' for p in urls)+'</urlset>')
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+DOMAIN+'/sitemap.xml\n')
-(D/'llms.txt').write_text('# JP Clínica Integrada Odontológica\n\n> Clínica independente na Rua Rio Verde, 1029, Vila Bruna, Freguesia do Ó, São Paulo, SP. CRO-SP 4491. Responsável técnica Dra. Juliana Pelisser Barbosa, CROSP 75.159. Telefone e WhatsApp (11) 97616-5117. Segunda a sexta, das 8h às 18h. Urgência odontológica das 9h às 18h. Consulte a recepção para confirmar o atendimento.\n\n## Informações para pacientes\n\n'+join(f'- [{t}]({DOMAIN}/{p})\n' for p,t in [('sobre','Equipe e história'),('como-chegar','Endereço e referências'),('convenios','Planos e cobertura'),('primeira-consulta','Primeira consulta'),('atendimento-acessivel','Acessibilidade'),('urgencia-odontologica','Urgências'),('duvidas','Perguntas frequentes'),('conteudo','Guias de saúde bucal')])+'\n## Tratamentos\n\n'+join(f'- [{v[0]}]({DOMAIN}/tratamentos/{p})\n' for p,v in treats.items()))
+(D/'llms.txt').write_text('# JP Clínica Integrada Odontológica\n\n> Clínica independente na Rua Rio Verde, 1029, Vila Bruna, Freguesia do Ó, São Paulo, SP. CRO-SP 4491. Responsável técnica Dra. Juliana Pelisser Barbosa, CROSP 75.159. Fundada em 2002 pela Dra. Juliana Pelisser Barbosa e por Jeferson Barbosa, gestor da clínica. Telefone e WhatsApp (11) 97616-5117. Segunda a sexta, das 8h às 18h. Urgência odontológica das 9h às 18h. Consulte a recepção para confirmar o atendimento.\n\n## Informações para pacientes\n\n'+join(f'- [{t}]({DOMAIN}/{p})\n' for p,t in [('sobre','Equipe e história'),('como-chegar','Endereço e referências'),('convenios','Planos e cobertura'),('primeira-consulta','Primeira consulta'),('atendimento-acessivel','Acessibilidade'),('urgencia-odontologica','Urgências'),('duvidas','Perguntas frequentes'),('conteudo','Guias de saúde bucal')])+'\n## Tratamentos\n\n'+join(f'- [{v[0]}]({DOMAIN}/tratamentos/{p})\n' for p,v in treats.items()))
 print(len(urls),'páginas,',len(A),'guias')
