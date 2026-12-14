@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { paginaOlympus } from "./olympus";
+import indexaveis from "./conteudo/indexaveis.json";
+import { DESTINOS_PUBLICADOS } from "./conteudo/destinos-publicados";
 
 const requisicao = (caminho: string, method = "GET") =>
   paginaOlympus(new Request("https://www.jpclinicaodontologica.com.br" + caminho, { method }));
@@ -11,6 +15,24 @@ describe("Rotas do site da JP", () => {
     expect(html).toContain('action="/api/crc/lead"');
     expect(html).not.toContain("canal-de-teste");
     expect(html).toContain('src="/retorno.js"');
+  });
+  it("serve com noindex só os guias fora do índice; o que está no sitemap é indexável", async () => {
+    const noindex = /<meta name="robots" content="noindex, follow">/u;
+    const xml = readFileSync(join(process.cwd(), "public/sitemap.xml"), "utf8");
+    const noSitemap = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(
+      ([, loc]) => new URL(loc ?? "").pathname,
+    );
+    for (const caminho of noSitemap) {
+      const html = await requisicao(caminho)?.text();
+      if (html !== undefined) expect(html, caminho).not.toMatch(noindex);
+    }
+    const fora = DESTINOS_PUBLICADOS.map((d) => d.caminho).filter(
+      (c) => c.startsWith("/conteudo/") && !indexaveis.includes(c),
+    );
+    expect(fora.length).toBeGreaterThan(0);
+    for (const caminho of fora) {
+      expect(await requisicao(caminho)?.text(), caminho).toMatch(noindex);
+    }
   });
   it("responde HEAD sem transferir o HTML", async () => {
     const response = requisicao("/convenios", "HEAD");

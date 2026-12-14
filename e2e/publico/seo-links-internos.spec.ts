@@ -86,7 +86,10 @@ test.describe("malha de links internos", () => {
         expect(paraCanonicas, `${pagina} → índice de dúvidas`).toContain("/conteudo");
       }
       if (pagina.startsWith("/conteudo/")) {
-        const outrosArtigos = paraCanonicas.filter((h) => h.startsWith("/conteudo/"));
+        // Guia com noindex continua sendo um artigo ligado, mesmo fora do sitemap.
+        const outrosArtigos = [...internos].filter(
+          (h) => h.startsWith("/conteudo/") && h !== pagina,
+        );
         expect(outrosArtigos.length, `${pagina} → outros artigos`).toBeGreaterThanOrEqual(2);
         expect(paraCanonicas, `${pagina} → índice de dúvidas`).toContain("/conteudo");
       }

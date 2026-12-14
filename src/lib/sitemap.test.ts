@@ -14,6 +14,7 @@ import { artigosDoTratamento } from "./conteudo/relacionados";
 import { impressaoDigital } from "./conteudo/versao";
 import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./conteudo/indice-de-guias-de-tratamentos";
 import { GUIAS_CLINICOS_PUBLICADOS } from "./conteudo/indice-de-guias-clinicos";
+import { metaDeIndexacao, paginaIndexavel } from "./conteudo/indexacao";
 import {
   ATENDIMENTO,
   AVALIACOES,
@@ -91,7 +92,8 @@ describe("public/sitemap.xml", () => {
       resumo: "Guia de teste",
     };
     const { xml, texto } = gerarSitemaps([], [guia]);
-    expect(texto.split("\n")).toContain(SITE_URL + guia.caminho);
+    // Guia novo nasce com `noindex` (conteudo/indexacao.ts): atualiza o índice, sem entrar no sitemap.
+    expect(texto.split("\n")).not.toContain(SITE_URL + guia.caminho);
     const revisaoIndice = [guia.revisadoEm, bibliotecaPublicada["/conteudo"]?.revisadoEm ?? ""]
       .sort()
       .at(-1);
@@ -132,8 +134,23 @@ describe("public/sitemap.xml", () => {
         ? ["/conteudo"]
         : []),
       ...ARTIGOS.map((a) => `/conteudo/${a.slug}`),
-    ].sort();
+    ]
+      .filter(paginaIndexavel)
+      .sort();
     expect([...caminhos].sort()).toEqual(esperado);
+  });
+
+  it("de /conteudo só entram os artigos originais e o comparativo de alinhadores", () => {
+    const artigos = caminhos.filter((c) => c.startsWith("/conteudo/"));
+    expect(artigos).toHaveLength(20);
+    for (const a of ARTIGOS) expect(artigos).toContain(`/conteudo/${a.slug}`);
+    const fora = DESTINOS_COMPLEMENTARES_PUBLICADOS.map((d) => d.caminho).filter(
+      (c) => !paginaIndexavel(c),
+    );
+    expect(fora.length).toBeGreaterThan(0);
+    for (const c of fora) {
+      expect(metaDeIndexacao(c)).toEqual([{ name: "robots", content: "noindex, follow" }]);
+    }
   });
 
   it("não lista rota interna, noindex ou landing com canonical para outra URL", () => {
@@ -177,6 +194,7 @@ describe("lastmod do sitemap (SEOL-07, SEO-09)", () => {
 
   it("registra a data de uma mídia nova sem alterar a data da revisão clínica", () => {
     for (const [caminho, data] of Object.entries(ATUALIZACAO_VISUAL_DOS_GUIAS)) {
+      if (!paginaIndexavel(caminho)) continue; // fora do sitemap, sem lastmod
       expect(lastmodDe(SITE_URL + caminho)).toBe(
         [data, bibliotecaPublicada[caminho]?.revisadoEm ?? ""].sort().at(-1),
       );

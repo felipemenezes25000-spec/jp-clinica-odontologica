@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { paginasCanonicas } from "./descoberta-publica";
 import { REDIRECIONAMENTOS_PERMANENTES, redirecionamentoPermanente } from "./redirecionamentos";
 
 const HOST = "https://www.jpclinicaodontologica.com.br";
@@ -17,13 +18,16 @@ const NO_SITEMAP = new Set(
   ].map(([, loc]) => new URL(loc ?? "").pathname.replace(/(.)\/$/u, "$1")),
 );
 
+const PUBLICADAS = new Set(paginasCanonicas().map((p) => p.caminho));
+
 describe("redirecionamentos permanentes de URLs que saíram do ar", () => {
   const pares = Object.entries(REDIRECIONAMENTOS_PERMANENTES);
 
-  it("só aponta para página publicada no sitemap, nunca para outra origem da lista", () => {
+  it("só aponta para página publicada, nunca para outra origem da lista", () => {
     expect(pares.length).toBeGreaterThan(0);
     for (const [origem, destino] of pares) {
-      expect(NO_SITEMAP.has(destino), `${origem} → ${destino}`).toBe(true);
+      // O destino pode ser um guia com `noindex`, que está no ar mas fora do sitemap.
+      expect(PUBLICADAS.has(destino), `${origem} → ${destino}`).toBe(true);
       expect(Object.hasOwn(REDIRECIONAMENTOS_PERMANENTES, destino), destino).toBe(false);
     }
   });

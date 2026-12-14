@@ -1,5 +1,6 @@
 import type { ConteudoPublicado } from "@/lib/biblioteca-descoberta";
 import { CAMINHO_DO_TRATAMENTO_COM_ALINHADORES } from "@/lib/conteudo/indice-de-alinhadores";
+import { metaDeIndexacao } from "@/lib/conteudo/indexacao";
 import { NOME_DO_INDICE } from "@/lib/conteudo/resumo";
 import {
   idPessoa,
@@ -104,6 +105,7 @@ export function headDoGuia(caminho: string, conteudo: ConteudoPublicado) {
     meta: [
       { title: titulo },
       { name: "description", content: descricao },
+      ...metaDeIndexacao(caminho),
       { property: "og:title", content: titulo },
       { property: "og:description", content: descricao },
       { property: "og:url", content: url },

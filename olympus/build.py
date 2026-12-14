@@ -161,6 +161,10 @@ def contextual_link(path,body):
  end=body.index('</p>',body.index(section))+4
  return body[:end]+f'<p>{anchor}</p>'+body[end:]
 
+# Guias fora do índice do Google: a página continua no ar, com os links seguidos. A lista é a mesma
+# do sitemap (src/lib/conteudo/indexaveis.json).
+INDEXAVEIS=set(json.loads((Path(__file__).resolve().parent.parent/'src/lib/conteudo/indexaveis.json').read_text(encoding='utf-8')))
+
 def page(path,title,desc,body,faq=None,extra=None,img='parque',typ='',collection=None):
  home=path=='/'
  url=DOMAIN+path
@@ -221,6 +225,8 @@ def page(path,title,desc,body,faq=None,extra=None,img='parque',typ='',collection
  full=dimensions(full)
  w,h=size('/assets/'+img+'.webp')
  full=full.replace('<meta name="twitter:card"',f'<meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}"><meta property="og:image:alt" content="{e(image_alt)}"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{DOMAIN}/assets/{img}.webp"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="twitter:card"')
+ if path.startswith('/conteudo/') and path not in INDEXAVEIS:
+  full=full.replace('<head>','<head><meta name="robots" content="noindex, follow">')
  target=D/path.strip('/')
  if path=='/404':(D/'404.html').write_text(full.replace('<head>','<head><meta name="robots" content="noindex">'));return
  target.mkdir(parents=True,exist_ok=True)

@@ -179,7 +179,15 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(pagina.mainEntity.numberOfItems).toBe(itens.length);
     expect(itens.map((i) => i.position)).toEqual(itens.map((_, i) => i + 1));
     expect(urls.map((u) => new URL(u).pathname)).toEqual(expect.arrayContaining(artigosAnteriores));
-    expect([...urls].sort()).toEqual([...urlsPublicadas].sort());
+    // O índice liga todo o acervo; o sitemap traz só os indexáveis (conteudo/indexaveis.json).
+    for (const url of urlsPublicadas) expect(urls).toContain(url);
+    const fora = urls.filter((url) => !urlsPublicadas.includes(url));
+    for (const url of fora) {
+      const resposta = await request.get(new URL(url).pathname);
+      expect(await resposta.text(), url).toContain(
+        '<meta name="robots" content="noindex, follow">',
+      );
+    }
     const { cards, temas, titulo } = await page.evaluate((texto) => {
       const dom = new DOMParser().parseFromString(texto, "text/html");
       return {

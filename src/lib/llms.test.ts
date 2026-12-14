@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { ARTIGOS } from "./conteudo/artigos";
+import { paginaIndexavel } from "./conteudo/indexacao";
 import { AVALIACOES, CLINICA, EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS } from "./jp";
 import { gerarLlmsFullTxt, gerarLlmsTxt } from "./llms";
 import { bibliotecaPublicada } from "./biblioteca-descoberta";
@@ -103,7 +104,9 @@ describe("paridade /llms.txt x sitemap (SEO-08)", () => {
     // A home aparece como `${SITE_URL}/` e também sem barra (domínio solto).
     const normaliza = (u: string) => (u === SITE_URL ? `${SITE_URL}/` : u);
     for (const u of urlsDoTexto(txt).map(normaliza)) {
-      expect(noSitemap.includes(u) || JUSTIFICADAS.has(u), u).toBe(true);
+      // Guia com `noindex` (conteudo/indexacao.ts) sai do sitemap e continua listado aos agentes.
+      const comNoindex = !paginaIndexavel(new URL(u).pathname);
+      expect(noSitemap.includes(u) || JUSTIFICADAS.has(u) || comNoindex, u).toBe(true);
     }
   });
 

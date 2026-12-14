@@ -8,6 +8,7 @@ import { PaginaDeArtigo } from "@/components/site/conteudo/PaginaDeArtigo";
 import type { LinkContextual } from "@/lib/conteudo/links-contextuais";
 import { useArtigo } from "@/lib/conteudo/carregar-artigo";
 import { INDICE_DE_ARTIGOS } from "@/lib/conteudo/indice";
+import { metaDeIndexacao } from "@/lib/conteudo/indexacao";
 import { carregarGuia, obterConteudo } from "@/lib/conteudo/obter-conteudo";
 import { CLINICA, SITE_URL } from "@/lib/jp";
 import { jsonLdSeguro } from "@/lib/jsonLd";
@@ -67,6 +68,7 @@ export const Route = createFileRoute("/conteudo/$slug")({
       meta: [
         { title: titulo },
         { name: "description", content: descricao },
+        ...metaDeIndexacao(new URL(url).pathname),
         { property: "og:title", content: titulo },
         { property: "og:description", content: descricao },
         { property: "og:type", content: "article" },

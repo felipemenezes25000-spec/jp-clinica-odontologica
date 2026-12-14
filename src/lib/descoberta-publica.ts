@@ -4,6 +4,7 @@ import { DESTINOS_PUBLICADOS } from "./conteudo/destinos-publicados";
 import { bibliotecaPublicada } from "./biblioteca-descoberta";
 import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./conteudo/indice-de-guias-de-tratamentos";
 import { GUIAS_CLINICOS_PUBLICADOS } from "./conteudo/indice-de-guias-clinicos";
+import { paginaIndexavel } from "./conteudo/indexacao";
 import { SITE_URL, TRATAMENTOS } from "./jp";
 import { ATUALIZACAO_VISUAL_DOS_GUIAS, DATAS_DO_SITEMAP } from "./sitemap-datas";
 
@@ -70,7 +71,10 @@ export function gerarSitemaps(
   artigos: readonly Artigo[] = ARTIGOS,
   complementares: readonly DestinoComplementarPublicado[] = DESTINOS_PUBLICADOS,
 ): { xml: string; texto: string } {
-  const paginas = paginasCanonicas(artigos, complementares);
+  // Página com `noindex` fica fora do sitemap (conteudo/indexacao.ts).
+  const paginas = paginasCanonicas(artigos, complementares).filter(({ caminho }) =>
+    paginaIndexavel(caminho),
+  );
   const urls = paginas.map(({ caminho }) => SITE_URL + caminho);
   if (new Set(urls).size !== urls.length)
     throw new Error("O catálogo público contém URL repetida.");

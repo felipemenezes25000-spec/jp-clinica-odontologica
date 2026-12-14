@@ -7,6 +7,7 @@ import { ARTIGOS } from "../conteudo/artigos";
 import { bibliotecaPublicada } from "../biblioteca-descoberta";
 import { headDoGuia } from "../conteudo/cabecalho-guia";
 import { dadosDoArtigo } from "../conteudo/dados-do-artigo";
+import { paginaIndexavel } from "../conteudo/indexacao";
 import { DESTINOS_PUBLICADOS } from "../conteudo/destinos-publicados";
 import { dadosDoTratamento } from "../dadosEstruturados";
 import { CACHE_DE_PAGINA_PUBLICA, comCacheDePaginaPublica } from "../../server";
@@ -47,13 +48,13 @@ describe("conferirSitemap", () => {
     expect(conferirSitemap(sitemapReal).problemas).toEqual([]);
   });
 
-  it("todo artigo e todo tratamento do código está no sitemap publicado", () => {
+  it("todo artigo e todo tratamento indexável do código está no sitemap publicado", () => {
     const caminhos = new Set(conferirSitemap(sitemapReal).locs.map(caminhoDe));
     const faltando = [
       ...ARTIGOS.map((a) => `/conteudo/${a.slug}`),
       ...TRATAMENTOS.map((t) => `/tratamentos/${t.slug}`),
       ...DESTINOS_PUBLICADOS.map((d) => d.caminho),
-    ].filter((c) => !caminhos.has(c));
+    ].filter((c) => paginaIndexavel(c) && !caminhos.has(c));
     expect(faltando).toEqual([]);
   });
 
