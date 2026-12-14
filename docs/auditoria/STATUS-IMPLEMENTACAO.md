@@ -4,7 +4,17 @@
 
 ## Estado vigente (05/12/2026)
 
-> **Atualização de 13/12/2026, 18:58: produção vigente `dpl_8SXHFDWvjBCZFcPANs2GqKacEA47`, código `11f9a44` (`X-JP-Build: 11f9a447c799`).** Foi publicado pela CLI da Vercel, a partir de uma worktree destacada igual a `origin/main`, com autorização do Felipe no chat ("de deploy"). Leva o site Olympus (`d5c4381`, `5f40105`) com as 4 correções do Prompt Mestre SEO/AEO/GEO (`cbc1f7b`, assinatura de `/duvidas` em `11f9a44`): redirects das URLs de odontologia do esporte, 308 da barra final, ordem dos títulos nos índices e nome acessível da nota e do tour.
+> **Atualização de 13/12/2026, noite: produção vigente `dpl_28LPSG7VhZCVF8WLgsVdxrzeCFZX`, código `8b73a33` (`X-JP-Build: 8b73a33971b3`).** Foi publicado pela CLI a partir de uma worktree destacada igual a `origin/main`, com autorização do Felipe no chat ("e dê deploy").
+>
+> - **O que mudou:** `/sobre` volta a ter a foto e a história do Jeferson Barbosa, agora na seção "Fundadores", em cartões ao lado da Dra. Juliana, com os textos de `FUNDADORA` e `GESTOR` de `src/lib/jp.ts`. O JSON-LD da clínica volta a ter `founder` (os dois).
+> - **Base:** `cf67e1f`, o retrato da Dra. Amanda publicado por outra sessão às 19:41 (`dpl_NyFL8U3VbbbDgyMfBroT1g7gZvTW`). Esse deploy é o alvo de rollback: `npx vercel promote dpl_NyFL8U3VbbbDgyMfBroT1g7gZvTW --yes`.
+> - **Verificação:**
+>   - CI de `8b73a33`: 4 de 4 verdes.
+>   - `verificar-producao --esperar-sha 8b73a33`: 289 URLs, nenhum problema.
+>   - Lighthouse local de `/sobre`: 100/100/100.
+>   - IndexNow: HTTP 200 para `/sobre` e `/`.
+>
+> **Deploy anterior (13/12, 18:58):** `dpl_8SXHFDWvjBCZFcPANs2GqKacEA47`, código `11f9a44` (`X-JP-Build: 11f9a447c799`). Foi publicado pela CLI da Vercel, a partir de uma worktree destacada igual a `origin/main`, com autorização do Felipe no chat ("de deploy"). Leva o site Olympus (`d5c4381`, `5f40105`) com as 4 correções do Prompt Mestre SEO/AEO/GEO (`cbc1f7b`, assinatura de `/duvidas` em `11f9a44`): redirects das URLs de odontologia do esporte, 308 da barra final, ordem dos títulos nos índices e nome acessível da nota e do tour.
 >
 > **Rollback:** `npx vercel promote dpl_HgjxfdvMrMVzYEMidSuYAudPj33K --yes` (`5f40105`, de 13/12 às 17:42). Esse deploy anterior foi feito fora das sessões registradas aqui.
 >
