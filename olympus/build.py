@@ -332,6 +332,13 @@ def team(roster=False):
  for i,(n,t,s,c) in enumerate(people):
   cards+=f'''<figure id="perfil-{n}"><div>{photo(n,t)}<button class="profile-open" aria-label="Ver perfil de {t}" aria-haspopup="dialog" data-bio="{e(profiles[i])}">{ic('plus',20)}</button></div>
  <figcaption><h3>{t}</h3><p>{s}</p><small>{c}</small></figcaption></figure>'''
+ # Jeferson fecha o carrossel: é gestor e fundador, não dentista, então não entra em `people`
+ # (que alimenta o JSON-LD de profissionais e a ficha de registros da /sobre) e o card traz a
+ # formação onde os demais trazem o conselho. O "+" leva à história dele na /sobre em vez de
+ # abrir o perfil, que termina num botão de horários de consulta. A foto é um recorte próprio
+ # (jeferson-barbosa-equipe) porque o validador não aceita o mesmo arquivo em duas páginas.
+ cards+=f'''<figure id="perfil-jeferson-barbosa"><div>{photo('jeferson-barbosa-equipe','Jeferson Barbosa')}<a class="profile-open" href="/sobre#fundador-jeferson-barbosa" aria-label="Ler a história de Jeferson Barbosa">{ic('plus',20)}</a></div>
+ <figcaption><h3>Jeferson Barbosa</h3><p>Gestor e fundador</p><small>Comunicação Social · Relações Públicas</small></figcaption></figure>'''
  return f'''<section class="section wrap team" data-rail id="equipe"><div class="splithead" id="sobre-equipe"><div>{label("Nossa equipe")}<h2>Quem cuida <em>de você.</em></h2></div>{controls('profissional')}</div>
  <div class="rail" tabindex="0" role="region" aria-label="Profissionais da JP">{cards}</div></section>
  <dialog class="profile" aria-labelledby="profile-title">{ctrl("close","Fechar perfil","data-profile-close")}<div class="profile-content">
