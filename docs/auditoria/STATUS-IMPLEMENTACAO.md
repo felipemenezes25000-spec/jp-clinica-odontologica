@@ -4,6 +4,13 @@
 
 ## Estado vigente (05/12/2026)
 
+> **Atualização de 14/12/2026, manhã: produção vigente `dpl_D46cDaBJELcGzkq6v8h7jbMfHg75`, código `344e2da` (`X-JP-Build: 344e2dad3600`).** Publicado pela CLI a partir de um clone limpo igual a `origin/main`, com autorização do Felipe no chat.
+>
+> - **O que mudou:** 228 guias de `/conteudo` publicados em 12 e 13/12 passaram a `noindex, follow` e saíram do sitemap (275 → 47 URLs). Continuam abrindo. Ficam indexáveis os 19 artigos originais e o comparativo de alinhadores (`src/lib/conteudo/indexaveis.json`). Nenhum texto mudou.
+> - **Rollback:** `npx vercel promote dpl_28LPSG7VhZCVF8WLgsVdxrzeCFZX --yes` (volta a `8b73a33`, com os 228 indexáveis de novo).
+> - **Verificação:** CI de `344e2da` 4 de 4 verdes; `verificar-producao --esperar-sha 344e2da` e `auditar-seo` sem problema; `medir-bundle --limites` dentro do orçamento; 275 URLs antigas conferidas (228 com `noindex`, 47 sem, nenhuma em desacordo com o sitemap). E2E público: 366 passaram e 1 falhou por cronometragem (`hidratacao-tardia`), que passou na repetição.
+> - **Não feito:** IndexNow e reenvio de sitemap.
+
 > **Atualização de 13/12/2026, noite: produção vigente `dpl_28LPSG7VhZCVF8WLgsVdxrzeCFZX`, código `8b73a33` (`X-JP-Build: 8b73a33971b3`).** Foi publicado pela CLI a partir de uma worktree destacada igual a `origin/main`, com autorização do Felipe no chat ("e dê deploy").
 >
 > - **O que mudou:** `/sobre` volta a ter a foto e a história do Jeferson Barbosa, agora na seção "Fundadores", em cartões ao lado da Dra. Juliana, com os textos de `FUNDADORA` e `GESTOR` de `src/lib/jp.ts`. O JSON-LD da clínica volta a ter `founder` (os dois).
