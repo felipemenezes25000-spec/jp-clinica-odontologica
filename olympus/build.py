@@ -251,7 +251,7 @@ def page(path,title,desc,body,faq=None,extra=None,img='parque',typ='',collection
  if path==IV:
   full=full.replace('</head>','<link rel="preload" as="image" href="/assets/invisalign/flower.webp"></head>')
  if home:
-  full=full.replace('</head>','<link rel="stylesheet" href="/retorno.css"></head>')
+  full=full.replace('</head>','<link rel="stylesheet" href="/retorno.css"><link rel="stylesheet" href="/destaques.css"></head>')
  full=dimensions(full)
  w,h=size('/assets/'+img+'.webp')
  full=full.replace('<meta name="twitter:card"',f'<meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}"><meta property="og:image:alt" content="{e(image_alt)}"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{DOMAIN}/assets/{img}.webp"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="twitter:card"')
