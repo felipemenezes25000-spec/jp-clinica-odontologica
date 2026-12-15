@@ -2,6 +2,7 @@
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const saver = !!navigator.connection?.saveData;
+  const mobile = matchMedia("(max-width: 760px), (pointer: coarse)");
   const players = new Map();
   const insideDialog = () =>
     !!document.querySelector("dialog[open]") || document.body.classList.contains("menushow");
@@ -52,6 +53,8 @@
       if (
         !fromClick &&
         (!onscreen ||
+          // No celular, mantenha o pôster até a pessoa iniciar o filme de abertura.
+          (!initiated && box.dataset.film === "flower" && mobile.matches) ||
           ended ||
           document.hidden ||
           insideDialog() ||
@@ -93,7 +96,10 @@
         draw();
       } else {
         queued = x;
-        if (!video.readyState && video.networkState !== 2) video.load();
+        if (!video.readyState && video.networkState !== 2) {
+          video.preload = "metadata";
+          video.load();
+        }
       }
     }
     seek.addEventListener("input", move);

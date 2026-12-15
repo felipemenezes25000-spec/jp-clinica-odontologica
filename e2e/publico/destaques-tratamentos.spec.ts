@@ -1,5 +1,32 @@
 import { expect, test } from "@playwright/test";
 
+test("o filme de abertura do Invisalign aguarda o toque no celular", async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // O teste independe dos codecs de vídeo instalados na máquina do CI.
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = function () {
+      this.setAttribute("data-play-requested", "true");
+      return Promise.resolve();
+    };
+  });
+  const arquivos: string[] = [];
+  page.on("request", (req) => {
+    if (/\/flower(-m)?\.mp4/u.test(req.url())) arquivos.push(req.url());
+  });
+  await page.goto("/tratamentos/alinhadores-transparentes");
+  const filme = page.locator('[data-film="flower"]');
+  const video = filme.locator("video");
+  await expect(page.locator("body")).toHaveClass(/using-simulator/u);
+  await expect(video).toHaveAttribute("poster", /flower\.webp$/u);
+  if (isMobile) {
+    await expect(video).toHaveAttribute("preload", "none");
+    await expect(video).not.toHaveAttribute("data-play-requested", "true");
+    expect(arquivos).toEqual([]);
+    await filme.getByRole("button", { name: "Reproduzir o vídeo do alinhador" }).tap();
+  }
+  await expect(video).toHaveAttribute("data-play-requested", "true");
+});
+
 const destaques = [
   ["invisalign", "alinhadores-transparentes", /invisalign|alinhador/iu],
   ["clareamento", "clareamento-dental", /clareamento/iu],
