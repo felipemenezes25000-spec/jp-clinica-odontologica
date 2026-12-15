@@ -1,7 +1,7 @@
 import {
   CLINICA,
   COMO_CHEGAR,
-  CONVENIOS_SITE,
+  CONVENIOS_SITE_POR_EXTENSO,
   CUIDADOS_COMPLEMENTARES,
   DESAMBIGUACAO,
   EQUIPE,
@@ -18,7 +18,7 @@ import {
 } from "@/lib/jp";
 import { ARTIGOS, type Artigo } from "@/lib/conteudo/artigos";
 import { paginaIndexavel } from "@/lib/conteudo/indexacao";
-import { paginasCanonicas, paginasDeNavegacao } from "@/lib/descoberta-publica";
+import { paginasCanonicas } from "@/lib/descoberta-publica";
 import { bibliotecaPublicada } from "@/lib/biblioteca-descoberta";
 
 /**
@@ -56,26 +56,32 @@ function artigoIndexavel({ slug }: Artigo): boolean {
   return paginaIndexavel(`/conteudo/${slug}`);
 }
 
-function navegacaoPublica(artigos: readonly Artigo[]): string[] {
-  return [
-    "## Páginas",
-    ...paginasDeNavegacao(artigos)
-      .filter(({ caminho }) => paginaIndexavel(caminho))
-      .map(({ caminho, titulo }) => `- ${titulo}: ${SITE_URL}${caminho}`),
-    `- Sitemap: ${SITE_URL}/sitemap.xml`,
-    `- Lista de URLs em texto: ${SITE_URL}/sitemap.txt`,
-  ];
+const APRESENTACAO =
+  `Clínica odontológica na ${CLINICA.local.bairro}, região da ${HISTORIA.regiaoAtual}, ${CLINICA.local.cidade}-${CLINICA.local.uf}. ` +
+  `Atende crianças, adultos e idosos de toda a cidade de ${CLINICA.local.cidade}.`;
+const CONVENIOS = `A JP atende pelo particular e pelos convênios ${CONVENIOS_SITE_POR_EXTENSO}. Confirme com a recepção a rede do seu plano e a cobertura de cada procedimento.`;
+const SITEMAPS = [
+  `- Sitemap: ${SITE_URL}/sitemap.xml`,
+  `- Lista de URLs em texto: ${SITE_URL}/sitemap.txt`,
+];
+const tratamentoPorCaminho = new Map<string, (typeof TRATAMENTOS)[number]>(
+  TRATAMENTOS.map((t) => [`/tratamentos/${t.slug}`, t]),
+);
+
+function paginasIndexaveis(artigos: readonly Artigo[]) {
+  const porCaminho = new Map<string, Artigo>(artigos.map((a) => [`/conteudo/${a.slug}`, a]));
+  return paginasCanonicas(artigos)
+    .filter(({ caminho }) => paginaIndexavel(caminho))
+    .map((p) => ({ ...p, artigo: porCaminho.get(p.caminho) }));
 }
 
 export function gerarLlmsTxt(publicados: readonly Artigo[] = ARTIGOS): string {
   const artigos = publicados.filter(artigoIndexavel);
+  const paginas = paginasIndexaveis(artigos);
   const l: string[] = [];
   l.push(`# ${CLINICA.nome}`);
   l.push("");
-  l.push(
-    `> Clínica odontológica na ${CLINICA.local.bairro}, região da ${HISTORIA.regiaoAtual}, ${CLINICA.local.cidade}-${CLINICA.local.uf}. ` +
-      `Atende crianças, adultos e idosos.`,
-  );
+  l.push(`> ${APRESENTACAO}`);
   l.push("");
   l.push("## História");
   for (const frase of HISTORIA_EM_FRASES) l.push(`- ${frase}`);
@@ -93,7 +99,7 @@ export function gerarLlmsTxt(publicados: readonly Artigo[] = ARTIGOS): string {
   l.push(`- Como chegar: ${COMO_CHEGAR.map((c) => `${c.prefixo} ${c.referencia}`).join("; ")}`);
   l.push(`- Página de localização: ${SITE_URL}/como-chegar`);
   l.push(`- Ficha no Google (avaliações, fotos e rota): ${PERFIL_GOOGLE.ficha}`);
-  l.push(`- Regiões atendidas: ${CLINICA.regioes.join(", ")}`);
+  l.push(`- Entre as regiões atendidas estão ${CLINICA.regioes.join(", ")}.`);
   l.push(`- Razão social: ${CLINICA.razaoSocial} — CNPJ ${CLINICA.cnpj} — ${CLINICA.inscricaoCro}`);
   l.push(`- Responsável técnica: ${RESPONSAVEL_TECNICA.nome}, ${RESPONSAVEL_TECNICA.registro}`);
   l.push(`- Instagram: ${CLINICA.instagram}`);
@@ -104,11 +110,19 @@ export function gerarLlmsTxt(publicados: readonly Artigo[] = ARTIGOS): string {
     "- Pelo WhatsApp ou telefone acima. A primeira etapa é uma avaliação com o dentista; valores e plano de tratamento dependem dela, por isso o site não publica preços.",
   );
   l.push(`- Pagamento: ${PAGAMENTO.textoDoSite}`);
-  l.push(`- Convênios aceitos: ${CONVENIOS_SITE.map((c) => c.nome).join(", ")}.`);
+  l.push(`- ${CONVENIOS}`);
   l.push("");
   l.push("## Tratamentos com página própria");
-  for (const t of TRATAMENTOS)
-    l.push(`- [${t.titulo}](${SITE_URL}/tratamentos/${t.slug}): ${t.desc} ${t.manifesto}`);
+  for (const { caminho, titulo } of paginas) {
+    if (!caminho.startsWith("/tratamentos/")) continue;
+    const t = tratamentoPorCaminho.get(caminho);
+    const resumo = t
+      ? `${t.desc} ${t.manifesto}`
+      : bibliotecaPublicada[caminho]?.textos[0]?.introducao;
+    const nome =
+      caminho === "/tratamentos/alinhadores-transparentes" ? `${titulo} (Invisalign®)` : titulo;
+    l.push(`- [${nome}](${SITE_URL}${caminho})${resumo ? ` — ${resumo}` : ""}`);
+  }
   l.push("");
   l.push("## Outras áreas e públicos atendidos");
   for (const c of CUIDADOS_COMPLEMENTARES) l.push(`- ${linhaDaArea(c, artigos)}`);
@@ -136,7 +150,12 @@ export function gerarLlmsTxt(publicados: readonly Artigo[] = ARTIGOS): string {
     l.push(f.a);
     l.push("");
   }
-  l.push(...navegacaoPublica(artigos));
+  l.push("## Páginas");
+  for (const { caminho, titulo, artigo } of paginas) {
+    if (caminho.startsWith("/tratamentos/") || artigo) continue;
+    l.push(`- [${titulo}](${SITE_URL}${caminho})`);
+  }
+  l.push(...SITEMAPS);
   l.push(`- Textos, perguntas e fontes das páginas públicas: ${SITE_URL}/llms-full.txt`);
   l.push("");
   l.push(
@@ -145,46 +164,20 @@ export function gerarLlmsTxt(publicados: readonly Artigo[] = ARTIGOS): string {
   return `${l.join("\n")}\n`;
 }
 
-/**
- * /llms-full.txt — o texto integral das páginas indexáveis: as respostas
- * APROVADAS (nunca rascunho) e o resumo e as perguntas de cada tratamento.
- *
- * É a mesma informação das páginas HTML, em Markdown contínuo, para agentes que
- * preferem um arquivo só. A rota o serve com `X-Robots-Tag: noindex` para o
- * Google não indexar uma cópia do conteúdo ao lado do original. Sem instrução
- * dirigida a IA, sem texto que o visitante não veja, sem preço.
- */
+/** Uma seção por URL do sitemap. A rota do documento consolidado envia noindex. */
 export function gerarLlmsFullTxt(publicados: readonly Artigo[] = ARTIGOS): string {
   const artigos = publicados.filter(artigoIndexavel);
-  const l: string[] = [];
-  l.push(`# ${CLINICA.nome} — texto integral`);
-  l.push("");
-  l.push(
-    `Mesmo conteúdo das páginas de ${SITE_URL}, reunido em um arquivo. Resumo e contatos em ${SITE_URL}/llms.txt. Endereço: ${CLINICA.endereco}. Telefone: ${CLINICA.telefone}. Horário: ${CLINICA.horario}.`,
-  );
-  l.push("");
-  l.push(...navegacaoPublica(artigos), "");
-  l.push("## Tratamentos");
-  for (const t of TRATAMENTOS) {
-    l.push(`### ${t.titulo}`);
-    l.push(`URL: ${SITE_URL}/tratamentos/${t.slug}`);
-    l.push("");
-    l.push(t.desc, "", t.manifesto);
-    l.push("");
-    for (const f of t.faq) {
-      l.push(`**${f.q}**`);
-      l.push(f.a);
-      l.push("");
-    }
-  }
-  if (artigos.length > 0) {
-    l.push(
-      `## Dúvidas de saúde bucal (revisadas por ${RESPONSAVEL_TECNICA.nome}, ${RESPONSAVEL_TECNICA.registro})`,
-    );
-    l.push("");
-    for (const a of artigos) {
-      l.push(`### ${a.pergunta}`);
-      l.push(`URL: ${SITE_URL}/conteudo/${a.slug}`);
+  const l = [
+    `# ${CLINICA.nome} — informações, tratamentos e guias`,
+    "",
+    `> Coletânea da biblioteca da JP, organizada por página. Resumo e contatos em ${SITE_URL}/llms.txt.`,
+    "",
+    ...SITEMAPS,
+    "",
+  ];
+  for (const { caminho, titulo, artigo: a } of paginasIndexaveis(artigos)) {
+    l.push(`## ${titulo}`, `URL: ${SITE_URL}${caminho}`, "");
+    if (a) {
       l.push(`Revisado em ${a.revisadoEm} por ${a.revisor}.`);
       l.push("");
       l.push(a.respostaDireta);
@@ -205,18 +198,43 @@ export function gerarLlmsFullTxt(publicados: readonly Artigo[] = ARTIGOS): strin
         for (const r of a.referencias) l.push(`- ${r.titulo} (${r.fonte}): ${r.url}`);
         l.push("");
       }
+      // O artigo aprovado não exibe as perguntas avulsas da biblioteca.
+      continue;
     }
-  }
-  for (const { caminho, titulo } of paginasCanonicas(artigos)) {
-    if (!paginaIndexavel(caminho)) continue;
-    const pagina = bibliotecaPublicada[caminho];
-    if (!pagina || (!pagina.textos.length && !pagina.perguntas.length)) continue;
-    l.push(
-      `## ${titulo}`,
-      `URL: ${SITE_URL}${caminho}`,
-      `Revisão do conteúdo: ${pagina.revisadoEm}.`,
-      "",
-    );
+    if (caminho === "/") {
+      l.push(
+        APRESENTACAO,
+        "",
+        ...HISTORIA_EM_FRASES,
+        "",
+        CLINICA.endereco,
+        `Telefone e WhatsApp: ${CLINICA.telefone} (${CLINICA.whatsappHref}).`,
+        `Recepção: ${CLINICA.horario}. Urgência odontológica: ${URGENCIA.horario}.`,
+        "",
+      );
+      continue;
+    }
+    if (caminho === "/convenios") {
+      l.push(CONVENIOS, "", `Contato da recepção: ${CLINICA.whatsappHref}`, "");
+      continue;
+    }
+    const tratamento = tratamentoPorCaminho.get(caminho);
+    if (tratamento) {
+      l.push(tratamento.desc, "", tratamento.manifesto, "");
+      for (const f of tratamento.faq) l.push(`### ${f.q}`, f.a, "");
+    }
+
+    // O Olympus reúne as respostas institucionais em /duvidas. Mantém a
+    // mesma seleção do gerador, sem as instruções antigas do formulário e de cookies.
+    const duvidas = caminho === "/duvidas";
+    if (duvidas) {
+      for (const f of FAQ_SITE) {
+        if (!/formulário/iu.test(f.a)) l.push(`### ${f.q}`, f.a, "");
+      }
+    }
+    const pagina = bibliotecaPublicada[duvidas ? "/" : caminho];
+    if (!pagina) continue;
+    l.push(`Revisão do material complementar: ${pagina.revisadoEm}.`, "");
     if (pagina.video) {
       l.push(
         `### Vídeo educativo — ${pagina.video.titulo}`,
@@ -233,6 +251,7 @@ export function gerarLlmsFullTxt(publicados: readonly Artigo[] = ARTIGOS): strin
       if (texto.fontes.length) l.push("Fontes:", ...texto.fontes.map((url) => `- ${url}`), "");
     }
     for (const faq of pagina.perguntas) {
+      if (duvidas && /cookie/iu.test(faq.pergunta)) continue;
       l.push(`### ${faq.pergunta}`, faq.resposta, "");
       if (faq.fontes.length) l.push("Fontes:", ...faq.fontes.map((url) => `- ${url}`), "");
     }

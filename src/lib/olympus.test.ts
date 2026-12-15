@@ -10,6 +10,43 @@ const requisicao = (caminho: string, method = "GET") =>
   paginaOlympus(new Request("https://www.jpclinicaodontologica.com.br" + caminho, { method }));
 
 describe("Rotas do site da JP", () => {
+  it("preserva a história da clínica e a identificação dos planos", async () => {
+    const inicio = await requisicao("/")!.text();
+    const sobre = await requisicao("/sobre")!.text();
+    const convenios = await requisicao("/convenios")!.text();
+    expect(inicio).toContain("Fundada em 2002");
+    expect(inicio).toContain("famílias de toda São Paulo");
+    expect(inicio).not.toMatch(/Freguesia do Ó desde 2002|desde 2002 na Freguesia/iu);
+    expect(sobre).toMatch(/Pirituba[\s\S]*2024/u);
+    expect(convenios).toContain("<h2>Bradesco</h2>");
+    expect(convenios).not.toContain("Bradesco Dental");
+  });
+
+  it("abre o WhatsApp sem identificar automaticamente a página, o plano ou a queixa", async () => {
+    const rotas = [
+      "/",
+      "/convenios",
+      "/tratamentos/alinhadores-transparentes",
+      "/tratamentos/implantes-dentarios",
+      "/tratamentos/clareamento-dental",
+    ];
+    for (const rota of rotas) {
+      const html = await requisicao(rota)!.text();
+      const links = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/gu)];
+      expect(links.length, rota).toBeGreaterThan(0);
+      for (const [, destino] of links) {
+        const url = new URL(destino!);
+        expect(url.pathname).toBe("/5511976165117");
+        expect([...url.searchParams.keys()]).toEqual(["text"]);
+        const mensagem = url.searchParams.get("text");
+        expect(mensagem).toContain("site da JP");
+        expect(mensagem).not.toMatch(
+          /Site JP ·|invisalign|implante|clareamento|sulamérica|bradesco|odontoprev/iu,
+        );
+      }
+    }
+  });
+
   it("abre a página de contato com o formulário da CRC, sem incorporar os parâmetros", async () => {
     const html = await requisicao("/?utm_source=canal-de-teste")?.text();
     expect(html).toContain('id="form-retorno"');

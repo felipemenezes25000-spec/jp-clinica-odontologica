@@ -275,6 +275,9 @@ export async function aoCriarAgendamento(evento: EventoCrc): Promise<void> {
  * parar continua valendo mesmo tendo chegado por outro caminho.
  */
 export async function aoCriarLead(evento: EventoCrc): Promise<void> {
+  // A recepção já recebe a tarefa de ligar. Preserve o canal escolhido mesmo no reprocessamento.
+  if (evento.payload["canalPreferido"] === "ligacao") return;
+
   const leadId = String(evento.payload["leadId"] ?? "");
   if (leadId.length === 0) return;
 

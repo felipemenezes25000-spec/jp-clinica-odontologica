@@ -46,10 +46,9 @@ print(len(titles),'títulos únicos, dados estruturados e links locais válidos.
 # Verificações das páginas geradas e dos contratos de navegação.
 from collections import Counter
 from hashlib import sha256
-from urllib.parse import unquote
+from urllib.parse import parse_qs
 from html import unescape
 counts=Counter()
-origins=set()
 for url in sorted(urls):
  s=(d/url.strip('/')/'index.html').read_text()
  assert s.count('class="brand"')==2 and s.count('src="/assets/logo-jp.svg"')==2
@@ -58,9 +57,7 @@ for url in sorted(urls):
  assert len(ids)==len(set(ids)),(url, 'id repetido')
  for key in re.findall(r'\s(?:aria-labelledby|aria-controls|for)="([^"]+)"',s):
   assert all(name in ids for name in key.split()),(url,key)
- code=sha256(url.encode()).hexdigest()[:6].upper()
- assert code not in origins and f'data-origin="{code}"' in s
- origins.add(code)
+ assert 'data-origin=' not in s,url
  assert '<html lang="pt-BR">' in s and 'class="navend"' in s and 'class="bookmodal"' in s
  assert '<meta name="description" content="' in s and 'property="og:image"' in s
  assert '<main id="principal">' in s and '<script defer src="/signals.js">' in s
@@ -68,7 +65,13 @@ for url in sorted(urls):
  for a in re.findall(r'<a [^>]+>',s):
   if 'target="_blank"' in a: assert 'noopener' in a,(url,a)
   if 'wa.me/' in a:
-   assert 'https://wa.me/5511976165117?text=' in a and code in unquote(a),(url,a)
+   dest=urlsplit(unescape(re.search(r'href="([^"]+)"',a)[1]))
+   params=parse_qs(dest.query,keep_blank_values=True)
+   assert (dest.scheme,dest.netloc,dest.path)==('https','wa.me','/5511976165117'),url
+   assert set(params)=={'text'} and len(params['text'])==1,url
+   texto=params['text'][0]
+   assert texto.startswith('Olá! Vim pelo site da JP. ') and len(texto)<220,url
+   assert not re.search(r'Site JP ·|implante|clareamento|invisalign|convênio|urgência',texto,re.I),url
    counts['whatsapp']+=1
  for img in re.findall(r'<img [^>]+>',s):
   assert ' alt="' in img and re.search(' width="[1-9][0-9]*"',img) and re.search(' height="[1-9][0-9]*"',img),(url,img)

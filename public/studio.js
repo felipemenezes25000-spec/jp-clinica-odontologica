@@ -535,11 +535,9 @@
         profile.querySelector(".btn").href =
           "https://wa.me/5511976165117?text=" +
           encodeURIComponent(
-            "Olá, JP! Vi o perfil de " +
+            "Olá! Vim pelo site da JP. Gostaria de consultar os horários de atendimento de " +
               img.alt +
-              " no site e gostaria de consultar os horários disponíveis. (Site JP · " +
-              document.body.dataset.origin +
-              ")",
+              ".",
           );
         profile.showModal();
       });
