@@ -108,7 +108,12 @@ test.describe("entidade local", () => {
     const full = await request.get("/llms-full.txt");
     expect(full.status()).toBe(200);
     expect(full.headers()["x-robots-tag"]).toContain("noindex");
-    expect(await full.text()).toContain("texto integral");
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    const urls = pegar(sitemap, /<loc>([^<]+)<\/loc>/gu);
+    const secoes = pegar(await full.text(), /^URL: (\S+)/gmu);
+    expect(urls).toContain(`${SITE}/como-chegar`);
+    expect(new Set(secoes).size).toBe(secoes.length);
+    expect(secoes.sort()).toEqual(urls.sort());
   });
 
   test("robots.txt tem grupos explícitos para os agentes de IA", async ({ request }) => {
