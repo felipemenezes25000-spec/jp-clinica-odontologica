@@ -251,7 +251,7 @@ def page(path,title,desc,body,faq=None,extra=None,img='parque',typ='',collection
  if path==IV:
   full=full.replace('</head>','<link rel="preload" as="image" href="/assets/invisalign/flower.webp"></head>')
  if home:
-  full=full.replace('</head>','<link rel="stylesheet" href="/retorno.css"></head>')
+  full=full.replace('</head>','<link rel="stylesheet" href="/retorno.css"><link rel="stylesheet" href="/destaques.css"></head>')
  full=dimensions(full)
  w,h=size('/assets/'+img+'.webp')
  full=full.replace('<meta name="twitter:card"',f'<meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}"><meta property="og:image:alt" content="{e(image_alt)}"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{DOMAIN}/assets/{img}.webp"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="twitter:card"')
@@ -264,7 +264,7 @@ def page(path,title,desc,body,faq=None,extra=None,img='parque',typ='',collection
  urls.append(path)
 def hero():
  scenes=[
-  ('luz','Seu sorriso,','por inteiro.','Odontologia para toda a família. Desde 2002, a JP acompanha cada fase do seu sorriso.','Conheça a clínica'),
+  ('luz','Seu sorriso,','por inteiro.','Desde 2002 na Freguesia do Ó, a JP atende famílias de toda a cidade de São Paulo.','Conheça a clínica'),
   ('abraco','A primeira','lembrança.','Na primeira visita, a criança conhece a cadeira e a equipe no seu próprio tempo.','Odontopediatria'),
   ('instante','O prazer de','saborear.','Conheça as opções de próteses e implantes para voltar a mastigar com conforto.','Implantes e próteses')]
  pictures=words=descriptions=''
@@ -295,6 +295,25 @@ def hero():
  {ctrl('right','Próximo destaque','data-after')}
  </div></div>
  </div></section>'''
+def prioridades():
+ # Acesso direto, sem depender do gesto lateral ou do JavaScript do carrossel.
+ links=[
+  ('alinhadores-transparentes','Invisalign®','Alinhadores transparentes','<path d="M3 5c-1 4-1 10 2 13 4 4 10 4 14 0 3-3 3-9 2-13-1-2-4-2-4 0v6c0 7-10 7-10 0V5C7 3 4 3 3 5Z"/><path d="M2.5 10h4.4M17 10h4.5M3.5 15l4-1.5m9 0 4 1.5M7 19l2.3-3.3M12 21v-4.5m5 2.5-2.3-3.3"/>'),
+  ('clareamento-dental','Clareamento','Opções e sensibilidade','<path d="M11 4C6 1 1 4 3 10l2.4 9.6C6 22 8 22 8.7 20l1.5-4.8c.4-1.3 2.2-1.3 2.6 0l1.5 4.8c.7 2 2.7 2 3.3-.4l1.7-6.6"/><path d="M17.5 1.5C17 5.4 16 6.4 12.5 7c3.5.6 4.5 1.6 5 5.5C18 8.6 19 7.6 22.5 7 19 6.4 18 5.4 17.5 1.5Z"/>'),
+  ('implantes-dentarios','Implantes','Da avaliação à prótese','<path d="M12 3C7 1 3 3 5 8l1 2h12l1-2c2-5-2-7-7-5Zm-3.5 7L10 20l2 2 2-2 1.5-10M7.5 14l9-2m-8.5 5 8-2m-7 5 6-1.5"/>')]
+ items=join(f'<a href="/tratamentos/{slug}">{svg(icon,32)}<span>{name}<small>{sub}</small></span>{ic("right",18)}</a>' for slug,name,sub,icon in links)
+ return f'<nav class="prioridades" aria-label="Acesso direto aos tratamentos"><div class="wrap">{items}</div></nav>'
+
+def clareamento():
+ return f'''<section class="whitening" id="clareamento" aria-labelledby="titulo-clareamento">
+ {photo("sorriso")}
+ <div class="wrap"><div class="whitening-copy">{label("Clareamento dental")}
+ <h2 id="titulo-clareamento">Qual tom combina <em>com seu sorriso?</em></h2>
+ <p>Na JP, a conversa começa pela cor que você espera alcançar. A equipe avalia seus dentes e restaurações e pergunta sobre sensibilidade antes de indicar uma técnica.</p>
+ <div class="actions">{link("/tratamentos/clareamento-dental","Conhecer o clareamento","lime")}
+ <a class="uline" href="/conteudo/clareamento-caseiro-ou-no-consultorio">Em casa ou no consultório? {ic("right",17)}</a></div>
+ </div></div></section>'''
+
 def featured():
  cards=''
  items=list(treats.items())
@@ -443,7 +462,7 @@ def invis_cover(home=False):
  tag='h2' if home else 'h1'
  go=link(IV,'Conhecer o tratamento','iv-book') if home else wa('Agendar avaliação','iv-book',IV_BOOK)
  title='Seu sorriso <em>em movimento.</em>' if home else 'Alinhadores <em>transparentes.</em>'
- copy='Veja como os alinhadores Invisalign® se encaixam nos dentes e conheça as etapas do tratamento na JP.' if home else 'O tratamento com Invisalign® usa uma sequência de placas removíveis. Na JP, a Dra. Amanda avalia sua mordida e planeja cada etapa com você.'
+ copy='Conheça a Dra. Amanda, credenciada no sistema Invisalign®, e explore oito simulações de como os alinhadores movimentam os dentes.' if home else 'Na JP, a Dra. Amanda avalia sua mordida e explica se os alinhadores removíveis Invisalign® são uma opção para você.'
  media=('<div class="iv-flow iv-product" aria-hidden="true"><i></i><i></i><i></i>'+photo('invisalign/transparencia')+'</div>') if home else film("flower","Alinhador Invisalign® em detalhe, encaixe e estojo","iv-flow")
  return f'''<section class="iv-cover {'iv-promo' if home else 'iv-lead'}" id="invisalign" aria-label="Invisalign na JP">
  {media}
@@ -477,7 +496,7 @@ def invisible_steps():
  </div></section>
  <section class="iv-provider" id="dra-amanda" aria-labelledby="titulo-amanda"><div class="wrap"><div class="iv-person">{photo('amanda','Dra. Amanda, cirurgiã-dentista da JP Clínica Odontológica')}</div>
  <div>{label("Invisalign® na JP")}<h2 id="titulo-amanda">Dra. <em>Amanda</em></h2><b>Cirurgiã-dentista · CROSP 169.185</b>
- <p>Credenciada no sistema Invisalign®, a Dra. Amanda atende na Freguesia do Ó. Na consulta, converse sobre o que você quer mudar, compare alinhadores e aparelho fixo e tire dúvidas sobre prazo e orçamento.</p>
+ <p>Na Freguesia do Ó, a Dra. Amanda atende pacientes de toda São Paulo. Credenciada no sistema Invisalign®, ela explica as diferenças entre alinhadores e aparelho fixo. Leve suas dúvidas sobre as trocas de placas, os retornos e o orçamento.</p>
  {wa("Agendar com a Dra. Amanda","solid",IV_BOOK)}<a href="/#perfil-amanda" class="uline iv-profile">Conhecer a dentista</a></div></div></section>'''
 def aligner_guides(links):
  paths=[p for p in links if p in INDEXAVEIS]
@@ -497,7 +516,7 @@ def aligners_page(d):
 FAQ=C['home']['faq']
 FAQ[0]=['Como marco uma avaliação na JP Clínica?','Fale com a recepção pelo WhatsApp ou ligue para (11) 97616-5117 ou (11) 3975-9902, de segunda a sexta, das 8h às 18h. Aguarde a confirmação do dia e do horário pela equipe.']
 shortfaq=[FAQ[i] for i in (0,9,7,4,10,1)]
-page('/','Dentista na Freguesia do Ó, SP | JP Clínica Odontológica','Clínica odontológica na Freguesia do Ó desde 2002 em São Paulo. Implantes, ortodontia, clareamento e atendimento para toda a família. Conheça os convênios.'.replace('na Freguesia do Ó desde 2002 em São Paulo','na Freguesia do Ó, São Paulo'),hero()+insurance()+featured()+invis_cover(True)+journey()+implant(True)+clinic()+team()+voices()+f'<div id="atendimento">{ways()}</div>'+guidepromo()+faqsection(shortfaq)+contact()+tourmodal(),img='luz')
+page('/','Dentista na Freguesia do Ó, SP | JP Clínica Odontológica','Na Freguesia do Ó desde 2002, a JP atende pacientes de toda São Paulo. Conheça a equipe, o Invisalign®, o clareamento dental e os implantes dentários.',hero()+prioridades()+insurance()+featured()+invis_cover(True)+journey()+implant(True)+clareamento()+clinic()+team()+voices()+f'<div id="atendimento">{ways()}</div>'+guidepromo()+faqsection(shortfaq)+contact()+tourmodal(),img='luz')
 def intro(tag,h1,text,ctas='',parent=None):
  art={'Tratamentos':'revista/g248','Convênios':'consultorio-bancada','Primeira consulta':'editorial-0','Acessibilidade':'entrada-clinica','Banco de talentos':'escritorio','Perguntas frequentes':'visita-3','Guias':'editorial-3','Urgência':'revista/c248'}.get(tag)
  textblock=f'{trail(tag,parent)}<h1>{h1}</h1><p>{text}</p>{ctas}'
@@ -550,14 +569,16 @@ for i,(k,(n,cat,sub)) in enumerate(treats.items()):
   overview=overview.replace('O cuidado <em>por etapas.</em>', 'Uma visita <em>no ritmo da criança.</em>')
   overview+='<div class="wrap family-links">'+link('/primeira-consulta','Como se preparar para a consulta','line','book')+'</div>'
  lead=d['lead']
- if i==0:lead='O implante funciona como suporte para uma prótese que substitui um ou mais dentes. A avaliação considera a saúde da boca, os exames e o que você espera recuperar na mastigação e no sorriso.'
  title=d['title'].split(' na Freguesia')[0].replace('transpa\u00adrentes','transparentes')
  view=f'''<section class="tintro wrap"><div>{trail(n,("/tratamentos","Tratamentos"))}{label("Freguesia do Ó · São Paulo")}<h1>{title}</h1><p>{lead}</p>{wa('Agendar avaliação',msg=msg)}<a class="toc-link" href="#faq">Dúvidas frequentes</a></div><div class="tphoto">{photo(pic,alt(k),loading="eager")}</div></section>'''
  video=''
  if (D/'assets'/(k+'-filme.mp4')).exists():
   video=f'''<figure><video controls muted playsinline preload="none" poster="/assets/{k}-filme.webp" src="/assets/{k}-filme.mp4" aria-label="Vídeo sobre {n}"></video><figcaption>Vídeo ilustrativo sobre {n.lower()}. A indicação e as etapas dependem da avaliação individual.</figcaption></figure>'''
  b=video+paragraphs(d['blocks'])
- if i==0:b=b.replace('<h2>Não sei se tenho osso','<h2>Uso prótese removível</h2><p>Na avaliação, converse sobre a possibilidade de substituir sua prótese por uma alternativa sobre implantes.</p><h2>Não sei se tenho osso')
+ if k=='implantes-dentarios':
+  b+='<a class="uline" href="/#perfil-daniela-morello-braga">Conhecer Daniela Morello Braga</a>'
+ elif k=='clareamento-dental':
+  b+='<a class="uline" href="/sobre#equipe">Conhecer a equipe da JP</a>'
  f=d['faq']
  # Inclui o guia da mesma categoria quando a lista original só contém guias em lote.
  links=d['links']+[r['path'] for r in PUBLICOS if CATEGORIES.get(r['category'])==k]
