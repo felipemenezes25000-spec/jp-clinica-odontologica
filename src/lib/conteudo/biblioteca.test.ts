@@ -9,6 +9,7 @@ import novoLote from "./guias-de-tratamentos-conteudo.json";
 import loteClinico from "./guias-clinicos-conteudo.json";
 import indiceDoLoteClinico from "./guias-clinicos-publicados.json";
 import { headDoGuia } from "./cabecalho-guia";
+import { paginaIndexavel } from "./indexacao";
 import { DESTINOS_PUBLICADOS as guias } from "./destinos-publicados";
 import {
   CAMINHO_DO_TRATAMENTO_COM_ALINHADORES as tratamento,
@@ -18,6 +19,23 @@ import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./indice-de-guias-de-tratamento
 import { GUIAS_CLINICOS_PUBLICADOS } from "./indice-de-guias-clinicos";
 import indiceDoNovoLote from "./guias-de-tratamentos-publicados.json";
 import { linksDeLeitura } from "./links-de-leitura";
+
+const resumo = gerarLlmsTxt();
+const completo = gerarLlmsFullTxt();
+
+function conferirDescoberta(caminho: string) {
+  const pagina = acervo[caminho]!;
+  const indexavel = paginaIndexavel(caminho);
+  for (const arquivo of [resumo, completo]) {
+    expect(arquivo.includes(SITE_URL + caminho), caminho).toBe(indexavel);
+  }
+  for (const p of pagina.perguntas) {
+    expect(completo.includes(p.pergunta + "\n" + p.resposta), caminho).toBe(indexavel);
+  }
+  if (pagina.video) {
+    expect(completo.includes(SITE_URL + pagina.video.arquivo), caminho).toBe(indexavel);
+  }
+}
 
 describe("Biblioteca da JP", () => {
   // A revisão comunicada por Felipe em 12/12/2026 refere-se aos lotes originais.
@@ -86,19 +104,12 @@ describe("Biblioteca da JP", () => {
     expect(GUIAS_CLINICOS_PUBLICADOS.map(({ caminho }) => caminho).sort()).toEqual(
       Object.keys(loteClinico).sort(),
     );
-    const resumo = gerarLlmsTxt();
-    const completo = gerarLlmsFullTxt();
     for (const guia of GUIAS_CLINICOS_PUBLICADOS) {
       const pagina = acervo[guia.caminho]!;
       expect(acervo[guia.tema.caminho], guia.tema.caminho).toBeDefined();
       expect(linksDeLeitura(guia.caminho)[0]).toEqual(guia.tema);
-      expect(resumo).toContain(SITE_URL + guia.caminho);
-      expect(completo).toContain(SITE_URL + guia.caminho);
+      conferirDescoberta(guia.caminho);
       expect(new Set(pagina.perguntas.map(({ id }) => id)).size).toBe(pagina.perguntas.length);
-      for (const pergunta of pagina.perguntas) {
-        expect(completo).toContain(pergunta.pergunta + "\n" + pergunta.resposta);
-      }
-      if (pagina.video) expect(completo).toContain(SITE_URL + pagina.video.arquivo);
     }
   });
 
@@ -106,11 +117,8 @@ describe("Biblioteca da JP", () => {
     expect(GUIAS_DE_TRATAMENTOS_PUBLICADOS.map((guia) => guia.caminho).sort()).toEqual(
       Object.keys(novoLote).sort(),
     );
-    const resumo = gerarLlmsTxt();
-    const completo = gerarLlmsFullTxt();
     for (const guia of GUIAS_DE_TRATAMENTOS_PUBLICADOS) {
-      expect(resumo).toContain(SITE_URL + guia.caminho);
-      expect(completo).toContain(SITE_URL + guia.caminho);
+      conferirDescoberta(guia.caminho);
       expect(linksDeLeitura(guia.caminho).map(({ caminho }) => caminho)).toContain(
         `/tratamentos/${guia.tratamento}`,
       );
@@ -118,12 +126,11 @@ describe("Biblioteca da JP", () => {
       if (pagina.video) {
         const dados = JSON.parse(headDoGuia(guia.caminho, pagina).scripts[0]!.children);
         expect(dados.video.contentUrl).toBe(SITE_URL + pagina.video.arquivo);
-        expect(completo).toContain(SITE_URL + pagina.video.arquivo);
       }
     }
   });
 
-  it("mantém a introdução no tratamento e inclui os capítulos e respostas na descoberta", () => {
+  it("mantém a introdução no tratamento e divulga apenas os capítulos indexáveis", () => {
     expect(capitulos).toHaveLength(12);
     expect(Object.keys(loteAlinhadores)).toEqual([tratamento, ...capitulos.map((c) => c.caminho)]);
     const capitulosComNovePerguntas = new Set([
@@ -144,13 +151,9 @@ describe("Biblioteca da JP", () => {
       ...base[tratamento].perguntas,
       ...loteAlinhadores[tratamento].perguntas,
     ]);
-    const resumo = gerarLlmsTxt();
-    const completo = gerarLlmsFullTxt();
     for (const [caminho, lote] of Object.entries(loteAlinhadores)) {
-      expect(resumo).toContain(SITE_URL + caminho);
-      expect(completo).toContain(SITE_URL + caminho);
+      conferirDescoberta(caminho);
       expect(new Set(lote.perguntas.map((p) => p.id)).size).toBe(lote.perguntas.length);
-      for (const p of lote.perguntas) expect(completo).toContain(p.pergunta + "\n" + p.resposta);
       if (caminho !== tratamento)
         expect(linksDeLeitura(caminho).map((link) => link.caminho)).toContain(tratamento);
     }

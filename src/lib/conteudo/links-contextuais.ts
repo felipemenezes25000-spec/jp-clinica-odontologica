@@ -26,8 +26,8 @@ export const linksContextuais: Readonly<Record<string, LinkContextual | undefine
   },
   "/tratamentos/alinhadores-transparentes": {
     trecho: "Planejar uso e troca",
-    destino: "/conteudo/transferencia-tratamento-ortodontico",
-    ancora: "como organizar a transferência do tratamento ortodôntico",
+    destino: "/conteudo/comparar-alinhadores-e-aparelhos",
+    ancora: "como comparar alinhadores e aparelhos fixos",
   },
   "/conteudo/levar-o-bebe-ao-dentista": {
     trecho: "Quando levar meu filho pela primeira vez ao dentista?",
@@ -40,14 +40,14 @@ export const linksContextuais: Readonly<Record<string, LinkContextual | undefine
     ancora: "acolhimento da criança na consulta odontológica",
   },
   "/tratamentos/odontopediatria": {
-    trecho: "Sedação consciente na odontopediatria",
-    destino: "/conteudo/medo-de-dentista-combinar-pausas",
-    ancora: "como combinar pausas e contar experiências anteriores",
+    trecho: "Avaliação",
+    destino: "/conteudo/carie-no-dente-de-leite",
+    ancora: "como o dentista avalia a cárie no dente de leite",
   },
   "/tratamentos/clareamento-dental": {
-    trecho: "Clareamento funciona em coroa, faceta ou restauração?",
-    destino: "/conteudo/clareamento-e-restauracoes-visiveis",
-    ancora: "como planejar o clareamento quando há restaurações visíveis",
+    trecho: "Planejamento individual",
+    destino: "/conteudo/clareamento-caseiro-ou-no-consultorio",
+    ancora: "diferenças entre clareamento caseiro e no consultório",
   },
   "/conteudo/clareamento-e-restauracoes-visiveis": {
     trecho: "Antes de escolher o método",

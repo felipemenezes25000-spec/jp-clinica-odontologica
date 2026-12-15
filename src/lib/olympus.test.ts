@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { AVALIACOES, avaliacoesConferidasEm, notaBR } from "./jp";
 import { paginaOlympus } from "./olympus";
 import indexaveis from "./conteudo/indexaveis.json";
 import { DESTINOS_PUBLICADOS } from "./conteudo/destinos-publicados";
@@ -34,6 +35,32 @@ describe("Rotas do site da JP", () => {
       expect(await requisicao(caminho)?.text(), caminho).toMatch(noindex);
     }
   });
+  it("mantém o catálogo e os links editoriais dentro do conjunto indexável", async () => {
+    const catalogo = await requisicao("/conteudo")!.text();
+    const cartoes = [...catalogo.matchAll(/class="guidelink" href="([^"]+)"/gu)].map((m) => m[1]);
+    expect(cartoes.sort()).toEqual([...indexaveis].sort());
+    const xml = readFileSync(join(process.cwd(), "public/sitemap.xml"), "utf8");
+    for (const [, url] of xml.matchAll(/<loc>([^<]+)<\/loc>/gu)) {
+      const rota = new URL(url!).pathname;
+      const html = await requisicao(rota)?.text();
+      if (!html) continue;
+      for (const [, destino] of html.matchAll(/href="(\/conteudo\/[^"#?]+)/gu)) {
+        expect(indexaveis, rota).toContain(destino);
+      }
+      if (rota.startsWith("/conteudo/")) {
+        expect(html.includes('id="duvidas"'), rota).toBe(html.includes('href="#duvidas"'));
+      }
+    }
+  });
+
+  it("usa a mesma nota, total e data da ficha nas duas áreas da home e nas campanhas", async () => {
+    const html = await requisicao("/")!.text();
+    expect(html).toContain(`<strong>${notaBR}</strong>`);
+    expect(html).toContain(`<b>${notaBR}</b>`);
+    expect(html.split(`${AVALIACOES.total} avaliações no Google`)).toHaveLength(4);
+    expect(html).toContain(`Consulta em ${avaliacoesConferidasEm}`);
+  });
+
   it("responde HEAD sem transferir o HTML", async () => {
     const response = requisicao("/convenios", "HEAD");
     expect(response?.headers.get("content-type")).toContain("text/html");

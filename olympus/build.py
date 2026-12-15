@@ -5,7 +5,7 @@ from urllib.parse import quote
 import json,re,subprocess
 from hashlib import sha256
 from visuals import procedure, alt, topicpic, guide_alt, catalog_pic, illustration, aligner_pic, HOME_ART, SUPPORT
-from editorial import dimensions, PATHS, CATEGORIES, OTHER, size
+from editorial import dimensions, PATHS, CATEGORIES, OTHER, size, DESCRICOES_TRATAMENTOS, DESCRICOES_GUIAS
 D=Path('dist')
 TITULOS=json.loads(Path('titulos.json').read_text())
 C=json.loads(Path('clinic.json').read_text())
@@ -63,7 +63,17 @@ def link(url,t,cl='line',icon=''):
  return f'<a href="{url}" class="btn {cl}" {EXT if url.startswith("http") else ""}>{ic(icon,21) if icon else ""}{t}</a>'
 def ctrl(key,desc,att=''):return f'<button type="button" class="round" aria-label="{desc}" {att}>{ic(key,24)}</button>'
 def controls(name=''):return f'<div class="controls">{ctrl("left","Anterior "+name,"data-prev")}{ctrl("right","Próximo "+name,"data-next")}</div>'
-def stars():return '<span class="stars" aria-hidden="true">'+join(svg('<path fill="currentColor" stroke="none" d="m12 1 3.15 7.15L23 9l-5.9 5.35L18.7 22 12 18l-6.7 4 1.6-7.65L1 9l7.85-.85Z"/>',18) for _ in range(5))+'</span>'
+# Mesmo registro datado das páginas de campanha. Cada estrela mostra sua fração da nota.
+avaliacoes=json.loads(Path('../src/lib/avaliacoes-google.json').read_text(encoding='utf-8'))
+nota=f"{avaliacoes['nota']:.1f}".replace('.',',')
+total=avaliacoes['total']
+consulta='/'.join(reversed(avaliacoes['conferidoEm'].split('-')))
+def stars():
+ star=svg('<path fill="currentColor" stroke="none" d="m12 1 3.15 7.15L23 9l-5.9 5.35L18.7 22 12 18l-6.7 4 1.6-7.65L1 9l7.85-.85Z"/>',18)
+ def estrela(i):
+  parte=round(100*max(0,min(1,avaliacoes['nota']-i)))
+  return star if parte==100 else star.replace('<svg ',f'<svg style="clip-path:inset(0 {100-parte}% 0 0)" ')
+ return '<span class="stars" aria-hidden="true">'+join(estrela(i) for i in range(5))+'</span>'
 G='<svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path fill="#4285F4" d="M22.6 12.2c0-.8-.06-1.5-.2-2.2H12v4.2h5.94a5 5 0 0 1-2.2 3.3v2.7h3.58c2.08-1.9 3.28-4.68 3.28-8Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.32-2.8l-3.58-2.7c-1 .65-2.2 1-3.74 1a6.59 6.59 0 0 1-6.2-4.55H2.1v2.8A11.04 11.04 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 13.95a6.7 6.7 0 0 1 0-4V7.2H2.1a11.1 11.1 0 0 0 0 9.55Z"/><path fill="#EA4335" d="M12 5.5a6 6 0 0 1 4.2 1.65l3.16-3.08A10.82 10.82 0 0 0 12 1a11 11 0 0 0-9.9 6.2l3.7 2.75A6.6 6.6 0 0 1 12 5.5Z"/></svg>'
 treats={
 'implantes-dentarios':('Implantes dentários','Repor dentes perdidos','Reposição de um ou mais dentes com suporte de implantes.'),
@@ -164,6 +174,26 @@ def contextual_link(path,body):
 # Guias fora do índice do Google: a página continua no ar, com os links seguidos. A lista é a mesma
 # do sitemap (src/lib/conteudo/indexaveis.json).
 INDEXAVEIS=set(json.loads((Path(__file__).resolve().parent.parent/'src/lib/conteudo/indexaveis.json').read_text(encoding='utf-8')))
+if not INDEXAVEIS <= byurl.keys():raise ValueError('Guia do índice sem conteúdo')
+PUBLICOS=[r for r in A if r['path'] in INDEXAVEIS]
+
+# Leituras por assunto, sem encadear artigos pela ordem de publicação.
+TEMAS_DE_LEITURA=[
+ ('implante-dentario-como-funciona-e-dor','quanto-custa-implante-dentario','cuidados-depois-do-implante-dentario','dentadura-ou-protocolo'),
+ ('gengiva-sangrando','retracao-gengival-tem-tratamento','mau-halito-gengiva','boca-seca-carie'),
+ ('dor-de-dente-a-noite','tratamento-de-canal','siso-precisa-extrair','dente-sensivel-ao-gelado'),
+ ('clareamento-caseiro-ou-no-consultorio','dente-amarelado-e-clareamento','dente-sensivel-ao-gelado'),
+ ('dor-na-mandibula-dtm','ranger-os-dentes-bruxismo','como-saber-se-um-dentista-e-bom'),
+ ('gestante-no-dentista','carie-no-dente-de-leite','gengiva-sangrando'),
+ ('comparar-alinhadores-e-aparelhos','como-saber-se-um-dentista-e-bom','gengiva-sangrando')
+]
+def leituras(d):
+ slug=d['path'].split('/')[-1]
+ return ['/conteudo/'+outro for grupo in TEMAS_DE_LEITURA if slug in grupo for outro in grupo if outro!=slug] or d['related']
+
+# Os resumos de serviços e biografias da exportação não são perguntas.
+for info in C.values():
+ if 'faq' in info:info['faq']=[(q,a) for q,a in info['faq'] if q.endswith('?')]
 
 def page(path,title,desc,body,faq=None,extra=None,img='parque',typ='',collection=None):
  home=path=='/'
@@ -225,7 +255,7 @@ def page(path,title,desc,body,faq=None,extra=None,img='parque',typ='',collection
  full=dimensions(full)
  w,h=size('/assets/'+img+'.webp')
  full=full.replace('<meta name="twitter:card"',f'<meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}"><meta property="og:image:alt" content="{e(image_alt)}"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{DOMAIN}/assets/{img}.webp"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="twitter:card"')
- if path.startswith('/conteudo/') and path not in INDEXAVEIS:
+ if path=='/trabalhe-conosco' or (path.startswith('/conteudo/') and path not in INDEXAVEIS):
   full=full.replace('<head>','<head><meta name="robots" content="noindex, follow">')
  target=D/path.strip('/')
  if path=='/404':(D/'404.html').write_text(full.replace('<head>','<head><meta name="robots" content="noindex">'));return
@@ -256,7 +286,7 @@ def hero():
  <div class="actions">{wa('Agendar pelo WhatsApp',cl="lime")}<button class="watch" aria-label="Tour pela clínica" data-tour="0"><span class="watchface">{ic('play',21)}</span>Tour pela clínica</button></div>
  </div>
  <div class="coverbase">
- <a class="rating" href="#depoimentos" aria-label="Nota 4,6, 215 avaliações no Google (escala de 0 a 5, consulta em 4 de dezembro de 2026)"><span class="googlebadge">{G}</span> <span class="grade"><strong>4,6</strong>{stars()}</span> <span class="ratecount">215 avaliações no Google</span></a>
+ <a class="rating" href="#depoimentos" aria-label="Nota {nota}, {total} avaliações no Google (escala de 0 a 5, consulta em {consulta})"><span class="googlebadge">{G}</span> <span class="grade"><strong>{nota}</strong>{stars()}</span> <span class="ratecount">{total} avaliações no Google</span></a>
  <a class="explore" href="#tratamentos" aria-label="Explorar tratamentos"><span></span>{ic("down",18)}</a>
  <div class="reel" role="group" aria-label="Navegação das fotos">
  <div class="scenecount" aria-hidden="true"><b>01</b><div class="timeline"><div></div></div><span>03</span></div>
@@ -314,8 +344,8 @@ def journey():
 def voices():
  return f'''<section class="testimonials" id="depoimentos">{photo("mar","Retrato ilustrativo","widesmile")}<div class="wrap">
  <div class="scoreboard">{label("Avaliações no Google")}<h2>Quem já <em>veio à JP.</em></h2>
- <div class="gradeblock"><b>4,6</b><div>{stars()}<p>215 avaliações no Google</p></div></div>
- <a class="btn ghost" {EXT} href="{MAP}">{G}Ler avaliações</a><small>Consulta em 4 de dezembro de 2026</small></div></div></section>'''
+ <div class="gradeblock"><b>{nota}</b><div>{stars()}<p>{total} avaliações no Google</p></div></div>
+ <a class="btn ghost" {EXT} href="{MAP}">{G}Ler avaliações</a><small>Consulta em {consulta}</small></div></div></section>'''
 def team(roster=False):
  profiles=[
  'Formada em 2001 pela Faculdade de Odontologia de Araçatuba, da UNESP. Fundou a clínica com Jeferson Barbosa em 2002 e é a responsável técnica da JP.',
@@ -346,8 +376,8 @@ def team(roster=False):
  <dialog class="profile" aria-labelledby="profile-title">{ctrl("close","Fechar perfil","data-profile-close")}<div class="profile-content">
  <div class="profile-image"></div><div><small></small><h2 id="profile-title"></h2><b></b><p></p>{wa('Consultar horários')}</div></div></dialog>'''
 def guidepromo():
- paths=['/conteudo/clareamento-caseiro-ou-no-consultorio','/conteudo/como-funcionam-os-alinhadores','/conteudo/ajudar-crianca-a-escovar']
- cards=join(f'''<a class="guidelink" href="{p}"><div class="featurepic">{photo(art)}</div><small>{e(byurl[p]['category'])}</small><h3>{e(byurl[p]['title'])}</h3></a>''' for p,art in zip(paths,('visita-1','editorial-1','editorial-2')))
+ paths=['/conteudo/clareamento-caseiro-ou-no-consultorio','/conteudo/comparar-alinhadores-e-aparelhos','/conteudo/carie-no-dente-de-leite']
+ cards=join(f'''<a class="guidelink" href="{p}"><div class="featurepic">{photo(art)}</div><small>{e(byurl[p]['category'])}</small><h3>{e(byurl[p]['title'])}</h3></a>''' for p,art in zip(paths,('visita-1','editorial-1','editorial-2')) if p in INDEXAVEIS)
  return f'''<section class="wrap section guidepromo">{label("Guias da JP")}<div class="splithead"><h2>Saúde bucal, <em>sem mistério.</em></h2>{link('/conteudo','Explorar os guias','line','book')}</div><div class="guidegrid">{cards}</div><div class="mobilelink">{link('/conteudo','Explorar os guias','line','book')}</div></section>'''
 
 
@@ -450,15 +480,11 @@ def invisible_steps():
  <p>Credenciada no sistema Invisalign®, a Dra. Amanda atende na Freguesia do Ó. Na consulta, converse sobre o que você quer mudar, compare alinhadores e aparelho fixo e tire dúvidas sobre prazo e orçamento.</p>
  {wa("Agendar com a Dra. Amanda","solid",IV_BOOK)}<a href="/#perfil-amanda" class="uline iv-profile">Conhecer a dentista</a></div></div></section>'''
 def aligner_guides(links):
- paths=list(dict.fromkeys(path for path in links if path in byurl))
- highlights=['/conteudo/'+key for key in ('como-funcionam-os-alinhadores','confeccao-e-acessorios','higiene-e-estojo-dos-alinhadores')]
- rest=[path for path in paths if path not in highlights]
- def cards(paths):
-  return join(f'<a class="guidelink" href="{path}"><div class="indexpic">{photo(aligner_pic(path))}</div><h3>{e(r["title"])}</h3></a>' for path in paths if (r:=byurl.get(path)))
- return (f'<section class="wrap related iv-guides">{label("Guias da JP")}<h2>O dia a dia <em>com alinhadores.</em></h2>'
-         f'<div class="guidegrid">{cards(highlights)}</div>'
-         f'<details><summary>Mais {len(rest)} guias sobre o tratamento {ic("plus")}</summary><div class="guidegrid">{cards(rest)}</div></details>'
-         f'{link("/conteudo","Todos os guias","line","book")}</section>')
+ paths=[p for p in links if p in INDEXAVEIS]
+ if not paths:return ''
+ cards=join(f'<a class="guidelink" href="{p}"><div class="indexpic">{photo(aligner_pic(p))}</div><h3>{e(byurl[p]["title"])}</h3></a>' for p in paths)
+ return (f'<section class="wrap related iv-guides">{label("Guias da JP")}<h2>Compare os tipos <em>de aparelho.</em></h2>'
+         f'<div class="guidegrid">{cards}</div>{link("/conteudo","Todos os guias","line","book")}</section>')
 def aligners_page(d):
  body=invis_cover()+bite_studio()+invisible_steps()
  info=paragraphs(d['blocks'])
@@ -471,7 +497,7 @@ def aligners_page(d):
 FAQ=C['home']['faq']
 FAQ[0]=['Como marco uma avaliação na JP Clínica?','Fale com a recepção pelo WhatsApp ou ligue para (11) 97616-5117 ou (11) 3975-9902, de segunda a sexta, das 8h às 18h. Aguarde a confirmação do dia e do horário pela equipe.']
 shortfaq=[FAQ[i] for i in (0,9,7,4,10,1)]
-page('/','Dentista na Freguesia do Ó, SP | JP Clínica Odontológica','Clínica odontológica na Freguesia do Ó desde 2002 em São Paulo. Implantes, ortodontia, clareamento e atendimento para toda a família. Conheça os convênios.'.replace('na Freguesia do Ó desde 2002 em São Paulo','na Freguesia do Ó, São Paulo'),hero()+insurance()+featured()+invis_cover(True)+journey()+implant(True)+clinic()+team()+voices()+f'<div id="atendimento">{ways()}</div>'+guidepromo()+faqsection(shortfaq)+contact()+tourmodal(),shortfaq,img='luz')
+page('/','Dentista na Freguesia do Ó, SP | JP Clínica Odontológica','Clínica odontológica na Freguesia do Ó desde 2002 em São Paulo. Implantes, ortodontia, clareamento e atendimento para toda a família. Conheça os convênios.'.replace('na Freguesia do Ó desde 2002 em São Paulo','na Freguesia do Ó, São Paulo'),hero()+insurance()+featured()+invis_cover(True)+journey()+implant(True)+clinic()+team()+voices()+f'<div id="atendimento">{ways()}</div>'+guidepromo()+faqsection(shortfaq)+contact()+tourmodal(),img='luz')
 def intro(tag,h1,text,ctas='',parent=None):
  art={'Tratamentos':'revista/g248','Convênios':'consultorio-bancada','Primeira consulta':'editorial-0','Acessibilidade':'entrada-clinica','Banco de talentos':'escritorio','Perguntas frequentes':'visita-3','Guias':'editorial-3','Urgência':'revista/c248'}.get(tag)
  textblock=f'{trail(tag,parent)}<h1>{h1}</h1><p>{text}</p>{ctas}'
@@ -493,7 +519,7 @@ def reading(title,b,aside='',pairs=None,additional='',expand=False):
  return f'''<div class="wrap reading"><article class="prose">{b}{additional}</article><aside>{aside}
  <div class="asideinfo">{label(title)}<h3>JP Clínica Integrada Odontológica</h3><p>Rua Rio Verde, 1029<br>Freguesia do Ó, São Paulo<br>Segunda a sexta, das 8h às 18h</p>{wa("Falar com a recepção")}<a class="uline" href="/como-chegar">Como chegar</a></div></aside></div>'''
 def related(p):
- paths=list(dict.fromkeys([d for d in p if d in byurl]))
+ paths=list(dict.fromkeys(d for d in p if d in INDEXAVEIS))[:3]
  if not paths:return ''
  return f'<section class="wrap related"><h2>Continue <em>lendo.</em></h2><div class="guidegrid">{guideitems(paths)}</div>{link("/conteudo","Todos os guias","line","book")}</section>'
 def findbox(id,tip):
@@ -522,7 +548,7 @@ for i,(k,(n,cat,sub)) in enumerate(treats.items()):
  overview=f'<section class="overview"><div class="wrap">{label("O que esperar")}<h2>O cuidado <em>por etapas.</em></h2><div class="milestones">{highlights}</div></div></section>'
  if i==6:
   overview=overview.replace('O cuidado <em>por etapas.</em>', 'Uma visita <em>no ritmo da criança.</em>')
-  overview+='<div class="wrap family-links">'+link('/conteudo/preparar-a-primeira-visita-de-odontopediatria','Como preparar a criança','line','book')+link('/conteudo/ajudar-crianca-a-escovar','Escovação em família','line','book')+'</div>'
+  overview+='<div class="wrap family-links">'+link('/primeira-consulta','Como se preparar para a consulta','line','book')+'</div>'
  lead=d['lead']
  if i==0:lead='O implante funciona como suporte para uma prótese que substitui um ou mais dentes. A avaliação considera a saúde da boca, os exames e o que você espera recuperar na mastigação e no sorriso.'
  title=d['title'].split(' na Freguesia')[0].replace('transpa\u00adrentes','transparentes')
@@ -533,23 +559,26 @@ for i,(k,(n,cat,sub)) in enumerate(treats.items()):
  b=video+paragraphs(d['blocks'])
  if i==0:b=b.replace('<h2>Não sei se tenho osso','<h2>Uso prótese removível</h2><p>Na avaliação, converse sobre a possibilidade de substituir sua prótese por uma alternativa sobre implantes.</p><h2>Não sei se tenho osso')
  f=d['faq']
- body=view+(implant() if i==0 else "")+overview+reading('Agendamento',b,pairs=f,additional=refs(d['refs']))+related(d['links'])+band()
- page('/'+path,title+' na Freguesia do Ó | JP Clínica',sub+' Conheça o atendimento em São Paulo, as etapas da avaliação e as dúvidas frequentes.',body,f,{'@type':'Service','serviceType':title,'areaServed':'São Paulo, SP','provider':{'@id':base['@id']},'description':sub,'name':n},pic,typ='servicepage '+('pediatria' if i==6 else ''))
+ # Inclui o guia da mesma categoria quando a lista original só contém guias em lote.
+ links=d['links']+[r['path'] for r in PUBLICOS if CATEGORIES.get(r['category'])==k]
+ if k=='ortodontia':links.append('/conteudo/comparar-alinhadores-e-aparelhos')
+ body=view+(implant() if i==0 else "")+overview+reading('Agendamento',b,pairs=f,additional=refs(d['refs']))+related(links)+band()
+ page('/'+path,title+' na Freguesia do Ó | JP Clínica',DESCRICOES_TRATAMENTOS[k],body,f,{'@type':'Service','serviceType':title,'areaServed':'São Paulo, SP','provider':{'@id':base['@id']},'description':sub,'name':n},pic,typ='servicepage '+('pediatria' if i==6 else ''))
 def guide_order():
  # Intercala as especialidades em vez de agrupar dezenas de entradas da mesma área.
  from collections import defaultdict,deque
  groups=defaultdict(deque)
- for r in A:groups[r['category']].append(r)
+ for r in PUBLICOS:groups[r['category']].append(r)
  while any(groups.values()):
   for group in groups.values():
    if group:yield group.popleft()
 def guides():
- cats=sorted({d['category'] for d in A})
+ cats=sorted({d['category'] for d in PUBLICOS})
  sel='<span class="select"><select id="theme" aria-label="Filtrar por tema"><option value="">Todos os temas</option>'+join(f'<option>{t}</option>' for t in cats)+'</select>'+ic('down',18)+'</span>'
  grid=join(f'''<a class="guidelink" href="{d['path']}" data-cat="{e(d["category"])}"><div class="indexpic">{photo(illustration(d))}</div><small>{e(d["category"])}</small><h3>{e(d["title"])}</h3><p>{e(d["lead"])}</p></a>''' for d in guide_order())
  head=intro('Guias','Guias de <em>saúde bucal.</em>','Respostas da equipe da JP para suas dúvidas antes, durante e depois da consulta.')
  body=f'''<section class="wrap filtergroup" data-find data-pages><div class="searchrow">{findbox("guide-search","Buscar por assunto ou pergunta")}{sel}</div>{count('Lista de guias')}<div class="guidegrid">{grid}</div><button class="btn line more" data-more hidden>Mostrar mais guias</button></section>'''
- page('/conteudo','Guias de saúde bucal | JP Clínica Odontológica','Encontre respostas revisadas pela responsável técnica da JP sobre cuidados bucais, convênios, implantes, urgências e outras dúvidas comuns.',head+body+band(),img='editorial-3',collection=[(d['path'],d['title']) for d in guide_order()])
+ page('/conteudo','Guias de saúde bucal | JP Clínica Odontológica','Consulte os guias da JP sobre dor de dente, gengiva, implantes, aparelhos e saúde bucal infantil. Busque por assunto ou filtre por tema.',head+body+band(),img='editorial-3',collection=[(d['path'],d['title']) for d in guide_order()])
  media=json.load(open('media.json'))
  for d in A:
   path=d['path']
@@ -568,11 +597,11 @@ def guides():
   cat=d['category']
   svc=CATEGORIES.get(cat)
   destination,name=('/tratamentos/'+svc,treats[svc][0]) if svc else OTHER[cat]
-  fq=d['faq'] or C[destination[1:]]['faq'][:2]
+  fq=d['faq']
   estimate=max(1,round((len(re.sub('<[^>]+>',' ',text).split())+sum(len(a.split())+len(q.split()) for q,a in fq)+len(d['lead'].split()))/210))
   crumb=trail(cat,("/conteudo","Guias"))
   headline=f'<section class="wrap intro articlelead"><div>{crumb}<h1>{e(d["title"])}</h1><p>{e(d["lead"])}</p>{credit}</div><figure class="article-art">{photo(topicpic(d),guide_alt(d),loading="eager")}<figcaption>{ic("clock",17)}{estimate} min de leitura</figcaption></figure></section>'
-  navlinks='<a href="#duvidas">Perguntas frequentes</a>'
+  navlinks='<a href="#duvidas">Perguntas frequentes</a>' if fq else ''
   if svc=='alinhadores-transparentes':
    navlinks='<a href="/tratamentos/alinhadores-transparentes#simulacoes">Ver simulações Invisalign®</a>'+navlinks
   if path in media:navlinks='<a href="#video-do-guia">Assistir ao vídeo</a>'+navlinks
@@ -582,8 +611,8 @@ def guides():
    navlinks+='<a href="#fontes">Referências</a>'
   cross=f'<nav class="readnav" aria-label="Acessos do guia">{navlinks}<a class="context" href="{destination}">{name}</a></nav>'
   add=more+'<p class="disclaimer">Conteúdo informativo. Consulte um cirurgião-dentista para avaliar o seu caso.</p>'
-  body=headline+reading('Fale com a equipe',text,aside=cross,pairs=fq,additional=add,expand=not d['html'].split('<details>')[0].strip())+related(d['related'])+band()
-  schema={'@type':'Article','headline':d['title'],'description':d['description'],'dateModified':date,'url':DOMAIN+path,'inLanguage':'pt-BR','author':{'@type':'Organization','name':base['name'],'url':DOMAIN+'/'},'publisher':{'@id':base['@id']},'image':DOMAIN+'/assets/'+topicpic(d)+'.webp','about':{'@type':'Thing','name':name,'url':DOMAIN+destination}}
+  body=headline+reading('Fale com a equipe',text,aside=cross,pairs=fq,additional=add,expand=not d['html'].split('<details>')[0].strip())+related(leituras(d))+band()
+  schema={'@type':'Article','headline':d['title'],'description':DESCRICOES_GUIAS.get(path,d['description']),'dateModified':date,'url':DOMAIN+path,'inLanguage':'pt-BR','author':{'@type':'Organization','name':base['name'],'url':DOMAIN+'/'},'publisher':{'@id':base['@id']},'image':DOMAIN+'/assets/'+topicpic(d)+'.webp','about':{'@type':'Thing','name':name,'url':DOMAIN+destination}}
   if len(schema['description'])<120:
    schema['description']+=' Não substitui consulta.'
   page(path,d['title']+' | JP Clínica',schema['description'],body,fq,schema,topicpic(d),'articlepage')
@@ -671,11 +700,12 @@ def career():
  page('/trabalhe-conosco','Candidatura | JP Clínica Odontológica','Acesse o formulário oficial de candidatura da JP e veja como enviar seu currículo.',b+reading('Contato','<h2>Dados para a seleção</h2><p>Escolha a vaga ou a opção de candidatura espontânea. Informe seu nome e WhatsApp, anexe o currículo e leia as condições de participação antes de enviar.</p><p>A equipe de recrutamento recebe seus dados diretamente no canal oficial. Leia a <a href="'+DOMAIN+'/politica-de-privacidade">política de privacidade do formulário</a>.</p>'),img='escritorio')
 career()
 f=[v for v in FAQ if 'cookie' not in v[0].lower() and 'formulário' not in v[1].lower()]
-page('/duvidas','Perguntas frequentes sobre a JP Clínica Odontológica','Dúvidas sobre agendamento, convênios, valores, atendimento e cuidados de saúde bucal na clínica da Freguesia do Ó.',intro('Perguntas frequentes','Como podemos <em>ajudar?</em>','Busque sua dúvida sobre a clínica e o atendimento.')+'<section class="wrap filtergroup faqsearch" data-find>'+findbox('question','Buscar uma dúvida')+count('Lista de perguntas')+qa(f)+'</section>'+band(),f,img='visita-3')
+atalhos=link('/convenios','Consultar convênios')+link('/sobre#equipe','Conhecer a equipe')
+page('/duvidas','Perguntas frequentes sobre a JP Clínica Odontológica','Dúvidas sobre agendamento, convênios, valores, atendimento e cuidados de saúde bucal na clínica da Freguesia do Ó.',intro('Perguntas frequentes','Como podemos <em>ajudar?</em>','Busque sua dúvida sobre a clínica e o atendimento.',f'<div class="actions">{atalhos}</div>')+'<section class="wrap filtergroup faqsearch" data-find>'+findbox('question','Buscar uma dúvida')+count('Lista de perguntas')+qa(f)+'</section>'+band(),f,img='visita-3')
 priv=[('Quem responde pelo atendimento','J P Clínica Integrada Odontológica LTDA, CNPJ 42.401.404/0001-37, na Rua Rio Verde, 1029, Vila Bruna, São Paulo, SP. Para falar sobre privacidade, entre em contato pelo telefone (11) 97616-5117.'),('Navegação','Este site apresenta informações da clínica e permite pesquisar os guias no próprio navegador. Esta versão sinaliza interações, como o uso de botões e formulários, apenas na página aberta, sem armazenar as escolhas ou enviar estatísticas para plataformas externas. Não usamos pixels de publicidade. O serviço de hospedagem pode processar dados técnicos de conexão e usar recursos necessários para segurança e controle de acesso.'),('Agendamento e WhatsApp','As opções escolhidas no formulário preparam uma mensagem. A referência “Site JP” identifica a página de origem. Você pode apagar essa referência antes de enviar. Ao continuar, você abre o WhatsApp, que recebe os dados do link e aplica suas próprias regras de privacidade. A recepção da JP recebe a mensagem quando você a envia e usa os dados para responder e organizar o atendimento. Se optar por carregar o mapa, seu navegador se conecta ao Google. Se pedir uma ligação no site oficial, preencha seu nome e telefone no formulário de contato desse canal. Evite incluir exames ou dados de saúde no primeiro contato.'),('Links externos e candidaturas','Mapas, redes sociais e operadoras mantêm suas próprias políticas. A candidatura ocorre no formulário de recrutamento da clínica. Leia o aviso de privacidade desse canal antes de enviar seus dados e currículo.'),('Suas solicitações','Você pode pedir informações sobre o tratamento dos seus dados, acesso ou correção e solicitar exclusão quando aplicável. A clínica pode precisar confirmar sua identidade e manter determinadas informações para cumprimento de obrigações legais.')]
 page('/politica-de-privacidade','Política de privacidade | JP Clínica','Como funcionam a navegação, o agendamento e o contato com a JP Clínica.',intro('Privacidade','Política de <em>privacidade.</em>','Atualizada em 13 de dezembro de 2026.')+reading('Privacidade',paragraphs(priv)),img='arte-2')
 page('/404','Página não encontrada | JP Clínica','Encontre a página inicial, os tratamentos e os guias da JP.',intro('Página não encontrada','Vamos <em>recomeçar?</em>','O endereço que você abriu não está disponível.',f'<div class="actions">{link("/","Voltar ao início","solid")}{link("/conteudo","Buscar nos guias")}</div>')+ways())
-(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+join(f'<url><loc>{DOMAIN+p}</loc></url>\n' for p in urls)+'</urlset>')
+(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+join(f'<url><loc>{DOMAIN+p}</loc></url>\n' for p in urls if p!='/trabalhe-conosco' and (not p.startswith('/conteudo/') or p in INDEXAVEIS))+'</urlset>')
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+DOMAIN+'/sitemap.xml\n')
 (D/'llms.txt').write_text('# JP Clínica Integrada Odontológica\n\n> Clínica independente na Rua Rio Verde, 1029, Vila Bruna, Freguesia do Ó, São Paulo, SP. CRO-SP 4491. Responsável técnica Dra. Juliana Pelisser Barbosa, CROSP 75.159. Fundada em 2002 pela Dra. Juliana Pelisser Barbosa e por Jeferson Barbosa, gestor da clínica. Telefone e WhatsApp (11) 97616-5117. Segunda a sexta, das 8h às 18h. Urgência odontológica das 9h às 18h. Consulte a recepção para confirmar o atendimento.\n\n## Informações para pacientes\n\n'+join(f'- [{t}]({DOMAIN}/{p})\n' for p,t in [('sobre','Equipe e história'),('como-chegar','Endereço e referências'),('convenios','Planos e cobertura'),('primeira-consulta','Primeira consulta'),('atendimento-acessivel','Acessibilidade'),('urgencia-odontologica','Urgências'),('duvidas','Perguntas frequentes'),('conteudo','Guias de saúde bucal')])+'\n## Tratamentos\n\n'+join(f'- [{v[0]}]({DOMAIN}/tratamentos/{p})\n' for p,v in treats.items()))
 print(len(urls),'páginas,',len(A),'guias')

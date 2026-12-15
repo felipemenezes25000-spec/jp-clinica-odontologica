@@ -150,7 +150,7 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(sobra).toBeLessThanOrEqual(0);
   });
 
-  test("/conteudo liga todo o acervo na mesma ordem do ItemList e organiza os temas", async ({
+  test("/conteudo liga só os guias do sitemap na mesma ordem do ItemList e organiza os temas", async ({
     request,
     page,
   }) => {
@@ -179,15 +179,7 @@ test.describe("SEO das páginas de tratamento e artigos", () => {
     expect(pagina.mainEntity.numberOfItems).toBe(itens.length);
     expect(itens.map((i) => i.position)).toEqual(itens.map((_, i) => i + 1));
     expect(urls.map((u) => new URL(u).pathname)).toEqual(expect.arrayContaining(artigosAnteriores));
-    // O índice liga todo o acervo; o sitemap traz só os indexáveis (conteudo/indexaveis.json).
-    for (const url of urlsPublicadas) expect(urls).toContain(url);
-    const fora = urls.filter((url) => !urlsPublicadas.includes(url));
-    for (const url of fora) {
-      const resposta = await request.get(new URL(url).pathname);
-      expect(await resposta.text(), url).toContain(
-        '<meta name="robots" content="noindex, follow">',
-      );
-    }
+    expect([...urls].sort()).toEqual([...urlsPublicadas].sort());
     const { cards, temas, titulo } = await page.evaluate((texto) => {
       const dom = new DOMParser().parseFromString(texto, "text/html");
       return {

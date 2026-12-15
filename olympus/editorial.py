@@ -15,6 +15,47 @@ CATEGORIES={
 }
 OTHER={'Urgências odontológicas':('/urgencia-odontologica','Urgências odontológicas'),'Acessibilidade':('/atendimento-acessivel','Atendimento acessível'),'Convênios':('/convenios','Convênios da JP')}
 
+# A página de alinhadores tem apresentação e descrição próprias em aligners_page.
+DESCRICOES_TRATAMENTOS={
+ 'implantes-dentarios':'Perdeu um dente e pensa em colocar um implante? Entenda o que o dentista avalia no osso e na gengiva e como a prótese se encaixa no tratamento.',
+ 'clareamento-dental':'O clareamento muda a cor das restaurações? Veja como a cor dos dentes naturais e o histórico de sensibilidade entram na escolha da técnica.',
+ 'proteses-dentarias':'Compare próteses fixas e removíveis e saiba o que levar à consulta se a sua prótese está frouxa ou incomoda ao mastigar.',
+ 'ortodontia':'Da avaliação da mordida ao uso da contenção, tire dúvidas sobre a idade para iniciar a ortodontia, os ajustes e a higiene do aparelho.',
+ 'limpeza-profilaxia':'Com que frequência fazer a limpeza dental? Na JP, a equipe avalia a gengiva e o acúmulo de placa e tártaro e orienta a higiene em casa.',
+ 'odontopediatria':'Na primeira visita à JP, a criança conhece o espaço e a equipe antes do exame. Veja como prepará-la e tirar dúvidas sobre a escovação em casa.',
+ 'restauracoes':'Uma parte do dente quebrou ou a restauração caiu? Saiba como o dentista avalia a estrutura que restou e escolhe o material para o reparo.',
+ 'clinica-geral':'Você pode marcar uma avaliação mesmo sem saber qual tratamento procurar. Na consulta de clínica geral, converse sobre prioridades, exames e retornos.',
+ 'periodontia':'Sangramento ao escovar ou retração da gengiva? Entenda o que o dentista mede na consulta de periodontia e por que compara os resultados nos retornos.',
+ 'endodontia':'Como o dentista investiga a necessidade de tratar o canal? Saiba quais sintomas relatar e o que perguntar sobre a restauração definitiva.',
+ 'facetas':'Antes de escolher facetas dentárias, compare alternativas para mudar a forma ou a cor dos dentes e pergunte sobre desgaste do esmalte e manutenção.',
+ 'harmonizacao-orofacial':'Leve suas dúvidas sobre harmonização orofacial à consulta. Confira o que perguntar sobre riscos, alternativas e cuidados após o procedimento.',
+ 'dtm':'Dor ao mastigar, estalos ou dificuldade para abrir a boca? Veja como descrever os sintomas e o que a equipe avalia nos músculos e na articulação da mandíbula.',
+ 'atendimento-a-idosos':'Mudanças na mastigação e no encaixe da prótese merecem atenção. Veja como a pessoa idosa e o cuidador podem se preparar para a consulta odontológica.',
+}
+
+DESCRICOES_GUIAS={
+ '/conteudo/boca-seca-carie':'Sua boca fica seca com frequência? Conheça o papel da saliva na proteção dos dentes, as possíveis causas do ressecamento e quando procurar o dentista.',
+ '/conteudo/carie-no-dente-de-leite':'Por que cuidar de um dente que vai cair? Veja como o dentista avalia a cárie no dente de leite e quais hábitos de prevenção adotar em família.',
+ '/conteudo/clareamento-caseiro-ou-no-consultorio':'Compare o uso de moldeiras em casa com a aplicação do gel no consultório. Saiba o que muda na rotina e o que perguntar sobre sensibilidade.',
+ '/conteudo/como-saber-se-um-dentista-e-bom':'Antes de escolher um dentista, aprenda a conferir o registro no CRO, interpretar avaliações e observar os cuidados de higiene no consultório.',
+ '/conteudo/comparar-alinhadores-e-aparelhos':'A proposta diz apenas “aparelho estético”? Compare o alinhador transparente com os aparelhos fixos, incluindo o cerâmico e o lingual.',
+ '/conteudo/cuidados-depois-do-implante-dentario':'Da alimentação nos primeiros dias à higiene ao redor do implante, confira os cuidados a combinar com o cirurgião e quando entrar em contato com a clínica.',
+ '/conteudo/dentadura-ou-protocolo':'O que muda na hora de comer ou limpar a prótese? Compare a dentadura convencional, a prótese protocolo e a removível sobre implantes.',
+ '/conteudo/dente-amarelado-e-clareamento':'Manchas de café, envelhecimento ou uma mudança dentro do dente? Entenda o que pode alterar a cor e tire dúvidas sobre o clareamento e o esmalte.',
+ '/conteudo/dente-sensivel-ao-gelado':'Uma pontada ao beber água gelada pode ter várias explicações. Leia sobre sensibilidade, hábitos de higiene e o que o dentista pode propor.',
+ '/conteudo/dor-de-dente-a-noite':'Se a dor de dente piorou ao deitar, veja o que pode estar por trás do incômodo, quais cuidados tomar até a consulta e quando buscar ajuda urgente.',
+ '/conteudo/dor-na-mandibula-dtm':'Dor perto do ouvido, estalos ou cansaço ao mastigar podem ter relação com DTM? Entenda o papel do dentista e do fisioterapeuta na avaliação.',
+ '/conteudo/gengiva-sangrando':'Sua gengiva sangra ao escovar ou passar fio dental? Entenda a diferença entre gengivite e periodontite e quais outros sinais observar.',
+ '/conteudo/gestante-no-dentista':'Na gravidez, como lidar com o enjoo e o desconforto na cadeira do dentista? Tire dúvidas sobre radiografias e consultas durante o pré-natal.',
+ '/conteudo/implante-dentario-como-funciona-e-dor':'Como é a cirurgia de implante dentário? Acompanhe as etapas do tratamento e tire dúvidas sobre anestesia, dor e desconforto após o procedimento.',
+ '/conteudo/mau-halito-gengiva':'O que a língua, a gengiva e as próteses têm a ver com o mau hálito? Saiba como o dentista investiga a origem do odor e o que ajuda no dia a dia.',
+ '/conteudo/quanto-custa-implante-dentario':'Recebeu orçamentos diferentes para um implante? Compare o que cada proposta inclui em exames, próteses e etapas adicionais do tratamento.',
+ '/conteudo/ranger-os-dentes-bruxismo':'Apertar os dentes de dia e ranger enquanto dorme são temas deste guia sobre bruxismo. Veja quais sinais observar e o que relatar na consulta.',
+ '/conteudo/retracao-gengival-tem-tratamento':'O que significa ter a raiz do dente à mostra? Confira como a causa e a extensão da retração gengival orientam a escolha do tratamento.',
+ '/conteudo/siso-precisa-extrair':'Extrair ou acompanhar o siso? Entenda como a posição do dente e a facilidade de limpeza pesam na decisão e quais são os cuidados após a extração.',
+ '/conteudo/tratamento-de-canal':'Do primeiro sinal de incômodo à avaliação da polpa do dente, conheça as etapas do tratamento de canal e os riscos de adiar o cuidado.',
+}
+
 # Cada item apresenta motivação, avaliação e acompanhamento.
 PATHS={
  'implantes-dentarios':('Para quem perdeu um ou mais dentes e quer avaliar uma alternativa de reposição.', 'O dentista examina a região, a gengiva e o osso. Exames ajudam a decidir se o implante é uma opção.', 'Pergunte sobre a instalação da prótese, o tempo entre etapas e a higiene ao redor do implante.'),

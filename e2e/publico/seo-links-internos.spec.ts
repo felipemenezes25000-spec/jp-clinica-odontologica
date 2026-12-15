@@ -1,6 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { linksContextuais } from "../../src/lib/conteudo/links-contextuais";
 
 /**
@@ -78,6 +76,11 @@ test.describe("malha de links internos", () => {
         `${pagina} só linka ${paraCanonicas.join(", ")}`,
       ).toBeGreaterThanOrEqual(ehConteudo(pagina) ? MIN_LINKS_CANONICOS : MIN_LINKS_UTILITARIAS);
 
+      for (const destino of internos) {
+        if (destino.startsWith("/conteudo/")) {
+          expect(canonicas.has(destino), pagina + " → " + destino).toBe(true);
+        }
+      }
       if (pagina.startsWith("/tratamentos/")) {
         const outrosTratamentos = paraCanonicas.filter((h) => h.startsWith("/tratamentos/"));
         expect(outrosTratamentos.length, `${pagina} → outros tratamentos`).toBeGreaterThanOrEqual(
@@ -86,10 +89,7 @@ test.describe("malha de links internos", () => {
         expect(paraCanonicas, `${pagina} → índice de dúvidas`).toContain("/conteudo");
       }
       if (pagina.startsWith("/conteudo/")) {
-        // Guia com noindex continua sendo um artigo ligado, mesmo fora do sitemap.
-        const outrosArtigos = [...internos].filter(
-          (h) => h.startsWith("/conteudo/") && h !== pagina,
-        );
+        const outrosArtigos = paraCanonicas.filter((h) => h.startsWith("/conteudo/"));
         expect(outrosArtigos.length, `${pagina} → outros artigos`).toBeGreaterThanOrEqual(2);
         expect(paraCanonicas, `${pagina} → índice de dúvidas`).toContain("/conteudo");
       }
@@ -166,29 +166,10 @@ test.describe("malha de links internos", () => {
 
     const ortodontia = await (await request.get("/tratamentos/ortodontia")).text();
     expect(ortodontia).toContain('class="wrap related"');
-    const guiasPublicados = JSON.parse(
-      readFileSync(join(process.cwd(), "src/lib/conteudo/guias-clinicos-publicados.json"), "utf8"),
-    ) as { caminho: string; tema: { caminho: string } }[];
-    // Além do índice completo, os guias de cada tratamento continuam acessíveis por tema.
-    for (const pagina of new Set(guiasPublicados.map((guia) => guia.tema.caminho))) {
-      const resposta = await request.get(pagina);
-      expect(resposta.status(), pagina).toBe(200);
-      const links = pegar(
-        await resposta.text(),
-        /<a class="guidelink" href="(\/conteudo\/[^"]+)"/gu,
-      );
-      const esperados = guiasPublicados
-        .filter((guia) => guia.tema.caminho === pagina)
-        .map((guia) => guia.caminho);
-      expect(links, pagina).toEqual(expect.arrayContaining(esperados));
-    }
-    const guiasDeOrtodontia = guiasPublicados
-      .filter(({ tema }) => tema.caminho === "/tratamentos/ortodontia")
-      .map(({ caminho }) => caminho);
-    expect(guiasDeOrtodontia.length).toBeGreaterThan(0);
-    expect([...new Set(pegar(ortodontia, /href="(\/conteudo\/[a-z0-9-]+)"/gu))].sort()).toEqual(
-      guiasDeOrtodontia.sort(),
-    );
+    expect(ortodontia).toContain('href="/conteudo/comparar-alinhadores-e-aparelhos"');
+    const antigo = await request.get("/conteudo/transferencia-tratamento-ortodontico");
+    expect(antigo.status()).toBe(200);
+    expect(await antigo.text()).toContain('<meta name="robots" content="noindex, follow">');
 
     // O artigo leva ao tratamento relacionado e ao índice; /conteudo traz um link por card.
     const artigo = await (await request.get("/conteudo/gengiva-sangrando")).text();

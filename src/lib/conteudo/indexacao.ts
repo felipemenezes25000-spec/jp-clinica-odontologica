@@ -1,9 +1,9 @@
 /**
  * O que o Google pode indexar em /conteudo.
  *
- * Os 19 artigos originais e o comparativo de alinhadores ficam no índice. Os demais guias continuam
- * no ar e nos links do site, mas saem com `noindex` e fora do sitemap: foram publicados em lote em
- * 12–13/12/2026 e serão juntados às páginas de tratamento (plano de 14/12/2026).
+ * Os 19 artigos originais e o comparativo de alinhadores ficam no índice. Os demais guias,
+ * publicados em lote em 12–13/12/2026, continuam acessíveis por URL com noindex, fora do
+ * sitemap, das listas de leitura e dos arquivos de descoberta.
  * Página nova em /conteudo nasce fora do índice até entrar em indexaveis.json, que o gerador do
  * site público (olympus/build.py) também lê.
  *

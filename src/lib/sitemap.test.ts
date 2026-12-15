@@ -39,7 +39,11 @@ import {
   URGENCIA,
 } from "./jp";
 import { URGENCIA_TEXTO } from "./conteudo/urgencia";
-import { ATUALIZACAO_VISUAL_DOS_GUIAS, DATAS_DO_SITEMAP } from "./sitemap-datas";
+import {
+  ATUALIZACAO_VISUAL_DOS_GUIAS,
+  ATUALIZACOES_DO_OLYMPUS,
+  DATAS_DO_SITEMAP,
+} from "./sitemap-datas";
 
 /**
  * O sitemap é estático (public/sitemap.xml). Este teste é o que o mantém
@@ -84,20 +88,27 @@ describe("public/sitemap.xml", () => {
     expect(semArtigos.texto).not.toContain(`${SITE_URL}/conteudo`);
   });
 
-  it("um guia promovido atualiza o índice mesmo quando não há artigos anteriores", () => {
+  it("um guia indexável atualiza o índice mesmo sem artigos anteriores", () => {
     const guia = {
-      caminho: "/conteudo/guia-exemplo",
+      caminho: "/conteudo/comparar-alinhadores-e-aparelhos",
       titulo: "Guia de exemplo",
-      revisadoEm: "2026-12-12",
-      resumo: "Guia de teste",
+      revisadoEm: "2099-01-01",
     };
     const { xml, texto } = gerarSitemaps([], [guia]);
-    // Guia novo nasce com `noindex` (conteudo/indexacao.ts): atualiza o índice, sem entrar no sitemap.
-    expect(texto.split("\n")).not.toContain(SITE_URL + guia.caminho);
-    const revisaoIndice = [guia.revisadoEm, bibliotecaPublicada["/conteudo"]?.revisadoEm ?? ""]
-      .sort()
-      .at(-1);
-    expect(xml).toContain(`<loc>${SITE_URL}/conteudo</loc><lastmod>${revisaoIndice}</lastmod>`);
+    expect(texto.split("\n")).toContain(SITE_URL + guia.caminho);
+    expect(xml).toContain(`<loc>${SITE_URL}/conteudo</loc><lastmod>${guia.revisadoEm}</lastmod>`);
+    expect(xml).toContain(
+      `<loc>${SITE_URL}${guia.caminho}</loc><lastmod>${guia.revisadoEm}</lastmod>`,
+    );
+  });
+
+  it("a revisão de um guia noindex não cria um índice nem altera datas dos tratamentos", () => {
+    const guia = {
+      ...GUIAS_DE_TRATAMENTOS_PUBLICADOS.find((g) => !paginaIndexavel(g.caminho))!,
+      revisadoEm: "2099-01-01",
+    };
+    expect(gerarSitemaps([], [guia])).toEqual(gerarSitemaps([], []));
+    expect(gerarSitemaps(ARTIGOS, [guia])).toEqual(gerarSitemaps(ARTIGOS, []));
   });
 
   it("só usa o domínio canônico, sem repetir URL", () => {
@@ -168,23 +179,36 @@ describe("public/sitemap.xml", () => {
 });
 
 describe("lastmod do sitemap (SEOL-07, SEO-09)", () => {
-  it("o lastmod considera a revisão mais recente do artigo ou de suas perguntas visíveis", () => {
+  it("inclui a data editorial das páginas alteradas no Olympus, inclusive complementares", () => {
+    for (const [caminho, data] of Object.entries(ATUALIZACOES_DO_OLYMPUS)) {
+      if (!paginaIndexavel(caminho)) continue;
+      const publicada = lastmodDe(SITE_URL + caminho);
+      expect(publicada && publicada >= data, caminho).toBe(true);
+    }
+  });
+
+  it("o lastmod considera a revisão clínica e as mudanças editoriais do artigo", () => {
     for (const a of ARTIGOS) {
       const caminho = `/conteudo/${a.slug}`;
-      const datas = [a.revisadoEm, bibliotecaPublicada[caminho]?.revisadoEm ?? ""];
+      const datas = [
+        a.revisadoEm,
+        bibliotecaPublicada[caminho]?.revisadoEm ?? "",
+        ATUALIZACOES_DO_OLYMPUS[caminho] ?? "",
+      ];
       expect(lastmodDe(SITE_URL + caminho)).toBe(datas.sort().at(-1));
     }
   });
 
   it("/conteudo considera as revisões de artigos, guias e material publicado no índice", () => {
     const maior = [
-      ...ARTIGOS.map((a) => a.revisadoEm),
-      ...DESTINOS_COMPLEMENTARES_PUBLICADOS.filter((d) => d.caminho.startsWith("/conteudo/")).map(
-        (d) => d.revisadoEm,
-      ),
+      ...ARTIGOS.filter((a) => paginaIndexavel(`/conteudo/${a.slug}`)).map((a) => a.revisadoEm),
+      ...DESTINOS_COMPLEMENTARES_PUBLICADOS.filter(
+        (d) => d.caminho.startsWith("/conteudo/") && paginaIndexavel(d.caminho),
+      ).map((d) => d.revisadoEm),
       bibliotecaPublicada["/conteudo"]?.revisadoEm ?? "",
+      ATUALIZACOES_DO_OLYMPUS["/conteudo"] ?? "",
       ...Object.entries(ATUALIZACAO_VISUAL_DOS_GUIAS)
-        .filter(([caminho]) => caminho.startsWith("/conteudo/"))
+        .filter(([caminho]) => caminho.startsWith("/conteudo/") && paginaIndexavel(caminho))
         .map(([, data]) => data),
     ]
       .sort()
@@ -196,7 +220,13 @@ describe("lastmod do sitemap (SEOL-07, SEO-09)", () => {
     for (const [caminho, data] of Object.entries(ATUALIZACAO_VISUAL_DOS_GUIAS)) {
       if (!paginaIndexavel(caminho)) continue; // fora do sitemap, sem lastmod
       expect(lastmodDe(SITE_URL + caminho)).toBe(
-        [data, bibliotecaPublicada[caminho]?.revisadoEm ?? ""].sort().at(-1),
+        [
+          data,
+          bibliotecaPublicada[caminho]?.revisadoEm ?? "",
+          ATUALIZACOES_DO_OLYMPUS[caminho] ?? "",
+        ]
+          .sort()
+          .at(-1),
       );
     }
   });
@@ -378,15 +408,16 @@ describe("lastmod das páginas fixas: trava por assinatura (sitemap-datas.ts)", 
   it("o lastmod do XML considera a página fixa e o material publicado nela", () => {
     for (const [c, { lastmod }] of Object.entries(DATAS_DO_SITEMAP)) {
       const revisoesDosGuias = GUIAS_DE_TRATAMENTOS_PUBLICADOS.filter(
-        (guia) => `/tratamentos/${guia.tratamento}` === c,
+        (guia) => paginaIndexavel(guia.caminho) && `/tratamentos/${guia.tratamento}` === c,
       ).map((guia) => guia.revisadoEm);
       const revisoesClinicas = GUIAS_CLINICOS_PUBLICADOS.filter(
-        ({ tema }) => tema.caminho === c,
+        ({ caminho, tema }) => paginaIndexavel(caminho) && tema.caminho === c,
       ).map(({ revisadoEm }) => revisadoEm);
       expect(lastmodDe(SITE_URL + c), c).toBe(
         [
           lastmod,
           bibliotecaPublicada[c]?.revisadoEm ?? "",
+          ATUALIZACOES_DO_OLYMPUS[c] ?? "",
           ...revisoesDosGuias,
           ...revisoesClinicas,
         ]

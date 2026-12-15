@@ -9,6 +9,7 @@ import { AVALIACOES, CLINICA, EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS
 import { gerarLlmsFullTxt, gerarLlmsTxt } from "./llms";
 import { bibliotecaPublicada } from "./biblioteca-descoberta";
 import { paginasCanonicas } from "./descoberta-publica";
+import { metaDoHtml } from "./monitor-producao/pagina";
 
 const txt = gerarLlmsTxt();
 
@@ -51,9 +52,10 @@ describe("/llms.txt", () => {
     expect(txt).toContain(`${SITE_URL}/conteudo`);
   });
 
-  it("lista cada artigo publicado com URL e resposta direta (SEOL-06)", () => {
+  it("lista cada artigo indexável com URL e resposta direta (SEOL-06)", () => {
     expect(ARTIGOS.length).toBeGreaterThan(0);
     for (const a of ARTIGOS) {
+      if (!paginaIndexavel(`/conteudo/${a.slug}`)) continue;
       expect(txt).toContain(`${SITE_URL}/conteudo/${a.slug}`);
       expect(txt).toContain(a.respostaDireta);
     }
@@ -104,9 +106,7 @@ describe("paridade /llms.txt x sitemap (SEO-08)", () => {
     // A home aparece como `${SITE_URL}/` e também sem barra (domínio solto).
     const normaliza = (u: string) => (u === SITE_URL ? `${SITE_URL}/` : u);
     for (const u of urlsDoTexto(txt).map(normaliza)) {
-      // Guia com `noindex` (conteudo/indexacao.ts) sai do sitemap e continua listado aos agentes.
-      const comNoindex = !paginaIndexavel(new URL(u).pathname);
-      expect(noSitemap.includes(u) || JUSTIFICADAS.has(u) || comNoindex, u).toBe(true);
+      expect(noSitemap.includes(u) || JUSTIFICADAS.has(u), u).toBe(true);
     }
   });
 
@@ -114,7 +114,21 @@ describe("paridade /llms.txt x sitemap (SEO-08)", () => {
     for (const arquivo of [txt, gerarLlmsFullTxt()]) {
       const urls = new Set(urlsDoTexto(arquivo));
       for (const u of noSitemap) expect(urls, u).toContain(u);
+      for (const url of urls) expect(paginaIndexavel(new URL(url).pathname), url).toBe(true);
       expect(urls).toContain(`${SITE_URL}/sitemap.txt`);
+    }
+  });
+
+  it("omite a URL e o texto de um artigo novo ainda fora do índice", () => {
+    const artigo = {
+      ...ARTIGOS[0]!,
+      slug: "artigo-ainda-fora-do-indice",
+      respostaDireta: "Resposta exclusiva do artigo de teste.",
+    };
+    for (const gerar of [gerarLlmsTxt, gerarLlmsFullTxt]) {
+      const arquivo = gerar([artigo]);
+      expect(arquivo).not.toContain(artigo.slug);
+      expect(arquivo).not.toContain(artigo.respostaDireta);
     }
   });
 });
@@ -122,8 +136,9 @@ describe("paridade /llms.txt x sitemap (SEO-08)", () => {
 describe("/llms-full.txt", () => {
   const completo = gerarLlmsFullTxt();
 
-  it("traz o texto integral dos artigos aprovados e o resumo de cada tratamento", () => {
+  it("traz o texto integral dos artigos indexáveis e o resumo de cada tratamento", () => {
     for (const a of ARTIGOS) {
+      if (!paginaIndexavel(`/conteudo/${a.slug}`)) continue;
       expect(completo).toContain(a.respostaDireta);
       expect(completo).toContain(a.quandoProcurarAvaliacao);
       expect(completo).toContain(`${SITE_URL}/conteudo/${a.slug}`);
@@ -135,10 +150,11 @@ describe("/llms-full.txt", () => {
     expect(completo).not.toMatch(/R\$\s?\d/u);
   });
 
-  it("reproduz as perguntas, os textos e as fontes da biblioteca vinculados às páginas públicas", () => {
+  it("reproduz as perguntas, os textos e as fontes da biblioteca das páginas indexáveis", () => {
     const caminhos = new Set(paginasCanonicas().map((p) => p.caminho));
     for (const [caminho, pagina] of Object.entries(bibliotecaPublicada)) {
       expect(caminhos, caminho).toContain(caminho);
+      if (!paginaIndexavel(caminho)) continue;
       for (const faq of pagina.perguntas) {
         expect(completo.includes(`### ${faq.pergunta}\n${faq.resposta}`), faq.pergunta).toBe(true);
         for (const fonte of faq.fontes) expect(completo.includes(fonte), fonte).toBe(true);
@@ -150,6 +166,13 @@ describe("/llms-full.txt", () => {
       }
     }
   });
+});
+
+it("mantém o tour do CRC fora da busca mesmo quando aberto diretamente", () => {
+  for (const caminho of ["apresentacao/index.html", "public/crc-tour/index.html"]) {
+    const html = readFileSync(join(process.cwd(), caminho), "utf8");
+    expect(metaDoHtml(html, "robots"), caminho).toMatch(/\bnoindex\b/iu);
+  }
 });
 
 describe("robots.txt", () => {

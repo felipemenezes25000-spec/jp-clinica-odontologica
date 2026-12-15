@@ -5,13 +5,21 @@ import json,xml.etree.ElementTree as XML, re
 d=Path('dist')
 def paths(sitemap):
  return {urlsplit(x.text).path for x in XML.parse(sitemap).iter() if x.tag.endswith('loc')}
-urls=paths(d/'sitemap.xml')
-assert len(urls)==len(list(d.rglob('index.html')))==276
+urls={'/'+'/'.join(p.parent.relative_to(d).parts) for p in d.rglob('index.html')}
+indexaveis=set(json.loads(Path('../src/lib/conteudo/indexaveis.json').read_text(encoding='utf-8')))
+sitemap=paths(d/'sitemap.xml')
+assert sitemap==paths(Path('../public/sitemap.xml'))
+assert {p for p in sitemap if p.startswith('/conteudo/')}==indexaveis
+assert len(urls)==276 and sitemap <= urls
 errors=[]
 titles=set()
 for url in sorted(urls):
  path=d/url.strip('/')/'index.html'
  s=path.read_text()
+ assert ('name="robots" content="noindex' in s)==(url not in sitemap),url
+ if url in sitemap:
+  for p in re.findall(r'href="(/conteudo/[^"#?]+)',s):
+   assert p in indexaveis,(url,p)
  if s.count('<h1>')!=1:errors.append([url,'h1'])
  title=s.split('<title>')[1].split('</title>')[0]
  assert title not in titles,title
@@ -76,7 +84,8 @@ for url in sorted(urls):
   assert 'Service' in types and 'class="milestones"' in s and 'id="faq"' in s
   counts['tratamentos']+=1
  if url.startswith('/conteudo/'):
-  assert 'class="readnav"' in s and 'class="context"' in s and 'id="duvidas"' in s
+  assert 'class="readnav"' in s and 'class="context"' in s
+  assert ('id="duvidas"' in s)==('href="#duvidas"' in s),url
   counts['guias']+=1
  if 'FAQPage' in types: counts['páginas com FAQ']+=1
  if url=='/':
@@ -117,7 +126,9 @@ for url in sorted(urls):
 for r in json.loads(Path('articles.json').read_text()):
  asset,html=check_asset(r['path'],topicpic(r))
  assert asset in html.split('class="article-art">')[1].split('</figure>')[0]
- same_card(guides,r['path'],'/assets/'+illustration(r)+'.webp')
+ if r['path'] in indexaveis:
+  same_card(guides,r['path'],'/assets/'+illustration(r)+'.webp')
+  assert ('id="duvidas"' in html)==bool(r['faq']),r['path']
  assert unescape(guide_alt(r)) in unescape(html)
 assert set(GUIDES)=={p for p in urls if p.startswith('/conteudo/')}
 media=d/'assets/invisalign'
@@ -133,10 +144,11 @@ for url in [iv,'/']:
 assert 'flower-m.mp4' in markup(iv) and 'iv-product' in home and 'flower-m.mp4' not in home
 print('Imagens de procedimentos e guias verificadas. 10 filmes oficiais, incluindo 8 simulações.')
 covers=re.findall(r'<div class="indexpic"><img [^>]*src="([^"]+)"',guides)
-assert len(covers)==len(set(covers))==248
+assert len(covers)==len(set(covers))==len(indexaveis)
 suggested=markup(iv).split('class="wrap related iv-guides"')[1].split('</section>')[0]
 thumbs=re.findall('<img [^>]*src="([^"]+)"',suggested)
-assert len(thumbs)==len(set(thumbs))==13
+assert len(thumbs)==len(set(thumbs))>0
+assert '/conteudo/comparar-alinhadores-e-aparelhos' in suggested
 
 # Só entram no catálogo, no site e nas referências serviços disponíveis na clínica.
 from editorial import PATHS, CATEGORIES

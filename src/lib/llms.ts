@@ -17,6 +17,7 @@ import {
   URGENCIA,
 } from "@/lib/jp";
 import { ARTIGOS, type Artigo } from "@/lib/conteudo/artigos";
+import { paginaIndexavel } from "@/lib/conteudo/indexacao";
 import { paginasCanonicas, paginasDeNavegacao } from "@/lib/descoberta-publica";
 import { bibliotecaPublicada } from "@/lib/biblioteca-descoberta";
 
@@ -50,18 +51,24 @@ export function linhaDaArea(area: string, artigos: readonly Artigo[] = ARTIGOS):
   return artigo ? `${area} — resposta: ${SITE_URL}/conteudo/${artigo.slug}` : area;
 }
 
+// Ambos os arquivos seguem o mesmo recorte editorial do sitemap.
+function artigoIndexavel({ slug }: Artigo): boolean {
+  return paginaIndexavel(`/conteudo/${slug}`);
+}
+
 function navegacaoPublica(artigos: readonly Artigo[]): string[] {
   return [
     "## Páginas",
-    ...paginasDeNavegacao(artigos).map(
-      ({ caminho, titulo }) => `- ${titulo}: ${SITE_URL}${caminho}`,
-    ),
+    ...paginasDeNavegacao(artigos)
+      .filter(({ caminho }) => paginaIndexavel(caminho))
+      .map(({ caminho, titulo }) => `- ${titulo}: ${SITE_URL}${caminho}`),
     `- Sitemap: ${SITE_URL}/sitemap.xml`,
     `- Lista de URLs em texto: ${SITE_URL}/sitemap.txt`,
   ];
 }
 
-export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
+export function gerarLlmsTxt(publicados: readonly Artigo[] = ARTIGOS): string {
+  const artigos = publicados.filter(artigoIndexavel);
   const l: string[] = [];
   l.push(`# ${CLINICA.nome}`);
   l.push("");
@@ -139,7 +146,7 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
 }
 
 /**
- * /llms-full.txt — o texto integral do que o site já publica: as respostas
+ * /llms-full.txt — o texto integral das páginas indexáveis: as respostas
  * APROVADAS (nunca rascunho) e o resumo e as perguntas de cada tratamento.
  *
  * É a mesma informação das páginas HTML, em Markdown contínuo, para agentes que
@@ -147,7 +154,8 @@ export function gerarLlmsTxt(artigos: readonly Artigo[] = ARTIGOS): string {
  * Google não indexar uma cópia do conteúdo ao lado do original. Sem instrução
  * dirigida a IA, sem texto que o visitante não veja, sem preço.
  */
-export function gerarLlmsFullTxt(artigos: readonly Artigo[] = ARTIGOS): string {
+export function gerarLlmsFullTxt(publicados: readonly Artigo[] = ARTIGOS): string {
+  const artigos = publicados.filter(artigoIndexavel);
   const l: string[] = [];
   l.push(`# ${CLINICA.nome} — texto integral`);
   l.push("");
@@ -200,6 +208,7 @@ export function gerarLlmsFullTxt(artigos: readonly Artigo[] = ARTIGOS): string {
     }
   }
   for (const { caminho, titulo } of paginasCanonicas(artigos)) {
+    if (!paginaIndexavel(caminho)) continue;
     const pagina = bibliotecaPublicada[caminho];
     if (!pagina || (!pagina.textos.length && !pagina.perguntas.length)) continue;
     l.push(

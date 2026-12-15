@@ -6,7 +6,11 @@ import { GUIAS_DE_TRATAMENTOS_PUBLICADOS } from "./conteudo/indice-de-guias-de-t
 import { GUIAS_CLINICOS_PUBLICADOS } from "./conteudo/indice-de-guias-clinicos";
 import { paginaIndexavel } from "./conteudo/indexacao";
 import { SITE_URL, TRATAMENTOS } from "./jp";
-import { ATUALIZACAO_VISUAL_DOS_GUIAS, DATAS_DO_SITEMAP } from "./sitemap-datas";
+import {
+  ATUALIZACAO_VISUAL_DOS_GUIAS,
+  ATUALIZACOES_DO_OLYMPUS,
+  DATAS_DO_SITEMAP,
+} from "./sitemap-datas";
 
 /** Páginas institucionais publicadas. Os detalhes de vagas são dinâmicos. */
 const PAGINAS_FIXAS = [
@@ -68,13 +72,13 @@ export function paginasCanonicas(
 }
 
 export function gerarSitemaps(
-  artigos: readonly Artigo[] = ARTIGOS,
-  complementares: readonly DestinoComplementarPublicado[] = DESTINOS_PUBLICADOS,
+  artigosPublicados: readonly Artigo[] = ARTIGOS,
+  complementaresPublicados: readonly DestinoComplementarPublicado[] = DESTINOS_PUBLICADOS,
 ): { xml: string; texto: string } {
-  // Página com `noindex` fica fora do sitemap (conteudo/indexacao.ts).
-  const paginas = paginasCanonicas(artigos, complementares).filter(({ caminho }) =>
-    paginaIndexavel(caminho),
-  );
+  // Um guia fora do índice não muda a data das páginas que deixaram de exibi-lo.
+  const artigos = artigosPublicados.filter(({ slug }) => paginaIndexavel(`/conteudo/${slug}`));
+  const complementares = complementaresPublicados.filter(({ caminho }) => paginaIndexavel(caminho));
+  const paginas = paginasCanonicas(artigos, complementares);
   const urls = paginas.map(({ caminho }) => SITE_URL + caminho);
   if (new Set(urls).size !== urls.length)
     throw new Error("O catálogo público contém URL repetida.");
@@ -84,19 +88,17 @@ export function gerarSitemaps(
     ...GUIAS_DE_TRATAMENTOS_PUBLICADOS.map((guia) => ({
       caminho: guia.caminho,
       pai: `/tratamentos/${guia.tratamento}`,
-      revisadoEm: guia.revisadoEm,
     })),
     ...GUIAS_CLINICOS_PUBLICADOS.map((guia) => ({
       caminho: guia.caminho,
       pai: guia.tema.caminho,
-      revisadoEm: guia.revisadoEm,
     })),
   ];
   for (const guia of guiasComTratamento) {
-    if (!complementares.some(({ caminho }) => caminho === guia.caminho)) continue;
+    const revisadoEm = datas.get(guia.caminho);
     const atualizadoEm = datas.get(guia.pai);
-    if (atualizadoEm && atualizadoEm < guia.revisadoEm) {
-      datas.set(guia.pai, guia.revisadoEm);
+    if (revisadoEm && atualizadoEm && atualizadoEm < revisadoEm) {
+      datas.set(guia.pai, revisadoEm);
     }
   }
   for (const a of artigos) datas.set(`/conteudo/${a.slug}`, a.revisadoEm);
@@ -118,10 +120,15 @@ export function gerarSitemaps(
     if (caminho === "/carreiras") return `  <url>${loc}</url>`;
     const data = datas.get(caminho);
     if (!data) throw new Error(`Falta registrar a data da página pública ${caminho}.`);
-    const revisao = bibliotecaPublicada[caminho]?.revisadoEm;
-    const lastmod = revisao && revisao > data ? revisao : data;
-    if (!/^\d{4}-\d{2}-\d{2}$/u.test(lastmod)) {
-      throw new Error(`Data de revisão inválida na página pública ${caminho}.`);
+    const lastmod = [
+      data,
+      bibliotecaPublicada[caminho]?.revisadoEm ?? "",
+      ATUALIZACOES_DO_OLYMPUS[caminho] ?? "",
+    ]
+      .sort()
+      .at(-1);
+    if (!lastmod || !/^\d{4}-\d{2}-\d{2}$/u.test(lastmod)) {
+      throw new Error(`Data de atualização inválida na página pública ${caminho}.`);
     }
     return `  <url>${loc}<lastmod>${lastmod}</lastmod></url>`;
   });

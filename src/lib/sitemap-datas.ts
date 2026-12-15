@@ -10,27 +10,27 @@
  * coisas juntas aqui. `npm run descoberta:gerar` reflete os registros nos
  * sitemaps públicos, como também fazem as etapas de desenvolvimento e build.
  *
- * Ficam de fora os artigos (a data é o `revisadoEm` da aprovação da RT,
- * artigos.ts) e /carreiras, cujas vagas nascem e morrem no painel de RH: um
- * lastmod fixo neste arquivo mentiria no dia em que uma vaga fosse publicada.
+ * A revisão clínica dos artigos vem de artigos.ts. As mudanças editoriais do
+ * Olympus e as novas mídias têm registros próprios. /carreiras fica sem data
+ * fixa porque as vagas são gerenciadas no painel de RH.
  */
 export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assinatura: string }>> = {
-  "/": { lastmod: "2026-12-13", assinatura: "1916fdacf1b6bc" },
-  "/tratamentos": { lastmod: "2026-12-13", assinatura: "0ee93d4d774c70" },
-  "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-13", assinatura: "0b42608c1dca1c" },
-  "/tratamentos/clareamento-dental": { lastmod: "2026-12-13", assinatura: "17f4bd6b492e36" },
-  "/tratamentos/restauracoes": { lastmod: "2026-12-13", assinatura: "0ae0fb33ee0913" },
-  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-13", assinatura: "05cc589d7a04fc" },
-  "/tratamentos/proteses-dentarias": { lastmod: "2026-12-13", assinatura: "0c3a6687e0536a" },
-  "/tratamentos/ortodontia": { lastmod: "2026-12-13", assinatura: "0b9ffcbfa371d5" },
-  "/tratamentos/odontopediatria": { lastmod: "2026-12-13", assinatura: "0cc32ff30c74de" },
-  "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-13", assinatura: "1e25e668c9e57f" },
-  "/sobre": { lastmod: "2026-12-13", assinatura: "0ad8e27f76a02c" },
-  "/como-chegar": { lastmod: "2026-12-13", assinatura: "1913c78d72e958" },
+  "/": { lastmod: "2026-12-15", assinatura: "12f36587cf044a" },
+  "/tratamentos": { lastmod: "2026-12-13", assinatura: "19cd5379be10e9" },
+  "/tratamentos/limpeza-profilaxia": { lastmod: "2026-12-15", assinatura: "0deb1a944b0dda" },
+  "/tratamentos/clareamento-dental": { lastmod: "2026-12-15", assinatura: "0b68e80bd7367b" },
+  "/tratamentos/restauracoes": { lastmod: "2026-12-15", assinatura: "0515be1bd9810b" },
+  "/tratamentos/implantes-dentarios": { lastmod: "2026-12-15", assinatura: "14ca8cb3c2cab7" },
+  "/tratamentos/proteses-dentarias": { lastmod: "2026-12-15", assinatura: "0f7e7793fceab7" },
+  "/tratamentos/ortodontia": { lastmod: "2026-12-15", assinatura: "0d6cee632f9a0e" },
+  "/tratamentos/odontopediatria": { lastmod: "2026-12-15", assinatura: "19c37e8cbf73e4" },
+  "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-15", assinatura: "10b56797825afb" },
+  "/sobre": { lastmod: "2026-12-15", assinatura: "06fbc0027fd48c" },
+  "/como-chegar": { lastmod: "2026-12-15", assinatura: "0c73bf7fe14756" },
   "/convenios": { lastmod: "2026-12-13", assinatura: "0c0ff44c093d87" },
-  "/duvidas": { lastmod: "2026-12-13", assinatura: "16d9c7407be896" },
-  "/urgencia-odontologica": { lastmod: "2026-12-13", assinatura: "162a4252de5ade" },
-  "/politica-de-privacidade": { lastmod: "2026-12-13", assinatura: "12d3a3a7a06fc1" },
+  "/duvidas": { lastmod: "2026-12-15", assinatura: "1d2b6ffa42aec0" },
+  "/urgencia-odontologica": { lastmod: "2026-12-15", assinatura: "0107739c03236e" },
+  "/politica-de-privacidade": { lastmod: "2026-12-13", assinatura: "0bb9c6312c6f74" },
 };
 
 /** Data de inclusão das mídias, separada da data da revisão clínica do guia. */
@@ -40,3 +40,40 @@ export const ATUALIZACAO_VISUAL_DOS_GUIAS = {
   "/conteudo/alimentacao-e-bebidas-com-alinhadores": "2026-12-13",
   "/conteudo/confeccao-e-acessorios": "2026-12-13",
 } as const;
+
+/**
+ * Alterações publicadas pelo Olympus em descrições, links e perguntas frequentes.
+ * Registre cada página afetada para que uma nova URL não herde a data de outra.
+ * A data editorial não substitui a assinatura dos textos ou a revisão clínica.
+ */
+export const ATUALIZACOES_DO_OLYMPUS: Readonly<Record<string, string>> = {
+  "/atendimento-acessivel": "2026-12-15",
+  "/conteudo": "2026-12-15",
+  "/conteudo/boca-seca-carie": "2026-12-15",
+  "/conteudo/carie-no-dente-de-leite": "2026-12-15",
+  "/conteudo/clareamento-caseiro-ou-no-consultorio": "2026-12-15",
+  "/conteudo/como-saber-se-um-dentista-e-bom": "2026-12-15",
+  "/conteudo/comparar-alinhadores-e-aparelhos": "2026-12-15",
+  "/conteudo/cuidados-depois-do-implante-dentario": "2026-12-15",
+  "/conteudo/dentadura-ou-protocolo": "2026-12-15",
+  "/conteudo/dente-amarelado-e-clareamento": "2026-12-15",
+  "/conteudo/dente-sensivel-ao-gelado": "2026-12-15",
+  "/conteudo/dor-de-dente-a-noite": "2026-12-15",
+  "/conteudo/dor-na-mandibula-dtm": "2026-12-15",
+  "/conteudo/gengiva-sangrando": "2026-12-15",
+  "/conteudo/gestante-no-dentista": "2026-12-15",
+  "/conteudo/implante-dentario-como-funciona-e-dor": "2026-12-15",
+  "/conteudo/mau-halito-gengiva": "2026-12-15",
+  "/conteudo/quanto-custa-implante-dentario": "2026-12-15",
+  "/conteudo/ranger-os-dentes-bruxismo": "2026-12-15",
+  "/conteudo/retracao-gengival-tem-tratamento": "2026-12-15",
+  "/conteudo/siso-precisa-extrair": "2026-12-15",
+  "/conteudo/tratamento-de-canal": "2026-12-15",
+  "/tratamentos/alinhadores-transparentes": "2026-12-15",
+  "/tratamentos/atendimento-a-idosos": "2026-12-15",
+  "/tratamentos/clinica-geral": "2026-12-15",
+  "/tratamentos/dtm": "2026-12-15",
+  "/tratamentos/endodontia": "2026-12-15",
+  "/tratamentos/facetas": "2026-12-15",
+  "/tratamentos/periodontia": "2026-12-15",
+};

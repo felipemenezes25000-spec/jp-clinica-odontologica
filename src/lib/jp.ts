@@ -8,6 +8,7 @@ import fotoLeonardoAversa from "@/assets/leonardo-aversa.webp";
 import fotoDanielaMorelloBraga from "@/assets/daniela-morello-braga.webp";
 import fotoAmanda from "@/assets/amanda.webp";
 import fotoNataliaLopes from "@/assets/natalia-lopes.webp";
+import avaliacoesGoogle from "./avaliacoes-google.json";
 
 /**
  * Domínio de produção. Necessário porque og:image e canonical exigem URL absoluta.
@@ -51,12 +52,8 @@ const ENDERECO = {
  * alguém mudar 4,6 para 4,7 e esquecer o `w-[60%]` para o desenho passar a
  * mentir sobre o próprio número ao lado.
  */
-export const AVALIACOES = {
-  nota: 4.6,
-  total: 215,
-  /** Dia em que o total foi conferido na ficha do Google (confirmado pelo Felipe). O site mostra a data junto do número. */
-  conferidoEm: "2026-12-04",
-};
+// O gerador do site público lê o mesmo registro das páginas de campanha.
+export const AVALIACOES = avaliacoesGoogle;
 
 /** "4,6" — a nota como o Brasil escreve, derivada de `AVALIACOES.nota`. */
 export const notaBR = AVALIACOES.nota.toLocaleString("pt-BR", {

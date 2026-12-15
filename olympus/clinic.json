@@ -817,7 +817,7 @@
    ],
    [
     "Clareamento funciona em coroa, faceta ou restauração?",
-    "Não. O clareamento só muda a cor do dente natural. Restaurações, coroas e facetas não clareiam, então podem ficar com tom diferente do resto. Por isso o dentista examina a boca antes e explica se o clareamento faz sentido para o seu caso.\ncomo planejar o clareamento quando há restaurações visíveis"
+    "Não. O clareamento só muda a cor do dente natural. Restaurações, coroas e facetas não clareiam, então podem ficar com tom diferente do resto. Por isso o dentista examina a boca antes e explica se o clareamento faz sentido para o seu caso."
    ],
    [
     "O clareamento dura para sempre?",
@@ -1468,8 +1468,8 @@
     "A consulta infantil acompanha os dentes, o crescimento e os hábitos cotidianos da criança. A família pode buscar orientação desde a chegada dos primeiros dentes ou antes, se houver uma queixa.\nConte a idade, a forma como a criança se comunica e experiências de cuidado anteriores. Explique que ela conhecerá a equipe e poderá mostrar os dentes. Combine como acolher perguntas, medo ou necessidade de pausas.\nPeça à equipe que observe a forma de escovar e explique como um adulto pode participar. Dúvidas sobre alimentação, creme dental e dentes permanentes que começam a nascer merecem orientação compatível com a idade.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
    ],
    [
-    "Sedação consciente na odontopediatria",
-    "O site da JP descreve sedação consciente com óxido nitroso no atendimento infantil. A possibilidade deve ser discutida depois de avaliar a criança, seu histórico de saúde e as alternativas de manejo.\nConte experiências anteriores e quais recursos costumam ajudar a criança. Peça à equipe habilitada que explique por que propõe sedação, quais são os limites, os riscos e as opções disponíveis.\nReceba orientações individualizadas sobre preparo e retorno para casa. Confirme quem realizará o atendimento e o canal para tirar dúvidas. Evite modificar alimentação ou medicação sem essas instruções.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação.\ncomo combinar pausas e contar experiências anteriores"
+    "O que perguntar sobre a sedação consciente na consulta infantil?",
+    "A possibilidade de sedação consciente com óxido nitroso deve ser discutida depois de avaliar a criança, seu histórico de saúde e as alternativas de manejo.\nConte experiências anteriores e quais recursos costumam ajudar a criança. Peça à equipe habilitada que explique por que propõe sedação, quais são os limites, os riscos e as opções disponíveis.\nReceba orientações individualizadas sobre preparo e retorno para casa. Confirme quem realizará o atendimento e o canal para tirar dúvidas. Evite modificar alimentação ou medicação sem essas instruções.\nAntes de reservar, peça à recepção a identificação do profissional e confirme a modalidade. Para atendimento por plano, verifique a cobertura de cada etapa com a operadora. No particular, peça uma proposta após a avaliação."
    ],
    [
     "Como preparar uma criança que vai ao dentista pela primeira vez?",
@@ -1624,7 +1624,8 @@
    "/conteudo/orcamento-e-continuacao-do-tratamento-ortodontico"
   ],
   "refs": {
-   "https://www.nhs.uk/tests-and-treatments/braces/": "nhs.uk · tests and treatments / braces"
+   "https://www.nhs.uk/tests-and-treatments/braces/": "nhs.uk · tests and treatments / braces",
+   "https://www.mouthhealthy.org/all-topics-a-z/braces": "American Dental Association (ADA) · Aparelhos ortodônticos em crianças e adultos"
   }
  },
  "tratamentos/periodontia": {
