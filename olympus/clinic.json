@@ -775,31 +775,19 @@
  },
  "tratamentos/clareamento-dental": {
   "title": "Clareamento dental na Freguesia do Ó",
-  "lead": "Antes de falar em técnica, a equipe considera sua saúde bucal, sensibilidade, histórico e expectativa. É isso que transforma uma escolha estética em um planejamento individual.",
+  "lead": "Quer clarear os dentes e tem receio da sensibilidade? Na JP, a equipe avalia a cor dos dentes naturais, as restaurações e a saúde da gengiva antes de conversar com você sobre as opções.",
   "blocks": [
    [
-    "Saúde bucal em primeiro lugar",
-    "A condição dos dentes e da gengiva é observada antes de definir o protocolo."
+    "O que você gostaria de mudar?",
+    "Alguns pacientes querem suavizar o tom amarelado. Outros percebem que um dente tem uma cor diferente dos demais. Na consulta, mostre o que chamou sua atenção e conte quando percebeu a mudança."
    ],
    [
-    "Planejamento individual",
-    "Sensibilidade, histórico e expectativa entram na conversa para orientar a indicação."
+    "Em casa ou no consultório?",
+    "Com as moldeiras, o uso do gel em casa segue a orientação do dentista. No consultório, o profissional faz a aplicação. Conheça as diferenças entre clareamento caseiro e no consultório e leve suas dúvidas à consulta."
    ],
    [
-    "Acompanhamento profissional",
-    "A equipe orienta os cuidados antes, durante e depois do clareamento."
-   ],
-   [
-    "Converse com a recepção",
-    "Você chama no WhatsApp para saber valores, horários e como funciona a avaliação de clareamento."
-   ],
-   [
-    "Faça a avaliação",
-    "A equipe examina sua saúde bucal e entende o que você espera do tratamento."
-   ],
-   [
-    "Entenda o protocolo",
-    "Depois da avaliação, o profissional explica a abordagem indicada, os cuidados e o acompanhamento."
+    "Como planejar os retornos",
+    "A JP recebe pacientes de toda a cidade de São Paulo na Freguesia do Ó. Se você vem de outro bairro, pergunte à equipe quando será preciso voltar para conferir a cor e como entrar em contato se surgir sensibilidade."
    ]
   ],
   "faq": [
@@ -1178,43 +1166,27 @@
  },
  "tratamentos/implantes-dentarios": {
   "title": "Implantes dentários na Freguesia do Ó",
-  "lead": "A decisão depende da condição bucal, da região a ser reabilitada, dos exames e dos objetivos de cada paciente. O tratamento só faz sentido quando essas peças se encaixam.",
+  "lead": "O implante dá suporte à prótese que substitui um ou mais dentes. Na JP, a avaliação começa pelo que faz falta no seu dia a dia, como mastigar de um lado ou sorrir com conforto.",
   "blocks": [
    [
-    "Exames antes da indicação",
-    "Histórico, condição bucal e exames necessários entram no planejamento antes de indicar qualquer caminho."
-   ],
-   [
-    "Plano explicado por etapas",
-    "A equipe conversa sobre possibilidades, sequência do tratamento, cuidados e o que precisa ser confirmado por exames."
-   ],
-   [
-    "Acompanhamento profissional",
-    "Cirurgia, fase protética e manutenção fazem parte de um cuidado que continua depois do procedimento."
-   ],
-   [
     "Falta só um dente",
-    "Um dente isolado também pode ser avaliado para implante. A indicação depende da região, dos dentes vizinhos e das condições clínicas."
+    "A equipe examina o espaço, os dentes vizinhos e a mordida. Com os exames, o dentista avalia se é possível instalar um implante e como a coroa se encaixaria no seu sorriso."
    ],
    [
-    "Não sei se tenho osso",
-    "O volume ósseo é analisado por exame. Quando necessário, a equipe explica quais possibilidades podem preparar a região."
+    "Já uso uma prótese removível",
+    "Conte em que momentos a prótese incomoda ou perde estabilidade. Leve-a à consulta para conversar sobre o encaixe atual e as diferenças entre dentadura, overdenture e protocolo."
    ],
    [
-    "Avaliação",
-    "Histórico, condição bucal e exames necessários são considerados no planejamento."
+    "Tenho osso suficiente?",
+    "O dentista avalia a região com o exame clínico e os exames de imagem. Peça que ele mostre o que observou e explique como isso influencia as opções e o tempo de tratamento."
    ],
    [
-    "Plano",
-    "A equipe explica possibilidades, etapas e cuidados previstos para o caso."
+    "Quem acompanha o tratamento na JP?",
+    "Daniela Morello Braga atua na área de cirurgia e implantes da JP. Na avaliação, pergunte quem vai cuidar de cada etapa, da cirurgia à prótese, e como serão os retornos para manutenção."
    ],
    [
-    "Tratamento",
-    "O procedimento é realizado conforme a indicação e o planejamento profissional."
-   ],
-   [
-    "Reabilitação e manutenção",
-    "A fase protética e os retornos de acompanhamento completam o cuidado."
+    "Como organizar as visitas",
+    "Recebemos pacientes de toda a cidade de São Paulo na Freguesia do Ó. Se já tiver exames, informe a recepção ao agendar. Na consulta, peça uma previsão das visitas e dos intervalos entre as etapas."
    ]
   ],
   "faq": [
