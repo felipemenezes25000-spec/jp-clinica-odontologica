@@ -37,6 +37,31 @@ test("destaques e modelo 3D adiam o carregamento até serem necessários", async
   await expect(page.locator("#implante-3d .modelstage.mounted")).toBeVisible();
 });
 
+test("o modelo de implante só é montado quando entra na tela do celular", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "Abertura no celular.");
+  await page.setViewportSize({ width: 390, height: 740 });
+  const pedidos: string[] = [];
+  page.on("request", (r) => {
+    if (new URL(r.url()).pathname === "/assets/implant.js") pedidos.push(r.url());
+  });
+  await page.goto("/tratamentos/implantes-dentarios");
+  await page.waitForLoadState("networkidle");
+  const palco = page.locator("#implante-3d .modelstage");
+  await expect(palco).not.toBeInViewport();
+  expect(pedidos).toHaveLength(0);
+  await palco.scrollIntoViewIfNeeded();
+  await expect(palco).toHaveClass(/\bmounted\b/u);
+  expect(pedidos).toHaveLength(1);
+  const juntar = palco.locator("[data-assembly-toggle]");
+  await juntar.tap();
+  await expect(palco).toHaveAttribute("data-assembly", "closed");
+  await juntar.tap();
+  await expect(palco).toHaveAttribute("data-assembly", "open");
+});
+
 test.describe("sem JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

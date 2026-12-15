@@ -272,10 +272,11 @@
       introduced = true;
       separate(!assemblyOpen);
     });
-    const preload = new IntersectionObserver(
+    // Criar o contexto WebGL e a geometria é caro. Espere o modelo entrar na tela.
+    const montarAoExibir = new IntersectionObserver(
       async ([r]) => {
         if (!r.isIntersecting) return;
-        preload.disconnect();
+        montarAoExibir.disconnect();
         try {
           const { mount } = await import("/assets/implant.js");
           model = mount(canvas);
@@ -304,9 +305,9 @@
           $(".modelcontrols", stage).hidden = true;
         }
       },
-      { rootMargin: "460px 0px" },
+      { rootMargin: "0px" },
     );
-    preload.observe(stage);
+    montarAoExibir.observe(stage);
     on(window, "pagehide", (e) => {
       if (!e.persisted) model?.destroy();
     });
