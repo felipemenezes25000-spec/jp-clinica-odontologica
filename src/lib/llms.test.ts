@@ -5,13 +5,22 @@ import { describe, expect, it } from "vitest";
 
 import { ARTIGOS } from "./conteudo/artigos";
 import { paginaIndexavel } from "./conteudo/indexacao";
-import { AVALIACOES, CLINICA, EQUIPE, RESPONSAVEL_TECNICA, SITE_URL, TRATAMENTOS } from "./jp";
+import {
+  AVALIACOES,
+  CLINICA,
+  CONVENIOS_SITE,
+  EQUIPE,
+  RESPONSAVEL_TECNICA,
+  SITE_URL,
+  TRATAMENTOS,
+} from "./jp";
 import { gerarLlmsFullTxt, gerarLlmsTxt } from "./llms";
 import { bibliotecaPublicada } from "./biblioteca-descoberta";
 import { paginasCanonicas } from "./descoberta-publica";
 import { metaDoHtml } from "./monitor-producao/pagina";
 
 const txt = gerarLlmsTxt();
+const completo = gerarLlmsFullTxt();
 
 describe("/llms.txt", () => {
   it("não lista formas de pagamento, só a frase da recepção (item 2.4)", () => {
@@ -26,12 +35,7 @@ describe("/llms.txt", () => {
     }
   });
 
-  it("lista cada tratamento com a URL canônica", () => {
-    for (const t of TRATAMENTOS) expect(txt).toContain(`${SITE_URL}/tratamentos/${t.slug}`);
-  });
-
   it("inclui a apresentação de cada tratamento publicada na página, inclusive a oferta da ortodontia", () => {
-    const completo = gerarLlmsFullTxt();
     for (const tratamento of TRATAMENTOS) {
       expect(txt.includes(tratamento.manifesto), tratamento.slug).toBe(true);
       expect(completo.includes(tratamento.manifesto), tratamento.slug).toBe(true);
@@ -111,11 +115,31 @@ describe("paridade /llms.txt x sitemap (SEO-08)", () => {
   });
 
   it("cada destino canônico aparece como URL inteira nas duas versões para agentes", () => {
-    for (const arquivo of [txt, gerarLlmsFullTxt()]) {
+    for (const arquivo of [txt, completo]) {
       const urls = new Set(urlsDoTexto(arquivo));
       for (const u of noSitemap) expect(urls, u).toContain(u);
       for (const url of urls) expect(paginaIndexavel(new URL(url).pathname), url).toBe(true);
       expect(urls).toContain(`${SITE_URL}/sitemap.txt`);
+    }
+  });
+
+  it("agrupa todos os tratamentos e liga o Invisalign à página de alinhadores", () => {
+    const secao = txt.split("## Tratamentos com página própria\n")[1]?.split("\n## ")[0] ?? "";
+    const tratamentos = noSitemap.filter((url) => url.startsWith(`${SITE_URL}/tratamentos/`));
+    expect(urlsDoTexto(secao).sort()).toEqual(tratamentos.sort());
+    expect(secao).toMatch(/Invisalign®.*\/tratamentos\/alinhadores-transparentes/u);
+  });
+
+  it("o arquivo completo tem exatamente um bloco para cada página do sitemap", () => {
+    const blocos = [...completo.matchAll(/^URL: (\S+)$/gmu)].map((m) => m[1]);
+    expect(blocos.sort()).toEqual([...noSitemap].sort());
+  });
+
+  it("distingue a fundação, a mudança para a Vila Bruna e a área de atendimento", () => {
+    for (const arquivo of [txt, completo]) {
+      expect(arquivo).toContain("2002, em Pirituba");
+      expect(arquivo).toContain("janeiro de 2024 está na Vila Bruna");
+      expect(arquivo).toContain("toda a cidade de São Paulo");
     }
   });
 
@@ -134,14 +158,30 @@ describe("paridade /llms.txt x sitemap (SEO-08)", () => {
 });
 
 describe("/llms-full.txt", () => {
-  const completo = gerarLlmsFullTxt();
+  const secoes = new Map(
+    completo
+      .split(/^## /mu)
+      .slice(1)
+      .map((bloco) => [/^URL: (\S+)$/mu.exec(bloco)?.[1], bloco] as const),
+  );
+
+  it("a seção de convênios lista as operadoras e orienta a confirmar a cobertura", () => {
+    const secao = secoes.get(`${SITE_URL}/convenios`);
+    for (const c of CONVENIOS_SITE) expect(secao).toContain(c.nome);
+    expect(secao).toContain("cobertura");
+  });
 
   it("traz o texto integral dos artigos indexáveis e o resumo de cada tratamento", () => {
     for (const a of ARTIGOS) {
       if (!paginaIndexavel(`/conteudo/${a.slug}`)) continue;
-      expect(completo).toContain(a.respostaDireta);
-      expect(completo).toContain(a.quandoProcurarAvaliacao);
-      expect(completo).toContain(`${SITE_URL}/conteudo/${a.slug}`);
+      const caminho = `/conteudo/${a.slug}`;
+      const secao = secoes.get(SITE_URL + caminho);
+      expect(secao).toContain(a.respostaDireta);
+      expect(secao).toContain(a.quandoProcurarAvaliacao);
+      for (const ref of a.referencias) expect(secao).toContain(ref.url);
+      for (const faq of bibliotecaPublicada[caminho]?.perguntas ?? []) {
+        expect(completo.includes(`### ${faq.pergunta}\n`), caminho).toBe(false);
+      }
     }
     for (const t of TRATAMENTOS) expect(completo).toContain(`${SITE_URL}/tratamentos/${t.slug}`);
   });
@@ -150,19 +190,26 @@ describe("/llms-full.txt", () => {
     expect(completo).not.toMatch(/R\$\s?\d/u);
   });
 
-  it("reproduz as perguntas, os textos e as fontes da biblioteca das páginas indexáveis", () => {
+  it("reproduz os materiais complementares em suas páginas, inclusive as respostas em /duvidas", () => {
     const caminhos = new Set(paginasCanonicas().map((p) => p.caminho));
+    const artigos = new Set(ARTIGOS.map((a) => `/conteudo/${a.slug}`));
     for (const [caminho, pagina] of Object.entries(bibliotecaPublicada)) {
       expect(caminhos, caminho).toContain(caminho);
-      if (!paginaIndexavel(caminho)) continue;
+      if (!paginaIndexavel(caminho) || artigos.has(caminho)) continue;
+      const url = SITE_URL + (caminho === "/" ? "/duvidas" : caminho);
+      const bloco = secoes.get(url) ?? "";
       for (const faq of pagina.perguntas) {
-        expect(completo.includes(`### ${faq.pergunta}\n${faq.resposta}`), faq.pergunta).toBe(true);
-        for (const fonte of faq.fontes) expect(completo.includes(fonte), fonte).toBe(true);
+        if (caminho === "/" && /cookie/iu.test(faq.pergunta)) {
+          expect(bloco).not.toContain(faq.pergunta);
+          continue;
+        }
+        expect(bloco.includes(`### ${faq.pergunta}\n${faq.resposta}`), faq.pergunta).toBe(true);
+        for (const fonte of faq.fontes) expect(bloco.includes(fonte), fonte).toBe(true);
       }
       for (const texto of pagina.textos) {
-        expect(completo.includes(texto.introducao), texto.titulo).toBe(true);
+        expect(bloco.includes(texto.introducao), texto.titulo).toBe(true);
         for (const secao of texto.secoes)
-          expect(completo.includes(secao.texto), secao.titulo).toBe(true);
+          expect(bloco.includes(secao.texto), secao.titulo).toBe(true);
       }
     }
   });

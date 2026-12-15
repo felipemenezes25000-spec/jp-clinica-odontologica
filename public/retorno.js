@@ -94,6 +94,7 @@
       JSON.stringify({
         nome: pessoa,
         telefone: numero,
+        canalPreferido: "ligacao",
         mensagem: "Solicito uma ligação da recepção pelo formulário do site.",
         url: location.pathname,
         empresa: form.elements.empresa.value,

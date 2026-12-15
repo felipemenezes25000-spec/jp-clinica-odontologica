@@ -96,6 +96,7 @@ test("toque duplo gera um único pedido, sem compartilhar dados com o WhatsApp",
     {
       nome: "Teste Automatizado",
       telefone: "(11) 91234-5678",
+      canalPreferido: "ligacao",
       mensagem: expect.stringMatching(/ligação/iu),
       url: "/",
       empresa: "",

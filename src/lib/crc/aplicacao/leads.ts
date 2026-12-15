@@ -56,6 +56,7 @@ export type Atribuicao = {
   gclid: string | null;
   fbclid: string | null;
   landingPage: string | null;
+  apenasCaminho?: true;
 };
 
 /**
@@ -76,6 +77,9 @@ export function deduzirOrigem(a: Atribuicao): OrigemLead {
   if (fonte.includes("face") || fonte.includes("meta") || fonte.includes("fb")) return "META";
   if (fonte.includes("whats") || fonte.includes("wa")) return "WHATSAPP";
   if (fonte.includes("indic")) return "INDICACAO";
+
+  // O formulário envia só o caminho. Sem a URL original, não sabemos o canal de aquisição.
+  if (a.apenasCaminho) return "SITE";
 
   // Veio do site sem parâmetro nenhum: é orgânico ou tráfego direto. Os dois
   // são "não pagou por este clique", que é a distinção que importa no
@@ -104,6 +108,7 @@ export function lerAtribuicao(url: string | null): Atribuicao {
     landingPage: null,
   };
   if (url === null || url.length === 0) return vazia;
+  if (url === "/") return { ...vazia, landingPage: "/", apenasCaminho: true };
 
   try {
     const u = new URL(url);
@@ -141,6 +146,7 @@ export type NovoLead = {
   telefone: string | null;
   email: string | null;
   atribuicao: Atribuicao;
+  canalPreferido?: "ligacao";
   /** Texto livre do formulário, quando houver. */
   mensagem?: string | null;
 };
@@ -202,6 +208,7 @@ export async function registrarLead(dados: NovoLead): Promise<ResultadoLead> {
       nome: dados.nome,
       origem: deduzirOrigem(dados.atribuicao),
       mensagem: dados.mensagem ?? null,
+      ...(dados.canalPreferido === "ligacao" ? { canalPreferido: dados.canalPreferido } : {}),
     },
     fingerprint: `lead.created:${leadId}`,
   });

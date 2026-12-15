@@ -3,7 +3,6 @@ from pathlib import Path
 from html import escape as e,unescape
 from urllib.parse import quote
 import json,re,subprocess
-from hashlib import sha256
 from visuals import procedure, alt, topicpic, guide_alt, catalog_pic, illustration, aligner_pic, HOME_ART, SUPPORT
 from editorial import dimensions, PATHS, CATEGORIES, OTHER, size, DESCRICOES_TRATAMENTOS, DESCRICOES_GUIAS
 D=Path('dist')
@@ -56,7 +55,7 @@ def photo(name,alt='',cl='',loading='lazy'):return f'<img loading="{loading}" de
 def logo():
  return ('<a href="/" class="brand" aria-label="JP Clínica Integrada Odontológica, página inicial">'
          '<img src="/assets/logo-jp.svg" alt="JP Clínica Odontológica" width="215" height="74"></a>')
-def whatsapp(msg):return 'https://wa.me/5511976165117?text='+quote('Olá, JP! '+msg)
+def whatsapp(msg):return 'https://wa.me/5511976165117?text='+quote('Olá! Vim pelo site da JP. '+msg)
 def wa(name='Agendar pelo WhatsApp',cl='solid',msg='Gostaria de agendar uma avaliação. Quais são os horários disponíveis?'):
  return f'<a href="{whatsapp(msg)}" {EXT} class="btn {cl}">{ic("wa",23)}{name}</a>'
 def link(url,t,cl='line',icon=''):
@@ -100,7 +99,7 @@ people=[
 ('leonardo-aversa','Dr. Leonardo Aversa','Cirurgião-dentista','CROSP 168.921'),
 ('natalia-lopes','Dra. Natália Lopes','Fisioterapeuta · ATM e osteopatia','CREFITO-3 259428-F')]
 spaces=[('consultorio-1','Consultório principal'),('recepcao','Recepção'),('consultorio-implantes-2','Sala de atendimento'),('esterilizacao','Sala de esterilização'),('equipamento','Equipamentos'),('escritorio','Escritório'),('cantinho-cafe','Cantinho do café'),('consultorio-janela','Consultório com luz natural'),('consultorio-bancada','Bancada de trabalho'),('consultorio-cadeira-lilas','Consultório com cadeira lilás'),('entrada-clinica','Entrada da JP'),('fachada-2026','Fachada da clínica')]
-ins=[('SulAmérica','sulamerica.webp','https://portal.sulamericaseguros.com.br/odonto/'),('Porto Seguro','porto-seguro.svg','https://wwws.portoseguro.com.br/rederef/redereferenciada.aspx?CONSULTA=ODONTO'),('Bradesco Dental','bradesco.svg','https://portal.bradescodental.com.br/rede-credenciada'),('OdontoPrev','odontoprev.svg','https://beneficiario.odontoprev.com.br/rede-credenciada'),('Dental Par','dental-par.webp','https://dentalpar.com.br/portal-do-beneficiario/'),('Rede Brazil Dental','rede-brazil-dental.svg','https://www.brazildental.com.br/bd-connect'),('Sempre Odonto','sempre-odonto.webp','https://www.sempreodonto.com.br/rede.asp'),('Odonto Empresas','odonto-empresas.svg','https://www.odontoempresas.com.br/wp-content/uploads/2024/11/157-Guia-beneficiario-padrao.pdf')]
+ins=[('SulAmérica','sulamerica.webp','https://portal.sulamericaseguros.com.br/odonto/'),('Porto Seguro','porto-seguro.svg','https://wwws.portoseguro.com.br/rederef/redereferenciada.aspx?CONSULTA=ODONTO'),('Bradesco','bradesco.svg','https://portal.bradescodental.com.br/rede-credenciada'),('OdontoPrev','odontoprev.svg','https://beneficiario.odontoprev.com.br/rede-credenciada'),('Dental Par','dental-par.webp','https://dentalpar.com.br/portal-do-beneficiario/'),('Rede Brazil Dental','rede-brazil-dental.svg','https://www.brazildental.com.br/bd-connect'),('Sempre Odonto','sempre-odonto.webp','https://www.sempreodonto.com.br/rede.asp'),('Odonto Empresas','odonto-empresas.svg','https://www.odontoempresas.com.br/wp-content/uploads/2024/11/157-Guia-beneficiario-padrao.pdf')]
 def nav():
  return f'''<a class="skip" href="#principal">Pular para o conteúdo</a>
  <header id="top"><div class="wrap navinner">{logo()}
@@ -242,10 +241,6 @@ def page(path,title,desc,body,faq=None,extra=None,img='parque',typ='',collection
  {early}<link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/ital.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/olympus.css"><script defer src="/signals.js"></script><script defer src="/site.js"></script><script defer src="/retorno.js"></script><script defer src="/studio.js"></script>
  <script type="application/ld+json">{js({"@context":"https://schema.org","@graph":tree})}</script></head>
  <body class="{'home' if home else 'inner'} {typ}">{nav()}<main id="principal">{body}</main>{foot()}{bookmodal()}</body></html>'''
- # Código estável da página. Nunca identifica a pessoa ou a sessão.
- code=sha256(path.encode()).hexdigest()[:6].upper()
- full=full.replace('<body class=',f'<body data-origin="{code}" class=')
- full=re.sub(r'href="https://wa.me/5511976165117[?]text=[^"]+',lambda m:m.group(0)+quote(' (Site JP · '+code+')'),full)
  if home or path==IV:
   full=full.replace('</head>','<link rel="stylesheet" href="/invisalign.css"><script defer src="/invisalign.js"></script></head>')
  if path==IV:
@@ -264,7 +259,7 @@ def page(path,title,desc,body,faq=None,extra=None,img='parque',typ='',collection
  urls.append(path)
 def hero():
  scenes=[
-  ('luz','Seu sorriso,','por inteiro.','Desde 2002 na Freguesia do Ó, a JP atende famílias de toda a cidade de São Paulo.','Conheça a clínica'),
+  ('luz','Seu sorriso,','por inteiro.','Fundada em 2002, a JP recebe hoje na Freguesia do Ó famílias de toda São Paulo.','Conheça a clínica'),
   ('abraco','A primeira','lembrança.','Na primeira visita, a criança conhece a cadeira e a equipe no seu próprio tempo.','Odontopediatria'),
   ('instante','O prazer de','saborear.','Conheça as opções de próteses e implantes para voltar a mastigar com conforto.','Implantes e próteses')]
  pictures=words=descriptions=''
@@ -438,7 +433,7 @@ def ways():
  return f'''<section class="wrap ways" id="como-funciona">{join(f'<a href="{p}">{ic(k,25)}<div><h3>{title}</h3><p>{s}</p></div></a>' for k,p,title,s in [('cal','/primeira-consulta','Primeira consulta','Como se preparar'),('pin','/atendimento-acessivel','Atendimento acessível','Combine as adaptações'),('clock','/urgencia-odontologica','Precisa de urgência?','Horários e orientações')])}</section>'''
 IV='/tratamentos/alinhadores-transparentes'
 IV_MEDIA='/assets/invisalign/'
-IV_BOOK='Conheci a página de Invisalign® da JP. Gostaria de agendar uma avaliação com a Dra. Amanda. Quais horários estão disponíveis?'
+IV_BOOK='Gostaria de agendar uma avaliação com a Dra. Amanda. Quais horários estão disponíveis?'
 BITES=[
  ('crowded-teeth','Apinhamento','Quando falta espaço na arcada, alguns dentes ficam girados ou sobrepostos. Observe os dentes da frente no vídeo.'),
  ('gap-teeth','Diastema','É o espaço entre dois dentes. Nesta simulação, o intervalo aparece entre os incisivos superiores.'),
@@ -460,7 +455,7 @@ def film(name,title,kind):
  </div><a class="iv-file" href="{IV_MEDIA}{name}.mp4" hidden>Assistir em outra aba</a></div>'''
 def invis_cover(home=False):
  tag='h2' if home else 'h1'
- go=link(IV,'Conhecer o tratamento','iv-book') if home else wa('Agendar avaliação','iv-book',IV_BOOK)
+ go=link(IV,'Conhecer o tratamento','iv-book') if home else wa('Agendar avaliação','iv-book')
  title='Seu sorriso <em>em movimento.</em>' if home else 'Alinhadores <em>transparentes.</em>'
  copy='Conheça a Dra. Amanda, credenciada no sistema Invisalign®, e explore oito simulações de como os alinhadores movimentam os dentes.' if home else 'Na JP, a Dra. Amanda avalia sua mordida e explica se os alinhadores removíveis Invisalign® são uma opção para você.'
  media=('<div class="iv-flow iv-product" aria-hidden="true"><i></i><i></i><i></i>'+photo('invisalign/transparencia')+'</div>') if home else film("flower","Alinhador Invisalign® em detalhe, encaixe e estojo","iv-flow")
@@ -516,7 +511,7 @@ def aligners_page(d):
 FAQ=C['home']['faq']
 FAQ[0]=['Como marco uma avaliação na JP Clínica?','Fale com a recepção pelo WhatsApp ou ligue para (11) 97616-5117 ou (11) 3975-9902, de segunda a sexta, das 8h às 18h. Aguarde a confirmação do dia e do horário pela equipe.']
 shortfaq=[FAQ[i] for i in (0,9,7,4,10,1)]
-page('/','Dentista na Freguesia do Ó, SP | JP Clínica Odontológica','Na Freguesia do Ó desde 2002, a JP atende pacientes de toda São Paulo. Conheça a equipe, o Invisalign®, o clareamento dental e os implantes dentários.',hero()+prioridades()+insurance()+featured()+invis_cover(True)+journey()+implant(True)+clareamento()+clinic()+team()+voices()+f'<div id="atendimento">{ways()}</div>'+guidepromo()+faqsection(shortfaq)+contact()+tourmodal(),img='luz')
+page('/','Dentista na Freguesia do Ó, SP | JP Clínica Odontológica','Clínica odontológica na Freguesia do Ó com atendimento a pacientes de toda São Paulo. Conheça a equipe, o Invisalign®, o clareamento dental e os implantes.',hero()+prioridades()+insurance()+featured()+invis_cover(True)+journey()+implant(True)+clareamento()+clinic()+team()+voices()+f'<div id="atendimento">{ways()}</div>'+guidepromo()+faqsection(shortfaq)+contact()+tourmodal(),img='luz')
 def intro(tag,h1,text,ctas='',parent=None):
  art={'Tratamentos':'revista/g248','Convênios':'consultorio-bancada','Primeira consulta':'editorial-0','Acessibilidade':'entrada-clinica','Banco de talentos':'escritorio','Perguntas frequentes':'visita-3','Guias':'editorial-3','Urgência':'revista/c248'}.get(tag)
  textblock=f'{trail(tag,parent)}<h1>{h1}</h1><p>{text}</p>{ctas}'
@@ -562,7 +557,6 @@ for i,(k,(n,cat,sub)) in enumerate(treats.items()):
   aligners_page(d)
   continue
  pic=procedure(k)
- msg=f'Conheci a página de {n} no site da JP. Gostaria de saber sobre a avaliação e os horários disponíveis.'
  highlights=join(f'<div><h3>{h}</h3><p>{s}</p></div>' for h,s in zip(('Para quem','Na consulta','Depois da avaliação'),PATHS[k]))
  overview=f'<section class="overview"><div class="wrap">{label("O que esperar")}<h2>O cuidado <em>por etapas.</em></h2><div class="milestones">{highlights}</div></div></section>'
  if i==6:
@@ -570,7 +564,7 @@ for i,(k,(n,cat,sub)) in enumerate(treats.items()):
   overview+='<div class="wrap family-links">'+link('/primeira-consulta','Como se preparar para a consulta','line','book')+'</div>'
  lead=d['lead']
  title=d['title'].split(' na Freguesia')[0].replace('transpa\u00adrentes','transparentes')
- view=f'''<section class="tintro wrap"><div>{trail(n,("/tratamentos","Tratamentos"))}{label("Freguesia do Ó · São Paulo")}<h1>{title}</h1><p>{lead}</p>{wa('Agendar avaliação',msg=msg)}<a class="toc-link" href="#faq">Dúvidas frequentes</a></div><div class="tphoto">{photo(pic,alt(k),loading="eager")}</div></section>'''
+ view=f'''<section class="tintro wrap"><div>{trail(n,("/tratamentos","Tratamentos"))}{label("Freguesia do Ó · São Paulo")}<h1>{title}</h1><p>{lead}</p>{wa('Agendar avaliação')}<a class="toc-link" href="#faq">Dúvidas frequentes</a></div><div class="tphoto">{photo(pic,alt(k),loading="eager")}</div></section>'''
  video=''
  if (D/'assets'/(k+'-filme.mp4')).exists():
   video=f'''<figure><video controls muted playsinline preload="none" poster="/assets/{k}-filme.webp" src="/assets/{k}-filme.mp4" aria-label="Vídeo sobre {n}"></video><figcaption>Vídeo ilustrativo sobre {n.lower()}. A indicação e as etapas dependem da avaliação individual.</figcaption></figure>'''
@@ -639,10 +633,10 @@ def guides():
   page(path,d['title']+' | JP Clínica',schema['description'],body,fq,schema,topicpic(d),'articlepage')
 guides()
 def insurers():
- body=intro('Convênios','Seu convênio <em>na JP.</em>','Atendemos pelo particular e por oito convênios. Confira a rede do seu produto e confirme com a recepção quais procedimentos têm cobertura.')
+ body=intro('Convênios','Seu convênio <em>na JP.</em>','Atendemos pelo particular e por oito convênios. Informe à recepção o nome do plano que consta na sua carteirinha e confirme a cobertura do procedimento com a operadora.')
  body+='<section class="wrap insgrid">'
  for nm,file,url in ins:
-  body+=f'''<article id="{file.split('.')[0]}"><img src="/assets/{file}" alt="{nm}"><h2>{nm}</h2><a class="uline" href="{url}" {EXT}>Consultar a operadora</a>{wa('Conferir meu plano',msg='Gostaria de confirmar se o meu plano '+nm+' é atendido e como verificar a cobertura.')}</article>'''
+  body+=f'''<article id="{file.split('.')[0]}"><img src="/assets/{file}" alt="{nm}"><h2>{nm}</h2><a class="uline" href="{url}" {EXT}>Consultar a operadora</a>{wa('Conferir meu plano',msg='Gostaria de confirmar se o meu plano é atendido e como verificar a cobertura.')}</article>'''
  body+='</section>'
  body+=f'''<section class="wrap section priv"><h2>Prefere o <em>particular?</em></h2><p>Converse com a recepção sobre a consulta e as formas de pagamento. O dentista explica as opções de tratamento depois da avaliação.</p>{wa('Falar com a recepção',msg='Quero saber como funciona o atendimento particular.')}</section>'''
  page('/convenios','Convênios odontológicos na Freguesia do Ó | JP Clínica','SulAmérica, Porto Seguro, Bradesco, OdontoPrev, Dental Par, Rede Brazil Dental, Sempre Odonto e Odonto Empresas. Consulte seu plano.',body+band(),img='consultorio-bancada')

@@ -40,9 +40,10 @@ function conferirDescoberta(caminho: string) {
 describe("Biblioteca da JP", () => {
   // A revisão comunicada por Felipe em 12/12/2026 refere-se aos lotes originais.
   // Estes hashes registram o recorte editorial da versão 6 e a distribuição por página.
-  it("mantém os textos e as respostas publicados na versão 6", () => {
+  // Em 15/12/2026, a orientação administrativa sobre o Bradesco passou a seguir o cadastro da JP.
+  it("mantém a versão 6 com a orientação atualizada sobre o Bradesco", () => {
     expect(createHash("sha256").update(JSON.stringify(base)).digest("hex")).toBe(
-      "628f361690d52e6833e0fa3670dba77bd545d55371fe749483372be8ddcfbdc4",
+      "8c034cfd66d73ab7ac3074ba0e22e239b0376c2f30b110dc6587871fc55f9140",
     );
     expect(createHash("sha256").update(JSON.stringify(loteAlinhadores)).digest("hex")).toBe(
       "8be8a7b06fedcd545ae9c755092b6405f8ac5d8184de2e3050039bc46d7dc8b1",

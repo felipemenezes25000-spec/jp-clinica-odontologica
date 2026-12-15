@@ -537,6 +537,21 @@ test.describe("sinais locais das páginas públicas", () => {
     return page.evaluate(() => (window as unknown as { sinais: Record<string, unknown>[] }).sinais);
   }
 
+  test("somente ligações para a JP contam como contato telefônico", async ({ page }) => {
+    await page.goto("/urgencia-odontologica");
+    const ligacoes = async () => (await sinais(page)).filter((s) => s["event"] === "click_phone");
+    // O beforeEach cancela a navegação de todos os links telefônicos.
+    await page.locator('a[href="tel:192"]').first().dispatchEvent("click");
+    expect(await ligacoes()).toHaveLength(0);
+    for (const telefone of ["+5511976165117", "+551139759902"]) {
+      await page
+        .locator('footer a[href="tel:' + telefone + '"]')
+        .first()
+        .dispatchEvent("click");
+    }
+    expect(await ligacoes()).toHaveLength(2);
+  });
+
   test("a página orgânica não identifica o tratamento nem grava parâmetros de campanha", async ({
     page,
   }) => {

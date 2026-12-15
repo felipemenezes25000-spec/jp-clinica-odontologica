@@ -56,7 +56,9 @@
       const extra = { placement: place(el) };
       if (el.matches(".navcta")) send("click_schedule", extra);
       else if (el.matches('a[href^="https://wa.me/"]')) send("click_whatsapp", extra);
-      else if (el.matches('a[href^="tel:"]')) send("click_phone", extra);
+      // O link do SAMU na página de urgência não representa um contato com a clínica.
+      else if (el.matches('a[href="tel:+5511976165117"],a[href="tel:+551139759902"]'))
+        send("click_phone", extra);
       else if (el.matches("[data-tour]")) send("open_tour", extra);
       else if (el.matches("[data-bio]")) send("open_profile", extra);
     },

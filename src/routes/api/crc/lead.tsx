@@ -144,9 +144,8 @@ export const Route = createFileRoute("/api/crc/lead")({
             telefone: texto("telefone", 40),
             email: texto("email", 200),
             mensagem: texto("mensagem", 1000),
-            // A URL de origem vem da página, porque é ela que conhece os
-            // parâmetros de campanha. O `referer` não serve: ele diz de onde a
-            // pessoa veio, não com quais parâmetros ela chegou.
+            ...(o["canalPreferido"] === "ligacao" ? { canalPreferido: "ligacao" } : {}),
+            // O pedido de ligação informa só o caminho da página, sem parâmetros de campanha.
             atribuicao: lerAtribuicao(texto("url", 1000)),
           });
 

@@ -27,7 +27,7 @@ const DESCRICAO = descricaoLocal(
   "Quais dados a JP Clínica Integrada Odontológica recebe pelo site, para que são usados e por quanto tempo.",
   "Saiba como exercer seus direitos pela LGPD.",
 );
-const ATUALIZADA_EM = "8 de setembro de 2026";
+const ATUALIZADA_EM = "15 de dezembro de 2026";
 
 /*
  * Os títulos moram numa lista só: o sumário e as seções leem dela, então um
@@ -222,9 +222,10 @@ function PoliticaDePrivacidade() {
 
             <Secao id="dados-recebidos">
               <p>
-                O formulário solicita seu nome e telefone para a recepção responder ao contato. O
-                botão abre o WhatsApp com uma saudação. Na conversa, você escolhe o que compartilhar
-                com a clínica.
+                Para pedir uma ligação, informe seu nome e telefone. A recepção recebe o pedido para
+                retornar por telefone. Se preferir o WhatsApp, você pode abrir uma conversa com uma
+                saudação ou revisar as preferências de atendimento antes de abrir o aplicativo. Você
+                decide se envia a mensagem.
               </p>
               <p>
                 No portal de carreiras, são tratados os dados informados na candidatura e os dados
@@ -241,15 +242,14 @@ function PoliticaDePrivacidade() {
                 funciona igual com a medição ligada ou desligada.
               </p>
               <p>
-                Na primeira visita, um aviso pergunta se você aceita. Até a resposta, os sinais de
-                publicidade e de análise ficam <strong>desativados por padrão</strong> (Google
-                Consent Mode). Se você recusar, eles permanecem desativados. A sua escolha fica
-                guardada no seu próprio navegador.
+                Nas páginas que usam essa medição, um aviso pergunta se você aceita. Até a resposta,
+                os sinais de publicidade e de análise ficam <strong>desativados por padrão</strong>{" "}
+                (Google Consent Mode). Se você recusar, eles permanecem desativados. A sua escolha
+                fica guardada no seu próprio navegador.
               </p>
               <p>
-                Para rever a decisão a qualquer momento, use o link <strong>“Rever cookies”</strong>{" "}
-                no rodapé de qualquer página — ele apaga a escolha guardada e o aviso volta a
-                perguntar.
+                Depois de escolher, use o botão <strong>“Rever cookies”</strong> no rodapé desta
+                página para apagar a preferência salva neste navegador e abrir novamente o aviso.
               </p>
               <p>
                 Nas páginas institucionais elegíveis, a medição depende da sua escolha. O site
@@ -284,9 +284,9 @@ function PoliticaDePrivacidade() {
 
             <Secao id="dados-sensiveis">
               <p>
-                O campo de mensagem do formulário é livre. Por isso, recomendamos que você não envie
-                exames, diagnósticos, documentos médicos ou detalhes de saúde que não sejam
-                necessários para pedir o primeiro contato.
+                Para pedir uma ligação, bastam seu nome e telefone. Ao iniciar uma conversa pelo
+                WhatsApp, evite enviar exames, diagnósticos, documentos médicos ou detalhes de saúde
+                desnecessários para o primeiro contato.
               </p>
               <p>
                 Se você decidir informar algum dado sensível para explicar sua solicitação, a

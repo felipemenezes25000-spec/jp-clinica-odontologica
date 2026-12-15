@@ -59,6 +59,17 @@ describe("POST /api/crc/lead", () => {
     const r = await enviar({ nome: "Maria", telefone: "11976165117" });
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({ ok: true, recebido: true });
+    expect(m.registrarLead.mock.calls[0]?.[0]).not.toHaveProperty("canalPreferido");
+  });
+
+  it("só repassa a preferência explícita por ligação", async () => {
+    const pedido = { nome: "Teste", telefone: "11912345678", url: "/" };
+    await enviar({ ...pedido, canalPreferido: "ligacao" });
+    expect(m.registrarLead).toHaveBeenCalledWith(
+      expect.objectContaining({ canalPreferido: "ligacao" }),
+    );
+    await enviar({ ...pedido, canalPreferido: ["ligacao"], mensagem: "ligacao" });
+    expect(m.registrarLead.mock.calls[1]?.[0]).not.toHaveProperty("canalPreferido");
   });
 
   it("falha ao gravar responde 503 e o corpo não contém o texto do erro", async () => {
@@ -83,6 +94,9 @@ describe("POST /api/crc/lead", () => {
   it("duplicata e campo-armadilha respondem 200 sem gravar de novo", async () => {
     m.registrarLead.mockResolvedValue({ criado: false, motivo: "duplicado" });
     expect((await enviar({ nome: "Maria", telefone: "1" })).status).toBe(200);
+    const rLigacao = await enviar({ nome: "Teste", telefone: "1", canalPreferido: "ligacao" });
+    expect(rLigacao.status).toBe(200);
+    expect(await rLigacao.json()).toEqual({ ok: true, recebido: true });
     m.registrarLead.mockClear();
     const r = await enviar({ nome: "Bot", empresa: "ACME" });
     expect(r.status).toBe(200);

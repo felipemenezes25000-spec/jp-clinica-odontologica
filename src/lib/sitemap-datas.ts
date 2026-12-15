@@ -27,10 +27,10 @@ export const DATAS_DO_SITEMAP: Readonly<Record<string, { lastmod: string; assina
   "/tratamentos/harmonizacao-orofacial": { lastmod: "2026-12-15", assinatura: "10b56797825afb" },
   "/sobre": { lastmod: "2026-12-15", assinatura: "06fbc0027fd48c" },
   "/como-chegar": { lastmod: "2026-12-15", assinatura: "0c73bf7fe14756" },
-  "/convenios": { lastmod: "2026-12-13", assinatura: "0c0ff44c093d87" },
+  "/convenios": { lastmod: "2026-12-15", assinatura: "12e4ac94ae6fa8" },
   "/duvidas": { lastmod: "2026-12-15", assinatura: "1d2b6ffa42aec0" },
   "/urgencia-odontologica": { lastmod: "2026-12-15", assinatura: "0107739c03236e" },
-  "/politica-de-privacidade": { lastmod: "2026-12-13", assinatura: "0bb9c6312c6f74" },
+  "/politica-de-privacidade": { lastmod: "2026-12-15", assinatura: "1a25fb2e7e6e26" },
 };
 
 /** Data de inclusão das mídias, separada da data da revisão clínica do guia. */

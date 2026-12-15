@@ -391,7 +391,7 @@ for (const form of all("[data-schedule]")) {
       plan = mode.value,
       period = form.elements.period.value;
     const text = [
-      "Olá, JP!",
+      "Olá! Vim pelo site da JP.",
       reason === "Conversa com a recepção"
         ? "Gostaria de conversar com a recepção."
         : reason === "Retorno"
@@ -406,7 +406,6 @@ for (const form of all("[data-schedule]")) {
         ? "Tenho flexibilidade de horário."
         : "Prefiro o período da " + period.toLowerCase() + ".",
       "Quais horários estão disponíveis?",
-      "(Site JP · " + body.dataset.origin + ")",
     ].join(" ");
     $("p", preview).textContent = text;
     target.href = form.action + "?text=" + encodeURIComponent(text);
