@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { AVALIACOES, avaliacoesConferidasEm, notaBR } from "./jp";
+import {
+  AVALIACOES_CINCO_ESTRELAS,
+  MENSAGEM_WHATSAPP,
+  PUBLICAR_DEPOIMENTOS,
+} from "./depoimentos-home";
 import { paginaOlympus } from "./olympus";
 import indexaveis from "./conteudo/indexaveis.json";
 import { DESTINOS_PUBLICADOS } from "./conteudo/destinos-publicados";
@@ -96,6 +101,24 @@ describe("Rotas do site da JP", () => {
     expect(html).toContain(`<b>${notaBR}</b>`);
     expect(html.split(`${AVALIACOES.total} avaliações no Google`)).toHaveLength(4);
     expect(html).toContain(`Consulta em ${avaliacoesConferidasEm}`);
+  });
+
+  it("separa a mensagem de WhatsApp das avaliações de cinco estrelas na home", async () => {
+    const html = await requisicao("/")!.text();
+    const secao = html.split('id="depoimentos"')[1]!.split("</section>")[0]!;
+    if (!PUBLICAR_DEPOIMENTOS) {
+      expect(secao).not.toContain("<blockquote>");
+      return;
+    }
+    const [destaque, google] = secao.split("Avaliações de 5 estrelas no Google");
+    expect(destaque).toContain(MENSAGEM_WHATSAPP.autor);
+    expect(destaque).toContain(MENSAGEM_WHATSAPP.texto);
+    expect(destaque).toContain("Mensagem pelo WhatsApp");
+    expect(google).not.toContain(MENSAGEM_WHATSAPP.autor);
+    for (const { autor, texto } of AVALIACOES_CINCO_ESTRELAS) {
+      expect(google).toContain(autor);
+      expect(google).toContain(texto);
+    }
   });
 
   it("responde HEAD sem transferir o HTML", async () => {
