@@ -17,8 +17,10 @@ import {APROVACOES} from '../src/lib/conteudo/aprovacoes.ts';
 import {DESTINOS_PUBLICADOS} from '../src/lib/conteudo/destinos-publicados.ts';
 import {INDICE_DE_ARTIGOS} from '../src/lib/conteudo/indice.ts';
 import {linksContextuais} from '../src/lib/conteudo/links-contextuais.ts';
+import {PUBLICAR_DEPOIMENTOS, MENSAGEM_WHATSAPP, AVALIACOES_CINCO_ESTRELAS} from '../src/lib/depoimentos-home.ts';
 const artigos = new Set(INDICE_DE_ARTIGOS.map(a => a.slug));
 console.log(JSON.stringify({
+ voices: PUBLICAR_DEPOIMENTOS ? {message: MENSAGEM_WHATSAPP, reviews: AVALIACOES_CINCO_ESTRELAS} : null,
  published: Object.fromEntries(APROVACOES.filter(a => artigos.has(a.slug)).map(a => ['/conteudo/'+a.slug, a.publicadoEm])),
  reviewed: Object.fromEntries(DESTINOS_PUBLICADOS.map(d => [d.caminho, d.revisadoEm])),
  links: linksContextuais
@@ -356,10 +358,27 @@ def journey():
  <div class="film">{covers}<div class="filmnav"><h2>Sua visita à JP</h2><div class="cuts">{links}</div></div></div>
  <div class="chapters">{steps}</div></section>'''
 def voices():
- return f'''<section class="testimonials" id="depoimentos">{photo("mar","Retrato ilustrativo","widesmile")}<div class="wrap">
- <div class="scoreboard">{label("Avaliações no Google")}<h2>Quem já <em>veio à JP.</em></h2>
- <div class="gradeblock"><b>{nota}</b><div>{stars()}<p>{total} avaliações no Google</p></div></div>
- <a class="btn ghost" {EXT} href="{MAP}">{G}Ler avaliações</a><small>Consulta em {consulta}</small></div></div></section>'''
+ data=catalog['voices']
+ heading=f'''{label("Depoimentos" if data else "Avaliações no Google")}<h2 id="vozes-jp">Quem já <em>veio à JP.</em></h2>'''
+ score=f'''<div class="gradeblock"><b>{nota}</b><div>{stars()}<p>{total} avaliações no Google</p></div></div>
+ <a class="btn ghost" {EXT} href="{MAP}">{G}Ler avaliações</a><small>Consulta em {consulta}</small>'''
+ if not data:
+  return f'''<section class="testimonials" id="depoimentos">{photo("mar","Retrato ilustrativo","widesmile")}<div class="wrap"><div class="scoreboard">{heading}{score}</div></div></section>'''
+ message=data['message']
+ reviews=join(f'''<figure><blockquote>“{e(r['texto'])}”</blockquote><figcaption>{e(r['autor'])}</figcaption></figure>''' for r in data['reviews'])
+ return f'''<section class="testimonials voices" id="depoimentos" aria-labelledby="vozes-jp"><div class="wrap">
+ <div class="voices-lead"><div class="voices-title">{heading}</div>
+ <figure class="patient-note">
+ <span aria-hidden="true">“</span>
+ <blockquote>{e(message['texto'])}</blockquote>
+ <figcaption><strong>{e(message['autor'])}</strong><span>{ic("wa",17)}Mensagem pelo WhatsApp</span>
+ <svg class="note-heart" aria-hidden="true" viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M3 43Q27 45 51 30C42 9 58 4 64 23C76 -10 99 4 80 23Q72 31 58 40Q47 35 51 30Q72 41 101 28"/></svg></figcaption>
+ </figure>
+ <div class="scoreboard">{score}</div></div>
+ <div class="voices-google"><h3>Avaliações de 5 estrelas no Google</h3>
+ <div class="voices-list">{reviews}</div></div>
+ </div></section>'''
 def team(roster=False):
  profiles=[
  'Formada em 2001 pela Faculdade de Odontologia de Araçatuba, da UNESP. Fundou a clínica com Jeferson Barbosa em 2002 e é a responsável técnica da JP.',

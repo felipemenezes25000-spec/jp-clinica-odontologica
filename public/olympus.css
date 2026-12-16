@@ -235,6 +235,35 @@ footer .footgrid a.brand{width:min(214px,100%);margin-bottom:8px}
 }
 
 
+/* Depoimento recebido pela clínica e trechos da ficha pública. */
+.voices{padding-block:clamp(60px,6.2vw,108px);background:var(--deep)}
+.voices:before{display:none}
+.voices-lead{display:grid;grid-template-columns:2fr 3fr;column-gap:5%;align-items:center}
+.voices-title{align-self:end}
+.voices .scoreboard{width:auto;padding:0;align-self:start}
+.patient-note{grid-area:1/2/3/3;padding:clamp(30px,3.8vw,70px);background:var(--paper);color:var(--ink);border-radius:var(--radius)}
+.patient-note>span{display:block;font:italic 400 7.5rem/.95 Instrument,Georgia,serif;height:48px;color:var(--green);margin-left:-.08em}
+.patient-note blockquote{font:italic 400 clamp(2rem,2.8vw,3.25rem)/1.09 Instrument,Georgia,serif;letter-spacing:-.018em;text-wrap:pretty}
+.patient-note figcaption{margin-top:28px;display:grid;grid-template-columns:1fr auto;align-items:center}
+.note-heart{grid-area:1/2/3/3;color:var(--green);width:clamp(52px,7vw,104px)}
+.patient-note strong{font-size:1.1rem;font-weight:620;letter-spacing:-.02em}
+.patient-note figcaption span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.9rem}
+.voices-google{margin-top:clamp(42px,4.5vw,80px)}
+.voices-google h3{display:flex;align-items:center;gap:22px;font-size:1rem;letter-spacing:0;color:var(--accent2)}
+.voices-google h3:after{content:"";height:1px;flex:1;background:#ffffff36}
+.voices-list{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:30px}
+.voices-list figure{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.voices-list blockquote{font-size:clamp(1.1rem,1.45vw,1.45rem);line-height:1.42;letter-spacing:-.015em;text-wrap:pretty}
+.voices-list figcaption{color:#dbede1;font-size:.94rem;font-weight:580}
+@media(max-width:820px){
+ .voices-lead,.voices-list{grid-template-columns:1fr;gap:30px}
+ .voices .gradeblock{margin:0 0 20px}
+ .patient-note{grid-area:auto;padding:clamp(19px,6vw,35px)}
+ .patient-note blockquote{font-size:clamp(1.82rem,6vw,2.4rem)}
+ .voices-list figure{gap:8px}
+}
+@media(max-width:365px){.note-heart{display:none}}
+
 /* Serviços e central editorial */
 .tintro>*,:is(.intro,.reading,.visitgrid,.routegrid,.history,.milestones,.filtergroup,.footgrid)>*,.listgrid,.listing,.listing>div,.guidegrid,.guidegrid>a,.listing h3{min-width:0}
 .tintro h1,.intro h1,.listing h3,.rail h3,.guidelink h3,.chapter h3,.faq h2,.milestones h3{overflow-wrap:anywhere;hyphens:auto}

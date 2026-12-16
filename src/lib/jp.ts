@@ -9,6 +9,7 @@ import fotoDanielaMorelloBraga from "@/assets/daniela-morello-braga.webp";
 import fotoAmanda from "@/assets/amanda.webp";
 import fotoNataliaLopes from "@/assets/natalia-lopes.webp";
 import avaliacoesGoogle from "./avaliacoes-google.json";
+import { PUBLICAR_DEPOIMENTOS } from "./depoimentos-home";
 
 /**
  * Domínio de produção. Necessário porque og:image e canonical exigem URL absoluta.
@@ -371,7 +372,7 @@ export const DEPOIMENTOS: Depoimento[] = [
  * Hoje é `true`: nada muda até a decisão. O teste de ReviewsSection exercita
  * os dois estados.
  */
-export const PUBLICAR_DEPOIMENTOS: boolean = true;
+export { PUBLICAR_DEPOIMENTOS };
 
 /** O que o site mostra: os depoimentos, ou nenhum com a flag desligada. */
 export const DEPOIMENTOS_NO_SITE: readonly Depoimento[] = PUBLICAR_DEPOIMENTOS ? DEPOIMENTOS : [];
